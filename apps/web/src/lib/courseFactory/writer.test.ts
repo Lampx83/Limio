@@ -22,32 +22,53 @@ const reading = (word: string) => ({
 });
 const input = { course: "Xác suất", brief: "Sinh viên năm 2", outline: "Chương 1: Phép thử", lesson: "Phép thử", chapter: "Chương 1", source: "tài liệu gốc" };
 
+const ok = { example: "có", problems: [] as unknown[] };
+const flaw = (kind: string, quote: string, verdict = "lỗi") => {
+  const problem = { kind, quote, check: "tính lại", verdict, fix: "phải là 0,5" };
+  return { example: "có", problems: [problem, problem] };
+};
+
 describe("writeReading", () => {
   it("soát không thấy lỗi thì giữ bản đầu, không viết lại", async () => {
-    const { ask, count } = fakeAsk({ lesson_reading: [reading("nháp")], reading_review: [{ problems: [" "] }] });
+    const { ask, count } = fakeAsk({ lesson_reading: [reading("nháp")], reading_review: [ok] });
     const out = await writeReading(ask, input);
     expect(out.reading.intro).toBe("Mở đầu nháp");
     expect(count("lesson_reading")).toBe(1);
   });
 
   it("soát thấy lỗi thì viết lại, đưa cả bản nháp, lời chê và tài liệu", async () => {
-    const { ask, calls } = fakeAsk({ lesson_reading: [reading("nháp"), reading("sửa")], reading_review: [{ problems: ["Mục Hai tính sai"] }, { problems: [] }] });
+    const { ask, calls } = fakeAsk({ lesson_reading: [reading("nháp"), reading("sửa")], reading_review: [flaw("tính sai", "Mở đầu  NHÁP"), ok] });
     const out = await writeReading(ask, input);
-    expect(out).toMatchObject({ reading: { intro: "Mở đầu sửa" }, problems: ["Mục Hai tính sai"] });
+    expect(out).toMatchObject({ reading: { intro: "Mở đầu sửa" }, problems: ["Chỗ «Mở đầu  NHÁP» (tính sai): phải là 0,5"] });
     expect(calls.map((c) => c.name)).toEqual(["lesson_reading", "reading_review", "lesson_reading", "reading_review"]);
-    for (const part of ["Mục Hai tính sai", "Mở đầu nháp", "tài liệu gốc"]) expect(calls[2]!.user).toContain(part);
+    for (const part of ["phải là 0,5", "Mở đầu nháp", "tài liệu gốc"]) expect(calls[2]!.user).toContain(part);
   });
 
   it("bài cụt thì bắt viết lại dù người soát không chê; bản sửa vẫn cụt hơn thì giữ bản đủ", async () => {
     const thin = { intro: "a", sections: [{ heading: "Một", body: "ngắn" }], summary: [] };
-    const first = fakeAsk({ lesson_reading: [thin, reading("đủ")], reading_review: [{ problems: [] }, { problems: [] }] });
+    const first = fakeAsk({ lesson_reading: [thin, reading("đủ")], reading_review: [ok, ok] });
     expect((await writeReading(first.ask, input)).reading.sections).toHaveLength(3);
-    const second = fakeAsk({ lesson_reading: [reading("đủ"), thin], reading_review: [{ problems: ["lỗi"] }] });
+    const second = fakeAsk({ lesson_reading: [reading("đủ"), thin], reading_review: [flaw("tính sai", "Mở đầu đủ")] });
     expect((await writeReading(second.ask, input)).reading.sections).toHaveLength(3);
   });
 
+  it("bỏ lời chê không chỉ được vào chữ có trong bài; khoá không có tài liệu thì không xét «bịa»", async () => {
+    const wrongQuote = fakeAsk({ lesson_reading: [reading("nháp")], reading_review: [flaw("tính sai", "câu không hề có")] });
+    expect((await writeReading(wrongQuote.ask, input)).problems).toEqual([]);
+    const takenBack = fakeAsk({ lesson_reading: [reading("nháp")], reading_review: [flaw("tính sai", "Mở đầu nháp", "không lỗi")] });
+    expect((await writeReading(takenBack.ask, input)).problems).toEqual([]);
+    const noSource = fakeAsk({ lesson_reading: [reading("nháp")], reading_review: [flaw("bịa", "Mở đầu nháp")] });
+    expect((await writeReading(noSource.ask, { ...input, source: undefined })).problems).toEqual([]);
+  });
+
+  it("bài không có ví dụ cụ thể thì bắt thêm", async () => {
+    const { ask, calls } = fakeAsk({ lesson_reading: [reading("nháp"), reading("sửa")], reading_review: [{ ...ok, example: "không" }, ok] });
+    await writeReading(ask, input);
+    expect(calls[2]!.user).toContain("Chưa có ví dụ cụ thể");
+  });
+
   it("giảng viên góp ý thì lần viết đầu đã theo góp ý", async () => {
-    const { ask, calls } = fakeAsk({ lesson_reading: [reading("mới")], reading_review: [{ problems: [] }] });
+    const { ask, calls } = fakeAsk({ lesson_reading: [reading("mới")], reading_review: [ok] });
     await writeReading(ask, { ...input, previous: "bài cũ", note: "thêm ví dụ bóng bàn" });
     expect(calls[0]!.user).toContain("bài cũ");
     expect(calls[0]!.user).toContain("thêm ví dụ bóng bàn");
@@ -112,6 +133,7 @@ describe("writeOutline", () => {
     const { ask, calls } = fakeAsk({ course_outline: [outline(35, 20), outline(20, 20)] });
     expect((await writeOutline(ask, input)).chapters[0]!.lessons).toHaveLength(20);
     expect(calls[1]!.user).toContain("đúng 20 bài");
+    expect(calls[1]!.schema).toMatchObject({ properties: { chapters: { maxItems: 5, items: { properties: { lessons: { maxItems: 4 } } } } } });
     const bad = fakeAsk({ course_outline: [outline(35, 20), { target: 20, chapters: [] }] });
     expect((await writeOutline(bad.ask, input)).chapters[0]!.lessons).toHaveLength(35);
   });

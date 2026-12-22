@@ -3,7 +3,7 @@
  */
 import { AiGenerationError, mapWithLimit } from "@feedbackme/core-feedback";
 import type { Ask } from "./ai";
-import { cleanReading, cleanTerms, isThin, questionInput, readingMarkdown, shuffleOptions, type Draft, type Reading, type Term } from "./content";
+import { cleanReading, cleanTerms, isThin, plain, questionInput, readingMarkdown, shuffleOptions, type Draft, type Reading, type Term } from "./content";
 import { cleanOutline, lessonCount, outlinePrompt, type CourseOutline, type OutlineInput } from "./outline";
 import { longSourceParts } from "./source";
 
@@ -30,7 +30,11 @@ const OUTLINE_SYSTEM = [
   "Trả JSON { target, chapters: [{ title, lessons: [tên bài] }] }.",
 ].join(" ");
 const NUMBER = { type: "integer" };
-const OUTLINE_SCHEMA = object({ target: NUMBER, chapters: list(object({ title: STRING, lessons: list(STRING) })) });
+const outlineSchema = (chapters?: number, lessons?: number) =>
+  object({
+    target: NUMBER,
+    chapters: { ...list(object({ title: STRING, lessons: { ...list(STRING), ...(lessons && { maxItems: lessons }) } })), ...(chapters && { maxItems: chapters }) },
+  });
 
 const DIGEST_SYSTEM = [
   "Bạn đọc một khúc của giáo trình và ghi lại nó dạy những gì, để người khác soạn dàn bài mà không cần đọc lại.",
@@ -63,24 +67,23 @@ export async function digestSource(ask: Ask, source: string): Promise<string> {
 
 export async function writeOutline(ask: Ask, input: OutlineInput): Promise<CourseOutline> {
   const source = input.source ? await digestSource(ask, input.source) : null;
-  const draft = async (user: string) => {
-    const raw = await ask<{ target?: number }>({ system: OUTLINE_SYSTEM, user, name: "course_outline", schema: OUTLINE_SCHEMA, maxTokens: 6000 });
+  const draft = async (user: string, schema = outlineSchema()) => {
+    const raw = await ask<{ target?: number }>({ system: OUTLINE_SYSTEM, user, name: "course_outline", schema, maxTokens: 6000 });
     return { target: raw.target ?? 0, outline: cleanOutline(raw) };
   };
   const { target, outline } = await draft(outlinePrompt({ ...input, source }));
-  if (!lessonCount(outline)) throw new AiGenerationError("openai_error", "empty_outline");
-  // Tài liệu nhiều đề mục thì AI hay chép mỗi đề mục thành một bài; đếm lại và bắt gộp, tối đa hai lượt.
-  let best = outline;
-  for (let round = 0; round < 2 && target > 0 && lessonCount(best) > target * 1.25; round++) {
-    const request = lines(
-      input.request,
-      `Dàn bài đang có ${lessonCount(best)} bài, quá dài. Gộp các bài gần nhau để cả khoá còn đúng ${target} bài, vẫn phủ hết nội dung từ đầu đến cuối.`,
-    );
-    const shorter = (await draft(outlinePrompt({ ...input, source: null, current: best, request }))).outline;
-    if (!lessonCount(shorter) || lessonCount(shorter) >= lessonCount(best)) break;
-    best = shorter;
-  }
-  return best;
+  const count = lessonCount(outline);
+  if (!count) throw new AiGenerationError("openai_error", "empty_outline");
+  if (target < 1 || count <= target * 1.25) return outline;
+  // AI hay chép mỗi đề mục thành một bài. Bảo «gộp lại» thì nó vẫn dư, nên khoá luôn số chương, số bài trong định dạng trả lời.
+  const chapters = Math.max(1, Math.round(target / 4));
+  const lessons = Math.ceil(target / chapters);
+  const request = lines(
+    input.request,
+    `Dàn bài đang có ${count} bài, quá dài. Soạn lại còn đúng ${target} bài: tối đa ${chapters} chương, mỗi chương tối đa ${lessons} bài. Chia đều chỗ cho cả nội dung từ đầu đến cuối, phần cuối cũng phải có bài. Gộp ý gần nhau, tên bài ngắn gọn, không nối nhiều ý bằng dấu phẩy.`,
+  );
+  const shorter = (await draft(outlinePrompt({ ...input, source: null, current: outline, request }), outlineSchema(chapters, lessons))).outline;
+  return lessonCount(shorter) ? shorter : outline;
 }
 
 // ---------- Bài đọc ----------
@@ -95,14 +98,21 @@ const READING_SYSTEM = [
 ].join(" ");
 const READING_SCHEMA = object({ intro: STRING, sections: list(object({ heading: STRING, body: STRING })), summary: list(STRING) });
 
+const REVIEW_KINDS = ["sai kiến thức", "tính sai", "trái tài liệu", "bịa", "lạc đề"] as const;
 const REVIEW_SYSTEM = [
-  "Bạn là người phản biện nội dung bài học, khó tính nhưng công bằng. Đọc bài đọc và tìm lỗi phải sửa trước khi đưa cho người học.",
-  "Chỉ nêu lỗi thật thuộc các loại: sai kiến thức hoặc tính sai; trái với tài liệu của khoá; số liệu, trích dẫn, tên người, tên gọi hay danh sách cụ thể mà tài liệu không hề nêu (bịa);",
-  "không dạy đúng tên bài; lấn sang nội dung của bài khác; thiếu ví dụ cụ thể; khó quá hoặc dễ quá so với người học; lẫn ngôn ngữ khác.",
-  "Mỗi lỗi một câu tối đa 50 chữ, nói rõ ở mục nào, sai gì, sửa thế nào. Tối đa 5 lỗi, nặng trước. Chỗ bịa thì yêu cầu bỏ đi hoặc viết chung lại, không gợi ý tên hay số thay thế. Không đòi thêm điều mà tài liệu không nói. Không chê văn phong, không khen. Bài ổn thì trả danh sách rỗng.",
-  "Trả JSON { problems: [câu] }.",
+  "Bạn là chuyên gia môn học, đọc bài trước khi đưa cho người học. Chỉ báo lỗi chắc chắn, làm người học hiểu sai. Phần lớn bài viết ổn: không có lỗi thì trả danh sách rỗng, đừng cố tìm cho đủ.",
+  "kind: «sai kiến thức»; «tính sai» (tự tính lại, chỉ báo khi kết quả khác); «trái tài liệu» (nói ngược với tài liệu của khoá); «bịa» (nói như thật một tên gọi, danh sách, con số, trích dẫn mà tài liệu của khoá không nêu); «lạc đề» (cả một mục không thuộc bài này).",
+  "Ví dụ tự đặt để minh hoạ, kể cả số liệu giả định trong ví dụ, là cần thiết và KHÔNG phải bịa. Nhắc lại kiến thức cũ để dùng trong bài KHÔNG phải lạc đề. Không chê văn phong, cách gọi, độ dài, độ khó.",
+  "quote: chép nguyên văn từ bài đọc câu hoặc cụm chứa lỗi, 5–30 chữ. check: kiểm lại chỗ đó (tính lại, đối chiếu tài liệu), tối đa 60 chữ. verdict: sau khi kiểm, chốt «lỗi» hay «không lỗi». fix: sai gì và sửa thế nào, tối đa 50 chữ; chỗ bịa thì bảo bỏ hoặc viết chung lại, không gợi ý tên hay số thay thế.",
+  "example: «có» nếu bài có ít nhất một ví dụ cụ thể làm từng bước hoặc một tình huống cụ thể (môn tính toán thì phải có số), ngược lại «không».",
+  "Trả JSON { example, problems: [{ kind, quote, check, verdict, fix }] }, tối đa 4 lỗi, nặng trước, mỗi chỗ một lần.",
 ].join(" ");
-const REVIEW_SCHEMA = object({ problems: { ...list(STRING), maxItems: 5 } });
+const SHORT = { type: "string", maxLength: 600 };
+const REVIEW_SCHEMA = object({
+  example: { type: "string", enum: ["có", "không"] },
+  problems: { ...list(object({ kind: { type: "string", enum: REVIEW_KINDS }, quote: STRING, check: SHORT, verdict: { type: "string", enum: ["lỗi", "không lỗi"] }, fix: SHORT })), maxItems: 4 },
+});
+type Review = { example?: string; problems?: { kind: string; quote: string; verdict: string; fix: string }[] };
 
 const REVISIONS = 2;
 
@@ -138,15 +148,28 @@ export async function writeReading(ask: Ask, input: ReadingInput): Promise<{ rea
     );
 
   const review = async (reading: Reading) => {
-    const { problems } = await ask<{ problems?: string[] }>({
+    const page = readingMarkdown(reading);
+    const { example, problems = [] } = await ask<Review>({
       system: REVIEW_SYSTEM,
-      user: lines(context, input.note && `Giảng viên đã dặn: ${input.note}`, `Soát ${task}:\n${quote(readingMarkdown(reading))}`),
+      user: lines(context, input.note && `Giảng viên đã dặn: ${input.note}`, `Soát ${task}:\n${quote(page)}`),
       name: "reading_review",
       schema: REVIEW_SCHEMA,
       maxTokens: 2500,
     });
-    const found = (problems ?? []).map((p) => p.trim()).filter(Boolean).slice(0, 5);
-    return isThin(reading) ? ["Bài quá ngắn: viết đủ 3–5 mục, mỗi mục vài đoạn, có ví dụ làm từng bước.", ...found] : found;
+    // Lời chê phải chỉ được vào chỗ có thật trong bài; không có tài liệu thì không có gì để nói là trái hay bịa.
+    const text = plain(page);
+    const seen = new Set<string>();
+    const real = problems.filter((p) => {
+      const quote = plain(p.quote);
+      const unfounded = p.verdict !== "lỗi" || !quote || !text.includes(quote) || seen.has(quote) || (!input.source && ["trái tài liệu", "bịa"].includes(p.kind));
+      seen.add(quote);
+      return !unfounded;
+    });
+    return [
+      ...(isThin(reading) ? ["Bài quá ngắn: viết đủ 3–5 mục, mỗi mục vài đoạn."] : []),
+      ...(example === "không" ? ["Chưa có ví dụ cụ thể: thêm một ví dụ làm từng bước, có số nếu là môn tính toán."] : []),
+      ...real.map((p) => `Chỗ «${p.quote.trim()}» (${p.kind}): ${p.fix.trim()}`),
+    ];
   };
 
   let reading = await write(input.previous, input.note ?? undefined);

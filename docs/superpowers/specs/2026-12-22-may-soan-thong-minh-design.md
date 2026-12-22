@@ -16,8 +16,8 @@ Nền sẵn có: [Tạo khoá trên web](2026-12-11-tao-khoa-tren-web-design.md)
 | Phần | Cách làm | Tệp |
 |---|---|---|
 | Tài liệu | Dàn bài: chia khúc, đọc song song, ghép đề mục. Từng bài: chọn đoạn hợp tên bài và đúng quãng trong sách | `source.ts` |
-| Dàn bài | AI tự ghi số bài cần có; code đếm lại, dư quá 25% thì bắt gộp, tối đa hai lượt | `writer.ts` |
-| Bài đọc | Viết, soát theo tài liệu, sửa; tối đa hai vòng, soát cả bản đã sửa | `writer.ts` |
+| Dàn bài | AI tự ghi số bài cần có; code đếm lại, dư quá 25% thì soạn lại với số chương, số bài khoá cứng trong định dạng trả lời | `writer.ts` |
+| Bài đọc | Viết, soát, sửa; tối đa hai vòng, soát cả bản đã sửa. Lời chê phải trích nguyên văn chỗ sai và tự kiểm lại rồi mới chốt; code bỏ lời chê không khớp chữ trong bài | `writer.ts` |
 | Bài tập | Lượt AI khác làm bài mà không thấy đáp án; làm ra khác đáp án hoặc thấy mơ hồ thì bỏ câu, viết bù. Xáo thứ tự lựa chọn | `writer.ts` |
 | Thẻ ôn | Món mới; chỉ giữ thuật ngữ có trong bài | `writer.ts` |
 | Tranh | AI nhìn tranh, trả lời ba câu hẹp (có chữ, thân thể hỏng, khác hẳn cảnh); hai lần nhìn đều thấy lỗi thì vẽ lại, tối đa ba bản | `machines.ts` |
@@ -29,7 +29,8 @@ Nền sẵn có: [Tạo khoá trên web](2026-12-11-tao-khoa-tren-web-design.md)
 
 - Tìm đoạn bằng embedding: cần thêm bảng và bước nạp; chọn theo từ khoá và vị trí đủ cho tài liệu một cuốn.
 - Cờ `clear: true/false` ở bước soát câu hỏi: Qwen luôn trả `false` dù câu rõ. Đổi sang câu chữ, để trống là ổn.
-- Cho người soát tự đề xuất nội dung còn thiếu: nó đòi ví dụ mà tài liệu không có, bản sửa liền bịa tên.
+- Cho người soát tự đề xuất nội dung còn thiếu: nó đòi ví dụ mà tài liệu không có, bản sửa liền bịa tên. Ở khoá không có tài liệu, nó coi số trong ví dụ tự đặt là bịa và bắt xoá luôn ví dụ.
+- Bảo AI «gộp bớt bài»: yêu cầu 12 bài vẫn ra 26 sau hai lượt.
 - Hỏi máy soát tranh một câu mở «có lỗi gì không»: chê oan 4 trên 10 tranh Idioms đã duyệt. Ba câu hẹp thì không chê oan tranh nào (18 lượt), bắt đúng tranh có chữ và sai cảnh, nhưng bỏ sót tranh có đuôi chó mọc rời.
 
 ## Chưa làm

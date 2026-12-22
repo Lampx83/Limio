@@ -105,18 +105,20 @@ export function shuffleOptions<T>(options: T[], random: () => number = Math.rand
   return out;
 }
 
+/** Chữ trơn để so hai đoạn: bỏ dấu markdown, dấu nháy, hoa thường, khoảng trắng thừa. */
+export const plain = (s: string) => s.normalize("NFC").toLowerCase().replace(/[*_`"'“”‘’«»]/g, "").replace(/\s+/g, " ").trim();
+
 export type Term = { term: string; meaning: string; example?: string };
 
 /** Thẻ ôn: chỉ giữ thuật ngữ thật sự có trong bài, mỗi thuật ngữ một thẻ. */
 export function cleanTerms(raw: unknown, body: string): Term[] {
   const all = (raw as { terms?: unknown } | null)?.terms;
-  const flat = (s: string) => s.normalize("NFC").toLowerCase().replace(/[*_`]/g, "").replace(/\s+/g, " ");
-  const page = flat(body);
+  const page = plain(body);
   const seen = new Set<string>();
   return (Array.isArray(all) ? all : []).flatMap((t: { term?: unknown; meaning?: unknown; example?: unknown } | null): Term[] => {
     const term = text(t?.term).replace(/[*_`]/g, "").slice(0, 200);
     const meaning = text(t?.meaning).slice(0, 500);
-    const key = flat(term);
+    const key = plain(term);
     if (!term || !meaning || seen.has(key) || !page.includes(key)) return [];
     seen.add(key);
     const example = text(t?.example).slice(0, 1000);
