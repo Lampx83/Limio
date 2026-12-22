@@ -1,5 +1,3 @@
-import { Mp3Encoder } from "@breezystack/lamejs";
-
 /**
  * Ghép và mã hoá âm thanh thuần Node — không cần ffmpeg. NEU TTS trả WAV 48 kHz mono 16-bit (mỗi lần gọi một tệp WAV
  * đủ header); ta bóc phần dữ liệu PCM, nối các đoạn cùng chen khoảng lặng, rồi mã hoá một tệp MP3 mono cho học viên nghe.
@@ -133,49 +131,27 @@ export class PcmTimeline {
 }
 
 /**
- * MP3 mono 64 kbps — đủ rõ cho giọng nói, ~2,6 MB mỗi 5 phút. Bản KHÔNG đồng bộ nhường luồng xử lý sau mỗi nhóm khối:
- * mã hoá bài 25 phút mất cỡ 19 giây, nếu chạy liền thì bản web đang tạo giọng không trả lời được yêu cầu nào khác.
+ * MP3 mono 64 kbps — đủ rõ cho giọng nói, ~2,6 MB mỗi 5 phút. Nhường luồng xử lý sau mỗi nhóm khối: mã hoá bài 25 phút mất cỡ
+ * 19 giây, nếu chạy liền thì bản web đang tạo giọng không trả lời được yêu cầu nào khác.
+ *
+ * lamejs phải nạp bằng `import()`: máy sản xuất chạy `tsx` nên core-lms bị nạp bằng `require`, mà bản `require` của lamejs rỗng.
  */
-export async function encodeMp3Async(pcm: Pcm, kbps = 64): Promise<Buffer> {
-  return encodeMp3Core(pcm, kbps, () => new Promise<void>((resolve) => setImmediate(resolve)));
-}
-
-export function encodeMp3(pcm: Pcm, kbps = 64): Buffer {
-  const out = encodeMp3Core(pcm, kbps, null);
-  return out as Buffer;
-}
-
-function encodeMp3Core(
-  { sampleRate, samples }: Pcm,
-  kbps: number,
-  yieldFn: (() => Promise<void>) | null,
-): Buffer | Promise<Buffer> {
+export async function encodeMp3Async({ sampleRate, samples }: Pcm, kbps = 64): Promise<Buffer> {
+  const { Mp3Encoder } = await import("@breezystack/lamejs");
   const encoder = new Mp3Encoder(1, sampleRate, kbps);
   const out: Buffer[] = [];
   const block = 1152 * 16;
-  const step = (i: number) => {
+  let sinceYield = 0;
+  for (let i = 0; i < samples.length; i += block) {
     const piece = encoder.encodeBuffer(samples.subarray(i, Math.min(i + block, samples.length)));
     if (piece.length) out.push(Buffer.from(piece));
-  };
-  const finish = () => {
-    const tail = encoder.flush();
-    if (tail.length) out.push(Buffer.from(tail));
-    return Buffer.concat(out);
-  };
-  if (!yieldFn) {
-    for (let i = 0; i < samples.length; i += block) step(i);
-    return finish();
-  }
-  return (async () => {
-    let sinceYield = 0;
-    for (let i = 0; i < samples.length; i += block) {
-      step(i);
-      // ~12 khối/nhịp ≈ 0,3 giây âm thanh mỗi nhịp — mỗi lần chiếm luồng chỉ vài mili giây.
-      if (++sinceYield >= 12) {
-        sinceYield = 0;
-        await yieldFn();
-      }
+    // ~12 khối/nhịp ≈ 0,3 giây âm thanh mỗi nhịp — mỗi lần chiếm luồng chỉ vài mili giây.
+    if (++sinceYield >= 12) {
+      sinceYield = 0;
+      await new Promise<void>((resolve) => setImmediate(resolve));
     }
-    return finish();
-  })();
+  }
+  const tail = encoder.flush();
+  if (tail.length) out.push(Buffer.from(tail));
+  return Buffer.concat(out);
 }
