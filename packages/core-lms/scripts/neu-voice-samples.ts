@@ -8,7 +8,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { encodeMp3, parseWav } from "../src/narration/audio";
+import { encodeMp3Async, parseWav } from "../src/narration/audio";
 import { neuSecret } from "./dialogue-audio";
 import { createNeuVocabSynth, pickMaleFemale } from "./vocab-audio";
 
@@ -43,7 +43,7 @@ async function main() {
       const file = `${voice}-${s.id}.mp3`;
       try {
         const pcm = await synth.synthesizePcm(s.text, voice);
-        writeFileSync(join(out, file), encodeMp3(pcm));
+        writeFileSync(join(out, file), await encodeMp3Async(pcm));
         cells.push(`<td><audio controls preload="none" src="${file}"></audio></td>`);
       } catch (e) {
         cells.push(`<td>lỗi: ${(e as Error).message}</td>`);

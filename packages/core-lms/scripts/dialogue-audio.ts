@@ -9,7 +9,7 @@
 
 import { createHash } from "node:crypto";
 import { getIntegrationSecret } from "../src/integrations/integrations";
-import { encodeMp3, parseWav, type Pcm } from "../src/narration/audio";
+import { encodeMp3Async, parseWav, type Pcm } from "../src/narration/audio";
 import { lessonAudioStore } from "./vocab-audio";
 
 /** NEU TTS từ chối đoạn dài (413 từ ~3000 ký tự). */
@@ -170,7 +170,7 @@ export function makeNeuSynth(baseUrl: string, apiKey: string, fetchImpl: typeof 
     if (!r.ok) throw new Error(`NEU TTS trả ${r.status}`);
     return parseWav(Buffer.from(await r.arrayBuffer()));
   };
-  return { synthesize: async (text, voice) => encodeMp3(await wav(text, voice)), synthesizePcm: wav };
+  return { synthesize: async (text, voice) => encodeMp3Async(await wav(text, voice)), synthesizePcm: wav };
 }
 
 /**

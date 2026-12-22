@@ -137,10 +137,10 @@ describe("đọc hai lần: nam trước, nữ sau (khoá tiếng Trung)", () =>
   });
   it("joinPairMp3 nối nam, lặng, nữ rồi mã hoá MP3 (dài hơn một lần đọc)", async () => {
     const { joinPairMp3 } = await import("../vocab-audio");
-    const one = joinPairMp3(pcm(48000, 2000), pcm(1, 0), 0);
-    const both = joinPairMp3(pcm(48000, 2000), pcm(48000, 2000), 0.7);
+    const one = await joinPairMp3(pcm(48000, 2000), pcm(1, 0), 0);
+    const both = await joinPairMp3(pcm(48000, 2000), pcm(48000, 2000), 0.7);
     expect(both.length).toBeGreaterThan(one.length);
-    expect(() => joinPairMp3(pcm(10, 1), { sampleRate: 24000, samples: new Int16Array(5) })).toThrow(/Tần số/);
+    await expect(joinPairMp3(pcm(10, 1), { sampleRate: 24000, samples: new Int16Array(5) })).rejects.toThrow(/Tần số/);
   });
   it("attachVocabAudio đọc nam rồi nữ cho mỗi từ zh, một tệp mỗi từ; ngôn ngữ khác vẫn một giọng", async () => {
     const calls: string[] = [];

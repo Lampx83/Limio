@@ -11,7 +11,7 @@
  */
 
 import { getIntegrationSecret } from "../src/integrations/integrations";
-import { encodeMp3, parseWav, type Pcm } from "../src/narration/audio";
+import { encodeMp3Async, parseWav, type Pcm } from "../src/narration/audio";
 import { gapFor, openAiSpeech, openAiSpeechPcm, pickBestClip, SENTENCE_INSTRUCTIONS, trimSilence, VOCAB_INSTRUCTIONS, WORD_GAP_SEC, WORD_REPEAT_GAP_SEC } from "./openai-tts";
 import { storePublicBuffer } from "./practice-spec";
 
@@ -85,9 +85,9 @@ export function joinPcm(parts: Pcm[], gapSec: number): Pcm {
 }
 
 /** Ghép hai đoạn PCM (cùng tần số) có chèn khoảng lặng, mã hoá MP3. */
-export function joinPairMp3(first: Pcm, second: Pcm, gapSec = PAIR_GAP_SEC): Buffer {
+export async function joinPairMp3(first: Pcm, second: Pcm, gapSec = PAIR_GAP_SEC): Promise<Buffer> {
   if (first.sampleRate !== second.sampleRate) throw new Error(`Tần số lấy mẫu lệch (${first.sampleRate} ≠ ${second.sampleRate})`);
-  return encodeMp3(joinPcm([first, second], gapSec));
+  return encodeMp3Async(joinPcm([first, second], gapSec));
 }
 
 /**
@@ -196,7 +196,7 @@ export async function attachVocabAudio(
       if (!url) {
         try {
           const pair = await openAiWordPair(text, o, (ctx.pairPcm ??= new Map<string, Pcm>()));
-          url = await ctx.store(encodeMp3(pair));
+          url = await ctx.store(await encodeMp3Async(pair));
           cache.set(key, url);
         } catch (e) {
           result.failed += 1;
@@ -223,7 +223,7 @@ export async function attachVocabAudio(
         if (pair) {
           const both = joinPcm([await ctx.synth.synthesizePcm!(text, pair.male), await ctx.synth.synthesizePcm!(text, pair.female)], PAIR_GAP_SEC);
           ctx.pairPcm?.set(text, both);
-          mp3 = encodeMp3(both);
+          mp3 = await encodeMp3Async(both);
         } else mp3 = await ctx.synth.synthesize(text, voice);
         url = await ctx.store(mp3);
         cache.set(key, url);
@@ -333,7 +333,7 @@ export async function attachVocabTrack(
         e.item.trackStartSec = Math.round(at * 10) / 10;
         at += pairs[i]!.samples.length / pairs[i]!.sampleRate + gapSec;
       }
-      payload.audioUrl = await ctx.store(encodeMp3(joinPcm(pairs, gapSec)));
+      payload.audioUrl = await ctx.store(await encodeMp3Async(joinPcm(pairs, gapSec)));
       return true;
     } catch (e) {
       ctx.warn?.(`Không ghép được audio tổng hợp: ${(e as Error).message}`);
@@ -359,7 +359,7 @@ export async function attachVocabTrack(
       parts.push(both);
     }
     if (parts.length === 0) return false;
-    payload.audioUrl = await ctx.store(encodeMp3(joinPcm(parts, TRACK_GAP_SEC)));
+    payload.audioUrl = await ctx.store(await encodeMp3Async(joinPcm(parts, TRACK_GAP_SEC)));
     return true;
   } catch (e) {
     ctx.warn?.(`Không ghép được audio tổng hợp: ${(e as Error).message}`);
@@ -412,7 +412,7 @@ export async function createNeuVocabSynth(
     voicesOf: (language) => voices.filter((v) => v.language === language).map((v) => v.voice),
     synthesizePcm: fetchWav,
     // Trình duyệt phát qua /api/lesson-media/audio không nhận WAV → mã hoá MP3 (thuần Node, không cần ffmpeg).
-    synthesize: async (text, voice) => encodeMp3(await fetchWav(text, voice)),
+    synthesize: async (text, voice) => encodeMp3Async(await fetchWav(text, voice)),
   };
 }
 

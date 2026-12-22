@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { prisma } from "@feedbackme/db";
 import { updateContentItem } from "../src/courses/contents";
-import { encodeMp3, parseWav, type Pcm } from "../src/narration/audio";
+import { encodeMp3Async, parseWav, type Pcm } from "../src/narration/audio";
 import { trimSilence } from "./openai-tts";
 import { lessonAudioStore } from "./vocab-audio";
 
@@ -92,7 +92,7 @@ async function main() {
       const { pcm, starts } = joinTurns(clips);
       console.log(`  ✔ ${r.lesson.title.slice(0, 20)}: ${clips.length} lượt, ${(pcm.samples.length / pcm.sampleRate).toFixed(1)} s, mốc ${starts.slice(0, 4).join(", ")}…`);
       if (dryRun) continue;
-      payload.audioUrl = await store(encodeMp3(pcm));
+      payload.audioUrl = await store(await encodeMp3Async(pcm));
       payload.turns.forEach((t, i) => (t.startSec = starts[i]));
       await updateContentItem(owner.id, r.id, { payload });
     }
