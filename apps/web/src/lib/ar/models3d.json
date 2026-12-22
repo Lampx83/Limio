@@ -1,6 +1,9 @@
 {
   "english-idioms": [
-    { "id": "couch-potato", "term": "couch potato", "meaning": "a person who spends a lot of time sitting and watching TV", "base": "/ar/english-idioms/3d/potato", "frames": 48, "ext": "webp" },
+    { "id": "couch-potato", "term": "couch potato", "meaning": "a person who spends too much time sitting or lying down, usually watching TV", "model": "couch-potato", "poster": "/ar/english-idioms/3d/couch-potato.webp", "base": "/ar/english-idioms/3d/potato", "frames": 48, "ext": "webp" },
+    { "id": "piece-of-cake", "term": "a piece of cake", "meaning": "something that is very easy to do", "model": "piece-of-cake", "poster": "/ar/english-idioms/3d/piece-of-cake.webp" },
+    { "id": "hit-the-nail", "term": "hit the nail on the head", "meaning": "to describe exactly what is causing a situation or problem", "model": "hit-the-nail", "poster": "/ar/english-idioms/3d/hit-the-nail.webp" },
+    { "id": "spilled-milk", "term": "don't cry over spilled milk", "meaning": "don't be upset about something bad that has already happened and cannot be changed", "model": "spilled-milk", "poster": "/ar/english-idioms/3d/spilled-milk.webp" },
     { "id": "claire-boss", "term": "Claire", "meaning": "Rosie's mom, a team leader at work (character model, Book 1)", "base": "/ar/english-idioms/3d/woman", "frames": 48, "ext": "webp" }
   ]
 }

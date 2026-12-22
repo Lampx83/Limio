@@ -106,7 +106,7 @@ def tkey(t):
 
 
 def ar_sources():
-    """(tập khoá thành ngữ đã có tệp nhận diện tranh, {khoá: số khung} nhân vật 3D xoay). Đọc ar/book-pictures.json và src/lib/ar/models3d.json."""
+    """(tập khoá thành ngữ đã có tệp nhận diện tranh, {khoá: lời tả} hình 3D). Đọc ar/book-pictures.json và src/lib/ar/models3d.json."""
     pics, spins = set(), {}
     try:
         pics = {tkey(x["term"]) for x in json.load(open(os.environ.get("XEM_AR_PICS", os.path.join(HERE, "..", "ar", "book-pictures.json")), encoding="utf-8"))}
@@ -115,7 +115,7 @@ def ar_sources():
     try:
         m = json.load(open(os.environ.get("XEM_AR_3D", os.path.join(HERE, "..", "..", "..", "..", "src", "lib", "ar", "models3d.json")), encoding="utf-8"))
         for x in m.get("english-idioms", []):
-            spins[tkey(x["term"])] = x["frames"]
+            spins[tkey(x["term"])] = "Mô hình 3D đứng trên tranh" if x.get("model") else f"Nhân vật 3D xoay trên tranh ({x['frames']} khung hình)"
     except OSError:
         pass
     return pics, spins
@@ -132,7 +132,7 @@ def ar_comp(name, vc, film, pics, spins):
     if k in spins:
         under = "nghĩa" + (", ví dụ" if vc and vc.get("example") else "") + (", nút nghe đọc cụm" if vc and vc.get("audioUrl") else "")
         scan = "" if k in pics else " (nhưng chưa có tệp nhận diện tranh nên chưa quét được)"
-        return comp("ar", G_TEXT, t, "idiom", "text", f"Nhân vật 3D xoay trên tranh ({spins[k]} khung hình); bên dưới hiện {under}.{scan}", "ok" if k in pics else "wip", scan.strip(" ()"))
+        return comp("ar", G_TEXT, t, "idiom", "text", f"{spins[k]}; bên dưới hiện {under}.{scan}", "ok" if k in pics else "wip", scan.strip(" ()"))
     now = "phim ráp chạy đè lên tranh" if film else ("thẻ nghĩa" if vc and vc.get("meaning") else "không có gì")
     have.append(f"chưa dựng nhân vật 3D; nếu quét lúc này chỉ ra {now}")
     return comp("ar", G_TEXT, t, "idiom", "text", None, "todo", "Chưa có: " + "; ".join(have))
@@ -428,7 +428,7 @@ def model3d_list():
     path = os.environ.get("XEM_AR_3D", os.path.join(HERE, "..", "..", "..", "..", "src", "lib", "ar", "models3d.json"))
     if not os.path.exists(path):
         return []
-    return [dict(id=m["id"], name=m["term"], meaning=m["meaning"], img=f"{m['base']}/00.{m['ext']}") for m in json.load(open(path, encoding="utf-8")).get("english-idioms", [])]
+    return [dict(id=m["id"], name=m["term"], meaning=m["meaning"], img=m.get("poster") or f"{m['base']}/00.{m['ext']}") for m in json.load(open(path, encoding="utf-8")).get("english-idioms", [])]
 
 
 def model_prompts():

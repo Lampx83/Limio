@@ -8,8 +8,8 @@ import EmptyState from "@/components/ui/EmptyState";
 import IdiomLens from "@/components/ar/IdiomLens";
 import { lensLessons } from "@/lib/ar/lessons";
 import { arTargetsOf } from "@/lib/ar/targets";
-import { models3dOf, withSpin } from "@/lib/ar/models3d";
-import TurntableViewer from "@/components/ar/TurntableViewer";
+import { models3dOf, with3d } from "@/lib/ar/models3d";
+import Model3dGallery from "@/components/ar/Model3dGallery";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,7 @@ export default async function ArPage(props: { params: Promise<{ slug: string }> 
   });
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const models = models3dOf(params.slug);
-  const lessons = lensLessons(targets, found).map((l) => ({ ...l, mind: `${base}${l.mind}`, cards: withSpin(l.cards, models, base) }));
+  const lessons = lensLessons(targets, found).map((l) => ({ ...l, mind: `${base}${l.mind}`, cards: with3d(l.cards, models, base) }));
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 lg:px-6">
@@ -44,16 +44,8 @@ export default async function ArPage(props: { params: Promise<{ slug: string }> 
       {models.length > 0 && (
         <section className="mt-8" aria-labelledby="view3d">
           <h2 id="view3d" className="text-h3">{t("practice.ar.view3d.title")}</h2>
-          <div className="mt-4 grid gap-6 sm:grid-cols-2">
-            {models.map((m) => (
-              <figure key={m.id}>
-                <TurntableViewer base={`${base}${m.base}`} frames={m.frames} ext={m.ext} label={`${t("practice.ar.view3d.label")}: ${m.term}`} hint={t("practice.ar.view3d.hint")} />
-                <figcaption className="text-meta mt-2 text-center">
-                  <strong>{m.term}</strong> — {m.meaning}
-                  <Link href={`/3d/${params.slug}/${m.id}`} className="link ml-2 whitespace-nowrap">{t("practice.ar.view3d.own")}</Link>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-4">
+            <Model3dGallery slug={params.slug} items={models} prefix={base} />
           </div>
         </section>
       )}
