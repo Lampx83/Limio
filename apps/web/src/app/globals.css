@@ -1213,16 +1213,18 @@ body[data-stage-timer] main[data-stage="1"] .stage-title {
   body:has([data-sticky-cta]) .assistant-launcher {
     bottom: 5.5rem;
   }
+  /* Nút nổi "Về trang chủ học viên" nằm ngay trên thanh CTA nên luôn che chữ. Trang có thanh CTA đã có nút menu ở header. */
+  body:has([data-sticky-cta]) a[data-app-chrome][href$="/me/dashboard"] {
+    display: none;
+  }
 }
 
 /*
- * Khung bài học 3 cột (LessonFrameShell): từ `lg` rail trái đã chiếm góc dưới trái, nút nổi "Về trang chủ học viên" sẽ đè lên chữ
- * của rail. Rail đã có "← Về khoá học" và logo ở header nên ẩn nút nổi này khi có khung. Dưới `lg` rail thu gọn nên giữ nút.
+ * Khung bài học (LessonFrameShell): nút nổi "Về trang chủ học viên" đè lên chữ của rail trái (từ `lg`) và lên nội dung bài (màn hẹp).
+ * Thanh đầu trang luôn dính ở đỉnh, có logo và nút menu dẫn về trang chủ, nên ẩn nút nổi này ở mọi bề rộng.
  */
-@media (min-width: 1024px) {
-  body:has([data-lesson-frame]) a[data-app-chrome][href$="/me/dashboard"] {
-    display: none;
-  }
+body:has([data-lesson-frame]) a[data-app-chrome][href$="/me/dashboard"] {
+  display: none;
 }
 
 /* Thanh cuộn LUÔN hiện cho khung cuộn riêng của đoạn văn trong bài luyện: macOS mặc định giấu thanh cuộn nên người học không biết bài đọc còn
