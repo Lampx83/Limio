@@ -16,7 +16,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { prisma } from "@feedbackme/db";
-import { encodeMp3, type Pcm } from "../src/narration/audio";
+import { encodeMp3Async, type Pcm } from "../src/narration/audio";
 import { createQuestion, createQuiz, deleteQuiz } from "../src/quizzes";
 import { openAiSpeechPcm, sentenceInstructionsFor, trimSilence } from "./openai-tts";
 import { lessonAudioStore } from "./vocab-audio";
@@ -106,7 +106,7 @@ async function main() {
     else clips[clips.length - 1]!.gapAfterSec = 0;
     // Khoảng nghỉ trước câu hỏi dài hơn giữa các lượt thoại.
     if (listen.question && clips.length >= 2) clips[clips.length - 2]!.gapAfterSec = QUESTION_GAP_SEC;
-    const url = await store(encodeMp3(joinClips(clips)));
+    const url = await store(await encodeMp3Async(joinClips(clips)));
     cache[key] = url;
     if (cachePath) writeFileSync(cachePath, JSON.stringify(cache, null, 1));
     return url;

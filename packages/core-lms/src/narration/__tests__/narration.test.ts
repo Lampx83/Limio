@@ -16,7 +16,7 @@ import {
   TTS_MAX_CHARS,
   chunkCacheKey,
   claimNarrationForGeneration,
-  encodeMp3,
+  encodeMp3Async,
   encodeWav,
   fakeSynthesize,
   failNarration,
@@ -110,9 +110,9 @@ describe("WAV và MP3", () => {
     expect(() => t.addPcm({ sampleRate: 48_000, samples: new Int16Array(10) })).toThrow(AudioError);
   });
 
-  it("encodeMp3 ra tệp MP3 hợp lệ, nhỏ hơn nhiều so với WAV", () => {
+  it("encodeMp3Async ra tệp MP3 hợp lệ, nhỏ hơn nhiều so với WAV", async () => {
     const wav = fakeSynthesize("Một câu để thử mã hoá âm thanh sang MP3 cho gọn.".repeat(6), "v");
-    const mp3 = encodeMp3(parseWav(wav));
+    const mp3 = await encodeMp3Async(parseWav(wav));
     expect(mp3[0]).toBe(0xff);
     expect((mp3[1]! & 0xe0)).toBe(0xe0); // đồng bộ khung MPEG
     expect(mp3.length).toBeLessThan(wav.length / 4);
