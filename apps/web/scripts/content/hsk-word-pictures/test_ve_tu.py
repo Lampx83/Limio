@@ -22,6 +22,11 @@ class Prompt(unittest.TestCase):
         self.assertNotIn("[", v.prompt_for("One person. [DOCTOR] sits at a desk."))
 
 
+    def test_mai_khong_deo_ba_lo_khi_canh_khong_nhac_toi(self):
+        # 22/12: Mai ngủ, nấu ăn mà vẫn đeo ba lô vì lời tả nhân vật ghi sẵn
+        self.assertNotIn("backpack", v.prompt_for("One person. [MAI] sleeps in bed."))
+
+
 class Positive(unittest.TestCase):
     def test_bo_menh_de_phu_dinh_ma_giu_phan_con_lai(self):
         scene = v.prompt_for("Two people. [MAI] hands a cup to [NAM]. The exchange is the only focus, with no other objects visible, "
@@ -136,6 +141,41 @@ class Submit(unittest.TestCase):
         self.assertEqual(job.state["b"]["job"], "job-b")
         self.assertEqual(job.state["a"]["tries"], 1)
         self.assertIn("de bi tu choi", job.state["a"]["why"][0])
+
+
+class ByHand(unittest.TestCase):
+    """Từ có cảnh viết tay: vẽ đúng cảnh đó, soát theo cảnh, không bắt đoán mù."""
+
+    def setUp(self):
+        turn = mock.patch.object(v, "toi_luot", lambda *a: True)
+        turn.start()
+        self.addCleanup(turn.stop)
+        self.folder = tempfile.mkdtemp()
+        self.write("words.json", [{"id": "a", "term": "了", "meaning": "đã", "lesson": "Bài 1"}])
+        self.write("canh-tay.json", {"a": "One person. [NAM] leaves a bookshop."})
+
+    def write(self, name, data):
+        with open(os.path.join(self.folder, name), "w") as f:
+            json.dump(data, f)
+
+    def test_ve_dung_canh_viet_tay_va_gui_kem_truong_chon_may(self):
+        self.write("gui-kem.json", {"only_peer": True})
+        sent = []
+        with mock.patch.object(v, "write_scene", lambda w, why=(): "Qwen scene"), \
+                mock.patch.object(v, "vidgen", lambda method, path, body: sent.append(body) or {"ids": ["j"]}):
+            v.Job(self.folder).submit()
+        self.assertIn("leaves a bookshop", sent[0]["prompt"])
+        self.assertIs(sent[0].get("only_peer"), True)
+
+    def test_soat_theo_canh_va_khong_doan_mu(self):
+        self.write("state.json", {"a": {"job": "j", "file": "a.webp", "scene": "One person. [NAM] leaves a bookshop."}})
+        asked = []
+        with mock.patch.object(v, "show", lambda path, question: asked.append(question) or '{"faults": [], "fits": true}'):
+            job = v.Job(self.folder)
+            job.review()
+        self.assertTrue(job.state["a"].get("ok"))
+        self.assertEqual(len(asked), 1)
+        self.assertNotIn("đã", asked[0])
 
 
 if __name__ == "__main__":
