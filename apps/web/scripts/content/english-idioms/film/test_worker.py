@@ -745,6 +745,28 @@ class ClipsOnlyForReviewedScenesTest(unittest.TestCase):
         self.assertNotIn("bai999a-c1", worker.st)
         self.assertEqual(sorted(k for k in worker.st if "-c" in k), ["bai999a-c2", "bai999a-c3"])
 
+    def test_a_clip_that_failed_five_times_leaves_its_place_to_the_next_one(self):
+        self.approve(*self.FRAMES)
+        keep, worker.soat.KEEP_FRAMES = worker.soat.KEEP_FRAMES, True
+        self.addCleanup(setattr, worker.soat, "KEEP_FRAMES", keep)
+        worker.st.update({"bai999a-c1": {"job": "j1"}, "bai999a-c2": {"job": "j2"}})
+        worker.verdicts["bai999a-c1"] = {"ok": False, "fails": 47, "tries": 1, "problems": ["im lặng quá dài"]}
+        worker.verdicts["bai999a-c2"] = {"ok": False, "fails": 4, "tries": 1, "problems": ["im lặng quá dài"]}
+        with contextlib.redirect_stdout(io.StringIO()): worker.drop_given_up(self.keys)
+        self.assertEqual([(m, p) for m, p, _ in self.calls if m == "DELETE"], [("DELETE", "/jobs/j1")])
+        self.assertTrue(worker.verdicts["bai999a-c1"]["review"])
+        self.assertEqual(self.clips(), ["bai999a-c2", "bai999a-c3", "bai999a-c4"])
+
+    def test_a_given_up_clip_already_being_filmed_is_left_to_finish(self):
+        keep, worker.soat.KEEP_FRAMES = worker.soat.KEEP_FRAMES, True
+        self.addCleanup(setattr, worker.soat, "KEEP_FRAMES", keep)
+        worker.st["bai999a-c1"] = {"job": "j1"}
+        worker.verdicts["bai999a-c1"] = {"ok": False, "fails": 47, "problems": ["x"]}
+        def busy(*a, **k): raise worker.urllib.error.HTTPError("", 409, "đang chạy", {}, None)
+        worker.call = busy
+        with contextlib.redirect_stdout(io.StringIO()): worker.drop_given_up(self.keys)
+        self.assertEqual(worker.st["bai999a-c1"], {"job": "j1"})
+
     def test_clips_outside_the_books_are_left_alone(self):
         self.assertIn("fam-rosie_b9-c2", worker.admit(self.keys + ["fam-rosie_b9-c2"]))
         self.assertFalse(worker.awaiting_review("bai002c-c2"))

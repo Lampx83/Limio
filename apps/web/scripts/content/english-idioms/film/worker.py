@@ -643,9 +643,11 @@ def unchecked(keys):
 
 
 def note(key, problems):
-    """Hỏng hết một đợt vẽ lại: ghi một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) để biết; máy tự làm lại sau."""
+    """Hỏng hết một đợt: ghi một việc `idiom-note` trên trang Hàng đợi (không thợ nào nhận) để biết; máy tự làm lại sau, trừ clip đã thôi quay."""
+    entry = verdicts.get(key)
+    label = f"CẦN NGƯỜI XEM, đã quay hỏng {entry['fails']} lần" if soat.given_up(key, entry) else "SẼ TỰ LÀM LẠI"
     try:
-        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"SẼ TỰ LÀM LẠI · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
+        call("POST", "/jobs", {"jobs": [{"kind": "idiom-note", "label": f"{label} · {key}: {'; '.join(problems)}"[:120], "group": "idiom-film-mau",
                                           "group_label": "English Idioms: phim mẫu", "media": media_of(key), "params": {"key": key, "problems": problems},
                                           "est_seconds": 1, "gpu_plan": "none", "dedupe_key": f"idiom-note:{key}:{seed_of(key)}"}]})
     except OSError as e: print("không ghi được lời nhắc", key, e, flush=True)
@@ -807,6 +809,17 @@ def drop_unreviewed(keys):
         print("ảnh cảnh chưa qua kiểm, bỏ việc quay", k, flush=True)
 
 
+def drop_given_up(keys):
+    """Huỷ việc đang chờ của clip đã quay hỏng đủ số lần (soat.given_up) và ghi cần người xem. Clip đang quay dở thì để quay nốt."""
+    for k in [k for k in keys if book_clip(k) and st.get(k, {}).get("job") and not st[k].get("file") and soat.given_up(k, verdicts.get(k))]:
+        try: call("DELETE", f"/jobs/{st[k]['job']}")
+        except OSError as e:
+            if getattr(e, "code", 0) != 404: print("không huỷ được việc clip", k, e, flush=True); continue
+        st.pop(k); verdicts[k].update(review=True, review_at=time.time()); save(); save(SOAT, verdicts)
+        print("thôi quay", k, f"sau {verdicts[k]['fails']} lần hỏng:", "; ".join(verdicts[k].get("problems") or []), flush=True)
+        note(k, verdicts[k].get("problems") or [])
+
+
 def admit(everything):
     """Danh sách việc của vòng này. Clip phim Book 2–35 đứng trước, chỉ vào khi ảnh cảnh đã qua kiểm (awaiting_review), mỗi lúc
     CLIP_AHEAD đoạn, kẻo hàng Vidgen nhận một lượt cả nghìn việc. Ảnh lỗi thì lấy cảnh kế tiếp."""
@@ -818,7 +831,7 @@ def admit(everything):
     new = []
     for k in clips:
         if len(new) >= room: break
-        if k in st or held(k): continue
+        if k in st or held(k) or soat.given_up(k, verdicts.get(k)): continue
         if not kiem_truoc_quay(k): break                              # máy soát tắt: vòng sau thử lại
         if blocked(k): continue
         new.append(k)
@@ -923,6 +936,7 @@ def serve_keys(keys, shots):
     everything = keys
     while True:
         drop_unreviewed(everything)
+        drop_given_up(everything)
         allowed = mon_duoc_lam()
         keys = [k for k in admit(everything) if allowed is None or item_of(k) in allowed]
         if not keys:                                                # giáo trình khác, hoặc chưa tích món nào: trả GPU, đợi
