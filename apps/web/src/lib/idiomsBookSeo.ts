@@ -9,7 +9,7 @@ import { IDIOMS_TEAM } from "./idiomsAuthors";
 import type { BookIdiom } from "./idiomsBookParse";
 import { idiomPath, idiomSlug, idiomsBookPath } from "./idiomsBooks";
 import { IDIOMS_LANDING_PATH, IDIOMS_SHARE_IMAGE, IDIOMS_SLUG, idiomsCoverPage } from "./idiomsLanding";
-import { SITE_URL, absoluteUrl, breadcrumbJsonLd, pageMetadata, truncateForMeta } from "./seo";
+import { SITE_URL, absoluteUrl, breadcrumbJsonLd, fitTitle, pageMetadata, truncateForMeta } from "./seo";
 
 export type BookLesson = {
   /** Số thứ tự bài trong khoá. */
@@ -51,6 +51,7 @@ export function idiomMetadata(b: IdiomsBook, x: BookIdiom): Metadata {
   const example = x.examples[0] ? ` Example: “${x.examples[0]}”` : "";
   return pageMetadata({
     title: `${x.name} – meaning and example sentences`,
+    headTitle: fitTitle(`${x.name} – meaning and example sentences | Limio`, `${x.name} – meaning and examples | Limio`, `${x.name} – meaning and examples`),
     description: truncateForMeta(`“${x.name}” means ${midSentence(endSentence(x.meaning))}${example} Book ${b.n}: ${b.title}, English Idioms course.`),
     path: idiomPath(b.n, idiomSlug(x.anchor)),
     image: idiomsBookImage(b.n),

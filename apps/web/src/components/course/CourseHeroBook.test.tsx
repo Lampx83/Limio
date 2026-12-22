@@ -24,7 +24,7 @@ describe("CourseBookLine (AC1)", () => {
 describe("CourseHeroCover (AC2)", () => {
   it("có ảnh: dựng ảnh trang trí (alt rỗng), ẩn dưới lg và hiện từ lg", () => {
     const html = renderToStaticMarkup(<CourseHeroCover url="/api/course-covers/c1-aabbccddeeff.jpg" />);
-    expect(html).toContain('src="/api/course-covers/c1-aabbccddeeff.jpg"');
+    expect(html).toContain('src="/api/course-covers/c1-aabbccddeeff.jpg?w=480"');
     expect(html).toContain('alt=""');
     expect(html).toMatch(/class="hidden [^"]*lg:block"/);
   });

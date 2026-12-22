@@ -16,7 +16,7 @@ import SafeHtml from "@/components/SafeHtml";
 import CourseLeaderboardCard from "@/components/CourseLeaderboardCard";
 import { htmlToPlainText, plainToRichHtml } from "@/lib/richText";
 import JsonLd from "@/components/JsonLd";
-import { SITE_NAME, breadcrumbJsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
+import { SITE_NAME, breadcrumbJsonLd, courseJsonLd, fitTitle, pageMetadata } from "@/lib/seo";
 import { isFree, formatPrice } from "@/lib/formatPrice";
 import { DiscountBadge, PriceBlock, PriceStrike } from "@/components/PriceTag";
 import { getPaymentEnabled, getSiteSetting } from "@/lib/site-settings";
@@ -80,7 +80,7 @@ export async function generateMetadata(
   if (!space) return base;
   return {
     ...base,
-    title: { absolute: `${course.title} | ${space.name} · ${space.titleSuffix}` },
+    title: { absolute: fitTitle(`${course.title} | ${space.name} · ${space.titleSuffix}`, `${course.title} | ${space.name}`, course.title) },
     openGraph: { ...base.openGraph, siteName: `${space.name} × ${space.titleSuffix}` },
   };
 }

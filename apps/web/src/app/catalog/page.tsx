@@ -11,6 +11,8 @@ import { getPaymentEnabled } from "@/lib/site-settings";
 import { EmptyState } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import CatalogSpaces from "@/components/space/CatalogSpaces";
+import CatalogFilters from "./CatalogFilters";
+import { coverImg, coverThumb } from "@/lib/coverImage";
 import { getCatalogSpaces, getSpaceCourseSlugs, listCatalogSpaceOptions } from "@/lib/space/catalogSpaces";
 import { orderBySlugs } from "@/lib/space/catalogSpaceConfig";
 import { courseLanguageLabel, courseLevelLabel } from "@/lib/courseLabels";
@@ -192,96 +194,65 @@ export default async function CatalogPage(
         </div>
       </div>
 
-      {/* Filters — collapsible on mobile via <details>, inline on lg+ */}
-      <details
-        className="group mt-8 rounded-2xl border border-token bg-[rgb(var(--surface))] shadow-card lg:open"
-        open
-      >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 lg:cursor-default">
-          <span className="flex items-center gap-2 text-sm font-semibold">
-            <span aria-hidden>🔍</span>
-            {t("catalog.list.filters")}
-            {activeChips.length > 0 && (
-              <span className="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-700">
-                {activeChips.length}
-              </span>
-            )}
-          </span>
-          <span className="text-xs text-faint lg:hidden group-open:rotate-180 transition-transform">▾</span>
-        </summary>
-
-        <form className="flex flex-wrap gap-3 border-t border-token p-4" action="/catalog">
-          <div className="relative flex-1 min-w-[220px]">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" aria-hidden>
-              🔍
-            </span>
-            <input
-              name="q"
-              defaultValue={searchParams.q ?? ""}
-              placeholder={t("catalog.list.searchPlaceholder")}
-              className="input pl-9"
-              aria-label={t("catalog.list.searchAria")}
-            />
-          </div>
+      <CatalogFilters query={searchParams.q ?? ""} activeCount={activeChips.length - (searchParams.q ? 1 : 0)}>
+        <select
+          name="level"
+          defaultValue={searchParams.level ?? ""}
+          className="select h-11 min-w-0 lg:h-auto lg:max-w-[160px]"
+          aria-label={t("catalog.list.levelAria")}
+        >
+          <option value="">{t("catalog.list.anyLevel")}</option>
+          <option value="beginner">{courseLevelLabel("beginner", lang)}</option>
+          <option value="intermediate">{courseLevelLabel("intermediate", lang)}</option>
+          <option value="advanced">{courseLevelLabel("advanced", lang)}</option>
+        </select>
+        <select
+          name="language"
+          defaultValue={searchParams.language ?? ""}
+          className="select h-11 min-w-0 lg:h-auto lg:max-w-[160px]"
+          aria-label={t("catalog.list.languageAria")}
+        >
+          <option value="">{t("catalog.list.anyLanguage")}</option>
+          <option value="vi">{courseLanguageLabel("vi", lang)}</option>
+          <option value="en">{courseLanguageLabel("en", lang)}</option>
+        </select>
+        {spaceOptions.length > 0 && (
           <select
-            name="level"
-            defaultValue={searchParams.level ?? ""}
-            className="select max-w-[160px]"
-            aria-label={t("catalog.list.levelAria")}
+            name="space"
+            defaultValue={activeSpace?.slug ?? ""}
+            className="select h-11 min-w-0 lg:h-auto lg:max-w-[200px]"
+            aria-label={t("catalog.list.spaceAria")}
           >
-            <option value="">{t("catalog.list.anyLevel")}</option>
-            <option value="beginner">{courseLevelLabel("beginner", lang)}</option>
-            <option value="intermediate">{courseLevelLabel("intermediate", lang)}</option>
-            <option value="advanced">{courseLevelLabel("advanced", lang)}</option>
+            <option value="">{t("catalog.list.anySpace")}</option>
+            {spaceOptions.map((o) => (
+              <option key={o.slug} value={o.slug}>
+                {o.name}
+              </option>
+            ))}
           </select>
+        )}
+        {categories.length > 0 && (
           <select
-            name="language"
-            defaultValue={searchParams.language ?? ""}
-            className="select max-w-[160px]"
-            aria-label={t("catalog.list.languageAria")}
+            name="category"
+            defaultValue={searchParams.category ?? ""}
+            className="select h-11 min-w-0 lg:h-auto lg:max-w-[180px]"
+            aria-label={t("catalog.list.categoryAria")}
           >
-            <option value="">{t("catalog.list.anyLanguage")}</option>
-            <option value="vi">{courseLanguageLabel("vi", lang)}</option>
-            <option value="en">{courseLanguageLabel("en", lang)}</option>
+            <option value="">{t("catalog.list.anyCategory")}</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
           </select>
-          {spaceOptions.length > 0 && (
-            <select
-              name="space"
-              defaultValue={activeSpace?.slug ?? ""}
-              className="select max-w-[200px]"
-              aria-label={t("catalog.list.spaceAria")}
-            >
-              <option value="">{t("catalog.list.anySpace")}</option>
-              {spaceOptions.map((o) => (
-                <option key={o.slug} value={o.slug}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
-          )}
-          {categories.length > 0 && (
-            <select
-              name="category"
-              defaultValue={searchParams.category ?? ""}
-              className="select max-w-[180px]"
-              aria-label={t("catalog.list.categoryAria")}
-            >
-              <option value="">{t("catalog.list.anyCategory")}</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          )}
-          <button className="btn-primary">{t("catalog.list.apply")}</button>
-          {hasFilter && (
-            <Link href="/catalog" className="btn-ghost btn-sm">
-              {t("catalog.list.clear")}
-            </Link>
-          )}
-        </form>
-      </details>
+        )}
+        <button className="btn-primary col-span-2 min-h-11 lg:min-h-0">{t("catalog.list.apply")}</button>
+        {hasFilter && (
+          <Link href="/catalog" className="btn-ghost btn-sm col-span-2 justify-center">
+            {t("catalog.list.clear")}
+          </Link>
+        )}
+      </CatalogFilters>
 
       {/* Active filter chips */}
       {activeChips.length > 0 && (
@@ -394,7 +365,7 @@ function CourseGrid({
   className?: string;
 }) {
   return (
-    <ul className={`grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+    <ul className={`grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
       {courses.map((c, idx) => {
         const enrolled = enrolledCourseIds.has(c.id);
         return (
@@ -417,9 +388,9 @@ function CourseGrid({
                 <>
                   {/* Nền mờ cùng ảnh để bìa dọc (sách) hay ngang đều nằm gọn, không bị cắt. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.coverUrl} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-xl" />
+                  <img src={coverThumb(c.coverUrl, 480)} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-xl" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.coverUrl} alt="" loading="lazy" className="relative mx-auto block h-full max-w-full object-contain py-3 drop-shadow-lg" />
+                  <img {...coverImg(c.coverUrl, "(min-width: 640px) 320px, 90vw")} alt="" loading="lazy" className="relative mx-auto block h-full max-w-full object-contain py-3 drop-shadow-lg" />
                 </>
               ) : (
                 <>

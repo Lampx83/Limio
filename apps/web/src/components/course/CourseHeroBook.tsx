@@ -1,5 +1,6 @@
 import { BookOpen } from "lucide-react";
 import { withBasePath } from "@/lib/apiUrl";
+import { coverThumb } from "@/lib/coverImage";
 import { bookForCourse } from "@/lib/books";
 import { libraryByline } from "@/lib/libraryView";
 
@@ -22,7 +23,7 @@ export function CourseHeroCover({ url }: { url: string | null }) {
   return (
     <div className="hidden shrink-0 lg:block" data-testid="course-hero-cover">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="" className="h-52 w-auto max-w-[10rem] rounded-sm object-cover shadow-xl ring-1 ring-black/10" />
+      <img src={coverThumb(url, 480)} alt="" loading="lazy" className="h-52 w-auto max-w-[10rem] rounded-sm object-cover shadow-xl ring-1 ring-black/10" />
     </div>
   );
 }

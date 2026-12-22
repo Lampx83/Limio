@@ -442,9 +442,9 @@ function MicroCredential({ showM4aLink }: { showM4aLink: boolean }) {
   ];
   const fits = ["Bồi dưỡng ngắn hạn", "Kỹ năng nghề", "Đào tạo nội bộ", "Khoá của trường × đối tác"];
   return (
-    <section id="micro-credential" className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
-        <div>
+    <section id="micro-credential" className="mx-auto max-w-6xl px-6 py-16 max-lg:overflow-x-clip sm:py-20">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
+        <div className="min-w-0">
           <span className="inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1.5 text-sm font-medium text-pink-700">
             <BadgeCheck className="h-4 w-4" aria-hidden />
             Micro-credential
