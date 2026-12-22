@@ -24,11 +24,22 @@ export function uiLangForCourse(courseLanguage: string | null | undefined): UiLa
   return courseLanguage?.trim().toLowerCase().split(/[-_]/)[0] === "en" ? "en" : "vi";
 }
 
-/** Lựa chọn tay (cookie hợp lệ) thắng; nếu không thì theo khoá; nếu không có khoá thì mặc định. */
-export function resolveUiLang(opts: { cookie?: string | null; courseLanguage?: string | null }): UiLang {
+/**
+ * Ngôn ngữ của trang công khai không gắn với khoá nào trong đường dẫn: khu `/english-idioms` viết bằng tiếng Anh, riêng trang giới thiệu có
+ * bản Việt ở `?lang=vi`. Nhờ vậy `<html lang>` và thanh đầu trang khớp với nội dung mà Google đọc. Trang khác trả null.
+ */
+export function pageLanguage(pathname: string, langParam?: string | null): UiLang | null {
+  if (!/^\/english-idioms(?:\/|$)/.test(pathname)) return null;
+  return langParam === "vi" && /^\/english-idioms\/?$/.test(pathname) ? "vi" : "en";
+}
+
+/** Lựa chọn tay (cookie hợp lệ) thắng; nếu không thì theo khoá, rồi theo ngôn ngữ của trang; không có gì thì mặc định. */
+export function resolveUiLang(opts: { cookie?: string | null; courseLanguage?: string | null; pageLanguage?: string | null }): UiLang {
   const chosen = parseUiLang(opts.cookie);
   if (chosen) return chosen;
   if (opts.courseLanguage != null) return uiLangForCourse(opts.courseLanguage);
+  const page = parseUiLang(opts.pageLanguage);
+  if (page) return page;
   return DEFAULT_UI_LANG;
 }
 

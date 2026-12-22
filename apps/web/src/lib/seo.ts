@@ -113,8 +113,29 @@ export const NOINDEX: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
+/** Google hiện khoảng 60–70 ký tự tiêu đề; phần sau bị cắt. */
+const TITLE_MAX = 70;
+
+/**
+ * Tiêu đề thẻ `<title>` không quá 70 ký tự: lấy cách viết đầu tiên còn vừa, không cách nào vừa thì cắt cách cuối ở ranh giới từ.
+ * Người gọi xếp từ đầy đủ đến gọn; ảnh chia sẻ (OG) vẫn dùng tên đầy đủ.
+ */
+export function fitTitle(...candidates: string[]): string {
+  return candidates.find((c) => c.length <= TITLE_MAX) ?? truncateForMeta(candidates[candidates.length - 1]!, TITLE_MAX);
+}
+
+/** Tiêu đề trang bài học: «bài — khoá | Limio»; dài quá thì bỏ dần tên thương hiệu, rồi tên khoá. Tên bài ngắn («Mở đầu») luôn giữ ít nhất một phần tên khoá để các khoá không trùng tiêu đề. */
+export function lessonTitle(lesson: string, course: string): string {
+  const full = `${lesson} — ${course}`;
+  return lesson.length < 30
+    ? fitTitle(`${full} | ${SITE_NAME}`, full)
+    : fitTitle(`${full} | ${SITE_NAME}`, full, `${lesson} | ${SITE_NAME}`, lesson);
+}
+
 type PageMetaInput = {
   title: string;
+  /** Tiêu đề thẻ `<title>` viết sẵn (đã gồm tên thương hiệu); bỏ trống thì dùng `title` + hậu tố, tự gọn khi quá dài. */
+  headTitle?: string;
   description: string;
   /** Đường dẫn nội bộ, ví dụ `/catalog/prisma-101`. */
   path: string;
@@ -136,6 +157,7 @@ type PageMetaInput = {
 /** Dựng metadata đầy đủ (canonical + OG + Twitter) cho một trang công khai. */
 export function pageMetadata({
   title,
+  headTitle,
   description,
   path,
   image,
@@ -150,8 +172,12 @@ export function pageMetadata({
   const desc = truncateForMeta(description);
   const images = [{ url: absoluteUrl(image || DEFAULT_OG_IMAGE), alt: title }];
 
+  const branded = `${title} | ${SITE_NAME}`;
+  const head = headTitle ?? fitTitle(branded, title);
+
   return {
-    title,
+    // Vừa khổ thì để layout gốc tự gắn hậu tố thương hiệu như cũ.
+    title: head === branded ? title : { absolute: head },
     description: desc,
     // Canonical luôn tự trỏ về chính mình, kể cả trang noindex. Bỏ trống KHÔNG
     // có nghĩa là "không có canonical": metadata của Next kế thừa theo segment,

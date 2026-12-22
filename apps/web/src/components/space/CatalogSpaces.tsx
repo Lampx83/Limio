@@ -36,8 +36,9 @@ export default function CatalogSpaces({
         </h2>
       </div>
       <p className="mt-1 text-meta">{sub}</p>
-      <ul className="mt-4 grid gap-4">
-        {spaces.map((s) => (
+      {/* `grid-cols-1` (minmax(0,1fr)): cột không giãn theo hàng bìa cuộn ngang, nếu không cả trang tràn ngang trên điện thoại. */}
+      <ul className="mt-4 grid grid-cols-1 gap-4">
+        {spaces.map((s, si) => (
           <li key={s.slug} className="rounded-2xl border border-token bg-[rgb(var(--surface))] shadow-card">
             <div className="flex items-center gap-3 p-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft">
@@ -59,18 +60,18 @@ export default function CatalogSpaces({
               <Link
                 href={s.href}
                 prefetch={false}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-bold text-brand-700 hover:bg-brand-100"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-soft px-2 py-1.5 sm:px-3.5 text-sm font-bold text-brand-700 hover:bg-brand-100"
               >
                 {viewAllLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
             {s.previews.length > 0 && (
-              <ul className="flex snap-x gap-4 overflow-x-auto px-4 pb-4 md:grid md:grid-cols-5 md:overflow-visible" aria-label={s.name}>
-                {s.previews.map((c) => (
+              <ul className="flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 md:grid md:grid-cols-5 md:overflow-visible" aria-label={s.name}>
+                {s.previews.map((c, ci) => (
                   <li key={c.slug} className="w-32 shrink-0 snap-start md:w-auto">
                     <Link href={`/catalog/${c.slug}`} prefetch={false} className="group block">
-                      <BookCover src={c.coverUrl} alt="" />
+                      <BookCover src={c.coverUrl} alt="" sizes="(min-width: 768px) 200px, 128px" priority={si === 0 && ci < 3} />
                       <span className="mt-2 block line-clamp-2 text-sm font-semibold leading-snug group-hover:text-brand-600">{c.title}</span>
                       <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-xs text-muted">
                         {c.priceCents > 0 ? (

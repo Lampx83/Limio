@@ -111,7 +111,7 @@ import TeacherBar, { StageListener } from "@/components/lesson/TeacherBar";
 import { isNativeVideoUrl } from "@/lib/videoUrl";
 import { Download, Eye, Lock, MonitorPlay, PenLine } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { SITE_NAME, absoluteUrl, breadcrumbJsonLd, pageMetadata, isLessonIndexable } from "@/lib/seo";
+import { SITE_NAME, absoluteUrl, breadcrumbJsonLd, lessonTitle, pageMetadata, isLessonIndexable } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -159,6 +159,7 @@ export async function generateMetadata(
 
   return pageMetadata({
     title: `${lesson.title} — ${course.title}`,
+    headTitle: lessonTitle(lesson.title, course.title),
     description:
       htmlToPlainText(lesson.description) ||
       t("learn.lesson.metaDesc", { lesson: lesson.title, course: course.title, site: SITE_NAME }),

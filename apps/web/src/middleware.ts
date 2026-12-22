@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { applyAttributionCookie } from "@/lib/growth/edge";
 import { languageHostRewrite } from "@/lib/languageHost";
-import { courseSlugFromReferer } from "@/lib/i18n/core";
+import { courseSlugFromReferer, pageLanguage } from "@/lib/i18n/core";
 
 /**
  * Gắn `X-Robots-Tag: noindex, nofollow` cho mọi route riêng tư.
@@ -100,6 +100,9 @@ export function middleware(req: NextRequest) {
       /* slug hỏng mã hoá — bỏ qua, giao diện về mặc định */
     }
   }
+  reqHeaders.delete("x-page-lang");
+  const pageLang = pageLanguage(req.nextUrl.pathname, req.nextUrl.searchParams.get("lang"));
+  if (pageLang) reqHeaders.set("x-page-lang", pageLang);
   let res: NextResponse;
   if (rewriteTo) {
     const url = req.nextUrl.clone();

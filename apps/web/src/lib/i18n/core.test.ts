@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   courseSlugFromReferer,
+  pageLanguage,
   parseUiLang,
   resolveUiLang,
   translate,
@@ -97,5 +98,24 @@ describe("courseSlugFromReferer", () => {
     expect(courseSlugFromReferer("khong-phai-url", "limio.vn")).toBeNull();
     expect(courseSlugFromReferer("https://limio.vn/instructor/courses/1", "limio.vn")).toBeNull();
     expect(courseSlugFromReferer(null, "limio.vn")).toBeNull();
+  });
+});
+
+describe("pageLanguage", () => {
+  it("khu English Idioms là tiếng Anh, riêng trang giới thiệu có bản Việt", () => {
+    expect(pageLanguage("/english-idioms")).toBe("en");
+    expect(pageLanguage("/english-idioms", "vi")).toBe("vi");
+    expect(pageLanguage("/english-idioms/book-1/a-piece-of-cake")).toBe("en");
+    expect(pageLanguage("/english-idioms/book-1", "vi")).toBe("en");
+  });
+
+  it("trang khác không đổi", () => {
+    for (const p of ["/", "/catalog", "/vietnamese-idioms", "/english-idioms-xem"]) expect(pageLanguage(p)).toBeNull();
+  });
+
+  it("lựa chọn tay của người dùng vẫn thắng", () => {
+    expect(resolveUiLang({ cookie: "vi", pageLanguage: "en" })).toBe("vi");
+    expect(resolveUiLang({ pageLanguage: "en" })).toBe("en");
+    expect(resolveUiLang({ courseLanguage: "vi", pageLanguage: "en" })).toBe("vi");
   });
 });
