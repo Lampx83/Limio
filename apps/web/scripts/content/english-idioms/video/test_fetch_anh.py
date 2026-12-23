@@ -1,5 +1,5 @@
 """Chạy: python3 -m unittest test_fetch_anh (trong thư mục video). Chọn bản dựng chưa gắn; không gọi mạng."""
-import sys, types, unittest
+import contextlib, io, sys, types, unittest
 
 fake = types.ModuleType("vidgen")
 fake.call = lambda *a, **k: None
@@ -40,6 +40,36 @@ class ChooseTest(unittest.TestCase):
         applied = {"loi-606": {"at": 1000}}
         self.assertEqual(f.choose([job("606a", "p", 1)], applied, now=1000 + 60), {})
         self.assertEqual(list(f.choose([job("606a", "p", 1)], applied, now=1000 + f.RETRY_AFTER)), [606])
+
+
+class JobsTest(unittest.TestCase):
+    """Vidgen chỉ trả 500 việc cũ nhất của một nhóm: từ 16/12 đến 23/12/2026, 553 video dựng sau không lên trang vì chung một nhóm."""
+    def run_with(self, answer, go):
+        asked, keep = [], f.call
+        f.call = lambda method, path: (asked.append(path), answer(path))[1]
+        try: return go(), asked
+        finally: f.call = keep
+
+    def test_every_book_is_asked_for_on_its_own(self):
+        books = {"group=idiom-publish-anh-b02&": [job("606a", "p", 1)], "group=idiom-publish-anh-b36&": [job("776a", "p", 1)]}
+        jobs, asked = self.run_with(lambda path: {"jobs": next((v for k, v in books.items() if k in path), [])}, f.done_jobs)
+        self.assertEqual([j["result"]["code"] for j in jobs], ["606a", "776a"])
+        self.assertEqual(len(asked), len(set(asked)))
+
+    def test_sender_and_fetcher_name_the_groups_alike(self):
+        import build_anh
+        self.assertEqual([build_anh.group_of(c) for c in ("606a", "610f", "611a", "776a")], [f"{build_anh.KIND}-b{n:02d}" for n in (2, 2, 3, 36)])
+        self.assertTrue({build_anh.group_of(f"{n}a") for n in range(606, 781)} <= set(f.GROUPS))
+
+    def test_a_group_that_reached_the_limit_is_reported(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.run_with(lambda path: {"jobs": [job("606a", "p", 1)] * (f.LIMIT if "-b02&" in path else 0)}, f.done_jobs)
+        self.assertIn("idiom-publish-anh-b02", out.getvalue())
+
+    def test_jobs_named_by_id_are_read_one_by_one(self):
+        jobs, asked = self.run_with(lambda path: job("606a", path[-1], 1), lambda: f.jobs_by_id(["x1", "x2"]))
+        self.assertEqual(asked, ["/jobs/x1", "/jobs/x2"])
+        self.assertEqual([j["result"]["fp"] for j in jobs], ["1", "2"])
 
 
 if __name__ == "__main__":
