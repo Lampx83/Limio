@@ -296,7 +296,7 @@ function Hero({
     <header className="pt-6 text-center sm:pt-[clamp(0rem,3vh,2rem)]">
       {/* Một dòng: cỡ chữ co theo bề rộng màn hình để lời chào và tên vừa một dòng; tên quá dài mới xuống dòng (được cân đều). */}
       <h1 className={`text-balance text-[clamp(1.2rem,4.6vw,2rem)] font-semibold leading-[1.25] tracking-[-0.025em]`}>
-        {greeting}, <span className="bg-[linear-gradient(110deg,#4d7c0f_0%,#65a30d_45%,#db2777_100%)] bg-clip-text font-bold text-transparent">{name}</span>
+        {greeting}, <span data-greeting-name className="bg-[linear-gradient(110deg,#4d7c0f_0%,#65a30d_45%,#db2777_100%)] bg-clip-text font-bold text-transparent">{name}</span>
       </h1>
       <p className={`mt-3 text-[1.05rem] text-muted`}>
         Thầy/cô muốn tìm gì, hoặc làm gì hôm nay?

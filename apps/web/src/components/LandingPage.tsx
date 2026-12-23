@@ -12,6 +12,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { LimeSliceIcon, WatermelonSliceIcon } from "@/components/BrandIcons";
+import XmasHeroScene from "@/components/xmas/XmasHeroScene";
 
 // Trang chủ trước đăng nhập. Hướng tới cả giáo viên lẫn học viên: hero nói chung,
 // hai thẻ đối tượng (xanh chanh = dạy, hồng = học), ba bước "nhịp dạy – chỗ học",
@@ -30,14 +31,17 @@ function AiBadge({ className = "" }: { className?: string }) {
 export default function LandingPage({
   registerEnabled = true,
   showM4aLink = false,
+  xmas = false,
 }: {
   registerEnabled?: boolean;
   /** Link tới /micro4asia — chỉ máy chủ có space đó (limio.vn) mới bật. */
   showM4aLink?: boolean;
+  /** Giao diện Giáng sinh: đồi tuyết, cây thông ở phần mở đầu. */
+  xmas?: boolean;
 }) {
   return (
     <main>
-      <Hero registerEnabled={registerEnabled} />
+      <Hero registerEnabled={registerEnabled} xmas={xmas} />
       <Audiences registerEnabled={registerEnabled} />
       <HowItWorks />
       <MicroCredential showM4aLink={showM4aLink} />
@@ -47,7 +51,7 @@ export default function LandingPage({
   );
 }
 
-function Hero({ registerEnabled }: { registerEnabled: boolean }) {
+function Hero({ registerEnabled, xmas }: { registerEnabled: boolean; xmas: boolean }) {
   return (
     <section className="relative overflow-hidden">
       <div
@@ -68,8 +72,11 @@ function Hero({ registerEnabled }: { registerEnabled: boolean }) {
         className="absolute bottom-0 left-1/3 -z-10 h-64 w-64 rounded-full bg-amber-100/50 blur-3xl"
         aria-hidden
       />
+      {xmas && <XmasHeroScene />}
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-16 pt-16 sm:pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pb-24">
+      <div
+        className={`mx-auto grid max-w-6xl items-center gap-12 px-6 pt-16 sm:pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 ${xmas ? "pb-48" : "pb-16 lg:pb-24"}`}
+      >
         <div className="animate-fade-in-up text-center lg:text-left">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-brand-700 shadow-sm backdrop-blur">
             <Sparkles className="h-4 w-4 text-pink-500" aria-hidden />
@@ -138,7 +145,7 @@ function Hero({ registerEnabled }: { registerEnabled: boolean }) {
           </ul>
         </div>
 
-        <HeroMock />
+        <HeroMock xmas={xmas} />
       </div>
     </section>
   );
@@ -146,7 +153,7 @@ function Hero({ registerEnabled }: { registerEnabled: boolean }) {
 
 // Mockup thẻ phản hồi — minh hoạ cách Limio chỉ ra "đúng chỗ" cho học viên và
 // cho cả lớp. Số liệu giả, có nhãn "Minh hoạ" để không bị đọc thành dữ liệu thật.
-function HeroMock() {
+function HeroMock({ xmas }: { xmas: boolean }) {
   const topics = [
     { name: "Phân số cơ bản", pct: 92, tone: "bg-brand-500" },
     { name: "So sánh phân số", pct: 74, tone: "bg-brand-400" },
@@ -167,6 +174,7 @@ function HeroMock() {
         aria-hidden
       />
       <div className="relative rotate-[-2deg] rounded-[2rem] border border-token bg-[rgb(var(--surface))] p-5 shadow-card-hover transition-transform duration-300 hover:rotate-0 sm:p-6">
+        {xmas && <div className="xmas-snow-cap pointer-events-none absolute inset-x-4 bottom-full -mb-1" aria-hidden />}
         <div className="flex items-center justify-between">
           <div>
             <p className="text-meta">Bài kiểm tra</p>

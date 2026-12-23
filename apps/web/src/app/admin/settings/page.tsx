@@ -1,6 +1,7 @@
 import {
   getPaymentEnabled,
   getRegisterEnabled,
+  getXmasMode,
   getFooterSettings,
   getAiBankSettings,
   getLimioSignatureUrl,
@@ -29,7 +30,7 @@ const MODE_HINTS: Record<(typeof VIRTUAL_LECTURER_MODES)[number], string> = {
 export const revalidate = 30;
 
 export default async function AdminSettingsPage() {
-  const [paymentEnabled, registerEnabled, footer, bank, signatureUrl, signatureMeta, virtualLecturer, legacyOral, integrations] =
+  const [paymentEnabled, registerEnabled, footer, bank, signatureUrl, signatureMeta, virtualLecturer, legacyOral, integrations, xmasMode] =
     await Promise.all([
       getPaymentEnabled(),
       getRegisterEnabled(),
@@ -40,11 +41,13 @@ export default async function AdminSettingsPage() {
       getVirtualLecturerSettings(),
       getLegacyOralReadiness(),
       listIntegrationStatuses(),
+      getXmasMode(),
     ]);
 
   const settingsProps = {
     initialPaymentEnabled: paymentEnabled,
     initialRegisterEnabled: registerEnabled,
+    initialXmasMode: xmasMode,
     initialFooterText: footer.text,
     initialFooterEnabled: footer.enabled,
     initialBank: bank,
@@ -72,7 +75,7 @@ export default async function AdminSettingsPage() {
             label: "Chung",
             content: (
               <>
-                {tabIntro("Đăng ký tài khoản, chữ ký trên chứng nhận và dòng chữ cuối trang.")}
+                {tabIntro("Đăng ký tài khoản, giao diện Giáng sinh, chữ ký trên chứng nhận và dòng chữ cuối trang.")}
                 <SettingsClient part="general" {...settingsProps} />
               </>
             ),

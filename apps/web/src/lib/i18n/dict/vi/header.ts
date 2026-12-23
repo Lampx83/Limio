@@ -2,6 +2,8 @@ export const viHeader = {
   "header.signIn": "Đăng nhập",
   "header.register": "Đăng ký",
   "header.tournament": "Đấu trường",
+  "header.snowOff": "Tắt tuyết rơi",
+  "header.snowOn": "Bật tuyết rơi",
   "header.account": "Tài khoản",
   "header.teachingHome": "Về dashboard giảng viên",
   "header.learnerHome": "Về trang chủ học viên",

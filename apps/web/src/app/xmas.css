@@ -1,0 +1,146 @@
+/* Giao diện Giáng sinh (docs/tieu-chi/giao-dien-giang-sinh.md). Nạp ở mọi trang vì mũ nằm sẵn trong LimeSliceIcon và phải ẩn
+   khi không phải mùa; phần còn lại chỉ dùng khi <html data-season="xmas">. */
+.xmas-hat {
+  display: none;
+}
+html[data-season="xmas"] .xmas-hat {
+  display: inline;
+}
+/* Quả chanh đang xoay báo chờ thì không đội mũ. */
+html[data-season="xmas"] .animate-spin .xmas-hat {
+  display: none;
+}
+
+/* Tuyết đọng: hai lớp ụ tuyết cao thấp không đều, đáy phẳng, lặp ngang mỗi 1200px.
+   Ô SVG có 2px trong suốt ở đáy (đẩy ra ngoài bằng bottom -2px), không thì hàng cuối tràn lên thành vạch mảnh ở mép trên. */
+html[data-season="xmas"] {
+  --xmas-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='22'%3E%3Cpath d='M0 20V10.2C8 11.1 17 11.9 25 12.3C33 12.7 42 12.8 50 12.6C58 12.4 67 11.8 75 11.1C83 10.5 92 9.6 100 8.9C108 8.2 117 7.3 125 6.8C133 6.4 142 6.0 150 6.0C158 6.0 167 6.4 175 6.8C183 7.3 192 8.2 200 8.9C208 9.6 217 10.6 225 11.3C233 12.0 242 12.6 250 13.1C258 13.6 267 13.9 275 14.1C283 14.4 292 14.5 300 14.4C308 14.4 317 14.2 325 13.9C333 13.5 342 13.0 350 12.3C358 11.6 367 10.5 375 9.6C383 8.7 392 7.4 400 6.7C408 5.9 417 5.2 425 5.0C433 4.9 442 5.2 450 5.8C458 6.3 467 7.4 475 8.2C483 9.0 492 10.1 500 10.6C508 11.1 517 11.4 525 11.3C533 11.1 542 10.5 550 10.0C558 9.5 567 8.6 575 8.3C583 8.0 592 7.9 600 8.2C608 8.4 617 9.3 625 10.0C633 10.7 642 11.7 650 12.3C658 12.9 667 13.5 675 13.6C683 13.8 692 13.8 700 13.5C708 13.1 717 12.5 725 11.8C733 11.0 742 9.9 750 9.0C758 8.1 767 6.9 775 6.2C783 5.5 792 5.0 800 5.0C808 5.0 817 5.5 825 6.1C833 6.7 842 7.9 850 8.5C858 9.1 867 9.7 875 9.7C883 9.8 892 9.2 900 8.8C908 8.5 917 7.6 925 7.7C933 7.7 942 8.2 950 8.9C958 9.6 967 11.0 975 11.9C983 12.7 992 13.5 1000 14.0C1008 14.5 1017 14.6 1025 14.7C1033 14.8 1042 14.7 1050 14.4C1058 14.2 1067 13.8 1075 13.1C1083 12.5 1092 11.5 1100 10.5C1108 9.6 1117 8.2 1125 7.4C1133 6.7 1142 6.0 1150 6.0C1158 6.0 1167 6.6 1175 7.4C1183 8.1 1192 9.4 1200 10.2V20Z' fill='%23c9dcec'/%3E%3Cpath d='M0 20V13.1C8 12.6 17 11.8 25 11.3C33 10.8 42 10.3 50 10.1C58 9.9 67 10.0 75 10.3C83 10.5 92 11.1 100 11.7C108 12.2 117 12.9 125 13.4C133 13.9 142 14.4 150 14.6C158 14.7 167 14.7 175 14.5C183 14.2 192 13.5 200 12.8C208 12.2 217 11.3 225 10.7C233 10.1 242 9.8 250 9.4C258 9.1 267 9.0 275 8.7C283 8.4 292 8.0 300 7.7C308 7.4 317 7.0 325 7.0C333 7.0 342 7.1 350 7.4C358 7.8 367 8.4 375 9.0C383 9.6 392 10.4 400 11.1C408 11.7 417 12.4 425 12.9C433 13.4 442 13.8 450 13.8C458 13.9 467 13.7 475 13.3C483 13.0 492 12.2 500 11.8C508 11.4 517 11.0 525 10.9C533 10.8 542 11.1 550 11.2C558 11.3 567 11.6 575 11.4C583 11.3 592 11.0 600 10.6C608 10.1 617 9.5 625 8.9C633 8.3 642 7.7 650 7.2C658 6.8 667 6.4 675 6.2C683 6.0 692 6.0 700 6.1C708 6.2 717 6.5 725 7.0C733 7.4 742 8.0 750 8.6C758 9.1 767 9.9 775 10.4C783 10.9 792 11.5 800 11.8C808 12.1 817 12.1 825 12.1C833 12.1 842 11.7 850 11.7C858 11.7 867 11.9 875 12.0C883 12.2 892 12.7 900 12.7C908 12.7 917 12.6 925 12.2C933 11.8 942 11.1 950 10.5C958 9.9 967 9.1 975 8.7C983 8.3 992 8.0 1000 8.0C1008 8.0 1017 8.3 1025 8.7C1033 9.2 1042 9.9 1050 10.5C1058 11.0 1067 11.6 1075 11.9C1083 12.3 1092 12.2 1100 12.4C1108 12.7 1117 13.1 1125 13.5C1133 13.9 1142 14.5 1150 14.7C1158 14.9 1167 14.8 1175 14.5C1183 14.2 1192 13.6 1200 13.1V20Z' fill='%23fafafc'/%3E%3C/svg%3E");
+}
+.xmas-snow-cap {
+  height: 20px;
+  background: var(--xmas-snow) repeat-x left 0 bottom -2px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* ---------- Thanh đầu trang: xanh thông, chữ trắng, nút chính đỏ, điểm vàng ----------
+   Đổi biến màu trong phạm vi thanh, nên mọi nút trong đó tự đổi theo; bảng thả xuống (chuông, lịch, tài khoản) trả lại màu thường. */
+html[data-season="xmas"] [data-app-chrome] > header {
+  --text: 255 255 255;
+  --text-muted: 220 240 228;
+  --text-faint: 187 222 200;
+  --surface: 20 83 45;
+  --surface-muted: 22 101 52;
+  --border: 74 139 98;
+  color: rgb(var(--text));
+  background: linear-gradient(100deg, #14532d, #166534 55%, #14532d);
+  border-bottom-width: 0;
+  box-shadow: 0 2px 8px rgb(20 83 45 / 0.18);
+}
+/* Trang có tuyết: thêm ụ tuyết ở chân thanh. */
+html[data-season="xmas"] [data-app-chrome]:has([data-xmas-festive]) > header {
+  background: var(--xmas-snow) repeat-x left 0 bottom -2px, linear-gradient(100deg, #14532d, #166534 55%, #14532d);
+}
+html[data-season="xmas"] [data-app-chrome] > header .relative > div:is(.absolute, .fixed) {
+  --text: 3 7 18;
+  --text-muted: 71 80 98;
+  --text-faint: 148 158 178;
+  --surface: 255 255 255;
+  --surface-muted: 244 244 248;
+  --border: 226 226 232;
+  color: rgb(var(--text));
+}
+html[data-season="xmas"] [data-app-chrome] > header a:is(.group) .text-pink-500 {
+  color: #fcd34d;
+}
+html[data-season="xmas"] [data-app-chrome] > header a:is(.group) .text-lime-700 {
+  color: #d9f99d;
+}
+html[data-season="xmas"] [data-app-chrome] > header .btn-primary {
+  background-color: #dc2626;
+}
+html[data-season="xmas"] [data-app-chrome] > header .btn-primary:hover {
+  background-color: #b91c1c;
+}
+
+/* ---------- Bảng màu xanh thông / đỏ ở các trang có tuyết ----------
+   Chỉ các trang đó: trang bài học có màu nhấn riêng của khoá, không được đè. Tailwind của Limio dùng mã màu cố định nên
+   ghi đè đúng lớp, cùng cách với lib/space/theme.ts. */
+body:has([data-xmas-festive]) {
+  --brand: 21 128 61;
+  --brand-soft: 240 253 244;
+}
+body:has([data-xmas-festive]) [data-app-content] {
+  & .btn-primary,
+  & .bg-brand-600 { background-color: #15803d; }
+  & .btn-primary:hover { background-color: #166534; box-shadow: 0 8px 24px -8px rgb(21 128 61 / 0.5); }
+  & .bg-brand-500 { background-color: #16a34a; }
+  & .bg-brand-400 { background-color: #4ade80; }
+  & .bg-brand-50 { background-color: #f0fdf4; }
+  & .bg-brand-100 { background-color: #dcfce7; }
+  & .bg-brand-200\/60,
+  & .bg-brand-200\/70 { background-color: rgb(134 239 172 / 0.55); }
+  & .border-brand-200 { border-color: #bbf7d0; }
+  & .text-brand-600 { color: #15803d; }
+  & .text-brand-700,
+  & .link { color: #166534; }
+  & .bg-pink-500 { background-color: #dc2626; }
+  & .bg-pink-50 { background-color: #fef2f2; }
+  & .bg-pink-100 { background-color: #fee2e2; }
+  & .bg-pink-200\/50 { background-color: rgb(252 165 165 / 0.5); }
+  & .text-pink-500,
+  & .text-pink-600,
+  & .text-pink-400\/80 { color: #dc2626; }
+  & .text-pink-700 { color: #b91c1c; }
+  & .text-gradient { background-image: linear-gradient(120deg, #15803d 0%, #15803d 35%, #dc2626 65%, #dc2626 100%); }
+  & .bg-brand-gradient { background-image: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+  & .bg-brand-200\/55,
+  & .bg-brand-100\/80 { background-color: rgb(187 247 208 / 0.65); }
+  & .bg-pink-100\/70 { background-color: rgb(254 202 202 / 0.55); }
+  & .bg-brand-700 { background-color: #166534; }
+  & .text-brand-500 { color: #16a34a; }
+  & .text-lime-600 { color: #15803d; }
+  & .text-lime-700,
+  & .text-brand-800 { color: #166534; }
+  & .bg-lime-600 { background-color: #15803d; }
+  & .bg-lime-50 { background-color: #f0fdf4; }
+  & .bg-lime-100 { background-color: #dcfce7; }
+  & .from-lime-500,
+  & .from-lime-600,
+  & .from-brand-500,
+  & .from-brand-600 { --tw-gradient-from: #16a34a var(--tw-gradient-from-position); }
+  & .from-lime-500.to-pink-500,
+  & .from-lime-600.to-pink-500,
+  & .to-brand-700 { --tw-gradient-to: #14532d var(--tw-gradient-to-position); }
+  & .from-brand-100 { --tw-gradient-from: #dcfce7 var(--tw-gradient-from-position); }
+  & .to-brand-50 { --tw-gradient-to: #f0fdf4 var(--tw-gradient-to-position); }
+  & .from-pink-100 { --tw-gradient-from: #fee2e2 var(--tw-gradient-from-position); }
+  & .to-pink-100,
+  & .to-pink-50 { --tw-gradient-to: #fee2e2 var(--tw-gradient-to-position); }
+  & [data-greeting-name] { background-image: linear-gradient(100deg, #15803d 0%, #15803d 40%, #dc2626 85%); }
+  & .bg-brand-gradient-soft { background-image: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #fee2e2 100%); }
+}
+
+@keyframes xmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.xmas-light {
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+.xmas-light:nth-child(2n) {
+  animation-delay: -0.8s;
+}
+.xmas-light:nth-child(3n) {
+  animation-delay: -1.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-light {
+    animation: none;
+  }
+}

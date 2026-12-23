@@ -3,10 +3,17 @@
 import { useRef, useState, useTransition } from "react";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
+import { XMAS_THEME_KEY, type XmasMode } from "@/lib/season";
 import ToggleRow from "@/components/ui/ToggleRow";
 
 const MAX_SIGNATURE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_SIGNATURE_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+const XMAS_OPTIONS: { value: XmasMode; label: string; hint: string }[] = [
+  { value: "auto", label: "Tự động", hint: "Bật từ 15/12 đến hết 01/01 mỗi năm." },
+  { value: "on", label: "Luôn bật", hint: "Bật ngay, không phụ thuộc ngày tháng." },
+  { value: "off", label: "Tắt", hint: "Giữ giao diện thường, kể cả dịp Giáng sinh." },
+];
 
 interface BankSettings {
   bankName: string;
@@ -21,6 +28,7 @@ export default function SettingsClient({
   part,
   initialPaymentEnabled,
   initialRegisterEnabled,
+  initialXmasMode,
   initialFooterText,
   initialFooterEnabled,
   initialBank,
@@ -31,6 +39,7 @@ export default function SettingsClient({
   part: SettingsPart;
   initialPaymentEnabled: boolean;
   initialRegisterEnabled: boolean;
+  initialXmasMode: XmasMode;
   initialFooterText: string;
   initialFooterEnabled: boolean;
   initialBank: BankSettings;
@@ -40,6 +49,7 @@ export default function SettingsClient({
 }) {
   const [paymentEnabled, setPaymentEnabled] = useState(initialPaymentEnabled);
   const [registerEnabled, setRegisterEnabled] = useState(initialRegisterEnabled);
+  const [xmasMode, setXmasMode] = useState(initialXmasMode);
   const [footerText, setFooterText] = useState(initialFooterText);
   const [footerEnabled, setFooterEnabled] = useState(initialFooterEnabled);
   const [savedFooterText, setSavedFooterText] = useState(initialFooterText);
@@ -219,6 +229,20 @@ export default function SettingsClient({
     });
   }
 
+  function changeXmasMode(val: XmasMode) {
+    const prev = xmasMode;
+    setXmasMode(val);
+    startTransition(async () => {
+      const ok = await patchSettings({ [XMAS_THEME_KEY]: val });
+      if (!ok) {
+        setXmasMode(prev);
+        toast.error("Cập nhật thất bại", { description: "Vui lòng thử lại." });
+      } else {
+        toast.success("Đã lưu giao diện Giáng sinh", { description: "Tải lại trang để thấy thay đổi." });
+      }
+    });
+  }
+
   return (
     <div className="space-y-6">
       {/* Đăng ký tài khoản trên trang chủ */}
@@ -245,6 +269,38 @@ export default function SettingsClient({
             disabled={pending}
           />
         </div>
+      </section>
+      )}
+
+      {/* Giao diện Giáng sinh */}
+      {part === "general" && (
+      <section className="card">
+        <header className="border-b border-token pb-4">
+          <h2 className="text-base font-semibold">Giao diện Giáng sinh</h2>
+          <p className="mt-1 text-xs text-muted">
+            Quả chanh đội mũ ông già Noel, tuyết và cây thông ở trang chủ, trang đăng nhập, danh mục và các trang tổng
+            quan. Trang học, trang thi và trang soạn bài không có tuyết.
+          </p>
+        </header>
+        <fieldset className="mt-4 space-y-2" disabled={pending}>
+          <legend className="sr-only">Khi nào bật giao diện Giáng sinh</legend>
+          {XMAS_OPTIONS.map((o) => (
+            <label key={o.value} className="flex cursor-pointer items-start gap-3 text-sm">
+              <input
+                type="radio"
+                name="xmas-mode"
+                value={o.value}
+                checked={xmasMode === o.value}
+                onChange={() => changeXmasMode(o.value)}
+                className="mt-1 accent-brand-600"
+              />
+              <span>
+                <span className="font-semibold">{o.label}</span>
+                <span className="block text-xs text-muted">{o.hint}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
       </section>
       )}
 

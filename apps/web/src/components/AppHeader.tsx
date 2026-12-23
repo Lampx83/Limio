@@ -18,6 +18,7 @@ import HeaderTagline from "./HeaderTagline";
 import { isLearnerRole } from "@/lib/learnerRole";
 import { getT } from "@/lib/i18n/server";
 import LangSwitch from "./LangSwitch";
+import XmasTreeToggle from "./xmas/XmasTreeToggle";
 import { headers } from "next/headers";
 
 // Header render trên MỌI trang — cache isAnyOrgAdmin 60s/userId để không query
@@ -35,7 +36,7 @@ const getHasReportsCached = unstable_cache(
   { revalidate: 60, tags: ["user-roles"] },
 );
 
-export default async function AppHeader({ space = null }: { space?: SpaceBrand | null } = {}) {
+export default async function AppHeader({ space = null, xmas = false }: { space?: SpaceBrand | null; xmas?: boolean } = {}) {
   const session = await auth();
   const t = await getT();
   const user = session?.user;
@@ -112,6 +113,7 @@ export default async function AppHeader({ space = null }: { space?: SpaceBrand |
           <HeaderTagline activeRole={activeRole} roles={roles} guest={!user} />
         </Link>
         )}
+        {xmas && <XmasTreeToggle />}
         </div>
 
         {/* Điện thoại 375px: khoảng cách hẹp lại để hàng nút không đẩy trang tràn ngang (đã đo: thừa 20px, 08/12/2026). */}

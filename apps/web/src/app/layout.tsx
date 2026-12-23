@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./xmas.css";
 import "katex/dist/katex.min.css";
 import AppHeader from "@/components/AppHeader";
 import ImpersonationBanner from "@/components/ImpersonationBanner";
@@ -11,7 +12,8 @@ import FooterGate from "@/components/FooterGate";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import FeedbackHub from "@/components/FeedbackHub";
 import { AiTokensPageProvider } from "@/components/AiTokensPageContext";
-import { getAiTokensPageLocked } from "@/lib/site-settings";
+import XmasDecor from "@/components/xmas/XmasDecor";
+import { getAiTokensPageLocked, getXmasOn } from "@/lib/site-settings";
 import { getEnv } from "@/lib/env";
 import { headers } from "next/headers";
 import { getUiLang } from "@/lib/i18n/server";
@@ -160,11 +162,13 @@ export default async function RootLayout({
   const spacePath = (await headers()).get("x-space-path");
   const space = spacePath ? await getSpaceForPath(spacePath) : null;
   const spaceBrand = space ? toBrand(space) : null;
+  // Giao diện Giáng sinh: trang của space giữ nguyên thương hiệu riêng nên không áp.
+  const xmas = !space && (await getXmasOn().catch(() => false));
   // I18N: ngôn ngữ giao diện (cookie chọn tay > course.language của khoá đang xem > vi).
   const uiLang = await getUiLang();
 
   return (
-    <html lang={uiLang} className={`${inter.variable} ${nunito.variable} ${slideBody.variable}`} suppressHydrationWarning>
+    <html lang={uiLang} data-season={xmas ? "xmas" : undefined} className={`${inter.variable} ${nunito.variable} ${slideBody.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH_SCRIPT }} />
       </head>
@@ -181,7 +185,8 @@ export default async function RootLayout({
           <AiTokensPageProvider unlocked={aiTokensPageUnlocked}>
           <ImpersonationBanner />
           <div data-print-hide data-app-chrome className="sticky top-0 z-30">
-            <AppHeader space={spaceBrand} />
+            {xmas && <XmasDecor />}
+            <AppHeader space={spaceBrand} xmas={xmas} />
           </div>
           <div data-app-content className="flex flex-1 flex-col">{children}</div>
           <FooterGate>{spaceBrand ? <SpaceFooter space={spaceBrand} /> : <Footer />}</FooterGate>

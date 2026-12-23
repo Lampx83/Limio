@@ -1,5 +1,6 @@
 import { prisma } from "@feedbackme/db";
 import { cache } from "react";
+import { XMAS_THEME_KEY, isXmasOn, parseXmasMode, type XmasMode } from "@/lib/season";
 
 export const getSiteSetting = cache(async (key: string): Promise<string | null> => {
   const row = await prisma.siteSetting.findUnique({ where: { key } });
@@ -20,6 +21,15 @@ export const REGISTER_ENABLED_KEY = "register.enabled";
  */
 export async function getRegisterEnabled(): Promise<boolean> {
   return (await getSiteSetting(REGISTER_ENABLED_KEY)) !== "false";
+}
+
+export async function getXmasMode(): Promise<XmasMode> {
+  return parseXmasMode(await getSiteSetting(XMAS_THEME_KEY));
+}
+
+/** Giao diện Giáng sinh đang bật? Mặc định tự động theo ngày (lib/season.ts). */
+export async function getXmasOn(): Promise<boolean> {
+  return isXmasOn(await getXmasMode(), new Date());
 }
 
 export const DEFAULT_FOOTER_TEXT = "Đây là dòng footer sẽ hiện ở trang chủ...";

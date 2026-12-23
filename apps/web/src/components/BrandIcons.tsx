@@ -17,6 +17,7 @@ export function LimeSliceIcon({ className = "" }: { className?: string }) {
     <svg
       viewBox="0 0 32 32"
       className={className}
+      overflow="visible"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
@@ -44,7 +45,23 @@ export function LimeSliceIcon({ className = "" }: { className?: string }) {
       {/* A couple of seeds */}
       <ellipse cx="13" cy="13" rx="0.6" ry="1" fill="#365314" />
       <ellipse cx="19" cy="19" rx="0.6" ry="1" fill="#365314" />
+      <SantaHat />
     </svg>
+  );
+}
+
+/** Mũ ông già Noel nhô lên khỏi khung của quả chanh; chỉ hiện trong giao diện Giáng sinh (app/xmas.css). */
+function SantaHat() {
+  return (
+    <g className="xmas-hat" transform="rotate(-12 16 16)">
+      <path
+        d="M6.5 6 C7.5 -2 13 -7.6 18.5 -7.2 C24.5 -6.8 28.4 -3.6 29.4 0.6 C27.6 -0.8 25.8 -1.2 24.2 -0.8 C25.2 1.4 25.6 3.6 25.6 6 Z"
+        fill="#DC2626"
+      />
+      <path d="M24.2 -0.8 C22.8 -2.6 21 -3.6 19 -3.8" fill="none" stroke="#991B1B" strokeWidth="0.8" strokeLinecap="round" />
+      <rect x="4.2" y="3.4" width="23.6" height="5.4" rx="2.7" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.6" />
+      <circle cx="29.6" cy="1.6" r="2.7" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.6" />
+    </g>
   );
 }
 

@@ -625,6 +625,8 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
     Số trên chuông là số mục mới kể từ lần mở chuông gần nhất (dòng học viên im ắng không tính vào số này). Nút
     **"Lịch"** mở lịch tuần (đổi được sang Tháng; "Hôm nay"; chỉ hiện hạn bài tập và bài kiểm tra; tài khoản thuộc
     trường thấy nhãn "Tuần N").
+  - **Dịp Giáng sinh** (15/12 đến hết 01/01): logo quả chanh đội mũ, thanh đầu trang màu xanh thông, trang chủ giảng viên có
+    tuyết rơi và một cây thông cạnh logo. Bấm cây thông ("Tắt tuyết rơi" / "Bật tuyết rơi") để tắt hoặc bật lại tuyết trên máy đó.
   - Trang chủ **không còn** dải số liệu, khối "Gamification theo khoá", "Hoạt động gần đây" và lịch nằm sẵn trên trang
     (xem gamification ở tab Gamification của từng khoá; xem học viên ở trang "Enrollments").
 - **Tiến độ:** tab Học viên, danh sách lớp (cột "Tiến độ"), tab Grade (có "Tải bảng

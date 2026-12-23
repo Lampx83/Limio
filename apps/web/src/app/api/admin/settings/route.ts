@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
+import { XMAS_MODES, XMAS_THEME_KEY } from "@/lib/season";
 import { getSiteSetting, setSiteSetting } from "@/lib/site-settings";
 
 export const runtime = "nodejs";
@@ -10,6 +11,8 @@ const ALLOWED_KEYS = [
   "register.enabled",
   "footer.text",
   "footer.enabled",
+  // Giao diện Giáng sinh: "auto" | "on" | "off".
+  XMAS_THEME_KEY,
   // Thông tin chuyển khoản hiện trên trang mua token.
   "ai.bank.name",
   "ai.bank.account_number",
@@ -55,6 +58,9 @@ export async function PATCH(req: Request) {
     }
     if (typeof value !== "string") {
       return NextResponse.json({ error: `value for ${key} must be a string` }, { status: 400 });
+    }
+    if (key === XMAS_THEME_KEY && !XMAS_MODES.some((m) => m === value)) {
+      return NextResponse.json({ error: `invalid value for ${key}` }, { status: 400 });
     }
     await setSiteSetting(key, value);
   }
