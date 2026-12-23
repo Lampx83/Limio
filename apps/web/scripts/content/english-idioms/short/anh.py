@@ -69,6 +69,11 @@ def voice_for(description):
     return VOICES[description]
 
 
+def speed_at(speed, attempt):
+    """Lần dựng sau đọc nhanh hay chậm hơn một chút: đọc y như cũ thì máy nghe lại ra y lỗi cũ (23/12/2026: 7 thành ngữ lặp hơn 20 lần)."""
+    return round(speed * (1.0, 1.08, 0.92)[attempt % 3], 3)
+
+
 def is_picture(data):
     """webp, jpg hoặc png: ba loại ảnh bài học đang dùng (trang lỗi HTML thì không)."""
     return (data[:4] == b"RIFF" and data[8:12] == b"WEBP") or data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n"
@@ -173,7 +178,7 @@ def art_of(card, work):
         f.write(data)
 
 
-def make(code, film, card, fp):
+def make(code, film, card, fp, attempt=0):
     """Dựng video ảnh của một thành ngữ. Trả (gói zip để gửi, kiểu dựng, tên tệp video)."""
     from build import tts
     work = os.path.join(s.BASE, "work", f"anh-{code}-{fp}")
@@ -184,12 +189,12 @@ def make(code, film, card, fp):
     for i, (shot, frame) in enumerate(zip(film["shots"], frames), 1):
         voice, pitch, speed = voice_for(shot["voice"])
         line = os.path.join(work, f"line-{i}.wav")
-        tts(shot["en"], voice, speed, line)
+        tts(shot["en"], voice, speed_at(speed, attempt), line)
         still_clip(frame, line, os.path.join(work, f"bai{code}-c{i}.mp4"), pitch)
     art_of(card, work)
     style, n = s.style_of(code)
     row = entry(card, code, fp, n)
-    package = s.assemble(work, code, card, film["shots"], ((style, n),), [row], f"shorts-anh-{code}-{fp}.zip")
+    package = s.assemble(work, code, card, film["shots"], ((style, n),), [row], f"shorts-anh-{code}-{fp}.zip", known=True)
     return package, style, row["video"]
 
 
@@ -217,7 +222,7 @@ def run_once(go=lambda: True):
         try:
             if not (done.get("zip") and os.path.exists(done["zip"])):
                 print(time.strftime("%H:%M"), "dựng short ảnh", code, card["name"], flush=True)
-                package, style, video = make(code, film, card, fp)
+                package, style, video = make(code, film, card, fp, done.get("skips", 0))
                 done.update(zip=package, built=int(time.time()), style=style, video=video)
                 state[code] = done
                 s.save(STATE, state)
@@ -233,7 +238,7 @@ def run_once(go=lambda: True):
                     state["mau"] = {"code": code, "fp": fp, "sent": True}
                     done = {"fp": "", "tries": 0}                    # được đăng rồi thì dựng lại bản công khai
         except s.Skip as e:
-            done.update(skip=str(e), failed_at=int(time.time()))
+            done.update(skip=str(e), skips=done.get("skips", 0) + 1, failed_at=int(time.time()))
             print("bỏ qua short ảnh", code, e, flush=True)
         except Exception as e:  # noqa: BLE001 - một thành ngữ hỏng không chặn các thành ngữ sau
             done.update(tries=done.get("tries", 0) + 1, failed_at=int(time.time()))

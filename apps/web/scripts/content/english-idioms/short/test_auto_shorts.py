@@ -57,6 +57,10 @@ class AlignTolerant(unittest.TestCase):
     def test_last_word_a_little_off(self):
         self.assertIsNotNone(s.align("Let us dance the tango", self.heard("Let us dance the tangle")))
 
+    def test_a_letter_glued_to_a_number_is_two_words(self):
+        self.assertIsNotNone(s.align("See? Two's company, three's a crowd.", self.heard("C2's company threes a crowd.")))
+        self.assertIsNone(s.align("See? Two's company, three's a crowd.", self.heard("C2's company threes a party.")))
+
     def test_still_refuses_a_different_sentence(self):
         self.assertIsNone(s.align("Do not cross the line.", self.heard("Please sit down over there now")))
 
@@ -131,6 +135,42 @@ class Due(unittest.TestCase):
     def test_bo_qua_vi_du_lieu_cung_duoc_thu_lai(self):
         self.assertFalse(s.due({"skip": "x", "failed_at": 1000}, 1001))
         self.assertTrue(s.due({"skip": "x", "failed_at": 1000}, 1000 + s.LATER))
+
+
+class SecondHearingWithTheScript(unittest.TestCase):
+    """Tiếng đọc từ chính câu kịch bản (video ảnh): lần đầu không ra câu thì nghe lại, cho máy biết trước câu (23/12: easy → icy, jay → J)."""
+    LINES = [{"en": "The rest gets easy."}, {"en": "Hold on tight."}]
+    WRONG = {"c1": [["The", 0, 1], ["rest", 1, 2], ["gets", 2, 3], ["icy.", 3, 4]], "c2": [["Hold", 0, 1], ["on", 1, 2], ["tight.", 2, 3]]}
+    RIGHT = [*WRONG["c1"][:3], ["easy.", 3, 4]]
+
+    def listen(self, again):
+        self.calls = []
+
+        def f(names, hints):
+            self.calls.append((list(names), hints))
+            return {n: self.WRONG[n] for n in names} if not hints else {n: again for n in names}
+        return f
+
+    def test_only_the_missed_line_is_heard_again_with_its_script(self):
+        heard = s.hear(["c1", "c2"], self.LINES, self.listen(self.RIGHT), known=True)
+        self.assertEqual(self.calls, [(["c1", "c2"], None), (["c1"], {"c1": "The rest gets easy."})])
+        self.assertEqual(heard, {"c1": self.RIGHT, "c2": self.WRONG["c2"]})
+
+    def test_a_line_that_is_really_different_is_still_refused(self):
+        heard = s.hear(["c1", "c2"], self.LINES, self.listen(self.WRONG["c1"]), known=True)
+        self.assertIsNone(s.align(self.LINES[0]["en"], heard["c1"]))
+
+    def test_film_clips_are_never_given_the_script(self):
+        s.hear(["c1", "c2"], self.LINES, self.listen(self.RIGHT), known=False)
+        self.assertEqual(self.calls, [(["c1", "c2"], None)])
+
+
+class WaitLongerAfterEachRefusal(unittest.TestCase):
+    def test_the_wait_doubles_up_to_a_day_and_never_stops(self):
+        for skips, hours in ((1, 3), (2, 6), (3, 12), (4, 24), (50, 24)):
+            entry = {"skip": "x", "skips": skips, "failed_at": 1000}
+            self.assertFalse(s.due(entry, 1000 + hours * 3600 - 1), skips)
+            self.assertTrue(s.due(entry, 1000 + hours * 3600), skips)
 
 
 if __name__ == "__main__":

@@ -82,7 +82,7 @@ def due(entry, now):
     if entry.get("sent"):
         return False
     if entry.get("skip") or entry.get("tries", 0) >= TRIES:
-        return now - entry.get("failed_at", 0) >= LATER
+        return now - entry.get("failed_at", 0) >= LATER * min(8, 2 ** max(0, entry.get("skips", 1) - 1))   # 3, 6, 12 rồi 24 giờ
     return True
 
 
@@ -103,7 +103,7 @@ SPELLING = {"doughnut": "donut", "plough": "plow", "darndest": "darnedest", "gre
 
 def stem(word):
     """Dạng so sánh của một chữ: bỏ s cuối (máy nghe hay thêm/bớt số nhiều) và gộp vài cách viết khác nhau."""
-    w = norm(word)
+    w = re.sub(r"'s$", "s", norm(word))           # «Two's» nghe thành «twos» hay «2's»
     digits = re.fullmatch(r"(\d+)s", w)           # «6s» nghe thành «sixes»
     if digits and norm(digits[1]) != digits[1]:
         w = norm(digits[1]) + ("es" if norm(digits[1]).endswith(("x", "s")) else "s")
@@ -118,6 +118,11 @@ def tidy(script, heard):
     wanted = set(script) | {stem(w) for w in script}
     out = []
     for word, a, b in heard:
+        glued = re.fullmatch(r"([A-Za-z])(\d+(?:['’]?s)?)", word.strip(".,!?;:"))      # «See? Two's» nghe thành «C2's»
+        if glued:
+            mid = (a + b) / 2
+            out += [[glued[1], a, mid], [glued[2], mid, b]]
+            continue
         w = norm(word)
         cut = next((c for c in CONTRACTION if w.endswith(c) and len(w) > len(c)), None)
         if cut and w[:-len(cut)] + CONTRACTION[cut] not in wanted:
@@ -324,11 +329,27 @@ def docker(work, script, *args, hear=False, timeout=3600):
                "-v", f"{work}:/w", "--entrypoint", "python3", "vidgen-lesson:2", f"/w/{script}", *args, timeout=timeout)
 
 
-def shots(work, code, lines):
+def hear(names, lines, listen, known=False):
+    """{tên clip: [(chữ, đầu, cuối)]}. `known`: tiếng do máy đọc từ chính câu kịch bản, nên câu nào chưa nghe ra thì nghe lại một lần,
+    cho máy biết trước câu (thử 23/12/2026: 5/6 câu nghe đúng ngay; đưa câu sai thì máy không chép theo, 12/12). Clip phim diễn viên có thể
+    nói sai thật nên không bao giờ gợi ý."""
+    heard = listen(names, None)
+    missed = {n: shot["en"] for n, shot in zip(names, lines) if not align(shot["en"], heard[n])}
+    return {**heard, **listen(list(missed), missed)} if known and missed else heard
+
+
+def shots(work, code, lines, known=False):
     """Bốn cảnh: đoạn lấy, lời, mốc từng chữ, chỗ người nói đứng. `lines`: bốn cảnh của kịch bản (en, img, voice)."""
     import soat
     names = [f"bai{code}-c{i}.mp4" for i in (1, 2, 3, 4)]
-    heard = json.loads(docker(work, "nghe.py", *(f"/w/{n}" for n in names), hear=True).strip().splitlines()[-1])
+
+    def listen(some, hints):
+        if hints:
+            save(os.path.join(work, "goi-y.json"), hints)
+        return json.loads(docker(work, "nghe.py", *(["--goi-y=/w/goi-y.json"] if hints else []), *(f"/w/{n}" for n in some),
+                                 hear=True).strip().splitlines()[-1])
+
+    heard = hear(names, lines, listen, known)
     out = []
     for n, (name, shot) in enumerate(zip(names, lines), 1):
         found = align(shot["en"], heard[name])
@@ -396,13 +417,14 @@ def reading(work, card):
     return reading_times(*(soat.duration(p) for p in paths))
 
 
-def assemble(work, code, card, lines, styles, rows, zip_name):
-    """Phần chung của video phim và video ảnh: `work` đã có 4 clip và tranh.webp; dựng các kiểu `styles`, gói lại theo `rows`."""
+def assemble(work, code, card, lines, styles, rows, zip_name, known=False):
+    """Phần chung của video phim và video ảnh: `work` đã có 4 clip và tranh.webp; dựng các kiểu `styles`, gói lại theo `rows`.
+    `known`: tiếng trong clip do máy đọc từ chính câu kịch bản (xem hear)."""
     for name in ("ba_kieu.py", "nghe.py", "logo-limio.png", "logo-vidgen.png"):
         shutil.copyfile(os.path.join(HERE, name), os.path.join(work, name))
     choices, answer = quiz_for(card)
     data = {"code": code, "idiom": card["name"], "ipa": card["ipa"], "meaning": card["meaning"], "examples": card["examples"][:3],
-            "choices": choices, "answer": answer, **reading(work, card), "shots": shots(work, code, lines)}
+            "choices": choices, "answer": answer, **reading(work, card), "shots": shots(work, code, lines, known)}
     save(os.path.join(work, "idiom.json"), data)
     docker(work, "ba_kieu.py", "/w", "--kieu=" + ",".join(style for style, _ in styles))
     out = os.path.join(work, "dang")
