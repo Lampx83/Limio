@@ -1,8 +1,9 @@
 import type { MouseEvent } from "react";
 
 /**
- * «Phim chọn nhánh» (A3): dưới phim của mỗi thành ngữ có câu đoán nghĩa. Chọn sai thì phim chiếu cảnh NGHĨA ĐEN (cảnh 1
- * của khuôn phim) rồi dừng; chọn đúng thì mở dòng nghĩa và chiếu tiếp từ cảnh giải nghĩa. Mốc cảnh đọc từ phụ đề của
+ * «Phim chọn nhánh» (A3): dưới phim của mỗi thành ngữ có câu đoán nghĩa. Chọn đáp án KHÔNG tự phát phim (tiếng bật lên bất
+ * chợt làm người học giật mình), chỉ hiện nút xem cảnh. Bấm nút: chọn sai thì phim chiếu cảnh NGHĨA ĐEN (cảnh 1
+ * của khuôn phim) rồi dừng; chọn đúng thì tô nghĩa đúng (dòng nghĩa bên dưới ẩn vì đã thừa) và chiếu tiếp từ cảnh giải nghĩa. Mốc cảnh đọc từ phụ đề của
  * chính phim, nên không cần tệp phim riêng. Mọi lựa chọn sai đều xem cùng một cảnh nghĩa đen.
  *
  * Bài đoán không chấm điểm, không gửi lên máy chủ. Mục chưa có phim giữ nguyên.
@@ -14,6 +15,8 @@ export interface BranchLabels {
   right: string;
   wrong: string;
   show: string;
+  /** Nút chiếu cảnh ứng với đáp án vừa chọn. */
+  watch: string;
 }
 export interface Cue {
   start: number;
@@ -92,7 +95,10 @@ export function buildBranch(html: string, labels: BranchLabels): string {
     status.setAttribute("data-wrong", labels.wrong);
     const unveil = el("button", "lk-unveil", labels.show);
     unveil.setAttribute("type", "button");
-    panel.append(status, unveil);
+    const watch = el("button", "lk-branch-watch", labels.watch);
+    watch.setAttribute("type", "button");
+    watch.setAttribute("hidden", "");
+    panel.append(status, watch, unveil);
     s.line.setAttribute("data-veiled", "");
     s.line.before(panel);
   });
@@ -154,6 +160,11 @@ export function handleBranchClick(e: MouseEvent<HTMLElement>) {
   const panel = button?.closest(".lk-branch");
   if (!button || !panel) return;
   if (button.classList.contains("lk-unveil")) return reveal(panel);
+  if (button.classList.contains("lk-branch-watch")) {
+    const video = videoBefore(panel);
+    if (video) void playSegment(video, button.getAttribute("data-scene") === "right");
+    return;
+  }
   const correct = button.getAttribute("data-choice") === "right";
   const status = panel.querySelector("[role=status]")!;
   status.textContent = status.getAttribute(correct ? "data-right" : "data-wrong");
@@ -162,7 +173,11 @@ export function handleBranchClick(e: MouseEvent<HTMLElement>) {
   if (correct) {
     panel.querySelectorAll<HTMLButtonElement>("button[data-choice]").forEach((b) => (b.disabled = true));
     reveal(panel);
+    panel.nextElementSibling?.setAttribute("data-answered", ""); // nghĩa đã tô xanh ngay trên, không viết lại ở dưới
   }
-  const video = videoBefore(panel);
-  if (video) void playSegment(video, correct);
+  const watch = panel.querySelector<HTMLButtonElement>("button.lk-branch-watch");
+  if (watch) {
+    watch.setAttribute("data-scene", correct ? "right" : "wrong");
+    watch.hidden = false;
+  }
 }

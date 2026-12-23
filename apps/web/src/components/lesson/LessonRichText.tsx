@@ -75,7 +75,7 @@ export default function LessonRichText({
         all: t("reader.match.all"),
       });
       if (!lively) return matched;
-      const branched = buildBranch(matched, { ask: t("reader.branch.ask"), right: t("reader.branch.right"), wrong: t("reader.branch.wrong"), show: t("reader.branch.show") });
+      const branched = buildBranch(matched, { ask: t("reader.branch.ask"), right: t("reader.branch.right"), wrong: t("reader.branch.wrong"), show: t("reader.branch.show"), watch: t("reader.branch.watch") });
       return buildLively(branched, { listen: t("reader.say.listen") });
     },
     [t, hskKind, hskGrammar, lively],
