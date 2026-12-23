@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addBoxes, boxHtml, moreHtml, type Entry } from "./chen-hop";
+import { addBoxes, boxHtml, dropRepeatedMore, moreHtml, type Entry } from "./chen-hop";
 
 const history: Entry = {
   origin: { kind: "history", title: "Breaking ice for boats", paragraphs: ["Long ago people broke real ice.", "An early example is from 1579."], sources: [["The Phrase Finder", "https://www.phrases.org.uk/meanings/break-the-ice.html"]] },
@@ -55,16 +55,34 @@ describe("hộp nguồn gốc và Read more (hàm thuần)", () => {
     );
   });
 
-  it("hộp và Read more nằm cuối đúng mục của thành ngữ, hộp trước Read more, sau Practice tip", () => {
+  it("hộp nằm cuối đúng mục của thành ngữ, sau Practice tip; hộp đã có nguồn thì không thêm Read more", () => {
     const { html, added } = addBoxes(lesson, { "break the ice": history, "lend a hand": words });
     expect(added).toEqual(["break the ice", "lend a hand"]);
     const first = html.indexOf('data-nguon-goc="1"');
     expect(first).toBeGreaterThan(html.indexOf("Practice tip"));
     expect(first).toBeLessThan(html.indexOf('id="muc-2-lend-a-hand"'));
-    expect(html.indexOf('data-parity="more"')).toBeGreaterThan(html.indexOf("</aside><p data-parity") - 1);
+    expect(html).not.toContain("Read more:");
     const second = html.indexOf('data-nguon-goc="chu"');
     expect(second).toBeGreaterThan(html.indexOf('id="muc-2-lend-a-hand"'));
     expect(second).toBeLessThan(html.indexOf('id="muc-on-nhanh"'));
+  });
+
+  it("bài cũ có cả hộp lẫn Read more: chỉ gỡ dòng Read more của mục có hộp kèm nguồn, chữ khác giữ nguyên", () => {
+    const ar = '<p data-parity="ar">AR line</p>';
+    const old = lesson
+      .replace("</aside>", `</aside>${boxHtml(history.origin!)}${moreHtml(history.more!)}${ar}`)
+      .replace("<p>b</p>", `<p>b</p>${moreHtml(history.more!)}`);
+    const once = dropRepeatedMore(old);
+    expect(once.dropped).toBe(1);
+    expect(once.html).toBe(
+      lesson.replace("</aside>", `</aside>${boxHtml(history.origin!)}${ar}`).replace("<p>b</p>", `<p>b</p>${moreHtml(history.more!)}`),
+    );
+    expect(dropRepeatedMore(once.html)).toEqual({ html: once.html, dropped: 0 });
+  });
+
+  it("hộp không có đường dẫn nguồn thì vẫn giữ Read more", () => {
+    const old = lesson.replace("<p>b</p>", `<p>b</p><aside data-nguon-goc="1"><p>tay</p></aside>${moreHtml(history.more!)}`);
+    expect(dropRepeatedMore(old)).toEqual({ html: old, dropped: 0 });
   });
 
   it("chạy lại không nhân đôi, và chạy với dữ liệu mới thì thay hộp cũ", () => {
