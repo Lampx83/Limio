@@ -215,5 +215,10 @@ class RenderOnlyTheChosenStyle(unittest.TestCase):
             ba_kieu.chosen(["ba_kieu.py", "/w", "--kieu=v99"])
 
 
+class ReadAgainDifferently(unittest.TestCase):
+    def test_each_attempt_reads_at_another_speed(self):
+        self.assertEqual([anh.speed_at(1.0, n) for n in range(4)], [1.0, 1.08, 0.92, 1.0])
+
+
 if __name__ == "__main__":
     unittest.main()
