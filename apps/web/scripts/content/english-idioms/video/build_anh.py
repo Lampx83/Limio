@@ -291,6 +291,11 @@ def put(url, path):
     with urllib.request.urlopen(request, timeout=1800) as r: r.read()
 
 
+def group_of(code):
+    """Nhóm việc theo Book: Vidgen chỉ trả 500 việc cũ nhất mỗi nhóm, chung một nhóm thì video dựng sau không ai thấy (23/12/2026)."""
+    return f"{KIND}-b{(lesson_of(code) - 601) // 5 + 1:02d}"
+
+
 def name_of(code, fp):
     return f"anh-{code}-{fp}.mp4"        # tên có dấu: bản dựng mới là tệp mới, 224 không dùng nhầm tệp cũ
 
@@ -310,7 +315,7 @@ def queue_jobs(state, save):
     new = [c for c in sorted(left) if not left[c].get("job")]
     for at in range(0, len(new), 20):
         batch = new[at:at + 20]
-        r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms gửi video · {c}", "group": KIND, "group_label": "English Idioms: video thành ngữ Book 2+",
+        r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms gửi video · {c}", "group": group_of(c), "group_label": f"English Idioms: video thành ngữ Book {int(group_of(c)[-2:])}",
                                               "media": "video", "params": {"code": c, "fp": left[c]["fp"], "name": name_of(c, left[c]["fp"])}, "est_seconds": 60, "gpu_plan": "none",
                                               "dedupe_key": f"{KIND}:{VERSION}:{c}:{left[c]['fp']}"} for c in batch]})
         for c, job in zip(batch, r.get("jobs") or [r.get("job") or r]):

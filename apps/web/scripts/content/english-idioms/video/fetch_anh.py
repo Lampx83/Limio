@@ -1,12 +1,12 @@
 """Trên 224 (container idiom-video-en): lấy video thành ngữ Book 2+ mà 232 đã dựng (build_anh.py) và gửi qua Vidgen, rồi thay vào bài. Một lượt rồi thoát.
 
-  python3 fetch_anh.py [--dry-run]
+  python3 fetch_anh.py [--dry-run] [--jobs <tệp JSON các mã việc>]
 
 Chạy bằng cron của 224 (cùng khoá /tmp/limio-nhap-224.lock với các việc nhập bài khác, khỏi ghi đè lên nhau):
   */15 * * * * flock -n /tmp/idiom-fetch-anh.lock flock -w 600 /tmp/limio-nhap-224.lock docker exec -w /app/apps/web idiom-video-en \\
       python3 scripts/content/english-idioms/video/fetch_anh.py >> <thư mục video>/anh.log 2>&1
 
-Mỗi thành ngữ là một việc `idiom-publish-anh` đã xong; thành ngữ nào có bản dựng mới (dấu khác bản đã gắn) thì tải về, gắn vào mục của nó trong bài.
+Mỗi thành ngữ là một việc `idiom-publish-anh` đã xong, xếp nhóm theo Book (`idiom-publish-anh-b02`…); thành ngữ nào có bản dựng mới (dấu khác bản đã gắn) thì tải về, gắn vào mục của nó trong bài.
 Bài chỉ có một phần thành ngữ có video thì phần còn lại giữ tranh, đến khi đủ khung đạt thì 232 dựng nốt. Tệp tải về ở video/tai-ve-anh/l<bài>/,
 bản đã gắn ghi ở video/applied-anh.json, thành ngữ không có trong bài ghi ở video/missing-anh.json, bản cũ của bài ở video/backups/.
 """
@@ -21,6 +21,8 @@ WEB = fetch.WEB
 APPLIED, MISSING = os.path.join(HERE, "applied-anh.json"), os.path.join(HERE, "missing-anh.json")
 KIND = "idiom-publish-anh"
 FIRST = 606                       # Book 1 (601–605) đã có video nhà Rosie, do fetch.py lo
+LIMIT = 500                       # Vidgen trả nhiều nhất chừng này việc mỗi nhóm, việc cũ nhất trước
+GROUPS = [f"{KIND}-b{n:02d}" for n in range(2, 41)]      # một nhóm mỗi Book, khớp group_of trong build_anh.py
 RETRY_AFTER = 3600                # bài gắn lỗi thì một giờ sau thử lại
 
 
@@ -32,6 +34,22 @@ def read(path):
 def write(path, data):
     with open(path + ".tmp", "w") as f: json.dump(data, f, ensure_ascii=False, indent=1)
     os.replace(path + ".tmp", path)
+
+
+def done_jobs():
+    """Việc gửi video đã xong của mọi Book. Nhóm chạm mức LIMIT thì báo ra log: các bản dựng sau đang bị khuất."""
+    jobs = []
+    for group in GROUPS:
+        got = call("GET", f"/jobs?state=done&group={group}&limit={LIMIT}").get("jobs", [])
+        if len(got) >= LIMIT: print("nhóm", group, "đã đủ", LIMIT, "việc, video dựng sau sẽ không thấy", flush=True)
+        jobs += got
+    return jobs
+
+
+def jobs_by_id(ids):
+    """Đọc từng việc theo mã, cho những việc nằm ngoài danh sách nhóm."""
+    found = [call("GET", f"/jobs/{i}") for i in ids]
+    return [j.get("job") or j for j in found]
 
 
 def choose(jobs, applied, now=0):
@@ -69,7 +87,9 @@ def prepare(lesson, found):
 def main():
     dry = "--dry-run" in sys.argv
     applied, missing = read(APPLIED), read(MISSING)
-    jobs = call("GET", f"/jobs?state=done&group={KIND}&limit=500").get("jobs", [])
+    if "--jobs" in sys.argv:
+        with open(sys.argv[sys.argv.index("--jobs") + 1]) as f: jobs = jobs_by_id(json.load(f))
+    else: jobs = done_jobs()
     failed = 0
     for lesson, found in choose(jobs, applied, time.time()).items():
         try:
