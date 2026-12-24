@@ -93,9 +93,18 @@ def calm_mouth(text):
     return text
 
 
+# Câu thoại phải vang lên ngay đầu clip; lời tả bảo nín thở hay lặng lẽ thì LTX để nhân vật im tới giây 5–8 (24/12/2026: bai617b-c4 trượt 43 lần)
+BREATH = re.compile(r"\b(?:hold|take)(s?) (?:(?:a|an|his|her|their|its|one) )?(?:deep |long |big )?breath\b", re.I)
+SILENTLY = re.compile(r"\s*\bsilently\b", re.I)
+
+
+def ready_to_speak(text):
+    return SILENTLY.sub("", BREATH.sub(r"look\1 on closely", text)).strip()
+
+
 def shots_of(film):
     from voices import S
-    return [S(s["who"], s["ref"], calm_mouth(s["img"]), calm_mouth(s["before"]), s["voice"], s["en"], "", calm_mouth(s["after"])) for s in film["shots"]]
+    return [S(s["who"], s["ref"], calm_mouth(s["img"]), ready_to_speak(calm_mouth(s["before"])), s["voice"], s["en"], "", calm_mouth(s["after"])) for s in film["shots"]]
 
 
 TAGS = {}                                                   # mã nhân vật (rosie_b6) → cụm tả trong đề vẽ

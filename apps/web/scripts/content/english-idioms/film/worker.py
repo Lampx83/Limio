@@ -238,6 +238,16 @@ def needs(key):
     return f"opt{n:02d}-{next(c for c in FILMS[n] if c['frame'] == part)['ref']}"
 
 
+# Thử 24/12/2026: lời nhắc speech_prompt tả hết bối cảnh rồi mới tới câu thoại, LTX diễn theo thứ tự chữ nên nói ở giây 6–9 và clip bị
+# loại vì im lặng đầu clip (đạt 4/10). speech_prompt_som đặt câu thoại ngay sau bối cảnh: đạt 43/47, nên phim bài học luôn dùng bản này.
+def speech_prompt_som(before, voice, line, after):
+    # bản đầu (24/12 sáng) để câu dặn sau câu thoại: LTX đọc to «The rest of the shot is wordless acting». Câu thoại luôn đứng cuối.
+    return (f"The speaker starts talking immediately, in the very first second of the shot, while {before}. "
+            f"The line is finished by the fifth second. The last four seconds are wordless, with only the sounds of the scene: {after}. "
+            f"Natural acting, lips in sync. The one line, said right at the start, is in the voice of {voice}, "
+            f"saying aloud in English, just once and exactly, the words: {line}")
+
+
 def speech_prompt(before, voice, line, after):
     """Nhịp một cảnh có lời: im lặng dựng bối cảnh → một câu thoại → khoảng phản ứng không lời (thầy, 03/12/2026)."""
     # câu thoại PHẢI đứng cuối lời nhắc: câu nào đứng sau nó, LTX dễ cho nhân vật đọc luôn («After that nobody speaks again», 10/12/2026;
@@ -272,7 +282,8 @@ def lesson_body(key, seed):
         cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
         quiet = f" {QUIET_PET}" if any(books.base(w) in books.PETS for w in (c["who"] or shots[0]["who"])) else ""
         head = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} "
-        p = fit_prompt(lambda before, after: head + speech_prompt(before, c["voice"], c["en"], after), c["before"], c["after"])
+        p = fit_prompt(lambda before, after: head + speech_prompt_som(before, c["voice"], c["en"], after), c["before"], c["after"])
+        print("lời nhắc", key, "hạt", seed, "nói sớm", flush=True)
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
