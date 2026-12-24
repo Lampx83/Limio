@@ -21,7 +21,9 @@ def prompt(cache, meaning):
     texts = "\n\n".join(f"[{k}] {kiem.LABELS[k]}:\n{t}" for k, t in srcs.items())
     return (f"Write a short extra page for English learners about the idiom «{cache['idiom']}» (meaning: {meaning}).\n\n"
             f"You may use ONLY the source texts below. Every year, number, name of a person, book or place, and every claim about where or when the phrase "
-            f"came from must be stated in a source text. If the sources say nobody is sure of the origin, say that. Never add facts from memory.\n\n"
+            f"came from must be stated in a source text. If the sources say nobody is sure of the origin, say that. Never add facts from memory. "
+            f"An example sentence in a dictionary shows how people use the phrase; it is not its history. If no source explains where the phrase comes from, "
+            f"do not invent a story or a picture for it: use kind \"words\" and explain what the words mean here.\n\n"
             f"Choose the kind:\n- \"history\": ONLY if a source tells where, when or from whom the phrase came (earliest use, the literal original use, a writer, a story).\n"
             f"- \"words\": otherwise. Explain the picture the words make in the reader's mind (what each word means, how those words match the meaning), using only what the sources say about the words "
             f"and the meaning. Never describe any drawing or photo: you have not seen one.\n\n{STYLE}\n\n"
@@ -111,10 +113,16 @@ def make(cache, meaning, ask=None, judge=None, why=None):
 
 
 def stale(page, cache):
-    """Trang đã viết nhưng không còn đạt luật hôm nay (luật kiểm công mới thêm sau, hoặc nguồn đã mất): cần viết lại."""
+    """Trang đã viết nhưng không còn đạt luật hôm nay (luật kiểm công mới thêm sau, hoặc nguồn đã mất): cần viết lại. Trang sửa tay thì không."""
+    if page.get("tay"): return False
     srcs = kiem.letters(cache)
     used = [k for k, name in kiem.LABELS.items() if any(label == name for label, _ in page["sources"])]
     return bool(kiem.problems({**page, "used": used or ["?"]}, srcs, cache["idiom"]))
+
+
+def needs_judge(page):
+    """Trang máy viết thì phải qua lượt soát; trang đã tra nguồn và sửa tay (khoá `tay`: ngày sửa) thì để nguyên."""
+    return bool(page) and not page.get("tay")
 
 
 def rejudge(done, why=print, workers=8):
@@ -122,7 +130,7 @@ def rejudge(done, why=print, workers=8):
     jobs = []
     for lesson, idiom, meaning in thu.idioms():
         page, path = done.get(idiom), thu.cache_path(idiom)
-        if page and os.path.exists(path): jobs.append((idiom, page, kiem.letters(json.load(open(path)))))
+        if needs_judge(page) and os.path.exists(path): jobs.append((idiom, page, kiem.letters(json.load(open(path)))))
 
     def check(job):
         idiom, page, srcs = job

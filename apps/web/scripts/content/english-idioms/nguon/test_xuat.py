@@ -19,6 +19,9 @@ class Entry(unittest.TestCase):
     def test_a_page_that_could_not_be_fetched_is_not_written_down_as_missing(self):
         self.assertIsNone(xuat.entry({"idiom": "x", "wikt": None, "pf": None, "loi": ["wikt 429"]}, None))
 
+    def test_the_mark_of_a_hand_checked_page_stays_out_of_the_data(self):
+        self.assertEqual(xuat.entry({"idiom": "x", "wikt": W, "pf": None}, {**ORIGIN, "tay": "2026-12-24"})["origin"], ORIGIN)
+
     def test_the_key_is_lowercase_with_straight_quotes(self):
         self.assertEqual(xuat.key("Go Dutch"), "go dutch")
         self.assertEqual(xuat.key("one’s own"), "one's own")
