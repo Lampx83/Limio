@@ -1136,5 +1136,18 @@ class TheLiveCheckAsksAboutTheAction(unittest.TestCase):
         self.assertEqual(self.verify(key="bai999z-c3"), (False, [], False))
 
 
+class NoiSom(unittest.TestCase):
+    """24/12/2026: thử trên 57 clip, «nói sớm» đạt 43/47, lời nhắc cũ 4/10 và cả 6 lần trượt đều vì im lặng đầu clip."""
+    def test_moi_hat_giong_deu_xin_noi_ngay(self):
+        shot = dict(who=["ben"], ref=None, before="a man waits", after="he smiles", voice="a man", en="Take it easy.", sec=10)
+        worker.LESSON_FILMS["bai998a"] = dict(shots=[shot] * 4)
+        keep, worker.b64 = worker.b64, lambda p: ""
+        try:
+            for seed in (11, 21, 31, 41, 51):
+                self.assertIn("starts talking immediately", worker.lesson_body("bai998a-c1", seed)["prompt"])
+        finally:
+            worker.b64 = keep; del worker.LESSON_FILMS["bai998a"]
+
+
 if __name__ == "__main__":
     unittest.main()
