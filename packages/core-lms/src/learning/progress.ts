@@ -1,5 +1,6 @@
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
+import { completionPct } from "./completionPct";
 
 export interface CourseProgress {
   courseId: string;
@@ -87,7 +88,7 @@ export async function getCourseProgress(
     return {
       id: m.id,
       title: m.title,
-      completionPct: moduleTotal === 0 ? 0 : Math.round((moduleDone / moduleTotal) * 100),
+      completionPct: completionPct(moduleDone, moduleTotal),
       lessons,
     };
   });
@@ -96,8 +97,7 @@ export async function getCourseProgress(
     courseId,
     totalLessons,
     completedLessons,
-    courseCompletionPct:
-      totalLessons === 0 ? 0 : Math.round((completedLessons / totalLessons) * 100),
+    courseCompletionPct: completionPct(completedLessons, totalLessons),
     modules,
   };
 }

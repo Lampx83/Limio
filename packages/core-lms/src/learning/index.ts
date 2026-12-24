@@ -14,6 +14,7 @@ export * from "./pdfExternal";
 export * from "./dub";
 export * from "./activity";
 export * from "./progress";
+export * from "./completionPct";
 export * from "./notes";
 export * from "./annotations";
 export * from "./forum";
