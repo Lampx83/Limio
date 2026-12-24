@@ -15,11 +15,35 @@ VIETNAMESE = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậđèé�
 ABOUT_SOURCES = re.compile(r"\b(?:the sources?|source texts?|sources? (?:say|says|state|states|explain|explains)|wiktionary|phrase finder|according to|dictionary lists)\b", re.I)
 ABOUT_PICTURE = re.compile(r"\b(?:the (?:picture|image|illustration|photo|drawing|painting) (?:shows?|above|below|here)|in the (?:picture|image|illustration|photo|drawing)|look at the (?:picture|image|illustration))\b", re.I)
 GUESS = re.compile(r"\b(might have|may have|could have|perhaps|probably|possibly|maybe)\b", re.I)
+# ghi chú tra cứu lọt ra bài («cuốn X liệt kê câu này ở trang 79», «chuyện này chưa đầy đủ»): không phải chuyện để kể cho người học
+NOTE = re.compile(r"\b(?:lists? (?:this|the) (?:phrase|proverb|saying|expression|idiom)|on page \d+|\d+(?:st|nd|rd|th) edition|(?:story|entry|article) is not complete|"
+                  r"the text (?:says|does not|doesn't|mentions|lists|gives)|on the current evidence|treated with caution|we must conclude)\b", re.I)
+FIRST = re.compile(r"\b(earliest|first (?:known|recorded|clear|printed|written|appeared|used))\b", re.I)
+SAMPLE = re.compile(r"^\s*(?:(?:c\.|ca\.|circa|a\.|before|after)\s*)?\d{4}(?:\s*[–-]\s*\d{2,4})?\s*(?:[,:;—–-]|\(|[A-Z][a-z]+ )")
+SKIP_SECTIONS = ("references", "further reading", "quotations", "anagrams", "see also")
 LABEL_PREFIX = re.compile(r"^\W*(did you know|behind the words|origin)\b", re.I)
 
 
 def _norm(text):
     return text.lower().replace("’", "'")
+
+
+def without_samples(text):
+    """Chữ Wiktionary bỏ câu trích minh hoạ (dòng mở đầu bằng năm và các dòng trích ngay sau nó) và mục thư mục. Máy viết từng coi các câu này là lịch sử của thành ngữ.
+    Mục Etymology giữ nguyên: năm ở đó mới là nguồn gốc."""
+    out, section, skipping = [], "", False
+    for line in text.split("\n"):
+        head = re.match(r"\s*(=+)\s*(.*?)\s*\1\s*$", line)
+        if head:
+            section, skipping = head.group(2).lower(), False
+        elif section.startswith("etymology"):
+            skipping = False
+        elif SAMPLE.match(line):
+            skipping = True
+        elif not line.strip() or line.lstrip().startswith("("):
+            skipping = False
+        if not skipping and not section.startswith(SKIP_SECTIONS): out.append(line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
 
 
 def unsupported(paragraphs, sources, idiom):
@@ -62,10 +86,13 @@ def problems(entry, sources, idiom):
         out.append(f"used: the letters of the sources you really used, from {sorted(sources)}")
     joined = " ".join(paras)
     if ABOUT_SOURCES.search(joined): out.append("do not talk about the sources or the dictionary in the text (no «the source», «Wiktionary», «according to»): just say what is known; the sources are listed under the page")
+    if NOTE.search(joined): out.append("leaked note: do not write about which books list the phrase or how complete the evidence is; tell the learner only what is known about the phrase")
     if ABOUT_PICTURE.search(joined): out.append("do not describe a picture (the writer has not seen it): talk about the words and their meaning only; «the words paint a picture of…» is fine")
     hay = _norm(" ".join(sources.values()))
     for g in {m.group(1).lower() for m in GUESS.finditer(joined)}:
         if g not in hay: out.append(f"guess: «{g}» is not in the sources; state only what they state")
+    if FIRST.search(joined) and not FIRST.search(hay):
+        out.append("«earliest» or «first»: no source says that this is the first use; say «one example is…» or leave the claim out")
     for tok in unsupported(paras, sources, idiom):
         out.append(f"«{tok}» is not in the sources: remove it or use only what the sources say")
     if entry.get("kind") == "history" and not HISTORY_HINT.search(" ".join(paras)):
@@ -74,8 +101,9 @@ def problems(entry, sources, idiom):
 
 
 def letters(cache):
-    """{A: chữ Wiktionary, B: chữ Phrase Finder} của các trang có thật."""
-    return {k: (cache.get(f) or {}).get("text") for k, f in (("A", "wikt"), ("B", "pf")) if (cache.get(f) or {}).get("text")}
+    """{A: chữ Wiktionary, B: chữ Phrase Finder} của các trang có thật; chữ Wiktionary đã bỏ câu trích minh hoạ."""
+    out = {"A": without_samples((cache.get("wikt") or {}).get("text") or ""), "B": (cache.get("pf") or {}).get("text")}
+    return {k: v for k, v in out.items() if v}
 
 
 def sources_of(cache, used):

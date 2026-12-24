@@ -57,6 +57,77 @@ class Valid(unittest.TestCase):
         self.assertEqual(kiem.problems(dict(entry, kind="words"), SRC, "break the ice"), [])
 
 
+WIKT = """
+== English ==
+
+
+=== Etymology ===
+From baseball.
+1905, Crowther and Ruhl explained it in a book on athletics.
+
+
+=== Verb ===
+make a move (third-person singular simple present makes a move)
+
+(idiomatic) To take action.
+(idiomatic, chiefly UK and India) To depart from a place; to set off.
+
+2000, Carola Dunn, Rattle His Bones (2011 Macmillan ed.), p. 173:
+\u201cIt's time we made a move.\u201d
+
+(idiomatic) To show romantic interest.
+c. 1599, William Shakespeare, Hamlet, Act 1:
+A line of the play.
+
+
+==== Synonyms ====
+get going
+
+
+=== References ===
+Gregory Y. Titelman (1996), Random House Dictionary of Popular Proverbs and Sayings, page 172
+
+
+=== Anagrams ===
+nothing
+"""
+
+
+class SampleQuotations(unittest.TestCase):
+    """Câu trích minh hoạ và thư mục của Wiktionary không phải lịch sử của thành ngữ (24/12/2026: 105/214 hộp sai, phần lớn vì chuyện này)."""
+    def test_sample_quotations_and_the_reference_list_are_not_given_to_the_writer(self):
+        text = kiem.without_samples(WIKT)
+        for gone in ("Carola Dunn", "time we made a move", "Shakespeare", "A line of the play", "Titelman", "1996"):
+            self.assertNotIn(gone, text)
+
+    def test_meanings_synonyms_and_the_etymology_stay_even_with_a_year_at_the_start_of_a_line(self):
+        text = kiem.without_samples(WIKT)
+        for kept in ("From baseball", "1905, Crowther", "To take action", "To depart from a place", "To show romantic interest", "get going"):
+            self.assertIn(kept, text)
+
+    def test_letters_cleans_wiktionary_but_not_the_phrase_finder(self):
+        out = kiem.letters({"wikt": {"text": WIKT}, "pf": {"text": "1812, a letter by Byron"}})
+        self.assertNotIn("Carola Dunn", out["A"])
+        self.assertEqual(out["B"], "1812, a letter by Byron")
+
+
+class LeakedNotes(unittest.TestCase):
+    def test_a_note_about_books_that_only_list_the_phrase_is_a_problem(self):
+        for note in ("The dictionary by Gregory Titelman lists this proverb on page 79.", "Jennifer Speake lists this phrase in its 6th edition.",
+                     "This story is not complete.", "The text says that it is old.", "The text does not say where it began.",
+                     "On the current evidence, it is from 1903.", "This claim should be treated with caution."):
+            entry = dict(GOOD, paragraphs=GOOD["paragraphs"] + [note])
+            self.assertIn("note", " | ".join(kiem.problems(entry, {**SRC, "A": SRC["A"] + note}, "break the ice")), note)
+
+    def test_ordinary_sentences_about_books_are_fine(self):
+        entry = dict(GOOD, paragraphs=GOOD["paragraphs"] + ["John Lyly put it in a letter."])
+        self.assertEqual(kiem.problems(entry, SRC, "break the ice"), [])
+
+    def test_first_or_earliest_needs_the_same_claim_in_a_source(self):
+        entry = dict(GOOD, paragraphs=["The earliest clear example is in 1580, in a letter by John Lyly. People broke ice so that boats could pass through it.", GOOD["paragraphs"][1]])
+        self.assertIn("earliest", " | ".join(kiem.problems(entry, SRC, "break the ice")))
+        self.assertEqual(kiem.problems(entry, {**SRC, "A": SRC["A"] + " This is the earliest known use."}, "break the ice"), [])
+
 class Voice(unittest.TestCase):
     def test_the_text_may_not_talk_about_its_sources_or_the_dictionary(self):
         for said in ("The source explains this clearly.", "Wiktionary lists it as informal.", "According to the Phrase Finder, it is old."):

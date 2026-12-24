@@ -144,5 +144,19 @@ class Make(unittest.TestCase):
         self.assertEqual(asks, [])
 
 
+class CheckedByHand(unittest.TestCase):
+    """Hộp đã tra nguồn và sửa tay (khoá `tay`) thì máy không viết đè, kể cả khi chạy --soat-lai hay --soat-cau."""
+    PAGE = {"kind": "history", "title": "Early birds since 1605", "paragraphs": ["Short."], "sources": [["Dictionary.com", "https://x"]], "tay": "2026-12-24"}
+
+    def test_it_is_never_stale(self):
+        self.assertFalse(viet.stale(self.PAGE, CACHE))
+        self.assertTrue(viet.stale({k: v for k, v in self.PAGE.items() if k != "tay"}, CACHE))
+
+    def test_it_is_not_sent_to_the_sentence_check_again(self):
+        self.assertFalse(viet.needs_judge(self.PAGE))
+        self.assertTrue(viet.needs_judge({k: v for k, v in self.PAGE.items() if k != "tay"}))
+        self.assertFalse(viet.needs_judge(None))
+
+
 if __name__ == "__main__":
     unittest.main()

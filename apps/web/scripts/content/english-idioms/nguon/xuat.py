@@ -16,7 +16,7 @@ def entry(cache, origin):
     """Mục cho một thành ngữ; None nếu lần tải còn lỗi (chưa biết trang có hay không)."""
     if cache.get("loi"): return None
     out = {}
-    if origin: out["origin"] = origin
+    if origin: out["origin"] = {k: v for k, v in origin.items() if k != "tay"}      # `tay` (ngày sửa tay) chỉ để viet.py khỏi viết đè
     if cache.get("wikt"): out["more"] = {"label": f"Wiktionary: {cache['idiom']}", "url": cache["wikt"]["url"]}
     elif cache.get("pf"): out["more"] = {"label": f"The Phrase Finder: {cache['idiom']}", "url": cache["pf"]["url"]}
     return out
