@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -11,6 +12,8 @@ import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { formatDate } from "@/lib/datetime";
 import DeleteExamCardButton from "./DeleteExamCardButton";
+
+export const metadata: Metadata = { title: "Đề thi" };
 
 export const dynamic = "force-dynamic";
 

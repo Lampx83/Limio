@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { CalendarCheck, Check, FlaskConical, Library } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { computeAssessmentSteps, type StepKey, type StepStatus } from "@/lib/assessmentSteps";
+
+export const metadata: Metadata = { title: "Kiểm tra đánh giá" };
 
 export const dynamic = "force-dynamic";
 

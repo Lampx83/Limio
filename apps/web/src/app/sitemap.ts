@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import type { MetadataRoute } from "next";
 import { prisma } from "@feedbackme/db";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, isThinCourse } from "@/lib/seo";
 import { models3dOf } from "@/lib/ar/models3d";
 import models3d from "@/lib/ar/models3d.json";
 import { IDIOMS_LANDING_LANGUAGES, IDIOMS_SLUG, idiomsLandingPath } from "@/lib/idiomsLanding";
@@ -16,7 +16,7 @@ const IDIOMS_BOOK_LESSON_IDS = Array.from({ length: IDIOMS_BOOK_COUNT }, (_, i) 
  *
  * Chỉ liệt kê URL mà khách chưa đăng nhập mở được và trả về 200:
  *  - landing + catalog
- *  - `/catalog/[slug]` của mọi khoá đã publish (trang giới thiệu luôn công khai)
+ *  - `/catalog/[slug]` của mọi khoá đã publish (trang giới thiệu luôn công khai), trừ khoá thử và khoá mô tả quá ngắn (`isThinCourse`)
  *  - `/learn/[slug]/lessons/[id]` chỉ của khoá `publicAccess` — khoá khác sẽ
  *    redirect về signin, đưa vào sitemap là tự khai báo link hỏng với Google.
  *  - trang giới thiệu riêng của khoá (`/english-idioms`, `/vietnamese-idioms`; bản English có hai ngôn ngữ kèm
@@ -44,7 +44,7 @@ const getSitemapRows = unstable_cache(
     const [courses, publicLessons, idiomLessons] = await Promise.all([
       prisma.course.findMany({
         where: { status: "published" },
-        select: { slug: true, updatedAt: true, publishedAt: true, publicAccess: true },
+        select: { slug: true, title: true, description: true, updatedAt: true, publishedAt: true, publicAccess: true },
         orderBy: { publishedAt: "desc" },
       }),
       prisma.lesson.findMany({
@@ -67,9 +67,10 @@ const getSitemapRows = unstable_cache(
         select: { id: true, updatedAt: true },
       }),
     ]);
-    return { courses, publicLessons, idiomLessons };
+    // Mô tả chỉ dùng để xét khoá quá mỏng; không giữ trong cache.
+    return { courses: courses.map(({ title, description, ...c }) => ({ ...c, thin: isThinCourse({ title, description }) })), publicLessons, idiomLessons };
   },
-  ["sitemap-public-urls"],
+  ["sitemap-public-urls-2"],
   { revalidate: 3600, tags: ["sitemap"] },
 );
 
@@ -110,7 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/hoan-tien"), changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const courseRoutes: MetadataRoute.Sitemap = courses.map((c) => ({
+  const courseRoutes: MetadataRoute.Sitemap = courses.filter((c) => !c.thin).map((c) => ({
     url: absoluteUrl(`/catalog/${c.slug}`),
     lastModified: c.updatedAt ?? c.publishedAt ?? now,
     changeFrequency: "weekly",

@@ -12,7 +12,7 @@ const lessons = [
 vi.mock("next/cache", () => ({ unstable_cache: (fn: () => unknown) => fn }));
 vi.mock("@feedbackme/db", () => ({
   prisma: {
-    course: { findMany: async () => [{ slug: "k", publicAccess: true, updatedAt: new Date(), publishedAt: new Date() }] },
+    course: { findMany: async () => [{ slug: "thu", title: "[TEST] Khoá thử", description: "Mô tả đủ dài để không bị coi là khoá mỏng vì thiếu chữ." }, { slug: "k", title: "K", description: "Mô tả đủ dài để không bị coi là khoá mỏng vì thiếu chữ.", publicAccess: true, updatedAt: new Date(), publishedAt: new Date() }] },
     // lọc theo đúng điều kiện được truyền vào, như Prisma sẽ làm
     lesson: {
       findMany: async ({ where }: { where: { id?: { in: string[] }; module: { isHidden?: boolean } } }) =>
@@ -42,6 +42,12 @@ describe("sitemap", () => {
     expect(idioms).toHaveLength(BOOK2_LESSON.anchors.length);
     // Book khác không có bài đọc được thì không có URL nào (không khai link hỏng)
     expect(rows.some((r) => r.url.endsWith("/english-idioms/book-3"))).toBe(false);
+  });
+
+  it("khoá thử không có trong sitemap", async () => {
+    const urls = (await sitemap()).map((r) => r.url);
+    expect(urls.some((u) => u.endsWith("/catalog/k"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/catalog/thu"))).toBe(false);
   });
 
   it("không đưa sách lật /read/… (cần đăng nhập)", async () => {

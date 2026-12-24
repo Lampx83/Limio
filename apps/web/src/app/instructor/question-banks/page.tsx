@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { listBanks } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import BankListClient from "./BankListClient";
+
+export const metadata: Metadata = { title: "Ngân hàng câu hỏi" };
 
 export const dynamic = "force-dynamic";
 

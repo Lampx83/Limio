@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -27,6 +28,8 @@ import {
   type NotificationType,
   type Role,
 } from "@/lib/notifications";
+
+export const metadata: Metadata = { title: "Thông báo" };
 
 export const dynamic = "force-dynamic";
 

@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { Calendar, Clock, DoorOpen, Users } from "lucide-react";
 import { formatVN } from "@/lib/datetime";
+
+export const metadata: Metadata = { title: "Ca thi" };
 
 export const dynamic = "force-dynamic";
 

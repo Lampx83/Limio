@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { learnerActivityWhere } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { formatDate } from "@/lib/datetime";
+
+export const metadata: Metadata = { title: "Ghi danh" };
 
 export const dynamic = "force-dynamic";
 

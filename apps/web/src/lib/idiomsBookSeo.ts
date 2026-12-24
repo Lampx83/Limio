@@ -48,11 +48,14 @@ export function bookMetadata(b: IdiomsBook): Metadata {
 }
 
 export function idiomMetadata(b: IdiomsBook, x: BookIdiom): Metadata {
+  // Người tìm gõ «… meaning», «… origin», «… examples»: chỉ hứa «origin» khi trang thật có mục nguồn gốc.
+  const what = x.origin ? "meaning, origin and examples" : "meaning and example sentences";
+  const name = x.name.charAt(0).toUpperCase() + x.name.slice(1);
   const example = x.examples[0] ? ` Example: “${x.examples[0]}”` : "";
   return pageMetadata({
-    title: `${x.name} – meaning and example sentences`,
-    headTitle: fitTitle(`${x.name} – meaning and example sentences | Limio`, `${x.name} – meaning and examples | Limio`, `${x.name} – meaning and examples`),
-    description: truncateForMeta(`“${x.name}” means ${midSentence(endSentence(x.meaning))}${example} Book ${b.n}: ${b.title}, English Idioms course.`),
+    title: `${name}: ${what}`,
+    headTitle: fitTitle(`${name}: ${what} | Limio`, `${name}: ${what}`, `${name}: meaning and examples`),
+    description: truncateForMeta(`“${x.name}” means ${midSentence(endSentence(x.meaning))}${example}${x.origin ? " See where the phrase comes from." : ""}`),
     path: idiomPath(b.n, idiomSlug(x.anchor)),
     image: idiomsBookImage(b.n),
     locale: "en_US",

@@ -81,6 +81,6 @@ describe("trang thành ngữ công khai", () => {
   it("cụm không có trong Book → 404 và metadata noindex", async () => {
     await expect(IdiomPage(params("khong-co"))).rejects.toThrow("NEXT_NOT_FOUND");
     expect((await idiomMeta(params("khong-co"))).robots).toMatchObject({ index: false });
-    expect(String((await idiomMeta(params("go-dutch"))).title)).toBe("go Dutch – meaning and example sentences");
+    expect(String((await idiomMeta(params("go-dutch"))).title)).toBe("Go Dutch: meaning and example sentences");
   });
 });

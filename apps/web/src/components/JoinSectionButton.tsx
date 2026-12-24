@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { toast } from "@/lib/toast";
 import { apiUrl } from "@/lib/apiUrl";
+import { trackEvent } from "@/lib/analytics";
 import { enrollErrorMessage } from "@/lib/enrollErrors";
 import { useT, useUiLang } from "@/lib/i18n/client";
 
@@ -54,6 +55,7 @@ export default function JoinSectionButton({
       setSubmitting(false);
       return;
     }
+    if (mode !== "move") trackEvent("join_course", { course: data.courseSlug, method: "class" });
     toast.success(mode === "move" ? t("catalog.join.moved") : t("catalog.join.joined"), {
       description: t("catalog.enroll.redirecting"),
     });

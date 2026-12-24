@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { isResearcher } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import CourseFilterSelect from "@/components/CourseFilterSelect";
+
+export const metadata: Metadata = { title: "Thống kê" };
 
 export const dynamic = "force-dynamic";
 

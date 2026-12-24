@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CoursePackError, listCourseSessionPlanSummaries, listPublishedPacks, type PackSummary } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { getInstructorCenterAccess } from "@/lib/centerAccess";
 import EmptyState from "@/components/ui/EmptyState";
+
+export const metadata: Metadata = { title: "Giáo trình" };
 
 export const dynamic = "force-dynamic";
 

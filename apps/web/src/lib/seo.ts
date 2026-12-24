@@ -15,6 +15,7 @@
  */
 
 import type { Metadata } from "next";
+import { htmlToPlainText } from "@/lib/richText";
 
 export const SITE_NAME = "Limio";
 export const SITE_TAGLINE = "Learn in Flow";
@@ -124,8 +125,17 @@ export function fitTitle(...candidates: string[]): string {
   return candidates.find((c) => c.length <= TITLE_MAX) ?? truncateForMeta(candidates[candidates.length - 1]!, TITLE_MAX);
 }
 
+/** «2.5 Random Forest», «5.4 · Tableau Story» → bỏ số mục: người tìm trên Google không gõ số mục. Số đơn («5 cách học») là lời thật nên giữ. */
+export const withoutOutlineNumber = (title: string): string => title.replace(/^\d+(?:\.\d+)+\.?\s+(?:[·•–—:-]\s*)?(?=\S)/, "");
+
+/** Trang giới thiệu khoá quá mỏng (khoá thử, hoặc mô tả chỉ vài chữ): không mời Google vào cho tới khi giảng viên viết mô tả. */
+export function isThinCourse(c: { title: string; description?: string | null }): boolean {
+  return /^\s*\[test\]/i.test(c.title) || htmlToPlainText(c.description ?? "").length < 40;
+}
+
 /** Tiêu đề trang bài học: «bài — khoá | Limio»; dài quá thì bỏ dần tên thương hiệu, rồi tên khoá. Tên bài ngắn («Mở đầu») luôn giữ ít nhất một phần tên khoá để các khoá không trùng tiêu đề. */
-export function lessonTitle(lesson: string, course: string): string {
+export function lessonTitle(name: string, course: string): string {
+  const lesson = withoutOutlineNumber(name);
   const full = `${lesson} — ${course}`;
   return lesson.length < 30
     ? fitTitle(`${full} | ${SITE_NAME}`, full)

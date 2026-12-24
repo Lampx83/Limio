@@ -67,9 +67,15 @@ describe("trang thành ngữ", () => {
   const b = book(1);
   const x = b.lessons[0]!.idioms[0]!;
 
+  it("chỉ hứa «origin» khi trang có mục nguồn gốc", () => {
+    expect(idiomMetadata(b, idiom({ origin: null })).title).toBe("Couch potato: meaning and example sentences");
+    expect(String(idiomMetadata(b, idiom({ origin: null })).description)).not.toContain("comes from");
+    expect(String(idiomMetadata(b, idiom({ meaning: "very lazy", examples: ["He is one."] })).description)).toContain("See where the phrase comes from.");
+  });
+
   it("title nói nghĩa, description có nghĩa và ví dụ đầu; canonical về chính trang", () => {
     const m = idiomMetadata(b, x);
-    expect(m.title).toBe("couch potato – meaning and example sentences");
+    expect(m.title).toBe("Couch potato: meaning, origin and examples");
     expect(String(m.description)).toContain("a person who spends a lot of time sitting");
     expect(String(m.description).length).toBeLessThanOrEqual(160);
     expect(m.alternates?.canonical).toBe("https://limio.vn/english-idioms/book-1/couch-potato");

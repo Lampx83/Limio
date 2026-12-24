@@ -9,6 +9,7 @@ import Toaster from "@/components/Toaster";
 import { Providers } from "@/components/Providers";
 import Footer from "@/components/Footer";
 import FooterGate from "@/components/FooterGate";
+import LoginTracker from "@/components/LoginTracker";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import FeedbackHub from "@/components/FeedbackHub";
 import { AiTokensPageProvider } from "@/components/AiTokensPageContext";
@@ -190,6 +191,7 @@ export default async function RootLayout({
           </div>
           <div data-app-content className="flex flex-1 flex-col">{children}</div>
           <FooterGate>{spaceBrand ? <SpaceFooter space={spaceBrand} /> : <Footer />}</FooterGate>
+          <LoginTracker />
           <Toaster />
           <FeedbackHub />
           </AiTokensPageProvider>

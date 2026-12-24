@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import BadgeIcon from "@/components/ui/BadgeIcon";
 import { redirect } from "next/navigation";
 import { listBadgeCatalog, listUserBadges } from "@feedbackme/core-gamification";
 import { auth } from "@/lib/auth";
 import { formatDate } from "@/lib/datetime";
+
+export const metadata: Metadata = { title: "Huy hiệu" };
 
 export const dynamic = "force-dynamic";
 

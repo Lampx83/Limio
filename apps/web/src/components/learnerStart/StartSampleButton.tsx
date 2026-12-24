@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
+import { trackEvent } from "@/lib/analytics";
 import { sendOnboardingEvent } from "./onboardingEvent";
 
 /**
@@ -29,6 +30,7 @@ export default function StartSampleButton({
     try {
       const r = await fetch(apiUrl(`/api/courses/${courseId}/enroll`), { method: "POST" });
       if (!r.ok) throw new Error(String(r.status));
+      trackEvent("join_course", { course: courseSlug, method: "sample" });
       router.push(`/learn/${courseSlug}/lessons/${lessonId}`);
     } catch {
       setError(true);

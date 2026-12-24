@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getLearnerSkillStates, type SkillStateView } from "@feedbackme/core-feedback";
 import { MASTERY_LABEL_TEXT, masteryLabel } from "@feedbackme/shared-types";
 import { auth } from "@/lib/auth";
 import MasteryBadge from "@/components/MasteryBadge";
+
+export const metadata: Metadata = { title: "Chủ đề đã học" };
 
 /** Ngưỡng trao huy hiệu kỹ năng — khác nhãn "Vững" (85%) có chủ ý: huy hiệu là phần thưởng. */
 const BADGE_AT = 0.9;

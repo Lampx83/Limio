@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
@@ -6,6 +7,8 @@ import { EmptyState, KpiCard } from "@/components/ui";
 import { loadAssignmentsWithCounts } from "./assignmentQueries";
 import CourseAssignmentsBrowser from "./CourseAssignmentsBrowser";
 import CourseFilterSelect from "@/components/CourseFilterSelect";
+
+export const metadata: Metadata = { title: "Bài tập" };
 
 export const dynamic = "force-dynamic";
 

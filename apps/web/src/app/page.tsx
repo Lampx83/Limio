@@ -5,6 +5,7 @@ import { getSavedRole } from "@/lib/active-role";
 import JsonLd from "@/components/JsonLd";
 import LandingPage from "@/components/LandingPage";
 import { getRegisterEnabled, getXmasOn } from "@/lib/site-settings";
+import { getHomeCourses } from "@/lib/homeCourses";
 import { getSpaceBySlug } from "@/lib/space/resolve";
 import { absoluteUrl, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -36,12 +37,14 @@ export default async function HomePage() {
   const xmas = await getXmasOn();
   const showM4aLink = (await getSpaceBySlug("micro4asia")) !== null;
 
+  const courses = await getHomeCourses();
+
   return (
     <>
       {/* Danh tính tổ chức + website cho Google: gắn logo/tên thương hiệu vào
           knowledge panel và mở ô sitelinks search trỏ thẳng vào catalog. */}
       <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
-      <LandingPage registerEnabled={registerEnabled} showM4aLink={showM4aLink} xmas={xmas} />
+      <LandingPage registerEnabled={registerEnabled} showM4aLink={showM4aLink} xmas={xmas} courses={courses} />
     </>
   );
 }

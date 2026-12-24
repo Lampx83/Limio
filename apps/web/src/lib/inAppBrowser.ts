@@ -28,3 +28,10 @@ export function detectInAppBrowser(ua: string | null | undefined): InAppBrowserI
   }
   return null;
 }
+
+/** iPhone/iPad từ iOS 17 mở được Safari bằng `x-safari-https://`. Máy khác trả null: chỉ còn cách sao chép liên kết. */
+export function safariLink(ua: string | null | undefined, href: string): string | null {
+  const ios = /(?:iPhone|iPad|iPod).*? OS (\d+)_/.exec(ua ?? "");
+  if (!ios || Number(ios[1]) < 17 || !href.startsWith("https://")) return null;
+  return `x-safari-${href}`;
+}
