@@ -148,7 +148,7 @@ body:has([data-xmas-festive]) [data-app-content] {
   }
 }
 .xmas-light {
-  animation: xmas-twinkle 2.4s ease-in-out infinite;
+  animation: xmas-twinkle 2.4s ease-in-out 10;
 }
 .xmas-light:nth-child(2n) {
   animation-delay: -0.8s;
