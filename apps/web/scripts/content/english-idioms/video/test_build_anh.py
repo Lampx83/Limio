@@ -1,5 +1,5 @@
 """Chạy: python3 -m unittest test_build_anh (trong thư mục video). Video thành ngữ Book 2+ dựng từ clip đã đạt hoặc 4 ảnh phim; không gọi mạng, không dựng."""
-import ast, hashlib, json, os, sys, tempfile, types, unittest
+import ast, hashlib, json, os, sys, tempfile, threading, types, unittest, urllib.error
 
 fake = types.ModuleType("vidgen")
 fake.call = lambda *a, **k: None
@@ -230,6 +230,7 @@ class ShipTest(unittest.TestCase):
                 if path.endswith("/uploaded"): return {}
                 if path.endswith("/done"): sent.append(body["result"]["code"]); return {}
                 if path.endswith("/fail"): failed.append(path); return {}
+                if method == "GET": return {"job": {"state": "queued"}}
                 raise AssertionError(path)
         for code, fp in stale: jobs.append({"id": "old-" + code, "params": {"code": code, "fp": fp, "name": "x"}, "file": None})
         fake.call = call
@@ -263,6 +264,75 @@ class ShipTest(unittest.TestCase):
     def test_nothing_built_nothing_sent(self):
         ok, sent, _ = self.run_ship({"606a": {"fp": "p", "idiom": "x"}})
         self.assertTrue(ok); self.assertEqual(sent, [])
+
+class Vidgen:
+    """Hàng đợi giả, giống Vidgen thật ở chỗ gây lỗi 24/12/2026: một tên máy xin việc khi đang giữ việc thì việc đang giữ bị coi là mất tín hiệu,
+    giao lại, quá ba lần thì hỏng; việc trùng `dedupe_key` thì trả lại việc cũ, kể cả việc đã hỏng."""
+    def __init__(self):
+        self.jobs, self.sent, self.lock = {}, [], threading.Lock()
+
+    def add(self, params, key, state="queued"):
+        old = next((j for j in self.jobs.values() if j["dedupe_key"] == key), None)
+        if old: return old
+        job = {"id": f"j{len(self.jobs)}", "params": params, "dedupe_key": key, "state": state, "attempts": 0, "worker": None}
+        self.jobs[job["id"]] = job
+        return job
+
+    def call(self, method, path, body=None, raw=False):
+        with self.lock:
+            if path == "/jobs": return {"jobs": [dict(self.add(j["params"], j["dedupe_key"])) for j in body["jobs"]]}
+            if path == "/jobs/claim":
+                for j in self.jobs.values():
+                    if j["state"] == "running" and j["worker"] == body["worker"]: j["state"] = "queued" if j["attempts"] < 3 else "failed"
+                job = next((j for j in self.jobs.values() if j["state"] == "queued"), None)
+                if job: job.update(state="running", worker=body["worker"], attempts=job["attempts"] + 1)
+                return {"job": dict(job) if job else None}
+            job = self.jobs[path.split("/")[2]]
+            if method == "GET": return {"job": dict(job)}
+            if job["state"] != "running" or job["worker"] != body["worker"]: raise urllib.error.HTTPError(path, 409, "Conflict", None, None)
+            if path.endswith("/upload"): return {"url": "http://x/"}
+            if path.endswith("/done"): job["state"] = "done"; self.sent.append(body["result"]["code"])
+            if path.endswith("/fail"): job["state"] = "failed"
+            if path.endswith("/release"): job["state"] = "queued"
+            return {}
+
+
+class StuckTest(unittest.TestCase):
+    """24/12/2026: 39 video dựng xong mà không lên trang."""
+    entry = ShipTest.entry
+
+    def ship(self, state, vidgen):
+        fake.call = vidgen.call
+        together = threading.Barrier(b.SENDERS)                 # bốn luồng cùng xin việc một lúc, như lúc thật
+        claim = vidgen.call
+        waited = threading.local()
+        def call(method, path, body=None, raw=False):
+            out = claim(method, path, body, raw)
+            if path == "/jobs/claim" and not getattr(waited, "yes", False):
+                waited.yes = True; together.wait(5)
+            return out
+        fake.call = call
+        original, b.put = b.put, lambda url, path: None
+        try: return b.ship(state, lambda: None)
+        finally: b.put = original
+
+    def test_one_video_is_sent_even_when_four_senders_ask_at_once(self):
+        state, vidgen = {"608b": self.entry("608b", tempfile.mkdtemp())}, Vidgen()
+        self.assertTrue(self.ship(state, vidgen))
+        self.assertEqual(vidgen.sent, ["608b"])
+
+    def test_a_job_that_failed_on_vidgen_is_queued_again_as_a_new_job(self):
+        state, vidgen = {"608b": self.entry("608b", tempfile.mkdtemp())}, Vidgen()
+        state["608b"]["job"] = vidgen.add({"code": "608b", "fp": "p", "name": "x"}, f"{b.KIND}:{b.VERSION}:608b:p", "failed")["id"]
+        self.assertTrue(self.ship(state, vidgen))
+        self.assertEqual(vidgen.sent, ["608b"])
+        self.assertTrue(state["608b"]["done"])
+
+    def test_a_job_still_waiting_is_not_queued_twice(self):
+        state, vidgen = {"608b": self.entry("608b", tempfile.mkdtemp())}, Vidgen()
+        state["608b"]["job"] = vidgen.add({"code": "608b", "fp": "p", "name": "x"}, f"{b.KIND}:{b.VERSION}:608b:p")["id"]
+        self.assertTrue(self.ship(state, vidgen))
+        self.assertEqual(len(vidgen.jobs), 1)
 
 
 if __name__ == "__main__":
