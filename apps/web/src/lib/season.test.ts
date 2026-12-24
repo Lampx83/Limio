@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { isFestivePath, isXmasOn, isXmasPeriod, parseXmasMode } from "./season";
+import { festivePathPattern, HOLIDAY_EVENTS, isFestivePath, isXmasOn, isXmasPeriod, parseXmasMode } from "./season";
 
 describe("isXmasPeriod", () => {
   it.each([
@@ -36,5 +38,39 @@ describe("isFestivePath", () => {
   it("không có tuyết ở trang học, thi, soạn bài", () => {
     for (const p of ["/learn/toan-10/lessons/abc", "/exam/ABC123", "/exam-take/x", "/thi/x", "/instructor/courses/1", "/instructor/limio-live/1/present"])
       expect(isFestivePath(p)).toBe(false);
+  });
+});
+
+describe("các dịp lễ khác trong năm", () => {
+  it("không có Noel, vì Noel đã có giao diện riêng", () => {
+    expect(HOLIDAY_EVENTS).toEqual(["tet", "8-3", "2-9", "trung-thu", "20-11"]);
+  });
+  it("mã dịp lễ đều có trong public/le-hoi.js", () => {
+    const js = readFileSync(join(process.cwd(), "public/le-hoi.js"), "utf8");
+    for (const id of HOLIDAY_EVENTS) expect(js).toContain(`{ id: "${id}", when:`);
+  });
+  it("dịp nào cũng có đủ hình riêng của Limio: xe lăn ngang, vật treo, cảnh thiệp, lời chúc hai thứ tiếng", () => {
+    const w: { LE_HOI_RIENG?: (l: unknown) => Record<string, Record<string, unknown>> } = {};
+    new Function("window", readFileSync(join(process.cwd(), "public/le-hoi-rieng.js"), "utf8"))(w);
+    const art = w.LE_HOI_RIENG!({ f: (n: number) => n });
+    expect(Object.keys(art)).toEqual(["chung", ...HOLIDAY_EVENTS]);
+    expect(art.chung!.garland).toBe(false);
+    for (const id of HOLIDAY_EVENTS) {
+      const e = art[id]!;
+      expect((e.lop as { kieu: string }[]).map((l) => l.kieu)).toEqual(["bay", "gan"]);
+      expect([typeof e.orn, typeof e.scene]).toEqual(["function", "function"]);
+      for (const t of [e.vi, e.en] as { h: string; p: string }[]) expect(t.h && t.p).toBeTruthy();
+    }
+  });
+  it("mẫu đường dẫn khớp đúng danh sách isFestivePath", () => {
+    const re = new RegExp(festivePathPattern(""), "i");
+    for (const p of ["/", "/signin", "/catalog", "/tournaments", "/me/dashboard"]) expect(re.test(p)).toBe(true);
+    for (const p of ["/catalog/hsk-1", "/learn/toan-10/lessons/abc", "/exam/ABC123", "/thi/x", "/instructor/courses/1", "/me"])
+      expect(re.test(p)).toBe(false);
+  });
+  it("tính cả tiền tố khi web chạy dưới basePath", () => {
+    const re = new RegExp(festivePathPattern("/limio"), "i");
+    for (const p of ["/limio", "/limio/", "/limio/catalog"]) expect(re.test(p)).toBe(true);
+    for (const p of ["/", "/catalog", "/limio/learn/x"]) expect(re.test(p)).toBe(false);
   });
 });
