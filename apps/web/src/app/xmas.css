@@ -23,23 +23,23 @@ html[data-season="xmas"] {
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
-/* ---------- Thanh đầu trang: xanh thông, chữ trắng, nút chính đỏ, điểm vàng ----------
+/* ---------- Thanh đầu trang: đỏ rượu, chữ trắng, nút chính và điểm nhấn vàng ----------
    Đổi biến màu trong phạm vi thanh, nên mọi nút trong đó tự đổi theo; bảng thả xuống (chuông, lịch, tài khoản) trả lại màu thường. */
 html[data-season="xmas"] [data-app-chrome] > header {
   --text: 255 255 255;
-  --text-muted: 220 240 228;
-  --text-faint: 187 222 200;
-  --surface: 20 83 45;
-  --surface-muted: 22 101 52;
-  --border: 74 139 98;
+  --text-muted: 254 226 226;
+  --text-faint: 252 205 205;
+  --surface: 127 29 29;
+  --surface-muted: 153 27 27;
+  --border: 196 100 100;
   color: rgb(var(--text));
-  background: linear-gradient(100deg, #14532d, #166534 55%, #14532d);
+  background: linear-gradient(100deg, #7f1d1d, #991b1b 55%, #7f1d1d);
   border-bottom-width: 0;
-  box-shadow: 0 2px 8px rgb(20 83 45 / 0.18);
+  box-shadow: 0 2px 8px rgb(127 29 29 / 0.2);
 }
 /* Trang có tuyết: thêm ụ tuyết ở chân thanh. */
 html[data-season="xmas"] [data-app-chrome]:has([data-xmas-festive]) > header {
-  background: var(--xmas-snow) repeat-x left 0 bottom -2px, linear-gradient(100deg, #14532d, #166534 55%, #14532d);
+  background: var(--xmas-snow) repeat-x left 0 bottom -2px, linear-gradient(100deg, #7f1d1d, #991b1b 55%, #7f1d1d);
 }
 html[data-season="xmas"] [data-app-chrome] > header .relative > div:is(.absolute, .fixed) {
   --text: 3 7 18;
@@ -57,23 +57,40 @@ html[data-season="xmas"] [data-app-chrome] > header a:is(.group) .text-lime-700 
   color: #d9f99d;
 }
 html[data-season="xmas"] [data-app-chrome] > header .btn-primary {
-  background-color: #dc2626;
+  background-color: #fcd34d;
+  color: #7f1d1d;
 }
 html[data-season="xmas"] [data-app-chrome] > header .btn-primary:hover {
-  background-color: #b91c1c;
+  background-color: #fde68a;
+}
+/* Số thông báo mới: đỏ trên nền đỏ không thấy. */
+html[data-season="xmas"] [data-app-chrome] > header .bg-danger-500 {
+  background-color: #fcd34d;
+  color: #7f1d1d;
 }
 
-/* ---------- Bảng màu xanh thông / đỏ ở các trang có tuyết ----------
+/* ---------- Bảng màu ở các trang có tuyết: nút đỏ thắm, liên kết và nhãn xanh thông ----------
+   Đỏ đã là màu nút nên lỗi và nút xoá chuyển sang cam cháy, không thì "Lưu" và "Xoá" cùng một màu.
    Chỉ các trang đó: trang bài học có màu nhấn riêng của khoá, không được đè. Tailwind của Limio dùng mã màu cố định nên
    ghi đè đúng lớp, cùng cách với lib/space/theme.ts. */
 body:has([data-xmas-festive]) {
   --brand: 21 128 61;
   --brand-soft: 240 253 244;
+  --danger: 194 65 12;
 }
 body:has([data-xmas-festive]) [data-app-content] {
   & .btn-primary,
-  & .bg-brand-600 { background-color: #15803d; }
-  & .btn-primary:hover { background-color: #166534; box-shadow: 0 8px 24px -8px rgb(21 128 61 / 0.5); }
+  & .bg-brand-600 { background-color: #b91c1c; }
+  & .btn-primary:hover,
+  & .hover\:bg-brand-700:hover { background-color: #991b1b; box-shadow: 0 8px 24px -8px rgb(185 28 28 / 0.5); }
+  & .btn-danger { background-color: #c2410c; }
+  & .btn-danger:hover { background-color: #9a3412; }
+  & .text-danger-500,
+  & .text-danger-600 { color: #c2410c; }
+  & .text-danger-700 { color: #9a3412; }
+  & .bg-danger-50 { background-color: #fff7ed; }
+  & .bg-danger-100 { background-color: #ffedd5; }
+  & .border-danger-200 { border-color: #fed7aa; }
   & .bg-brand-500 { background-color: #16a34a; }
   & .bg-brand-400 { background-color: #4ade80; }
   & .bg-brand-50 { background-color: #f0fdf4; }
@@ -92,10 +109,10 @@ body:has([data-xmas-festive]) [data-app-content] {
   & .text-pink-600,
   & .text-pink-400\/80 { color: #dc2626; }
   & .text-pink-700 { color: #b91c1c; }
-  & .text-gradient { background-image: linear-gradient(120deg, #15803d 0%, #15803d 35%, #dc2626 65%, #dc2626 100%); }
+  & .text-gradient { background-image: linear-gradient(120deg, #b91c1c 0%, #b91c1c 45%, #15803d 85%, #15803d 100%); }
   & .bg-brand-gradient { background-image: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
   & .bg-brand-200\/55,
-  & .bg-brand-100\/80 { background-color: rgb(187 247 208 / 0.65); }
+  & .bg-brand-100\/80 { background-color: rgb(254 202 202 / 0.6); }
   & .bg-pink-100\/70 { background-color: rgb(254 202 202 / 0.55); }
   & .bg-brand-700 { background-color: #166534; }
   & .text-brand-500 { color: #16a34a; }
@@ -117,8 +134,8 @@ body:has([data-xmas-festive]) [data-app-content] {
   & .from-pink-100 { --tw-gradient-from: #fee2e2 var(--tw-gradient-from-position); }
   & .to-pink-100,
   & .to-pink-50 { --tw-gradient-to: #fee2e2 var(--tw-gradient-to-position); }
-  & [data-greeting-name] { background-image: linear-gradient(100deg, #15803d 0%, #15803d 40%, #dc2626 85%); }
-  & .bg-brand-gradient-soft { background-image: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #fee2e2 100%); }
+  & [data-greeting-name] { background-image: linear-gradient(100deg, #b91c1c 0%, #b91c1c 45%, #15803d 90%); }
+  & .bg-brand-gradient-soft { background-image: linear-gradient(135deg, #fef2f2 0%, #fee2e2 55%, #dcfce7 100%); }
 }
 
 @keyframes xmas-twinkle {
@@ -131,7 +148,7 @@ body:has([data-xmas-festive]) [data-app-content] {
   }
 }
 .xmas-light {
-  animation: xmas-twinkle 2.4s ease-in-out infinite;
+  animation: xmas-twinkle 2.4s ease-in-out 10;
 }
 .xmas-light:nth-child(2n) {
   animation-delay: -0.8s;

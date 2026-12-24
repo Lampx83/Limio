@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { isFestivePath } from "@/lib/season";
 import { useSnowOn } from "./snowPref";
 
-/** Điện thoại không có nút cây thông nên tuyết tự ngừng sau từng này. */
-const MOBILE_SNOW_MS = 20_000;
+/** Tuyết ngừng rơi sau từng này, để trang không phải vẽ lại mãi. Bấm cây thông hai lần thì rơi lại. */
+const SNOW_MS = 15_000;
+const MOBILE_SNOW_MS = 7_000;
 
 /**
  * Tuyết rơi, kiêm dấu hiệu `data-xmas-festive` để app/xmas.css phủ tuyết lên thanh đầu trang và đổi bảng màu. Đặt TRƯỚC AppHeader trong cùng khối dính, để menu thả xuống của thanh đầu
@@ -56,7 +57,7 @@ function Snowfall() {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -107,7 +108,7 @@ function Snowfall() {
       const dt = Math.min(now - (last || now), 50);
       last = now;
       elapsed += dt;
-      const stopping = w < 640 && elapsed > MOBILE_SNOW_MS;
+      const stopping = elapsed > (w < 640 ? MOBILE_SNOW_MS : SNOW_MS);
       ctx.clearRect(0, 0, w, h);
       flakes = flakes.filter((f) => {
         f.y += (f.vy * dt) / 1000;
@@ -119,6 +120,7 @@ function Snowfall() {
         return true;
       });
       if (flakes.length > 0) raf = requestAnimationFrame(tick);
+      else canvas.style.display = "none";
     };
 
     resize();
