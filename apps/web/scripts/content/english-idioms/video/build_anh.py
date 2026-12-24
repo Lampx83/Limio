@@ -15,7 +15,7 @@ Clip hoặc khung đổi thì dấu đổi: dựng lại và gửi lại, 224 (v
 Gửi như build.py: việc `idiom-publish-anh` trên Vidgen, mỗi thành ngữ một tệp; 224 và 232 không gọi nhau.
 Thư mục: ~/idiom-film/anh-video/<mã>-<dấu>/ (video, vtt), build-anh.json (trạng thái), build-anh-skip.json (thành ngữ bị bỏ qua và lý do).
 """
-import concurrent.futures, contextlib, glob, hashlib, json, os, subprocess, sys, threading, time, urllib.request
+import concurrent.futures, contextlib, glob, hashlib, json, os, subprocess, sys, threading, time, urllib.error, urllib.request
 try:
     from cpu_slot import cpu_slot, heavy, THREADS   # tối đa 4 việc nặng CPU cùng lúc trên 232, mỗi việc 8 luồng
 except ImportError:                                 # chưa chép cpu_slot.py cạnh mã: chạy như cũ, không giới hạn
@@ -305,6 +305,7 @@ def digest(path):
 
 
 LOCK = threading.RLock()          # trạng thái do nhiều luồng cùng ghi: lúc gửi song song
+DEAD = ("failed", "cancelled", "canceled", "gone")
 SENDERS = 4                       # số luồng gửi tệp cùng lúc (một luồng chỉ được ~3 tệp mỗi phút, đo 15/12/2026)
 
 
@@ -312,43 +313,54 @@ def queue_jobs(state, save):
     """Tạo việc Vidgen cho những video đã dựng mà chưa có việc."""
     from vidgen import call
     left = {c: e for c, e in list(state.items()) if e.get("file") and not e.get("done")}
+    for c, e in left.items():                             # việc đã hỏng hoặc bị huỷ trên Vidgen thì không bao giờ được giao lại: bỏ mã cũ, tạo việc mới
+        if not e.get("job"): continue
+        try: job = call("GET", f"/jobs/{e['job']}")
+        except urllib.error.HTTPError as err:
+            if err.code != 404: raise
+            job = {"state": "gone"}
+        job = job.get("job") or job
+        if job.get("state") in DEAD:
+            print("gửi lại", c, job.get("state"), job.get("error") or "", flush=True)
+            with LOCK: e.pop("job"); e["resend"] = e.get("resend", 0) + 1
     new = [c for c in sorted(left) if not left[c].get("job")]
     for at in range(0, len(new), 20):
         batch = new[at:at + 20]
         r = call("POST", "/jobs", {"jobs": [{"kind": KIND, "label": f"Idioms gửi video · {c}", "group": group_of(c), "group_label": f"English Idioms: video thành ngữ Book {int(group_of(c)[-2:])}",
                                               "media": "video", "params": {"code": c, "fp": left[c]["fp"], "name": name_of(c, left[c]["fp"])}, "est_seconds": 60, "gpu_plan": "none",
-                                              "dedupe_key": f"{KIND}:{VERSION}:{c}:{left[c]['fp']}"} for c in batch]})
+                                              "dedupe_key": f"{KIND}:{VERSION}:{c}:{left[c]['fp']}" + (f":r{left[c]['resend']}" if left[c].get("resend") else "")} for c in batch]})
         for c, job in zip(batch, r.get("jobs") or [r.get("job") or r]):
             with LOCK: left[c]["job"] = (job.get("job") or job)["id"]
         with LOCK: save()
 
 
-def send_some(state, save):
-    """Một luồng gửi: nhận việc, tải tệp lên, báo xong, đến khi hết việc. True khi không còn gì chờ."""
+def send_some(state, save, worker):
+    """Một luồng gửi: nhận việc, tải tệp lên, báo xong, đến khi hết việc. True khi không còn gì chờ.
+    Mỗi luồng một tên máy: chung tên thì luồng xin việc sau làm Vidgen tưởng luồng trước đã chết, lấy lại việc, ba lần là hỏng (24/12/2026, 39 video kẹt)."""
     from vidgen import call
     while True:
         with LOCK:
             if not any(e.get("file") and not e.get("done") for e in state.values()): return True
-        job = call("POST", "/jobs/claim", {"worker": WORKER, "kinds": [KIND]}).get("job")
+        job = call("POST", "/jobs/claim", {"worker": worker, "kinds": [KIND]}).get("job")
         if not job: return False
         params = job.get("params") or {}
         entry = state.get(params.get("code"))
         if not entry or entry.get("fp") != params.get("fp") or not entry.get("file"):     # bản dựng cũ
-            call("POST", f"/jobs/{job['id']}/fail", {"worker": WORKER, "error": "đã có bản dựng mới", "retry": False}); continue
+            call("POST", f"/jobs/{job['id']}/fail", {"worker": worker, "error": "đã có bản dựng mới", "retry": False}); continue
         if entry.get("done"):
-            call("POST", f"/jobs/{job['id']}/fail", {"worker": WORKER, "error": "đã gửi rồi", "retry": False}); continue
+            call("POST", f"/jobs/{job['id']}/fail", {"worker": worker, "error": "đã gửi rồi", "retry": False}); continue
         name, path = params["name"], entry["file"]["path"]
         try:
             if not job.get("file"):
-                link = call("POST", f"/jobs/{job['id']}/upload", {"file": name, "size": os.path.getsize(path), "worker": WORKER})
+                link = call("POST", f"/jobs/{job['id']}/upload", {"file": name, "size": os.path.getsize(path), "worker": worker})
                 put(link["url"], path)
-                call("POST", f"/jobs/{job['id']}/uploaded", {"file": name, "worker": WORKER})
-            call("POST", f"/jobs/{job['id']}/done", {"worker": WORKER, "result": {
+                call("POST", f"/jobs/{job['id']}/uploaded", {"file": name, "worker": worker})
+            call("POST", f"/jobs/{job['id']}/done", {"worker": worker, "result": {
                 "code": params["code"], "lesson": lesson_of(params["code"]), "fp": entry["fp"], "built": entry["built"], "name": name, "idiom": entry["idiom"],
                 "size": os.path.getsize(path), "sha256": digest(path), "vtt": entry["file"]["vtt"], "seconds": entry["file"]["seconds"], "clips": entry["file"]["clips"]}})
         except OSError as e:                                                              # gồm HTTPError: Vidgen chưa nhận tệp, NAS không tới được
             print("chưa gửi được", name, e, flush=True)
-            try: call("POST", f"/jobs/{job['id']}/release", {"worker": WORKER, "note": f"chưa gửi được tệp: {e}"[:120]})
+            try: call("POST", f"/jobs/{job['id']}/release", {"worker": worker, "note": f"chưa gửi được tệp: {e}"[:120]})
             except OSError as e2: print("trả việc không được", e2, flush=True)
             return False
         with LOCK:
@@ -360,7 +372,7 @@ def ship(state, save):
     """Gửi những video chưa gửi, SENDERS luồng cùng lúc. True khi không còn gì chờ."""
     queue_jobs(state, save)
     with concurrent.futures.ThreadPoolExecutor(SENDERS) as pool:
-        list(pool.map(lambda _: send_some(state, save), range(SENDERS)))
+        list(pool.map(lambda n: send_some(state, save, f"{WORKER}-{n}"), range(1, SENDERS + 1)))
     return not any(e.get("file") and not e.get("done") for e in state.values())
 
 
