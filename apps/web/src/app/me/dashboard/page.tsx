@@ -4,7 +4,7 @@ import { Award, BookOpen, CheckCircle2, Target } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { getCourseProgress, getLearnerSampleCourse } from "@feedbackme/core-lms";
+import { getCourseProgress, getLearnerSampleCourse, hasStartedCourse } from "@feedbackme/core-lms";
 import { getLearnerSkillStates } from "@feedbackme/core-feedback";
 import { getLeaderboard } from "@feedbackme/core-gamification";
 import { LearningEventType, masteryLabel } from "@feedbackme/shared-types";
@@ -264,7 +264,7 @@ export default async function LearnerDashboard(
                   const xp = xpMap.get(e.course.id);
                   const pct = p.courseCompletionPct;
                   const done = pct >= 100;
-                  const notStarted = pct <= 0;
+                  const notStarted = !hasStartedCourse({ completedLessons: p.completedLessons, lastLessonId: e.lastLessonId });
                   const inProgress = !done && !notStarted;
 
                   const rail = done
