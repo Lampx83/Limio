@@ -38,6 +38,12 @@ describe("GET /api/payments/vnpay/return", () => {
     expect(where(await back({ vnp_ResponseCode: "24" }))).toBe("/catalog/sach-dien-tu?cancelled=1");
   });
 
+  it("đơn trọn bộ: thành công → Khoá học của tôi; huỷ → trang trọn bộ", async () => {
+    prisma.order.findFirst.mockResolvedValue({ course: null, bundle: { slug: "hsk-4-tron-bo" } });
+    expect(where(await back())).toBe("/me/enrollments?paid=1");
+    expect(where(await back({ vnp_ResponseCode: "24" }))).toBe("/combo/hsk-4-tron-bo?cancelled=1");
+  });
+
   it("chữ ký sai hoặc thiếu, chưa cấu hình, hoặc không có đơn → trang chủ, không lộ gì", async () => {
     expect(where(await back({}, false))).toBe("/");
     getVnpayConfig.mockResolvedValue(null);
