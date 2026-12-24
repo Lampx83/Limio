@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import NotificationsPage from "@/app/me/notifications/page";
+
+export const metadata: Metadata = { title: "Thông báo giảng viên" };
 
 export const dynamic = "force-dynamic";
 

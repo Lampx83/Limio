@@ -78,6 +78,7 @@ import { splitEmbedByExercise, splitEmbedByPassage } from "@/lib/practiceExercis
 import { mergePracticeMeta, practiceTabMeta, titleFromInstruction } from "@/lib/practiceTabMeta";
 import { dedupeHoisted, hoistReadingPassages, type HoistedPassage } from "@/lib/practiceHoist";
 import SkipLessonBanner from "@/components/SkipLessonBanner";
+import PublicLessonNav from "@/components/PublicLessonNav";
 import LessonForumSection from "@/components/LessonForumSection";
 import AiTutorPanel from "@/components/AiTutorPanel";
 import LessonAnnotations from "@/components/lesson/LessonAnnotations";
@@ -443,6 +444,12 @@ export default async function LessonPage(
     const threads = anonymous ? [] : await listThreadsForLesson(lesson.id);
     const course = lesson.module.course;
     const paid = course.priceCents !== null && course.priceCents > 0;
+    // Khách tới từ Google chỉ thấy một bài: cho lối sang các bài khác họ cũng đọc được (cả khoá nếu khoá công khai, không thì các bài xem thử).
+    const openLessons = await prisma.lesson.findMany({
+      where: { isHidden: false, ...(publiclyReadable ? {} : { previewable: true }), module: { courseId: course.id, isHidden: false } },
+      orderBy: [{ module: { orderIndex: "asc" } }, { orderIndex: "asc" }],
+      select: { id: true, title: true, module: { select: { title: true } } },
+    });
     return (
       <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6">
         {structuredData}
@@ -530,6 +537,7 @@ export default async function LessonPage(
             english={(course.language ?? "").startsWith("en")}
           />
         </div>
+        <PublicLessonNav slug={params.slug} currentId={lesson.id} lessons={openLessons} t={t} />
         {!anonymous && (
           <LessonForumSection threads={threads} lessonId={lesson.id} courseSlug={params.slug} />
         )}

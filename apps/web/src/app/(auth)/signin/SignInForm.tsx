@@ -10,6 +10,7 @@ import { useT } from "@/lib/i18n/client";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 import { LimeSliceIcon } from "@/components/BrandIcons";
 import InAppBrowserNotice from "@/components/InAppBrowserNotice";
+import { markLoginStarted } from "@/lib/analytics";
 import { sanitizeCallbackUrl, withCallbackUrl } from "@/lib/callbackUrl";
 import { detectInAppBrowser } from "@/lib/inAppBrowser";
 import { landingPathForRoles } from "@/lib/landing";
@@ -88,6 +89,7 @@ export default function SignInForm({
   const [error, setError] = useState<string | null>(null);
   const [embeddedBrowser, setEmbeddedBrowser] = useState<{ appName: string } | null>(null);
   const router = useRouter();
+  const inApp = embeddedBrowser?.appName ?? "none";
 
   // Trang này thường được tới bằng redirect mềm từ trang cần đăng nhập khi
   // phiên đã hết/bị đăng xuất. Root layout (AppHeader) không render lại trong
@@ -118,6 +120,7 @@ export default function SignInForm({
   async function doSignIn(emailValue: string, passwordValue: string) {
     setStatus("submitting");
     setError(null);
+    markLoginStarted("password", inApp);
     const result = await signIn("credentials", {
       email: emailValue,
       password: passwordValue,
@@ -220,7 +223,10 @@ export default function SignInForm({
                 {hasGoogle && (
                   <button
                     type="button"
-                    onClick={() => signIn("google", { callbackUrl })}
+                    onClick={() => {
+                      markLoginStarted("google", inApp);
+                      void signIn("google", { callbackUrl });
+                    }}
                     className="btn-secondary flex w-full items-center justify-center gap-2"
                   >
                     <svg
@@ -252,7 +258,10 @@ export default function SignInForm({
                 {hasMicrosoft && (
                   <button
                     type="button"
-                    onClick={() => signIn("microsoft-entra-id", { callbackUrl })}
+                    onClick={() => {
+                      markLoginStarted("microsoft", inApp);
+                      void signIn("microsoft-entra-id", { callbackUrl });
+                    }}
                     className="btn-secondary flex w-full items-center justify-center gap-2"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}

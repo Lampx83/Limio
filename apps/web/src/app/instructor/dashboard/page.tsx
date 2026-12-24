@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -19,6 +20,8 @@ import { isTeachingOnly } from "@/lib/roleWorkspace";
 import CenterTeacherHome from "@/components/CenterTeacherHome";
 import ClassFeed from "@/components/ClassFeed";
 import { getClassFeed } from "@/lib/classFeedQuery";
+
+export const metadata: Metadata = { title: "Bảng giảng viên" };
 
 export const dynamic = "force-dynamic";
 

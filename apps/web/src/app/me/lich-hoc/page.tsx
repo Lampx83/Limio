@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getLearnerCenterAccess } from "@/lib/centerAccess";
 import MeetingsCalendar from "@/components/calendar/MeetingsCalendar";
 import MyAttendanceCard from "@/components/MyAttendanceCard";
 import MyClassFeed from "@/components/MyClassFeed";
+
+export const metadata: Metadata = { title: "Lịch học" };
 
 export const dynamic = "force-dynamic";
 

@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getPortfolioEditor, PORTFOLIO_MAX_ITEMS_PER_GROUP } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import PortfolioEditor from "./PortfolioEditor";
+
+export const metadata: Metadata = { title: "Hồ sơ học tập" };
 
 export const dynamic = "force-dynamic";
 

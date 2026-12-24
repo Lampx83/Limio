@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -45,6 +46,7 @@ function RegisterForm() {
     });
     const data = await res.json();
     if (res.ok) {
+      trackEvent("sign_up", { method: "email" });
       // Đăng nhập chưa đòi xác minh email ⇒ vào thẳng, không bắt học viên mở
       // hộp thư rồi đăng nhập lại mới tới được lớp. Email xác minh vẫn được gửi.
       const login = await signIn("credentials", { email, password, redirect: false });

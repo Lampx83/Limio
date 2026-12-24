@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getQuestionReviewQueue } from "@feedbackme/core-feedback";
@@ -7,6 +8,8 @@ import { auth } from "@/lib/auth";
 import { getUiLang } from "@/lib/i18n/server";
 import QuestionReviewSession, { type ReviewSessionItem } from "./QuestionReviewSession";
 import type { Question } from "@/components/quiz/questionInputTypes";
+
+export const metadata: Metadata = { title: "Ôn tập" };
 
 export const dynamic = "force-dynamic";
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -16,6 +17,8 @@ import { requireFeature } from "@/lib/session";
 import { formatDate } from "@/lib/datetime";
 import EmptyState from "@/components/ui/EmptyState";
 import DeleteOralExamButton from "@/components/exam/DeleteOralExamButton";
+
+export const metadata: Metadata = { title: "Vấn đáp" };
 
 export const dynamic = "force-dynamic";
 

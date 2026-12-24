@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth, enabledSsoProviderIds } from "@/lib/auth";
 import { signedInRedirectTarget } from "@/lib/callbackUrl";
 import { getRegisterEnabled } from "@/lib/site-settings";
 import SignInForm from "./SignInForm";
+
+export const metadata: Metadata = { title: "Đăng nhập" };
 
 // SignInForm đọc ?callbackUrl= qua useSearchParams — App Router bắt buộc bọc
 // Suspense cho client component dùng hook này.

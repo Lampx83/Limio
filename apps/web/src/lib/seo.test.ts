@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courseJsonLd, fitTitle, isLessonIndexable, lessonTitle, pageMetadata, truncateForMeta } from "./seo";
+import { courseJsonLd, fitTitle, isLessonIndexable, isThinCourse, lessonTitle, withoutOutlineNumber, pageMetadata, truncateForMeta } from "./seo";
 
 const base = { slug: "py", title: "Python", description: "Học Python" };
 
@@ -80,6 +80,30 @@ describe("pageMetadata — hreflang", () => {
 
   it("không truyền languages thì không khai hreflang", () => {
     expect(pageMetadata({ title: "T", description: "D", path: "/x" }).alternates).not.toHaveProperty("languages");
+  });
+});
+
+describe("số mục trong tên bài", () => {
+  it.each([
+    ["2.5 Bootstrapping and Random Forest", "Bootstrapping and Random Forest"],
+    ["5.4 · Building a Data Story", "Building a Data Story"],
+    ["1.2.3. Mảng", "Mảng"],
+    ["5 cách học từ vựng", "5 cách học từ vựng"],
+    ["2.5", "2.5"],
+  ])("%s → %s", (from, to) => expect(withoutOutlineNumber(from)).toBe(to));
+
+  it("thẻ title không còn số mục", () => {
+    expect(lessonTitle("2.4 Gini impurity", "Machine Learning")).toBe("Gini impurity — Machine Learning | Limio");
+  });
+});
+
+describe("isThinCourse", () => {
+  const description = "Khoá tự học có đủ mô tả để người đọc biết mình sẽ học gì.";
+  it("khoá thử hoặc mô tả vài chữ (kể cả bọc HTML) là mỏng", () => {
+    expect(isThinCourse({ title: "[TEST] Tiếng Trung", description })).toBe(true);
+    expect(isThinCourse({ title: "Lớp 4", description: `<p class="${"x".repeat(60)}">Nope</p>` })).toBe(true);
+    expect(isThinCourse({ title: "Lớp 4", description: null })).toBe(true);
+    expect(isThinCourse({ title: "Test và đánh giá", description })).toBe(false);
   });
 });
 

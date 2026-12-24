@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -6,6 +7,8 @@ import {
 } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import AccessExpiryNote from "@/components/AccessExpiryNote";
+
+export const metadata: Metadata = { title: "Khoá học của tôi" };
 
 export const dynamic = "force-dynamic";
 

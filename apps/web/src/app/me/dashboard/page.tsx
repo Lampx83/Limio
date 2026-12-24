@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import BadgeIcon from "@/components/ui/BadgeIcon";
 import { Award, BookOpen, CheckCircle2, Target } from "lucide-react";
 import Link from "next/link";
@@ -20,6 +21,8 @@ import MyAttendanceCard from "@/components/MyAttendanceCard";
 import LearnerTodoPanel from "@/components/todo/LearnerTodoPanel";
 import { loadLearnerTodo } from "@/lib/learnerTodo";
 import StartSampleCard from "@/components/learnerStart/StartSampleCard";
+
+export const metadata: Metadata = { title: "Bảng học của tôi" };
 
 export const dynamic = "force-dynamic";
 

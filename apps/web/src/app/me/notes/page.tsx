@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Search, Pencil } from "lucide-react";
@@ -6,6 +7,8 @@ import { listAllUserNotes } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { formatDate } from "@/lib/datetime";
 import { getT } from "@/lib/i18n/server";
+
+export const metadata: Metadata = { title: "Ghi chú" };
 
 export const dynamic = "force-dynamic";
 

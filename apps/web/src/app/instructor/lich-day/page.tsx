@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getInstructorCenterAccess } from "@/lib/centerAccess";
 import MeetingsCalendar from "@/components/calendar/MeetingsCalendar";
+
+export const metadata: Metadata = { title: "Lịch dạy" };
 
 export const dynamic = "force-dynamic";
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
@@ -23,6 +24,8 @@ import {
   type PagePlan,
 } from "@/lib/planPage";
 import PlanBuyButton from "./PlanBuyButton";
+
+export const metadata: Metadata = { title: "Gói của tôi" };
 
 export const dynamic = "force-dynamic";
 

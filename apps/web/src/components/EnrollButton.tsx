@@ -9,6 +9,7 @@ import TransferInstructions from "@/components/TransferInstructions";
 import BankTransferPanel, { type BankTransferInfo } from "@/components/BankTransferPanel";
 import { submitCheckoutForm } from "@/lib/submitCheckoutForm";
 import { apiUrl } from "@/lib/apiUrl";
+import { trackEvent } from "@/lib/analytics";
 import { enrollErrorMessage } from "@/lib/enrollErrors";
 import { accessSummary } from "@/lib/accessSummary";
 import { useT, useUiLang } from "@/lib/i18n/client";
@@ -177,6 +178,7 @@ export default function EnrollButton({
       setSubmitting(false);
       return;
     }
+    trackEvent("join_course", { course: slug, method: "free" });
     toast.success(t("catalog.enroll.success"), { description: t("catalog.enroll.redirecting") });
     window.location.href = `/learn/${slug}`;
   }
@@ -209,6 +211,7 @@ export default function EnrollButton({
     toast.success(t("catalog.enroll.redeemSuccess"), {
       description: `${accessSummary(data.accessExpiresAt, lang)} ${t("catalog.enroll.redirecting")}`,
     });
+    trackEvent("join_course", { course: data.courseSlug ?? slug, method: "code" });
     window.location.href = `/learn/${data.courseSlug ?? slug}`;
   }
 

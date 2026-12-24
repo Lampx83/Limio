@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Archive, ArrowLeft, CalendarCheck, FlaskConical, History, Zap, type LucideIcon } from "lucide-react";
@@ -5,6 +6,8 @@ import { countArchivedExamRuns, listExamRuns, type ExamRun } from "@feedbackme/c
 import { auth } from "@/lib/auth";
 import ExamRunsList from "../organize/ExamRunsList";
 import { RUN_KIND, runKind } from "../organize/runKind";
+
+export const metadata: Metadata = { title: "Lịch sử thi" };
 
 export const dynamic = "force-dynamic";
 

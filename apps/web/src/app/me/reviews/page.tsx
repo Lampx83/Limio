@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import { formatDateTime } from "@/lib/datetime";
+
+export const metadata: Metadata = { title: "Chấm bài" };
 
 export const dynamic = "force-dynamic";
 

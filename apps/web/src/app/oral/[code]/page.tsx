@@ -28,14 +28,13 @@ export default async function OralJoinByCodePage(
   const code = params.code.toUpperCase();
   const session = await auth();
   if (!session?.user?.id) {
-    // Đăng nhập Google chắc chắn thất bại trong webview của Zalo/Messenger/...
-    // — chặn ở đây và hướng dẫn mở trình duyệt thật thay vì đá vào /signin để
-    // rồi thất bại lặp lại vô ích. Xem lib/inAppBrowser.ts.
+    // Trong webview của Zalo/Messenger/... Google có thể chặn đăng nhập, và vào phòng vấn đáp thì trình duyệt thật vẫn chắc hơn:
+    // hướng dẫn trước, nhưng vẫn cho đăng nhập tại chỗ vì nhiều người vào được. Xem InAppBrowserNotice.
     const embedded = detectInAppBrowser((await headers()).get("user-agent"));
     if (embedded) {
       return (
         <main className="mx-auto max-w-md px-4 py-16">
-          <InAppBrowserNotice appName={embedded.appName} />
+          <InAppBrowserNotice appName={embedded.appName} continueHref={`/signin?callbackUrl=/oral/${code}`} />
         </main>
       );
     }

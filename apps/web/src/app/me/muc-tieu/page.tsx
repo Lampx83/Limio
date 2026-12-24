@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import { getSectionGoal, listMyGoals, type GoalView } from "@feedbackme/core-lms";
@@ -5,6 +6,8 @@ import { auth } from "@/lib/auth";
 import { getLearnerGoalsAccess } from "@/lib/centerAccess";
 import { loadGoalWithProgress } from "@/lib/goalProgress";
 import GoalsClient, { type CourseGoalCard } from "./GoalsClient";
+
+export const metadata: Metadata = { title: "Mục tiêu" };
 
 export const dynamic = "force-dynamic";
 

@@ -16,7 +16,7 @@ import SafeHtml from "@/components/SafeHtml";
 import CourseLeaderboardCard from "@/components/CourseLeaderboardCard";
 import { htmlToPlainText, plainToRichHtml } from "@/lib/richText";
 import JsonLd from "@/components/JsonLd";
-import { SITE_NAME, breadcrumbJsonLd, courseJsonLd, fitTitle, pageMetadata } from "@/lib/seo";
+import { SITE_NAME, breadcrumbJsonLd, courseJsonLd, fitTitle, isThinCourse, pageMetadata } from "@/lib/seo";
 import { isFree, formatPrice } from "@/lib/formatPrice";
 import { DiscountBadge, PriceBlock, PriceStrike } from "@/components/PriceTag";
 import { getPaymentEnabled, getSiteSetting } from "@/lib/site-settings";
@@ -75,7 +75,7 @@ export async function generateMetadata(
     image: space ? `${spaceHomePath(space)}/og` : (course.coverUrl ?? courseLanding(params.slug, "en")?.image),
     type: "website",
     locale: course.language === "en" ? "en_US" : undefined,
-    noIndex: course.status !== "published",
+    noIndex: course.status !== "published" || isThinCourse(course),
   });
   if (!space) return base;
   return {

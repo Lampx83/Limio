@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -12,6 +13,8 @@ import { auth } from "@/lib/auth";
 import { isTeachingOnly } from "@/lib/roleWorkspace";
 import { EmptyState } from "@/components/ui";
 import { formatDate } from "@/lib/datetime";
+
+export const metadata: Metadata = { title: "Khoá học đang dạy" };
 
 export const dynamic = "force-dynamic";
 

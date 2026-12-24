@@ -12,6 +12,8 @@ import {
   Trophy,
 } from "lucide-react";
 import { LimeSliceIcon, WatermelonSliceIcon } from "@/components/BrandIcons";
+import HomeCourses from "@/components/HomeCourses";
+import type { HomeCourse } from "@/lib/homeCourses";
 import XmasHeroScene from "@/components/xmas/XmasHeroScene";
 
 // Trang chủ trước đăng nhập. Hướng tới cả giáo viên lẫn học viên: hero nói chung,
@@ -32,16 +34,20 @@ export default function LandingPage({
   registerEnabled = true,
   showM4aLink = false,
   xmas = false,
+  courses = [],
 }: {
   registerEnabled?: boolean;
   /** Link tới /micro4asia — chỉ máy chủ có space đó (limio.vn) mới bật. */
   showM4aLink?: boolean;
   /** Giao diện Giáng sinh: đồi tuyết, cây thông ở phần mở đầu. */
   xmas?: boolean;
+  /** Khoá đang mở trên máy chủ này; rỗng thì không hiện khối. */
+  courses?: HomeCourse[];
 }) {
   return (
     <main>
       <Hero registerEnabled={registerEnabled} xmas={xmas} />
+      <HomeCourses courses={courses} />
       <Audiences registerEnabled={registerEnabled} />
       <HowItWorks />
       <MicroCredential showM4aLink={showM4aLink} />
