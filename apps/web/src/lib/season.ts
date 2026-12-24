@@ -42,3 +42,15 @@ const FESTIVE_PATHS = new Set([
 export function isFestivePath(pathname: string): boolean {
   return FESTIVE_PATHS.has(pathname);
 }
+
+/**
+ * Các dịp lễ khác trong năm dùng tệp chung public/le-hoi.js (chép nguyên, không sửa ở đây): tệp tự bật và tự tắt theo ngày Việt Nam.
+ * Không có "noel" vì Noel đã có giao diện riêng ở trên; thêm vào là chồng hai lớp tuyết.
+ */
+export const HOLIDAY_EVENTS = ["tet", "8-3", "2-9", "trung-thu", "20-11"] as const;
+
+/** Danh sách isFestivePath viết thành regex cho le-hoi.js, vì tệp đó đọc location.pathname (còn nguyên basePath). */
+export function festivePathPattern(basePath: string): string {
+  const pages = [...FESTIVE_PATHS].filter((p) => p !== "/").join("|");
+  return `^${basePath}(?:/|${pages})?$`;
+}

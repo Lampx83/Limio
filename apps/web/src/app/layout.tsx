@@ -14,6 +14,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import FeedbackHub from "@/components/FeedbackHub";
 import { AiTokensPageProvider } from "@/components/AiTokensPageContext";
 import XmasDecor from "@/components/xmas/XmasDecor";
+import HolidayDecor from "@/components/holiday/HolidayDecor";
 import { getAiTokensPageLocked, getXmasOn } from "@/lib/site-settings";
 import { getEnv } from "@/lib/env";
 import { headers } from "next/headers";
@@ -194,6 +195,7 @@ export default async function RootLayout({
           <LoginTracker />
           <Toaster />
           <FeedbackHub />
+          {!space && <HolidayDecor />}
           </AiTokensPageProvider>
           </I18nProvider>
         </Providers>

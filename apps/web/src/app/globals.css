@@ -3972,3 +3972,8 @@ textarea.fc-input {
   pointer-events: none;
   background: linear-gradient(115deg, rgb(255 255 255 / 0.2) 0%, transparent 38%);
 }
+
+/* Trang trí ngày lễ (public/le-hoi.js): menu của thanh đầu trang đang mở thì hình trang trí lùi xuống dưới thanh (z-30), không che menu. */
+body:has([data-app-chrome] [aria-expanded="true"]) #le-hoi-root {
+  z-index: 29 !important;
+}
