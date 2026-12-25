@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BadgeIcon from "@/components/ui/BadgeIcon";
-import { Award, BookOpen, CheckCircle2, Target } from "lucide-react";
+import { Award, BookOpen, CheckCircle2, Target, Trophy } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
@@ -56,6 +56,7 @@ export default async function LearnerDashboard(
     todoItems,
     recentResolved,
     weeklyBoard,
+    openTournaments,
   ] = await Promise.all([
     isLearnerWorkspace
       ? prisma.user.findUniqueOrThrow({
@@ -96,6 +97,7 @@ export default async function LearnerDashboard(
       viewerId: userId,
       limit: 5,
     }),
+    prisma.tournament.count({ where: { status: { in: ["published", "active"] } } }),
   ]);
 
   // Chưa có khoá nào: hiện thẻ "Thử học ngay" (docs/hoc-vien/trang-dau-hoc-vien-AC.md, AC3) và KHÔNG tự mở
@@ -464,6 +466,20 @@ export default async function LearnerDashboard(
               </>
             )}
           </section>
+
+          {/* Lối vào đấu trường: thay nút trên thanh đầu trang (thầy yêu cầu 25/12/2026). */}
+          <Link href="/tournaments" className="card-hover order-6 flex items-center gap-3 lg:order-none">
+            <Trophy size={20} className="shrink-0 text-amber-600" aria-hidden />
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-semibold">Đấu trường</span>
+              <span className="block text-sm text-muted">
+                {openTournaments > 0 ? `${openTournaments} đấu trường đang mở` : "Hiện chưa có đấu trường nào mở"}
+              </span>
+            </span>
+            <span className="link text-sm" aria-hidden>
+              Xem →
+            </span>
+          </Link>
         </div>
 
         {/* Recent misconception resolutions full-width */}

@@ -4,7 +4,6 @@ import type { viHeader } from "../vi/header";
 export const enHeader: PartialDict<typeof viHeader> = {
   "header.signIn": "Sign in",
   "header.register": "Sign up",
-  "header.tournament": "Arena",
   "header.snowOff": "Stop the snow",
   "header.snowOn": "Let it snow",
   "header.account": "Account",
