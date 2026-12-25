@@ -25,6 +25,7 @@ import books
 from lessons import FRAMES, LESSON_FILMS, split
 
 SEED, STEP, TRIES = 11, 10, 3
+LATE_SEEDS = {21}     # hạt giống hay ra clip mở miệng muộn: 19/33 lượt nói sau 3,5 giây, hạt 11, 31, 61 chỉ 2–4 lượt mỗi hạt (books-film.log, 25/12/2026)
 CLIP_TRIES = 5        # một clip phim sách quay hỏng ngần này lần thì thôi, để người xem (thầy 22/12/2026: bai607e-c2 quay 48 lần cùng một lỗi)
 KEEP_FRAMES = False   # đang quay phim: không đường nào vẽ lại khung, lỗi thì bỏ qua cảnh (thầy 16/12/2026)
 DRAWS = 5                                               # một khung trượt liền từ ngần này lần thì thôi vẽ ngay, nghỉ rồi mới thử lại (13/12)
@@ -308,17 +309,24 @@ def record(state, seeds, key, md5, problems, have):
     _redraw(state, seeds, key, have, include_self=True)
 
 
+def next_seed(key, seeds):
+    """Hạt giống cho lượt sau; clip có lời thì bỏ qua các hạt hay nói muộn, ảnh thì không."""
+    n = seeds.get(key, SEED) + STEP
+    while n in LATE_SEEDS and split(key)[1][:1] == "c": n += STEP
+    return n
+
+
 def _redraw(state, seeds, key, have, include_self=False, by_person=False):
     """Hạt giống mới cho `key` (nếu include_self) và cho mọi mục đã dựng từ nó; các mục kéo theo mất kết quả soát nhưng không mất số lượt."""
     if KEEP_FRAMES and not by_person and split(key)[1][:1] != "c": return     # người chê thì vẫn vẽ lại (thầy 16/12/2026)
-    seeds[key] = seeds.get(key, SEED) + STEP
+    seeds[key] = next_seed(key, seeds)
     spared = set()                                  # khung người duyệt đã nhận, cùng mọi thứ dựng từ nó: giữ nguyên
     for other in dependents(key):
         if other in spared: continue
         if split(other)[1][0] != "c" and (state.get(other) or {}).get("human"):
             spared.update([other, *dependents(other)]); continue
         if other not in have: continue
-        seeds[other] = seeds.get(other, SEED) + STEP
+        seeds[other] = next_seed(other, seeds)
         if other in state:
             state[other].update(ok=False, md5=None)
             state[other].pop("review", None)
