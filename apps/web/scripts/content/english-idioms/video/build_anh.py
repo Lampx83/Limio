@@ -107,8 +107,13 @@ def passed(key, verdicts, path):
     return bool(entry.get("ok")) and os.path.exists(path) and entry.get("md5") == file_md5(path)
 
 
+def kept_take(out, code, n, frame_md5):
+    """Bản cũ của clip đang quay lại (thầy 25/12/2026: giữ bản cũ đến khi bản mới đạt). Tên mang dấu của khung: khung vẽ lại thì bản cũ hết dùng."""
+    return os.path.join(out, "giu-ban-cu", f"bai{code}-c{n}.{frame_md5[:10]}.mp4")
+
+
 def scenes_of(code, film, verdicts, out):
-    """(các cảnh, None) khi cả bốn khung đạt; không thì (None, lý do). Cảnh có clip đạt thì dùng clip, không thì dùng khung."""
+    """(các cảnh, None) khi cả bốn khung đạt; không thì (None, lý do). Cảnh có clip đạt thì dùng clip, rồi tới bản cũ được giữ, không thì dùng khung."""
     shots = film["shots"]
     if len(shots) != len(FRAMES):
         return None, f"kịch bản có {len(shots)} cảnh, cần {len(FRAMES)}"
@@ -118,7 +123,8 @@ def scenes_of(code, film, verdicts, out):
         if not passed(f"bai{code}-{part}", verdicts, frame):
             return None, f"khung {part} chưa đạt"
         clip = os.path.join(out, "clips", f"bai{code}-c{n}.mp4")
-        use_clip = passed(f"bai{code}-c{n}", verdicts, clip)
+        if not passed(f"bai{code}-c{n}", verdicts, clip): clip = kept_take(out, code, n, file_md5(frame))
+        use_clip = os.path.exists(clip)
         path = clip if use_clip else frame
         scenes.append({"kind": "clip" if use_clip else "image", "path": path, "md5": file_md5(path), "en": shot["en"], "voice": shot["voice"]})
     return scenes, None

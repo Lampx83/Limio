@@ -31,6 +31,13 @@ class Stage:
         self.verdicts[key] = {"ok": ok, "md5": digest, **({"human": True} if human else {})}
         return path
 
+    def keep(self, code, n):
+        frame = os.path.join(self.dir, "khung-bai", f"bai{code}-{b.FRAMES[n - 1]}.png")
+        path = b.kept_take(self.dir, code, n, b.file_md5(frame))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f: f.write(b"old take")
+        return path
+
     def frames(self, code, **kw):
         for part in b.FRAMES: self.put(f"bai{code}-{part}", **kw)
 
@@ -54,6 +61,23 @@ class ScenesTest(unittest.TestCase):
         s = Stage(); s.frames("606a"); s.put("bai606a-c1", ok=False); s.put("bai606a-c3", stale=True)
         scenes, _ = b.scenes_of("606a", film(), s.verdicts, s.dir)
         self.assertEqual([x["kind"] for x in scenes], ["image"] * 4)
+
+    def test_an_older_take_is_used_until_the_new_one_passes(self):
+        """25/12/2026: quay lại 111 cảnh đã duyệt mà im lâu ở đầu; bản cũ giữ trên web đến khi bản mới đạt."""
+        s = Stage(); s.frames("606a"); s.put("bai606a-c1", ok=False)
+        old = s.keep("606a", 1)
+        scenes, _ = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertEqual([x["kind"] for x in scenes], ["clip", "image", "image", "image"])
+        self.assertEqual(scenes[0]["path"], old)
+        new = s.put("bai606a-c1")
+        scenes, _ = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertEqual(scenes[0]["path"], new)
+
+    def test_an_older_take_of_another_picture_is_not_used(self):
+        s = Stage(); s.frames("606a"); s.keep("606a", 1)
+        s.put("bai606a-den", data=b"redrawn")
+        scenes, _ = b.scenes_of("606a", film(), s.verdicts, s.dir)
+        self.assertEqual(scenes[0]["kind"], "image")
 
     def test_a_clip_whose_frame_did_not_pass_is_not_used_either(self):
         s = Stage(); s.frames("606a"); s.put("bai606a-T", ok=False); s.put("bai606a-c3")
