@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dạy máy nhận ra quả</title>
+<style>
+  :root { --bg:#fff; --fg:#1f2937; --muted:#5b6472; --line:#d9dee6; --card:#f5f7fa; --tao:#b42318; --le:#3f7d20; --nhan:#1d4ed8; --ok:#15803d; --sai:#b45309; }
+  :root.dark { --bg:#111827; --fg:#e5e7eb; --muted:#a3adbb; --line:#374151; --card:#1f2937; --tao:#fca5a5; --le:#a3e08a; --nhan:#93c5fd; --ok:#4ade80; --sai:#fbbf24; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--fg); }
+  main { padding:16px; max-width:760px; margin:0 auto; }
+  h2 { font-size:1.2em; line-height:1.35; margin:0 0 .35em; }
+  p { margin:0 0 .8em; }
+  .buoc { display:flex; gap:6px; margin:0 0 14px; }
+  .buoc i { flex:1; height:6px; border-radius:3px; background:var(--line); }
+  .buoc i.qua { background:var(--nhan); }
+  .to { display:grid; justify-items:center; gap:10px; margin:6px 0 12px; }
+  .to svg { width:190px; height:200px; }
+  .hang { display:flex; gap:10px; flex-wrap:wrap; }
+  .hang > button { flex:1 1 130px; }
+  button { font:inherit; font-weight:600; min-height:48px; padding:8px 16px; border-radius:12px; border:2px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; }
+  button:hover { border-color:var(--nhan); }
+  button:focus-visible { outline:3px solid var(--nhan); outline-offset:2px; }
+  button.tao { border-color:var(--tao); color:var(--tao); }
+  button.le { border-color:var(--le); color:var(--le); }
+  button.chinh { background:#1d4ed8; border-color:#1d4ed8; color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
+  .luoi { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 14px; padding:0; list-style:none; }
+  .the { border:2px solid var(--line); border-radius:12px; background:var(--card); text-align:center; padding:6px 4px; width:100%; min-height:0; font-weight:600; font-size:.92em; line-height:1.3; }
+  .the svg { width:100%; height:64px; display:block; }
+  .the.tao { color:var(--tao); } .the.le { color:var(--le); }
+  button.the { border-color:var(--line); }
+  .the.chon, .the.chon:hover { border-color:var(--nhan); box-shadow:0 0 0 2px var(--nhan); }
+  .so { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; }
+  .so figure { margin:0; text-align:center; flex:0 1 150px; }
+  .so svg { width:110px; height:116px; }
+  .so figcaption { font-size:.92em; line-height:1.35; }
+  .kq { border-left:4px solid var(--line); background:var(--card); border-radius:0 10px 10px 0; padding:10px 12px; margin:0 0 14px; }
+  .kq.ok { border-color:var(--ok); } .kq.sai { border-color:var(--sai); }
+  .kq b.ok { color:var(--ok); } .kq b.sai { color:var(--sai); }
+  .mo { color:var(--muted); font-size:.94em; }
+  ul.y { margin:0 0 1em; padding-left:1.2em; } ul.y li { margin:.3em 0; }
+</style>
+</head>
+<body>
+<main id="m" aria-live="polite"></main>
+<script src="day-may-core.js"></script>
+<script>
+(function () {
+  var D = window.DayMay, goc = document.getElementById("m");
+  var TEN = { tao: "Táo", le: "Lê" };
+  var S;
+
+  // Theo nền sáng/tối của trang bài học; mở riêng thì theo máy.
+  try {
+    var cha = window.parent !== window ? window.parent.document.documentElement : null;
+    var toi = cha ? cha.classList.contains("dark") : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", toi);
+  } catch (e) { /* trang cha khác nguồn: để nền sáng */ }
+
+  function mau(v) { // xanh lá → vàng → đỏ
+    var h = v < 0.5 ? 92 - v * 2 * 46 : 46 - (v - 0.5) * 2 * 42;
+    return "hsl(" + h.toFixed(0) + ",66%," + (v > 0.6 ? 46 : 52) + "%)";
+  }
+  function taQua(x) { return (x.mau > 0.6 ? "quả đỏ" : "quả xanh") + (x.dang > 0.5 ? ", hình thuôn" : ", hình tròn"); }
+  /** Quả tròn có lõm ở cuống (táo), càng thuôn thì phần trên càng thắt lại và cao lên (lê). */
+  function veQua(x) {
+    var d = x.dang, cy = 66 - 3 * d, rx = 40 - 4 * d, ry = 35 + 8 * d, p = "";
+    for (var i = 0; i < 72; i++) {
+      var g = (i / 72) * 2 * Math.PI - Math.PI, tren = (1 + Math.cos(g)) / 2; // g = 0 là đỉnh quả
+      var lom = (0.3 - 0.24 * d) * Math.exp(-(g * g) / 0.16) + 0.07 * Math.exp(-Math.pow(Math.PI - Math.abs(g), 2) / 0.09);
+      var X = 50 + rx * Math.sin(g) * (1 - lom) * (1 - 0.52 * d * Math.pow(tren, 1.4)), Y = cy - ry * Math.cos(g) * (1 - lom) - 8 * d * tren;
+      p += (i ? "L" : "M") + X.toFixed(1) + " " + Y.toFixed(1);
+    }
+    var c = cy - ry * (0.7 + 0.24 * d) - 8 * d + 1, sx = 50 - rx * 0.5, sy = cy + 6 * d;
+    return '<svg viewBox="0 0 100 108" role="img" aria-label="' + taQua(x) + '"><path d="' + p + 'Z" fill="' + mau(x.mau) + '" stroke="' + mau(x.mau) + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M50 ' + (c + 2) + " C50 " + (c - 7) + " 52 " + (c - 12) + " 55 " + (c - 15) + '" fill="none" stroke="#7a4a21" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M53 ' + (c - 8) + " C60 " + (c - 18) + " 72 " + (c - 16) + " 76 " + (c - 10) + " C69 " + (c - 3) + " 59 " + (c - 3) + " 53 " + (c - 8) + 'Z" fill="#4d8b31"/>' +
+      '<ellipse cx="' + sx + '" cy="' + sy + '" rx="5" ry="10" fill="#fff" opacity=".3" transform="rotate(14 ' + sx + " " + sy + ')"/></svg>';
+  }
+
+  function datLai() { S = { buoc: 1, i: 0, hoc: [], them: [], luot: 1, dung1: null, doanEm: null }; ve(); }
+  function thanh() { var s = ""; for (var i = 1; i <= 4; i++) s += '<i class="' + (i <= Math.min(S.buoc, 4) ? "qua" : "") + '"></i>'; return '<div class="buoc" role="img" aria-label="Bước ' + Math.min(S.buoc, 4) + ' trên 4">' + s + "</div>"; }
+  function nutLoai(viec) { return '<div class="hang"><button type="button" class="tao" data-v="' + viec + '" data-n="tao">Táo</button><button type="button" class="le" data-v="' + viec + '" data-n="le">Lê</button></div>'; }
+  function luoi(ds, chon) {
+    return '<ul class="luoi">' + ds.map(function (x) {
+      var n = x.nhan || x.that, co = chon && S.them.indexOf(x.id) >= 0;
+      var ruot = veQua(x) + TEN[n];
+      return "<li>" + (chon ? '<button type="button" class="the ' + n + (co ? " chon" : "") + '" aria-pressed="' + co + '" data-v="chon" data-id="' + x.id + '">' + ruot + "</button>" : '<div class="the ' + n + '">' + ruot + "</div>") + "</li>";
+    }).join("") + "</ul>";
+  }
+  function tatCa() {
+    return S.hoc.concat(D.KHAY.filter(function (x) { return S.them.indexOf(x.id) >= 0; }).map(function (x) { return { id: x.id, mau: x.mau, dang: x.dang, nhan: x.that }; }));
+  }
+  function nhanSai() { return S.hoc.filter(function (x) { return x.nhan !== x.that; }).length; }
+
+  function ve() {
+    var h = thanh();
+    if (S.buoc === 1) {
+      var x = D.DAY[S.i];
+      h += "<h2>Dán nhãn cho máy học</h2><p>Máy chưa biết quả nào là táo, quả nào là lê. Em nhìn từng ảnh rồi chọn nhãn. Ảnh " + (S.i + 1) + " trên " + D.DAY.length + ".</p>" +
+        '<div class="to">' + veQua(x) + "</div>" + nutLoai("nhan");
+    } else if (S.buoc === 2) {
+      h += "<h2>Máy đã học xong</h2><p>Đây là tất cả những gì máy biết: " + S.hoc.length + " ảnh và nhãn em vừa dán.</p>" + luoi(S.hoc) +
+        "<p>Cách máy đoán rất đơn giản: gặp một quả mới, máy so <strong>màu</strong> và <strong>hình dáng</strong> với các ảnh trên, tìm quả giống nhất rồi nói theo nhãn của quả đó. Cách làm theo từng bước như vậy gọi là <strong>thuật toán</strong>.</p>" +
+        '<div class="hang"><button type="button" class="chinh" data-v="thu">Thử máy với quả mới</button></div>';
+    } else if (S.buoc === 3) {
+      var t = D.THU[S.i], hoc = tatCa();
+      h += "<h2>" + (S.luot === 1 ? "Thử máy" : "Thử lại") + ": quả " + (S.i + 1) + " trên " + D.THU.length + "</h2>";
+      if (S.doanEm === null) {
+        h += "<p>Máy chưa thấy quả này bao giờ. <strong>Em đoán xem máy sẽ nói gì?</strong></p>" + '<div class="to">' + veQua(t) + "</div>" + nutLoai("doan");
+      } else {
+        var r = D.doan(hoc, t), ok = r.nhan === t.that;
+        h += '<div class="so"><figure>' + veQua(t) + "<figcaption>Quả mới</figcaption></figure><figure>" + veQua(r.gan) + "<figcaption>Quả đã học giống nhất, nhãn <strong>" + TEN[r.nhan] + "</strong></figcaption></figure></div>" +
+          '<div class="kq ' + (ok ? "ok" : "sai") + '">Máy nói: <strong>' + TEN[r.nhan] + '</strong>. <b class="' + (ok ? "ok" : "sai") + '">' + (ok ? "Đúng." : "Sai, đây là quả " + TEN[t.that].toLowerCase() + ".") + "</b> " +
+          (S.doanEm === r.nhan ? "Em đã đoán đúng câu trả lời của máy." : "Em đã đoán máy sẽ nói " + TEN[S.doanEm] + ".") + "</div>" +
+          '<div class="hang"><button type="button" class="chinh" data-v="tiep">' + (S.i + 1 < D.THU.length ? "Quả tiếp theo" : "Xem kết quả") + "</button></div>";
+      }
+    } else if (S.buoc === 4) {
+      h += "<h2>Máy đoán đúng " + S.dung1 + " trên " + D.THU.length + " quả</h2>" +
+        "<p>Em nhìn lại các ảnh máy đã học. Quả táo nào cũng màu gì? Quả lê nào cũng màu gì? Có loại quả nào máy chưa từng thấy không?</p>" + luoi(S.hoc) +
+        "<p><strong>Chọn 3 ảnh dưới đây để dạy thêm cho máy.</strong> Đã chọn " + S.them.length + " trên 3.</p>" + luoi(D.KHAY, true) +
+        '<div class="hang"><button type="button" class="chinh" data-v="lai"' + (S.them.length === 3 ? "" : " disabled") + ">Dạy thêm rồi thử lại</button></div>";
+    } else {
+      var d2 = D.diem(tatCa(), D.THU), ns = nhanSai();
+      h += "<h2>Trước: đúng " + S.dung1 + " trên 4. Sau: đúng " + d2 + " trên 4.</h2>";
+      if (d2 === 4) h += '<div class="kq ok">Em không sửa cách máy đoán. Em chỉ cho máy xem thêm những quả nó chưa từng thấy, và máy đoán tốt hơn.</div>';
+      else if (d2 > S.dung1) h += '<div class="kq">Máy khá hơn nhưng vẫn còn sai. Vẫn có loại quả máy chưa được học đủ.</div>';
+      else h += '<div class="kq sai">Máy chưa khá hơn. Ba ảnh em chọn có giống những quả máy đã biết rồi không? Em thử chọn những quả khác lạ hơn.</div>';
+      if (ns) h += '<div class="kq sai">Em đã dán ' + ns + " nhãn không khớp với quả trong ảnh. Máy không biết nhãn đó sai, máy tin và học theo.</div>";
+      h += '<ul class="y"><li>Máy học từ <strong>dữ liệu</strong> (ảnh và nhãn) nhờ <strong>thuật toán</strong> (cách so sánh để đoán).</li><li>Dữ liệu thiếu một loại quả thì máy dễ đoán sai loại đó.</li><li>Người chọn ảnh, dán nhãn và kiểm tra kết quả là em, không phải máy.</li></ul>' +
+        '<div class="hang"><button type="button" data-v="chonlai">Chọn 3 ảnh khác</button><button type="button" data-v="dau">Làm lại từ đầu</button></div>';
+    }
+    goc.innerHTML = h;
+    caoLen();
+  }
+
+  function caoLen() {
+    try { if (window.frameElement) window.frameElement.style.height = Math.ceil(goc.getBoundingClientRect().height) + 4 + "px"; } catch (e) { /* khác nguồn: giữ chiều cao của bài */ }
+  }
+  addEventListener("resize", caoLen);
+
+  goc.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    var v = b.dataset.v;
+    if (v === "nhan") {
+      var x = D.DAY[S.i];
+      S.hoc.push({ id: x.id, mau: x.mau, dang: x.dang, that: x.that, nhan: b.dataset.n });
+      S.i++;
+      if (S.i >= D.DAY.length) S.buoc = 2;
+    } else if (v === "thu") { S.buoc = 3; S.i = 0; S.doanEm = null; }
+    else if (v === "doan") S.doanEm = b.dataset.n;
+    else if (v === "tiep") {
+      S.i++; S.doanEm = null;
+      if (S.i >= D.THU.length) {
+        if (S.luot === 1) { S.dung1 = D.diem(S.hoc, D.THU); S.buoc = 4; } else S.buoc = 5;
+      }
+    } else if (v === "chon") {
+      var k = S.them.indexOf(b.dataset.id);
+      if (k >= 0) S.them.splice(k, 1); else if (S.them.length < 3) S.them.push(b.dataset.id);
+    } else if (v === "lai") { S.luot = 2; S.buoc = 3; S.i = 0; S.doanEm = null; }
+    else if (v === "chonlai") { S.them = []; S.buoc = 4; }
+    else if (v === "dau") { datLai(); return; }
+    var id = v === "chon" ? b.dataset.id : null;
+    ve();
+    var f = id ? goc.querySelector('[data-id="' + id + '"]') : null;
+    if (f) f.focus();
+  });
+
+  datLai();
+})();
+</script>
+</body>
+</html>
