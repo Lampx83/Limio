@@ -1,4 +1,3 @@
-import TournamentCta from "./TournamentCta";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { auth } from "@/lib/auth";
@@ -118,8 +117,6 @@ export default async function AppHeader({ space = null, xmas = false }: { space?
 
         {/* Điện thoại 375px: khoảng cách hẹp lại để hàng nút không đẩy trang tràn ngang (đã đo: thừa 20px, 08/12/2026). */}
         <div className="flex min-w-0 items-center gap-1 sm:gap-2">
-          {/* Nút Đấu trường: ẩn khi đang thi (xem TournamentCta). */}
-          <TournamentCta activeRole={activeRole} />
           {showLangSwitch && <LangSwitch />}
 
           {/* Nút quét QR của học viên đang ẩn (ScanQrButton); bật lại bằng cách render nó ở đây. */}
