@@ -11,7 +11,7 @@ rồi dựng: cd ~/idiom-templates && sh run.sh rosie assets/rosie/l001 out-rosi
 import argparse, collections, difflib, json, os, re, shutil, subprocess, sys
 
 Window = collections.namedtuple("Window", "start end mute ok heard")
-SAME = {"ms": "miss", "mrs": "missus", "mr": "mister", "um": "um", "uh": "um", "okay": "ok",
+SAME = {"ms": "miss", "mrs": "missus", "mr": "mister", "um": "um", "uh": "um", "okay": "ok", "z's": "zs",
         **{str(n): w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}}
 
 
