@@ -524,7 +524,7 @@ class KeepFramesTest(unittest.TestCase):
         state, seeds = {"bai002a-F": {"md5": "f", "ok": True}}, {}
         for i in range(4):
             soat.record(state, seeds, "bai002a-c2", f"m{i}", ["x"], {"bai002a-F", "bai002a-c2"})
-        self.assertEqual(seeds, {"bai002a-c2": soat.SEED + 3 * soat.STEP})
+        self.assertEqual(seeds, {"bai002a-c2": 51})                    # 11 → 31 → 41 → 51, bỏ hạt 21
         self.assertEqual(state["bai002a-F"], {"md5": "f", "ok": True})
         self.assertTrue(state["bai002a-c2"]["review"])
 
@@ -621,6 +621,11 @@ class RetryErrorsTest(unittest.TestCase):
         st = {"k": {"tries": 3, "err": "x", "err_at": 1000, "rounds": 999}}
         soat.retry_errors(st, now=1000 + soat.LONGEST_WAIT + 1)
         self.assertNotIn("err", st["k"])
+
+    def test_a_clip_skips_the_seed_that_speaks_late_but_a_picture_does_not(self):
+        self.assertEqual(soat.next_seed("bai002a-c2", {}), 31)
+        self.assertEqual(soat.next_seed("bai002a-c2", {"bai002a-c2": 31}), 41)
+        self.assertEqual(soat.next_seed("bai002a-F", {}), 21)
 
     def test_error_without_a_timestamp_is_treated_as_old(self):
         st = {"k": {"tries": 3, "err": "x"}}
