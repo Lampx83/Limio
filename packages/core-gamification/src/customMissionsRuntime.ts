@@ -959,11 +959,13 @@ export async function closeReviewWindow(
     }
 
     if (decision.action === "fallback_manual") {
+      // Bài vẫn "pending" chờ GV chấm tay nên cron 5 phút gặp lại nó mãi: khoá theo hạn chấm để mỗi hạn chỉ ghi một sự kiện.
       await emitEvent(db, {
         userId: submission.userId,
         eventType: LearningEventType.TournamentMissionReviewFallbackManual,
         payload: { missionId, submissionId: submission.id },
         courseId: mission.tournament.courseId,
+        eventKey: `${LearningEventType.TournamentMissionReviewFallbackManual}:${submission.id}:${mission.reviewWindowEndAt?.toISOString() ?? "none"}`,
       });
       fallbackManual++;
       // Leave submission pending; instructor decides via UI to manually mark
@@ -1089,15 +1091,21 @@ async function emitEvent(
     eventType: string;
     payload: Prisma.InputJsonValue;
     courseId: string | null;
+    /** Có khoá thì sự kiện chỉ ghi một lần dù gọi lại (LearningEvent.eventKey là unique). */
+    eventKey?: string;
   },
 ): Promise<void> {
-  await db.learningEvent.create({
-    data: {
-      userId: input.userId,
-      eventType: input.eventType,
-      payload: input.payload,
-      courseId: input.courseId,
-    },
+  await db.learningEvent.createMany({
+    data: [
+      {
+        userId: input.userId,
+        eventType: input.eventType,
+        payload: input.payload,
+        courseId: input.courseId,
+        eventKey: input.eventKey,
+      },
+    ],
+    skipDuplicates: input.eventKey !== undefined,
   });
 }
 
