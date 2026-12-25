@@ -163,4 +163,48 @@ describe("ranking is credited for every verify mode", () => {
     expect(ranking?.totalPoints).toBe(400);
     expect(ranking?.rank).toBe(1);
   });
+
+  it("bài thiếu người chấm: cron chạy nhiều lần chỉ ghi một sự kiện chuyển chấm tay cho mỗi hạn chấm", async () => {
+    const { tournament } = await makeCourseAndTournament();
+    const author = await registerUser(tournament.id, "author");
+    const windowEnd = new Date(Date.now() - 60_000);
+    const mission = await prisma.tournamentMission.create({
+      data: {
+        tournamentId: tournament.id,
+        title: "Peer thiếu người chấm",
+        description: "x",
+        orderIndex: 0,
+        points: 10,
+        missionType: "CUSTOM",
+        verifyMode: "PEER_REVIEW",
+        passThreshold: 0.5,
+        peerReviewerCount: 1,
+        rubric: [{ id: "q", scale: "pass_fail", weight: 1 }],
+        reviewWindowEndAt: windowEnd,
+        reviewExtendCount: 2,
+      },
+    });
+    await prisma.missionSubmission.create({
+      data: { missionId: mission.id, userId: author.id, payload: { artifactMarkdown: "x" }, status: "pending" },
+    });
+    const count = () =>
+      prisma.learningEvent.count({
+        where: { userId: author.id, eventType: "tournament.mission.review.fallback_manual" },
+      });
+
+    for (let i = 0; i < 3; i++) {
+      const r = await closeReviewWindow(mission.id);
+      expect(r.fallbackManual).toBe(1);
+    }
+    expect(await count()).toBe(1);
+
+    // Giảng viên dời hạn chấm rồi lại hết hạn: đây là một lần chuyển mới, phải ghi thêm.
+    await prisma.tournamentMission.update({
+      where: { id: mission.id },
+      data: { reviewWindowEndAt: new Date(windowEnd.getTime() + 30_000) },
+    });
+    await closeReviewWindow(mission.id);
+    await closeReviewWindow(mission.id);
+    expect(await count()).toBe(2);
+  });
 });
