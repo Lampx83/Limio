@@ -44,5 +44,18 @@ class WindowTest(unittest.TestCase):
         self.assertFalse(w.ok)
 
 
+class ChuZs(unittest.TestCase):
+    """bai620a «catch some Zs»: máy nghe ghi «Z's», bộ so chữ coi là khác nên 11 clip tốt bị loại (25/12/2026)."""
+
+    def test_the_apostrophe_in_zs_does_not_make_the_line_wrong(self):
+        for heard in ("Z's.", "Zs", "Z's!"):
+            words = [("We", 1.0, 1.2), ("should", 1.2, 1.5), ("catch", 1.5, 1.8), ("some", 1.8, 2.0), (heard, 2.0, 2.4)]
+            self.assertTrue(window(words, "We should catch some Zs.").ok, heard)
+
+    def test_another_last_word_is_still_wrong(self):
+        words = [("We", 1.0, 1.2), ("should", 1.2, 1.5), ("catch", 1.5, 1.8), ("some", 1.8, 2.0), ("bees", 2.0, 2.4)]
+        self.assertFalse(window(words, "We should catch some Zs.").ok)
+
+
 if __name__ == "__main__":
     unittest.main()

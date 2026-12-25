@@ -870,6 +870,16 @@ class TheSameFailureTwiceInARowIsMarked(unittest.TestCase):
         self.assertFalse(self.run_of(["người: thấy 3, kịch bản 2"], [], ["người: thấy 3, kịch bản 2"]))
 
 
+class TiengTachDauClip(unittest.TestCase):
+    """25/12/2026: 32/333 clip đã duyệt im tới giây 6–8 mà lọt, vì một tiếng tách ngắn trước đoạn im lặng (bai620a-c1: im từ 0,16 tới 8,30)."""
+
+    def test_a_click_before_the_silence_is_not_speech(self):
+        self.assertEqual(soat.onset_from("silence_start: 0.162917\nsilence_end: 8.3014 | silence_duration: 8.1"), 8.3014)
+
+    def test_a_line_spoken_from_the_first_second_still_counts_as_early(self):
+        self.assertEqual(soat.onset_from("silence_start: 2.4\nsilence_end: 8.1 | silence_duration: 5.7"), 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()
 

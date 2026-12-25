@@ -447,6 +447,7 @@ def cap_off_in_clip(key, path):
 # Thầy 17/12/2026 (bai618f-c3): «sinh phim thì đừng để im lặng quá dài, nếu im thì chỉ tầm 2 giây đầu là ok». Clip bắt đầu nói ở giây 7 trên 10.
 LATE_SPEECH = 3.5            # giây: tiếng nói đầu tiên đến muộn hơn là hỏng (lời nhắc xin giây 2–3; dư cho LTX trễ chút)
 SILENT_DB = "-35dB"
+CLICK = 0.5                  # giây: tiếng ngắn hơn thế ở đầu clip là tiếng tách, chưa phải câu nói (25/12/2026: 32 clip im tới giây 6–8 đã lọt)
 
 
 def speech_onset(path):
@@ -461,7 +462,7 @@ def onset_from(log):
     """Từ nhật ký silencedetect: tiếng đầu tiên bắt đầu lúc nào."""
     starts = re.findall(r"silence_start: (-?[\d.]+)", log)
     ends = re.findall(r"silence_end: ([\d.]+)", log)
-    if starts and float(starts[0]) <= 0.05 and ends: return float(ends[0])
+    if starts and float(starts[0]) <= CLICK and ends: return float(ends[0])
     return 0.0
 
 
