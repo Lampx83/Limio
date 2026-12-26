@@ -1148,6 +1148,29 @@ class NoiSom(unittest.TestCase):
         finally:
             worker.b64 = keep; del worker.LESSON_FILMS["bai998a"]
 
+    def test_noi_muon_hai_lan_thi_bo_loi_ta_boi_canh(self):
+        """26/12/2026: 4 clip nói muộn từ 3 lần liền dù đổi hạt; câu thoại phải đứng sát đầu lời nhắc hơn."""
+        shot = dict(who=["ben"], ref=None, before="a man stands patiently waiting", after="he smiles", voice="a man", en="Take it easy.", sec=10)
+        worker.LESSON_FILMS["bai998a"] = dict(shots=[shot] * 4)
+        keep, worker.b64 = worker.b64, lambda p: ""
+        try:
+            for n, con in ((0, True), (1, True), (2, False), (3, False)):
+                with mock.patch.dict(worker.verdicts, {"bai998a-c1": {"muon": n}}):
+                    p = worker.lesson_body("bai998a-c1", 41)["prompt"]
+                self.assertEqual("patiently waiting" in p, con, n)
+                self.assertIn("starts talking immediately", p); self.assertTrue(p.endswith("Take it easy."))
+                self.assertNotIn("while .", p)
+        finally:
+            worker.b64 = keep; del worker.LESSON_FILMS["bai998a"]
+
+    def test_dem_so_lan_noi_muon(self):
+        late = "im lặng quá dài đầu clip: tiếng nói đầu tiên lúc giây 6.9 (tối đa 3.5)"
+        state, seeds = {}, {}
+        worker.soat.record(state, seeds, "bai998a-c1", "a", [late], set()); self.assertEqual(state["bai998a-c1"]["muon"], 1)
+        worker.soat.record(state, seeds, "bai998a-c1", "b", ["lỗi khác"], set()); self.assertEqual(state["bai998a-c1"]["muon"], 1)
+        worker.soat.record(state, seeds, "bai998a-c1", "c", [late], set()); self.assertEqual(state["bai998a-c1"]["muon"], 2)
+        worker.soat.record(state, seeds, "bai998a-c1", "d", [], set()); self.assertNotIn("muon", state["bai998a-c1"])
+
 
 if __name__ == "__main__":
     unittest.main()
