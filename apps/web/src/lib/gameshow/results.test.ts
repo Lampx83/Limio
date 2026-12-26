@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildGameResults, formatRate, formatSeconds, loadGameResults, type ResultsInput } from "./results";
+import { buildGameResults, loadGameResults, type QuestionResult, type ResultsInput } from "./results";
+import { formatRate, formatSeconds, mostWrongFirst } from "./resultsView";
 
 const findUnique = vi.fn();
 vi.mock("@feedbackme/db", () => ({ prisma: { gameSession: { findUnique: (...a: unknown[]) => findUnique(...a) } } }));
@@ -85,6 +86,26 @@ describe("buildGameResults", () => {
     );
     expect(r.teams.map((t) => [t.rank, t.name, t.avgScore, t.memberCount])).toEqual([[1, "Ếch", 700, 1], [2, "Cáo", 500, 2]]);
     expect(r.players[0]!.teamName).toBe("Cáo");
+  });
+});
+
+describe("mostWrongFirst", () => {
+  const q = (number: number, correctCount: number, answeredCount: number) =>
+    ({ number, correctCount, answeredCount, correctRate: answeredCount ? correctCount / answeredCount : null }) as QuestionResult;
+  const order = (qs: QuestionResult[]) => mostWrongFirst(qs).map((x) => x.number);
+
+  it("tỉ lệ đúng thấp nhất lên đầu, không sửa mảng gốc", () => {
+    const qs = [q(1, 9, 10), q(2, 3, 10), q(3, 6, 10)];
+    expect(order(qs)).toEqual([2, 3, 1]);
+    expect(qs.map((x) => x.number)).toEqual([1, 2, 3]);
+  });
+
+  it("bằng tỉ lệ: nhiều lượt sai hơn trước, rồi theo số câu", () => {
+    expect(order([q(1, 1, 2), q(2, 5, 10), q(3, 5, 10)])).toEqual([2, 3, 1]);
+  });
+
+  it("câu chưa ai trả lời xuống cuối, sau cả câu đúng 100%; câu sai hết lên đầu", () => {
+    expect(order([q(1, 0, 0), q(2, 10, 10), q(3, 0, 4)])).toEqual([3, 2, 1]);
   });
 });
 

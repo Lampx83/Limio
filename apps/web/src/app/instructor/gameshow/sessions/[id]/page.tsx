@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Check, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { apiUrl } from "@/lib/apiUrl";
 import { formatDateTime } from "@/lib/datetime";
 import { AVATARS } from "@/lib/gameshow/avatars";
 import { emojiForColorKey } from "@/lib/gameshow/teams";
-import { formatRate, formatSeconds, loadGameResults, type GameResults, type QuestionResult } from "@/lib/gameshow/results";
+import { loadGameResults, type GameResults } from "@/lib/gameshow/results";
+import { formatRate, formatSeconds } from "@/lib/gameshow/resultsView";
 import { KpiCard, StatusBadge } from "@/components/ui";
+import { QuestionList } from "./QuestionList";
 
 export const dynamic = "force-dynamic";
 
@@ -62,12 +64,7 @@ export default async function GameResultsPage(props: { params: Promise<{ id: str
           {r.teams.length > 0 && <TeamTable teams={r.teams} />}
           <PlayerTable results={r} />
         </div>
-        <section className="min-w-0">
-          <h2 className="text-h3">Từng câu</h2>
-          <ol className="mt-3 space-y-3">
-            {r.questions.map((q) => <QuestionCard key={q.number} q={q} />)}
-          </ol>
-        </section>
+        <QuestionList questions={r.questions} />
       </div>
     </main>
   );
@@ -143,46 +140,5 @@ function PlayerTable({ results: r }: { results: GameResults }) {
         </div>
       )}
     </section>
-  );
-}
-
-function QuestionCard({ q }: { q: QuestionResult }) {
-  return (
-    <li className="rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--surface))] p-4">
-      <div className="flex items-start justify-between gap-4">
-        <p className="min-w-0 break-words text-sm font-semibold">Câu {q.number}. {q.prompt}</p>
-        <p className="flex-none text-right text-sm font-bold tabular-nums">
-          {formatRate(q.correctRate)}
-          <span className="text-caption block font-normal">đúng</span>
-        </p>
-      </div>
-      <ul className="mt-3 space-y-2">
-        {q.options.map((o) => {
-          const share = q.answeredCount ? (o.count / q.answeredCount) * 100 : 0;
-          return (
-            <li key={o.letter} className="text-sm">
-              <div className="flex items-start justify-between gap-3">
-                <span className={`min-w-0 break-words ${o.isCorrect ? "font-semibold" : ""}`}>
-                  {o.letter}. {o.label}
-                  {o.isCorrect && (
-                    <span className="ml-1.5 inline-flex items-center gap-0.5 whitespace-nowrap text-xs text-success-700 dark:text-emerald-300">
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      đáp án đúng
-                    </span>
-                  )}
-                </span>
-                <span className="flex-none tabular-nums text-[rgb(var(--text-muted))]">{o.count} người</span>
-              </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]" aria-hidden="true">
-                <div className={`h-full rounded-full ${o.isCorrect ? "bg-success-500" : "bg-gray-400"}`} style={{ width: `${share}%` }} />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="text-caption mt-3">
-        {q.answeredCount} người trả lời · {q.skippedCount} người không trả lời · trung bình {formatSeconds(q.avgResponseMs)}
-      </p>
-    </li>
   );
 }

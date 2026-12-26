@@ -937,7 +937,9 @@ trên màn chiếu"** với 4 kiểu đó, lưu theo từng slide, và khung xem
 **Gameshow — phiên đã chơi** (`/instructor/gameshow/sessions`). Trang "Tạo Gameshow" có nút **"Phiên đã chơi"** ở góc
 phải: danh sách các phiên mình đã tổ chức, mới nhất trước (phiên chưa bấm bắt đầu không hiện; phiên bỏ dở có nhãn
 "Chưa kết thúc"). Bấm một phiên để xem **"Xếp hạng"** đủ mọi người chơi, **"Xếp hạng đội"** nếu chơi theo đội, và
-**"Từng câu"** (số người chọn mỗi phương án, tỉ lệ đúng trên số người có trả lời); nút **"Xuất Excel"** tải kết quả
+**"Từng câu"** (số người chọn mỗi phương án, tỉ lệ đúng trên số người có trả lời; hai nút **"Theo thứ tự"** và
+**"Sai nhiều nhất"** để đổi cách sắp xếp, câu có tỉ lệ đúng thấp nhất lên đầu; mỗi câu có nút **"Chiếu câu này"** mở riêng câu đó toàn màn hình để chữa bài, bấm
+**"Hiện đáp án"** mới hiện đáp án đúng và số người chọn, mũi tên trái/phải để sang câu khác, Esc để đóng); nút **"Xuất Excel"** tải kết quả
 gồm cả phương án từng người đã chọn. Màn host khi kết thúc có nút **"Xem kết quả chi tiết"** dẫn thẳng tới trang này.
 Chỉ người tạo phiên xem được; chưa xoá được phiên đã chơi.
 

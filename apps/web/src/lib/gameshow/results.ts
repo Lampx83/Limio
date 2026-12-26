@@ -189,10 +189,3 @@ export async function loadGameResults(sessionId: string): Promise<{ hostId: stri
   if (!s?.startedAt) return null;
   return { hostId: s.hostId, results: buildGameResults({ ...s, startedAt: s.startedAt }) };
 }
-
-// ── Cách viết số, dùng chung cho trang và Excel ─────────────────────────────
-
-export const formatRate = (rate: number | null) => (rate === null ? "–" : `${Math.round(rate * 100)}%`);
-
-export const formatSeconds = (ms: number | null) =>
-  ms === null ? "–" : `${(ms / 1000).toFixed(1).replace(".", ",")} giây`;
