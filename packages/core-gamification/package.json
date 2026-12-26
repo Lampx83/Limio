@@ -10,7 +10,9 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "backfill:team-mission-xp": "node --env-file=../db/.env --import tsx scripts/backfill-team-mission-xp.ts",
+    "backfill:team-mission-xp:prod": "node --env-file=../db/.env.prod-import --import tsx scripts/backfill-team-mission-xp.ts"
   },
   "dependencies": {
     "@feedbackme/db": "workspace:*",
@@ -20,6 +22,7 @@
     "@feedbackme/core-lms": "workspace:*",
     "@types/node": "^22.10.0",
     "dotenv": "^16.4.5",
+    "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }

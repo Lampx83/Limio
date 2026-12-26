@@ -11,6 +11,7 @@
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { awardXp } from "./xp";
+import { awardMissionXp } from "./missionXp";
 import { recomputeRanking } from "./tournament";
 import {
   calcAggregateScore,
@@ -1081,7 +1082,7 @@ export async function closeReviewWindow(
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Internal: emit event + award submitter XP helpers
+// Internal: emit event + record completion helpers
 // ─────────────────────────────────────────────────────────────────────────
 
 async function emitEvent(
@@ -1107,31 +1108,6 @@ async function emitEvent(
     ],
     skipDuplicates: input.eventKey !== undefined,
   });
-}
-
-async function awardMissionXp(
-  submission: { id: string; userId: string; mission: { id: string; points: number; tournament: { courseId: string | null } } },
-  db: PrismaClient,
-): Promise<void> {
-  const points = submission.mission.points;
-  if (points <= 0) return;
-  // XpTransaction.courseId is a required FK. A platform-wide tournament has no
-  // course, and the old `?? ""` matched no Course row — so every award threw a
-  // foreign-key error *after* the submission had already been marked passed and
-  // its event emitted, leaving the mission passed but unpaid. Skipping keeps the
-  // submit path clean and matches distributePrizes().
-  const courseId = submission.mission.tournament.courseId;
-  if (!courseId) return;
-  await awardXp(
-    {
-      userId: submission.userId,
-      courseId,
-      amount: points,
-      reason: "tournament.mission.completed",
-      sourceId: `mission-passed:${submission.id}`,
-    },
-    db,
-  );
 }
 
 /**

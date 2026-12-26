@@ -23,6 +23,7 @@ export type AwardReason =
   | "h5p.completed"
   | "tournament.prize"
   | "tournament.mission.completed"
+  | "tournament.mission.backfill"
   | "tournament.mission.review.awarded"
   | "assignment.deep_reflection";
 
@@ -35,6 +36,9 @@ export interface AwardInput {
   /** Extra fields merged into the `xp.awarded` event payload. Useful for
    *  audit trails of derived numbers (e.g. D3 multiplier + base amount). */
   extraEventPayload?: Record<string, unknown>;
+  /** Ngày ghi sổ XP, quyết định XP rơi vào tuần/tháng nào của bảng xếp hạng. Bỏ trống = bây giờ.
+   *  Chỉ dùng cho cộng bù; sự kiện xp.awarded luôn mang giờ thật. */
+  occurredAt?: Date;
 }
 
 export interface AwardResult {
@@ -131,6 +135,7 @@ export async function awardXp(
           amount: amountToGrant,
           reason: storedReason,
           sourceId: input.sourceId,
+          occurredAt: input.occurredAt,
         },
       });
     } catch (e) {

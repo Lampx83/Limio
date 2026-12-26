@@ -1,6 +1,7 @@
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { awardXp } from "./xp";
+import { awardMissionXp } from "./missionXp";
 import { checkMissionCondition } from "./missionCondition";
 import { normalizeTeamName, planTournamentEnd, prizeXpForPercent, sortRankEntries } from "./tournamentRules";
 
@@ -475,8 +476,9 @@ export async function completeMission(
  * window closes or the tournament ends. Idempotent: the completion event is
  * keyed per (user, mission); XP dedupes on sourceId; ranking is recomputed.
  *
- * For COLLECTIVE missions the submission.userId is the captain — crediting the
- * captain is correct because recomputeRanking aggregates points by team.
+ * For COLLECTIVE missions the submission.userId is the captain — the ranking
+ * event stays on the captain only because recomputeRanking sums points by team;
+ * XP goes to every team member (see awardMissionXp).
  * Authorization (creator/admin) is enforced at the API layer.
  */
 export async function gradeMissionSubmission(
@@ -541,18 +543,7 @@ export async function gradeMissionSubmission(
         },
       });
     }
-    if (mission.points > 0 && t.courseId) {
-      await awardXp(
-        {
-          userId: submission.userId,
-          courseId: t.courseId,
-          amount: mission.points,
-          reason: "tournament.mission.completed",
-          sourceId: `mission-passed:${submission.id}`,
-        },
-        db,
-      );
-    }
+    await awardMissionXp(submission, db);
   }
 
   await recomputeRanking(t.id, db);
