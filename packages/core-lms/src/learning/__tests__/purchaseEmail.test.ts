@@ -75,6 +75,32 @@ describe("email xác nhận đơn hàng", () => {
   });
 });
 
+describe("email đơn trọn bộ", () => {
+  /** Trang `/me` không có nội dung riêng: liên kết phải tới thẳng "Khoá học của tôi". */
+  it("đơn trọn bộ đã trả → liên kết tới Khoá học của tôi, ghi đủ số khoá", async () => {
+    const { owner, learner, courseId } = await pendingOrder("b1");
+    const bundle = await prisma.courseBundle.create({
+      data: { slug: "pe-bundle-b1", title: "Trọn bộ thử", description: "d", priceCents: 799_000, currency: "VND", createdBy: owner, items: { create: [{ courseId }] } },
+    });
+    await prisma.order.create({
+      data: { userId: learner, bundleId: bundle.id, amountCents: 799_000, currency: "VND", provider: "sepay_pg", status: "pending", providerRef: "LMPEb1combo" },
+    });
+    sendTemplatedEmail.mockClear();
+    const r = await settleGatewayPayment({ provider: "sepay_pg", txnRef: "LMPEb1combo", paidAmountCents: 799_000, success: true }, prisma, { baseUrl: SITE });
+    expect(r.result).toBe("paid");
+    const call = sendTemplatedEmail.mock.calls.map((c) => c[0]).find((c) => c.key === "order.confirmation")!;
+    expect(call.variables).toMatchObject({ itemTitle: "Trọn bộ thử (1 khoá)", actionUrl: `${SITE}/me/enrollments` });
+  });
+
+  it("kích hoạt trọn bộ bằng mã → liên kết tới Khoá học của tôi", async () => {
+    const learner = await makeUser("pe-learner-b2@e.com");
+    sendTemplatedEmail.mockClear();
+    const { sendCodeActivatedEmail } = await import("../purchaseEmail");
+    await sendCodeActivatedEmail(learner, { itemTitle: "Trọn bộ thử", courseSlug: null, accessExpiresAt: null }, SITE);
+    expect(sendTemplatedEmail.mock.calls[0]![0].variables.actionUrl).toBe(`${SITE}/me/enrollments`);
+  });
+});
+
 describe("email kích hoạt bằng mã", () => {
   it("đổi mã khoá thành công → một email 'đã kích hoạt' (không có mã, không có số tiền), không kèm email chào mừng", async () => {
     const owner = await makeUser("pe-owner-c1@e.com");

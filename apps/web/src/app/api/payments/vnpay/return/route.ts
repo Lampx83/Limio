@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { absoluteUrl } from "@/lib/seo";
+import { BUNDLE_PAID_PATH } from "@/lib/paymentReturn";
 import { prisma } from "@feedbackme/db";
 import { getVnpayConfig, verifyVnpayParams } from "@/lib/vnpay";
 
@@ -30,7 +31,7 @@ export async function GET(req: Request) {
   // Đơn combo: thành công → trang học của người dùng (đủ các khoá vừa mở); huỷ → quay lại trang combo.
   if (order.bundle) {
     const bslug = encodeURIComponent(order.bundle.slug);
-    return ok ? to("/me?paid=1") : to(`/combo/${bslug}?cancelled=1`);
+    return ok ? to(BUNDLE_PAID_PATH) : to(`/combo/${bslug}?cancelled=1`);
   }
   if (!order.course) return to("/");
   const slug = encodeURIComponent(order.course.slug);
