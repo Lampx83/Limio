@@ -276,6 +276,9 @@ def given_up(key, entry):
     return KEEP_FRAMES and split(key)[1][:1] == "c" and (entry or {}).get("ok") is False and entry.get("fails", 0) >= CLIP_TRIES
 
 
+LATE = "im lặng quá dài đầu clip"
+
+
 def record(state, seeds, key, md5, problems, have):
     """Ghi kết quả soát. Không đạt: xin hạt giống mới cho mục này và cho những mục đã dựng từ nó (các mục kéo theo không tính lượt)."""
     entry = state.setdefault(key, {})
@@ -285,8 +288,9 @@ def record(state, seeds, key, md5, problems, have):
     entry.pop("review", None)
     if same_reason(before, problems): entry["lap"] = True              # doi_canh.due: đổi đề ngay, không gieo lại thêm
     else: entry.pop("lap", None)
+    if any(LATE in p for p in problems): entry["muon"] = entry.get("muon", 0) + 1     # worker.lesson_body bỏ lời tả bối cảnh theo số này
     if not problems:
-        entry.pop("fails", None); entry.pop("thua", None); entry.pop("woke", None); entry.pop("bo_qua", None); return
+        entry.pop("muon", None); entry.pop("fails", None); entry.pop("thua", None); entry.pop("woke", None); entry.pop("bo_qua", None); return
     if KEEP_FRAMES and split(key)[1][:1] != "c":
         entry["bo_qua"] = problems; return
     if problems[0].startswith(ACTION):                           # worker chỉ hỏi khi khung không còn lỗi nào khác
@@ -477,7 +481,7 @@ def onset_from(log):
 def late_speech(path):
     """Mô tả lỗi nếu clip im quá lâu trước câu thoại; chuỗi rỗng là đạt."""
     at = speech_onset(path)
-    return f"im lặng quá dài đầu clip: tiếng nói đầu tiên lúc giây {at:.1f} (tối đa {LATE_SPEECH})" if at is not None and at > LATE_SPEECH else ""
+    return f"{LATE}: tiếng nói đầu tiên lúc giây {at:.1f} (tối đa {LATE_SPEECH})" if at is not None and at > LATE_SPEECH else ""
 
 
 def clip_faults(path):
