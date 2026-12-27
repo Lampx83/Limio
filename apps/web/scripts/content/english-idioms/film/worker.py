@@ -533,7 +533,7 @@ def body_for(key, shots):
     return {"kind": "clip", "size": "9:16", "seconds": s["sec"], "seed": seed, "image": b64(path_of("f-" + key)), "prompt": prompt_for(s)}
 
 
-PUMP = lambda: None                                                   # serve_keys đặt: bơm hàng ảnh Vidgen trong lúc chờ clip
+PUMP = lambda key: None                                               # serve_keys đặt: việc làm được trong lúc chờ clip (while_waiting)
 
 
 MODELS = {"clip": "LTX-2.5 22B distilled", "ref": "Qwen-Image-Edit-2511", "edit": "Qwen-Image-Edit-2511", "image": "Qwen-Image-2512"}
@@ -559,7 +559,7 @@ def run(job, key, shots):
         elif held and time.time() - waited > HOLD_MAX:
             rotate(False); held = False; print("chờ quá lâu, trả lượt GPU:", key, g.get("note"), flush=True)
         time.sleep(25 if (key[:1].isupper() or "-c" in key) else 12)
-        PUMP()
+        PUMP(key)
         beat(job, 0.5 if g["state"] == "chay" else 0.1, g.get("note") or g["state"])
         g = genai({"op": "status", "id": g["id"]})["view"]
     if g["state"] == "loi": raise RuntimeError(g.get("error") or "lỗi sinh")
@@ -945,10 +945,20 @@ def review_now(waiting):
     return pictures or (waiting if len(waiting) >= CLIP_BACKLOG else [])
 
 
+def while_waiting(busy, keys, check):
+    """Một nhịp trong lúc chờ clip `busy` (có khi hơn một tiếng, 27/12/2026): nhận góp ý, bơm hàng ảnh, soát một khung.
+    Không cất, không soát khung cùng cảnh với clip đang quay."""
+    others = lambda ks: [k for k in ks if k.partition("-")[0] != busy.partition("-")[0]]
+    try:
+        if KIND == "idiom-film-b": take_reviews(); sweep(others(keys))
+        pump_images(keys)
+        check([k for k in others(unchecked(keys)) if "-c" not in k])
+    except Exception as e: print("việc phụ trong lúc chờ clip lỗi, nhịp sau thử lại:", f"{type(e).__name__}: {e}"[:300], flush=True)     # đừng làm hỏng clip đang quay
+
+
 def serve_keys(keys, shots):
     """Chạy mãi: soát → cất bản hỏng → xếp việc → làm. Soát clip (Whisper, vài phút) làm lúc không có việc sinh, hoặc khi dồn đủ CLIP_BACKLOG."""
     global PUMP
-    PUMP = lambda: pump_images(keys)
     if KIND == "idiom-film-b":
         import book_keys
         soat.KEEP_FRAMES = dang_quay_phim(KIND, book_keys.HOLD)
@@ -961,6 +971,7 @@ def serve_keys(keys, shots):
         except Exception as e:
             failed[key] = time.time(); print("không soát được", key, f"{type(e).__name__}: {e}"[:300], flush=True)
         return True
+    PUMP = lambda key: while_waiting(key, keys, check)
     everything = keys
     while True:
         drop_unreviewed(everything)
@@ -1022,6 +1033,8 @@ def take(todo, shots, only):
     try:
         p, dt, made = run(j["id"], key, shots)
         st[key] = {"job": j["id"], "file": p, "seed": seed_of(key)}; save(); print("xong", key, f"{dt:.0f}s", flush=True)
+        if needs(key) in st and soat.stale(needs(key), st, seeds):   # khung nguồn bị chê trong lúc quay (while_waiting): clip này quay từ khung hỏng
+            seeds[key] = soat.next_seed(key, seeds); save(SEEDS, seeds); print("quay lại", key, "vì khung nguồn vừa bị chê", flush=True)
         for attempt in range(5):                                     # tệp đã có; báo xong lỗi mạng thì thử lại, không sinh lại
             try: call("POST", f"/jobs/{j['id']}/done", {"worker": WORKER, "gpu_seconds": int(dt), "result": {"key": key, **made}}); break
             except OSError as e: print("báo xong lỗi:", e, flush=True); time.sleep(30)
