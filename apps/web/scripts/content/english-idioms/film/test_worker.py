@@ -54,7 +54,7 @@ class SpokenLineTest(unittest.TestCase):
 
     def test_the_camera_and_the_sizes_are_locked(self):
         self.assertIn("never zooms", worker.KEEP_STILL)
-        self.assertIn("same size", worker.KEEP_STILL)
+        self.assertIn("framing stays the same", worker.KEEP_STILL)
 
 
 class NoTextInClipsTest(unittest.TestCase):
@@ -1254,6 +1254,42 @@ class TheLiveCheckAsksAboutTheAction(unittest.TestCase):
 
     def test_clips_are_not_asked(self):
         self.assertEqual(self.verify(key="bai999z-c3"), (False, [], False))
+
+
+class DungSoNguoi(unittest.TestCase):
+    """27/12/2026: 35 clip mọc thêm người. Thử trên cùng hạt giống: chỉ nêu số người hết thừa 1/3 cảnh, thêm việc bỏ lời tả đầu cảnh thì 3/3,
+    nhưng khi đó phải chỉ rõ người nói, không thì người khác mấp máy câu thoại (bai614f-c3)."""
+    CAST = {"nv_grace_b3": {"voice": "a firm woman", "look": "The policewoman in a red jacket"}, "nv_penny_b3": {"voice": "a shrill woman", "look": "the tall woman in a blazer"}}
+
+    def prompt(self, voice="a shrill woman", expect=None, before="the tall woman in a blazer walks to the door", after="she smiles"):
+        first = dict(who=["penny_b3", "grace_b3"], ref=None, img="x", before="b", after="a", voice="a firm woman", en="Hi.", sec=10)
+        shot = dict(first, who=[], ref="F", before=before, after=after, voice=voice, en="I needed some therapy.")
+        expect = {"bai998a-T": worker.soat._e(2)} if expect is None else expect
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai998a": dict(shots=[first, first, shot, first])}), mock.patch.dict(worker.BY_KEY, self.CAST), \
+             mock.patch.dict(worker.soat.EXPECT, expect), mock.patch.object(worker, "b64", lambda p: ""), contextlib.redirect_stdout(io.StringIO()):
+            return worker.lesson_body("bai998a-c3", 41)["prompt"]
+
+    def test_the_number_of_people_in_the_picture_is_stated(self):
+        self.assertIn("the same two people already in the opening picture", self.prompt())
+        self.assertIn("the same one person and the same one animal already", self.prompt(expect={"bai998a-T": worker.soat._e(1, 1)}))
+
+    def test_a_scene_without_a_known_count_says_nothing_about_it(self):
+        self.assertNotIn("already in the opening picture, from", self.prompt(expect={}))
+
+    def test_the_speaker_is_named_and_the_opening_action_is_left_out(self):
+        p = self.prompt()
+        self.assertIn("The speaker is the tall woman in a blazer from the opening picture", p)
+        self.assertNotIn("walks to the door", p)
+        self.assertIn("The speaker is the policewoman in a red jacket from", self.prompt(voice="a firm woman"))
+
+    def test_an_unknown_speaker_keeps_the_opening_action(self):
+        p = self.prompt(voice="somebody else")
+        self.assertNotIn("The speaker is ", p); self.assertIn("walks to the door", p)
+
+    def test_the_longest_prompt_still_fits_and_ends_with_the_line(self):
+        with mock.patch.object(worker, "reviewer_hint", lambda key: " The man holds nothing in his hands and looks at the kite." * 4):
+            p = self.prompt(after="she smiles and waves " * 60)
+        self.assertLessEqual(len(p), worker.PROMPT_MAX); self.assertTrue(p.endswith("I needed some therapy."))
 
 
 class NoiSom(unittest.TestCase):
