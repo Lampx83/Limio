@@ -456,12 +456,24 @@ class WrongPersonTest(unittest.TestCase):
     def test_dark_hair_in_place_of_white_hair_is_a_fault(self):
         self.assertTrue(self.faults(self.person(hair="white", now_hair="dark brown")))
 
-    def test_neighbouring_shades_are_the_same_hair(self):
-        for a, b in (("white", "platinum blonde"), ("brown", "black"), ("red", "auburn"), ("gray", "silver"), ("gray", "black"), ("red", "orange-brown"), ("blonde", "light brown"), ("brown", "blonde")):      # tóc nâu cát của Leo: Qwen lúc đọc nâu, lúc đọc vàng (bai607d-F, bai610e-P)
+    def test_shades_a_portrait_may_be_read_as_are_the_same_hair(self):
+        # đọc thật trên 933 khung (27/12): tóc nâu cát của Leo lúc đọc nâu lúc đọc vàng; Jasper đen/nâu; thầy Dalton đen/bạc
+        for a, b in (("white", "platinum blonde"), ("brown", "black"), ("black", "brown"), ("black", "grey"), ("red", "auburn"), ("gray", "silver"),
+                     ("blonde", "light brown"), ("brown", "blonde"), ("teal", "brown"), ("white", "bald")):
             self.assertEqual(self.faults(self.person(hair=a, now_hair=b)), [], (a, b))
 
-    def test_a_person_the_model_cannot_find_is_left_to_the_head_count(self):
-        self.assertEqual(self.faults(self.person(found=False, now_sex="male")), [])
+    def test_shades_that_were_another_person(self):
+        # bai636b ông Pike tóc bạc thành chàng trai tóc nâu; bai619d-P, bai635d-P cô Grace tóc vàng thành tóc nâu
+        for a, b in (("grey", "brown"), ("blonde", "brown"), ("blonde", "dark brown"), ("white", "brown"), ("purple", "black")):
+            self.assertEqual(len(self.faults(self.person(hair=a, now_hair=b))), 1, (a, b))
+
+    def test_a_lost_beard_is_a_fault_but_stubble_read_as_a_beard_is_not(self):
+        self.assertTrue(self.faults(self.person(sex="male", hair="white", beard=True, now_hair="bald", now_beard=False)))      # ông Joe, bai621d-F
+        self.assertEqual(self.faults(self.person(sex="male", hair="grey", beard=False, now_beard=True)), [])                      # ông Pike, bai639c-F
+
+    def test_a_character_the_model_cannot_find_is_a_fault(self):
+        got = self.faults(self.person(found=False, now_sex="male"))                                                              # bai634f-P: không có Grace
+        self.assertEqual(got, [f"{soat.WRONG_PERSON}: không thấy Officer Grace"])
 
     def test_an_unreadable_answer_is_not_a_fault(self):
         soat.look_with = lambda refs, jpeg, question: {}

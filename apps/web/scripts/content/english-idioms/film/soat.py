@@ -629,29 +629,38 @@ ASK_PEOPLE = ('The reference portraits show the characters of a cartoon. For eac
               '(same clothes or same place in the story), then compare only the person, not the clothes. Look at the real pixels of each picture separately. '
               'Answer with JSON only: {"people": [{"portrait": <number>, "portrait_sex": "<male or female>", "portrait_hair": "<colour>", "portrait_beard": <true or false>, '
               '"found": <true or false>, "frame_sex": "<male or female>", "frame_hair": "<colour>", "frame_beard": <true or false>}]}')
-HAIR = {"white": "L", "platinum": "L", "silver": "LG", "grey": "LGD", "gray": "LGD", "blonde": "LM", "blond": "LM", "golden": "LM", "light": "M", "brown": "MD", "brunette": "D",
-        "black": "D", "dark": "D", "red": "R", "auburn": "RD", "ginger": "R", "orange": "R", "copper": "R", "strawberry": "R", "purple": "P", "violet": "P", "pink": "P"}
+# Màu tóc trên chân dung → các chữ Qwen được phép đọc ở khung. Một chiều: tóc nâu cát của Leo đọc thành vàng là bình thường, tóc vàng của Grace đọc thành nâu là người khác.
+HAIR = {"white": "white silver grey gray platinum blonde blond", "silver": "white silver grey gray platinum black", "grey": "white silver grey gray black",
+        "blonde": "blonde blond golden light white platinum red strawberry", "brown": "brown brunette black dark blonde blond golden auburn light",
+        "black": "black brown brunette dark grey gray silver", "red": "red auburn ginger orange copper strawberry", "purple": "purple violet pink"}
+HAIR = {name: set(shades.split()) for name, shades in HAIR.items()}
+for same, name in (("gray", "grey"), ("platinum", "white"), ("blond", "blonde"), ("golden", "blonde"), ("strawberry", "red"), ("brunette", "brown"), ("dark", "black"),
+                   ("auburn", "red"), ("ginger", "red"), ("orange", "red"), ("violet", "purple")): HAIR[same] = HAIR[name]
+SHADES = set().union(*HAIR.values())
 
 
-def hair_tones(colour):
-    """Nhóm màu tóc của một lời tả; hai lời tả không chung nhóm nào mới là khác màu. Không biết màu thì rỗng."""
-    return set("".join(HAIR.get(w, "") for w in re.findall(r"[a-z]+", str(colour).lower())))
+def other_hair(portrait, frame):
+    """Màu tóc ở khung có phải của người khác không. Chữ lạ hay «bald» (đội mũ thì không biết) là không kết luận."""
+    want, got = (re.findall(r"[a-z]+", str(c).lower()) for c in (portrait, frame))
+    allowed = set().union(*(HAIR.get(w, ()) for w in want))
+    seen = SHADES.intersection(got)
+    return bool(allowed and seen and not allowed & seen)
 
 
 def wrong_people(path, portraits):
-    """Lỗi sai người của một khung. `portraits`: [(tên, tệp chân dung)] của các nhân vật phải có mặt; người không tìm thấy thì để máy đếm người lo."""
+    """Lỗi sai người của một khung. `portraits`: [(tên, tệp chân dung)] của các nhân vật phải có mặt."""
     if not portraits: return []
     seen = look_with([_jpeg(p, width=640) for _, p in portraits], _jpeg(path, width=1280), ASK_PEOPLE)
     faults = []
     for p in seen.get("people") or []:
-        if not isinstance(p, dict) or p.get("found") is not True: continue
+        if not isinstance(p, dict) or p.get("found") not in (True, False): continue
         n = p.get("portrait")
         if not isinstance(n, int) or not 1 <= n <= len(portraits): continue
+        if not p["found"]: faults.append(f"{WRONG_PERSON}: không thấy {portraits[n - 1][0]}"); continue
         why = []
         if {p.get("portrait_sex"), p.get("frame_sex")} == {"male", "female"}: why.append(f"giới tính {p['frame_sex']}, mẫu {p['portrait_sex']}")
-        if p.get("portrait_beard") in (True, False) and p.get("frame_beard") is (not p["portrait_beard"]): why.append("có râu, mẫu không râu" if p["frame_beard"] else "không râu, mẫu có râu")
-        want, got = hair_tones(p.get("portrait_hair")), hair_tones(p.get("frame_hair"))
-        if want and got and not want & got: why.append(f"tóc {p['frame_hair']}, mẫu {p['portrait_hair']}")
+        if p.get("portrait_beard") is True and p.get("frame_beard") is False: why.append("không râu, mẫu có râu")     # chiều kia: râu lún phún hay bị đọc thành có râu
+        if other_hair(p.get("portrait_hair"), p.get("frame_hair")): why.append(f"tóc {p['frame_hair']}, mẫu {p['portrait_hair']}")
         if why: faults.append(f"{WRONG_PERSON}: {portraits[n - 1][0]} ({'; '.join(why)})")
     return faults
 
