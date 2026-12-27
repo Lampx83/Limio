@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { ssoDefaultOrgConfig } from "@feedbackme/core-lms";
 import { auth, enabledSsoProviderIds } from "@/lib/auth";
 import { signedInRedirectTarget } from "@/lib/callbackUrl";
 import { getRegisterEnabled } from "@/lib/site-settings";
@@ -24,7 +25,11 @@ export default async function SignInPage(
   const registerEnabled = await getRegisterEnabled();
   return (
     <Suspense fallback={null}>
-      <SignInForm ssoProviders={enabledSsoProviderIds} registerEnabled={registerEnabled} />
+      <SignInForm
+        ssoProviders={enabledSsoProviderIds}
+        ssoEmailDomains={ssoDefaultOrgConfig()?.domains ?? []}
+        registerEnabled={registerEnabled}
+      />
     </Suspense>
   );
 }

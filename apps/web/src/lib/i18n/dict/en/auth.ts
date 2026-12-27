@@ -34,6 +34,8 @@ export const enAuth: PartialDict<typeof viAuth> = {
   "auth.signin.subtitle": "Welcome back",
   "auth.signin.google": "Sign in with Google",
   "auth.signin.microsoft": "Sign in with HUST email",
+  "auth.signin.ssoRedirecting": "Taking you to HUST email sign-in…",
+  "auth.signin.ssoFailed": "Couldn't open HUST email sign-in. Please try again.",
   "auth.signin.or": "or",
   "auth.signin.rateLimited": "Too many incorrect attempts. Please try again in 15 minutes, or use “Forgot password”.",
   "auth.signin.invalid": "Incorrect email or password.",

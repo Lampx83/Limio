@@ -3,7 +3,7 @@
 import { getSession, signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n/client";
 
 // Build-time base path (e.g. "/limio"). Empty string when served from root.
@@ -72,9 +72,12 @@ const SHOW_DEMO = process.env.NODE_ENV !== "production";
 
 export default function SignInForm({
   ssoProviders,
+  ssoEmailDomains,
   registerEnabled,
 }: {
   ssoProviders: string[];
+  /** Tên miền email của trường: gõ email thuộc đây thì chuyển sang SSO Microsoft. Rỗng = tắt. */
+  ssoEmailDomains: string[];
   registerEnabled: boolean;
 }) {
   const t = useT();
@@ -85,7 +88,7 @@ export default function SignInForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "sso" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [embeddedBrowser, setEmbeddedBrowser] = useState<{ appName: string } | null>(null);
   const router = useRouter();
@@ -116,6 +119,55 @@ export default function SignInForm({
   // để admin/giảng viên dùng mật khẩu vẫn vào được và bật lại cài đặt.
   const showPasswordForm =
     registerEnabled || !hasSso || searchParams.get("method") === "password";
+
+  // `?method=password` là lối vào của quản trị viên dùng mật khẩu nên không bị chuyển.
+  const ssoStarted = useRef(false);
+  const isSchoolEmail = (value: string) =>
+    hasMicrosoft &&
+    searchParams.get("method") !== "password" &&
+    ssoEmailDomains.includes(value.trim().toLowerCase().split("@")[1] ?? "");
+
+  async function startMicrosoft(emailHint?: string) {
+    if (ssoStarted.current) return;
+    ssoStarted.current = true;
+    setStatus("sso");
+    setError(null);
+    markLoginStarted("microsoft", inApp);
+    try {
+      await signIn(
+        "microsoft-entra-id",
+        { callbackUrl },
+        emailHint ? { login_hint: emailHint.trim() } : undefined,
+      );
+    } catch {
+      ssoStarted.current = false;
+      setStatus("error");
+      setError(t("auth.signin.ssoFailed"));
+    }
+  }
+
+  // Bấm Quay lại từ trang Microsoft: trình duyệt có thể khôi phục nguyên trang cũ
+  // đang ở trạng thái "Đang chuyển…" — mở lại form để dùng tiếp.
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      ssoStarted.current = false;
+      setStatus("idle");
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
+  function onEmailChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const value = e.target.value;
+    setEmail(value);
+    // Chỉ chuyển ngay khi chính người dùng gõ hoặc dán. Trình duyệt tự điền lúc mở
+    // trang mà cũng chuyển thì họ không còn cách nào vào bằng tài khoản khác.
+    const { inputType } = e.nativeEvent as InputEvent;
+    if (inputType?.startsWith("insert") && inputType !== "insertReplacementText" && isSchoolEmail(value)) {
+      void startMicrosoft(value);
+    }
+  }
 
   async function doSignIn(emailValue: string, passwordValue: string) {
     setStatus("submitting");
@@ -157,7 +209,8 @@ export default function SignInForm({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await doSignIn(email, password);
+    if (isSchoolEmail(email)) await startMicrosoft(email);
+    else await doSignIn(email, password);
   }
 
   function fillDemo(emailValue: string) {
@@ -258,10 +311,8 @@ export default function SignInForm({
                 {hasMicrosoft && (
                   <button
                     type="button"
-                    onClick={() => {
-                      markLoginStarted("microsoft", inApp);
-                      void signIn("microsoft-entra-id", { callbackUrl });
-                    }}
+                    onClick={() => void startMicrosoft()}
+                    disabled={status === "sso"}
                     className="btn-secondary flex w-full items-center justify-center gap-2"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -297,12 +348,20 @@ export default function SignInForm({
                     id="email"
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={onEmailChange}
+                    onBlur={() => {
+                      if (isSchoolEmail(email)) void startMicrosoft(email);
+                    }}
                     required
                     autoComplete="email"
                     className="input mt-1.5"
                     placeholder={t("auth.emailPlaceholder")}
                   />
+                  {status === "sso" && (
+                    <p role="status" className="mt-1.5 text-sm text-muted">
+                      {t("auth.signin.ssoRedirecting")}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <div className="flex items-center justify-between">
@@ -335,7 +394,7 @@ export default function SignInForm({
                 </div>
                 <button
                   type="submit"
-                  disabled={status === "submitting"}
+                  disabled={status === "submitting" || status === "sso"}
                   className="btn-primary w-full"
                 >
                   {status === "submitting" ? t("auth.processing") : t("auth.signIn")}

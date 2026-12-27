@@ -10,6 +10,7 @@ export * from "./audit";
 export * from "./permissions";
 export * from "./email";
 export * from "./sso";
+export { ssoDefaultOrgConfig } from "./ssoDefaultOrg";
 export * from "./impersonation";
 export * from "./invite";
 export * from "./deviceInfo";
