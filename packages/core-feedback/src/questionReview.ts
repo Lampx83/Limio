@@ -69,9 +69,9 @@ export interface QuestionReviewResult {
   lapses: number;
 }
 
-/** Khoá học học viên đang ghi danh: câu của khoá khác không vào và không hiện. */
+/** Khoá học viên đang học hoặc đã học xong: câu của khoá khác, kể cả khoá đã rời, không vào và không hiện. */
 async function enrolledCourseIds(userId: string, db: PrismaClient): Promise<string[]> {
-  const rows = await db.enrollment.findMany({ where: { userId }, select: { courseId: true } });
+  const rows = await db.enrollment.findMany({ where: { userId, status: { in: ["active", "completed"] } }, select: { courseId: true } });
   return rows.map((r) => r.courseId);
 }
 

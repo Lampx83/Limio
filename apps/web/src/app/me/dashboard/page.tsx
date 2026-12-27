@@ -4,7 +4,7 @@ import { Award, BookOpen, CheckCircle2, Target, Trophy } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
-import { getCourseProgress, getLearnerSampleCourse, hasStartedCourse } from "@feedbackme/core-lms";
+import { getCourseProgress, getLearnerSampleCourse, hasStartedCourse, listEnrollmentsForUser } from "@feedbackme/core-lms";
 import { getLearnerSkillStates } from "@feedbackme/core-feedback";
 import { getLeaderboard } from "@feedbackme/core-gamification";
 import { LearningEventType, masteryLabel } from "@feedbackme/shared-types";
@@ -67,11 +67,8 @@ export default async function LearnerDashboard(
     // Tiến độ từng khoá phụ thuộc danh sách ghi danh nên 2 bước này nối nhau,
     // nhưng cả chuỗi vẫn chạy song song với các truy vấn khác.
     (async () => {
-      const enrollments = await prisma.enrollment.findMany({
-        where: { userId },
-        include: { course: { select: { id: true, slug: true, title: true } } },
-        orderBy: { enrolledAt: "desc" },
-      });
+      // Cùng danh sách với trang "Khoá học của tôi": bỏ khoá đã rời, hoàn tiền, hết hạn.
+      const enrollments = await listEnrollmentsForUser(userId);
       const progressByCourse = await Promise.all(
         enrollments.map((e) => getCourseProgress(userId, e.course.id)),
       );

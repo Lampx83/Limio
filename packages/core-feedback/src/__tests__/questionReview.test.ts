@@ -288,6 +288,20 @@ describe("getQuestionReviewSchedule — lịch 7 ngày của một khoá, chung 
     expect(otherDays.reduce((n, d) => n + d.count, 0)).toBe(1);
   });
 
+  it("rời khoá thì câu của khoá đó thôi hiện; vào học lại thì hiện lại", async () => {
+    const f = await fx([{}]);
+    await attempt(f, new Date(NOW.getTime() - 2 * DAY), [false]);
+    await syncQuestionReviewQueue(f.userId, NOW);
+    const setStatus = (status: "active" | "dropped" | "refunded" | "completed") =>
+      prisma.enrollment.updateMany({ where: { userId: f.userId, courseId: f.courseId }, data: { status } });
+    const counts = [];
+    for (const status of ["dropped", "refunded", "completed", "active"] as const) {
+      await setStatus(status);
+      counts.push([await getQuestionReviewDueCount(f.userId, NOW), (await getQuestionReviewQueue(f.userId, { now: NOW })).items.length]);
+    }
+    expect(counts).toEqual([[0, 0], [0, 0], [1, 1], [1, 1]]);
+  });
+
   it("khoá không ghi danh → toàn số 0; hàng đợi theo khoá chỉ trả câu của khoá đó", async () => {
     const f = await fx([{}]);
     await attempt(f, new Date(NOW.getTime() - 2 * DAY), [false]);
