@@ -1276,13 +1276,28 @@ class DungSoNguoi(unittest.TestCase):
     def test_a_scene_without_a_known_count_says_nothing_about_it(self):
         self.assertNotIn("already in the opening picture, from", self.prompt(expect={}))
 
-    def test_a_cast_larger_than_the_written_count_leaves_the_number_out(self):
-        """45 cảnh Book 2–36 ghi «exactly one person» mà danh sách hai người; 34 khung duyệt vẽ đúng hai người, nói «one person» là sai."""
+    def undercounted(self, seen):
+        """Lời tả ghi «exactly one person» mà danh sách hai người (45 cảnh Book 2–36); `seen`: máy đếm được mấy người trên khung đã duyệt."""
         shots = [dict(who=["penny_b3", "grace_b3"], ref=None, img="x", before="b", after="a", voice="v", en="Hi.", sec=10)]
         with mock.patch.dict(worker.LESSON_FILMS, {"bai998a": dict(shots=shots)}), mock.patch.dict(worker.BY_KEY, self.CAST), \
-             mock.patch.dict(worker.soat.EXPECT, {"bai998a-den": worker.soat._e(1, 1)}):
+             mock.patch.object(worker.os.path, "exists", return_value=seen is not None), mock.patch.object(worker.soat, "_jpeg", lambda p: p), \
+             mock.patch.object(worker.soat, "look_counts", return_value=seen or {}) as asked, mock.patch.dict(worker.soat.EXPECT, {"bai998a-den": worker.soat._e(1, 1)}):
             said = worker.same_people("bai998a-c1")
-        self.assertIn("the same people and the same one animal already in the opening picture", said); self.assertNotIn("person", said)
+        if seen is not None: self.assertIn("bai998a-den", asked.call_args.args[0])
+        return said
+
+    def test_an_undercounted_scene_takes_the_number_from_the_approved_picture(self):
+        """bai608d-c4: bỏ hẳn con số thì vẫn thừa một người (27/12/2026)."""
+        self.assertIn("the same two people and the same one animal already", self.undercounted({"people": 2}))
+        self.assertIn("the same one person and the same one animal already", self.undercounted({"people": 1}))
+
+    def test_an_undercounted_scene_without_a_trustworthy_count_leaves_the_number_out(self):
+        for seen in ({"people": 3}, {}, None):
+            said = self.undercounted(seen)
+            self.assertIn("the same people and the same one animal already", said); self.assertNotIn("person", said)
+
+    def test_the_picture_is_only_read_when_the_script_undercounts(self):
+        with mock.patch.object(worker.soat, "look_counts", side_effect=AssertionError("không cần đếm")): self.prompt()
 
     def test_the_speaker_is_named_and_the_opening_action_is_left_out(self):
         p = self.prompt()
