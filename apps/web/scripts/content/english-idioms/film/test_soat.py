@@ -247,6 +247,44 @@ class ClipTest(unittest.TestCase):
         with open(path, encoding="utf-8") as f: self.assertIn(soat.CROP.replace("scale=1920:-2,", ""), f.read())
 
 
+class GrowsPeopleInClip(unittest.TestCase):
+    """27/12/2026: 19 trong 149 clip mọc thêm người hay con vật lúc quay, máy soát không đếm nên cho đạt."""
+    KEY = "bai502a-c1"
+
+    def problems(self, clip, frame={"people": 2, "animals": 0}, limit=soat._e(2)):
+        kept = soat._jpeg, soat.look_counts, soat.duration, soat.expected, soat.os.path.exists, soat.EXPECT
+        clip = iter(clip)
+        soat._jpeg = lambda path, at=None, crop=False: at
+        soat.look_counts = lambda at, tries=3: dict(frame) if at is None else dict(zip(("people", "animals"), next(clip)))
+        soat.duration, soat.expected, soat.os.path.exists = lambda path: 8.0, lambda key: limit, lambda path: True
+        soat.EXPECT = {soat.source_of(self.KEY): limit}
+        try: return soat.extra_in_clip(self.KEY, "out/clips/x.mp4")
+        finally: soat._jpeg, soat.look_counts, soat.duration, soat.expected, soat.os.path.exists, soat.EXPECT = kept
+
+    def test_a_person_who_grows_in_fails_the_clip(self):
+        self.assertTrue(self.problems([(2, 0), (3, 0), (3, 0), (3, 0)]))
+
+    def test_an_extra_person_who_walks_out_still_fails_the_clip(self):
+        self.assertTrue(self.problems([(3, 0), (3, 0), (2, 0), (2, 0)]))
+
+    def test_an_extra_animal_fails_the_clip(self):
+        self.assertTrue(self.problems([(1, 2)] * 4, {"people": 1, "animals": 1}, soat._e(1, 1)))
+
+    def test_one_odd_count_or_a_hidden_person_is_fine(self):
+        self.assertFalse(self.problems([(2, 0), (3, 0), (1, 0), (2, 0)]))
+
+    def test_people_already_in_the_approved_picture_are_not_blamed_on_the_clip(self):
+        # bai636a-P, bai638b-P: người duyệt đã nhận khung nhiều hơn kịch bản một người, quay lại clip không bớt được
+        self.assertFalse(self.problems([(3, 0)] * 4, {"people": 3, "animals": 0}))
+
+    def test_an_unreadable_answer_is_not_a_fault(self):
+        self.assertFalse(self.problems([(None, None)] * 4))
+
+    def test_the_problem_does_not_ask_for_a_new_picture(self):
+        problem = self.problems([(3, 0)] * 4)
+        self.assertFalse(soat.extra_people(problem))
+
+
 class VerdictTest(unittest.TestCase):
     def test_bad_frame_gets_a_new_seed_and_drags_along_what_was_made_from_it(self):
         state, seeds = {}, {}

@@ -504,6 +504,26 @@ def clip_faults(path):
     return [name for name, check in ((TEXT, text_in_clip), (LIMBS, hands_in_clip)) if check(path, d)]
 
 
+EXTRA_AT = (0.1, 0.35, 0.6, 0.9)
+GROWN = "mọc thêm người hay con vật lúc quay"
+
+
+def extra_in_clip(key, path, d=None):
+    """Clip tự mọc thêm người hay con vật (27/12/2026: 19/149 clip, ảnh nguồn đều đúng số). Trả câu nói lỗi, None là đạt.
+    Chỉ bắt khi NHIỀU hơn cả kịch bản lẫn khung nguồn, ở ít nhất hai trong EXTRA_AT; ít hơn là bị che hay đi ra khỏi hình."""
+    source = source_of(key)
+    if source not in EXPECT: return None
+    limit, frame = expected(source), os.path.join(os.path.dirname(os.path.dirname(path)), "khung-bai", source + ".png")
+    drawn = look_counts(_jpeg(frame)) if os.path.exists(frame) else {}
+    d = d or duration(path)
+    seen = [look_counts(_jpeg(path, round(d * f, 2))) for f in EXTRA_AT]
+    for field, name in (("people", "người"), ("animals", "con vật")):
+        top = max([limit[field][1]] + [n for n in [drawn.get(field)] if isinstance(n, int)])
+        over = [n for n in (look.get(field) for look in seen) if isinstance(n, int) and n > top]
+        if len(over) >= 2: return f"{GROWN}: {max(over)} {name}, đúng ra {top}"
+    return None
+
+
 def listen_cmd(key, path, here, home):
     """Lệnh docker nghe lại clip `path`: mã lấy ở `here` (code/film của Book 1 hay code-b/film), clip ở đúng thư mục đã quay ra nó."""
     root = os.path.join(home, "idiom-film")
@@ -747,6 +767,7 @@ def inspect(key, path):
     heard = listen(key, path)
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     problems += clip_faults(path)
+    if grown := extra_in_clip(key, path): problems.append(grown)
     if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
     return problems
