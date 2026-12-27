@@ -434,6 +434,45 @@ class StrictFaultsTest(unittest.TestCase):
         self.assertEqual(soat.strict_faults("x"), [])
 
 
+class WrongPersonTest(unittest.TestCase):
+    """27/12/2026: cảnh sát Grace thành đàn ông có râu (bai634f, bốn khung, hai clip đã quay), Tilly tóc trắng thành tóc đen (bai636e-T, bai637c):
+    máy soát chỉ đếm người, chưa hỏi có đúng người không."""
+    def setUp(self): self.old = (soat.look_with, soat._jpeg); soat._jpeg = lambda path, **k: b""
+    def tearDown(self): soat.look_with, soat._jpeg = self.old
+
+    def person(self, n=1, sex="female", hair="blonde", beard=False, found=True, now_sex=None, now_hair=None, now_beard=None):
+        return {"portrait": n, "portrait_sex": sex, "portrait_hair": hair, "portrait_beard": beard, "found": found,
+                "frame_sex": now_sex or sex, "frame_hair": now_hair or hair, "frame_beard": beard if now_beard is None else now_beard}
+
+    def faults(self, *people, names=("Officer Grace",)):
+        soat.look_with = lambda refs, jpeg, question: {"people": list(people)}
+        return soat.wrong_people("x", [(n, "ref") for n in names])
+
+    def test_a_bearded_man_in_place_of_a_policewoman_is_a_fault(self):
+        got = self.faults(self.person(now_sex="male", now_beard=True))
+        self.assertEqual(len(got), 1)
+        self.assertTrue(got[0].startswith(soat.WRONG_PERSON)); self.assertIn("Officer Grace", got[0])
+
+    def test_dark_hair_in_place_of_white_hair_is_a_fault(self):
+        self.assertTrue(self.faults(self.person(hair="white", now_hair="dark brown")))
+
+    def test_neighbouring_shades_are_the_same_hair(self):
+        for a, b in (("white", "platinum blonde"), ("brown", "black"), ("red", "auburn"), ("gray", "silver"), ("gray", "black"), ("red", "orange-brown"), ("blonde", "light brown"), ("brown", "blonde")):      # tóc nâu cát của Leo: Qwen lúc đọc nâu, lúc đọc vàng (bai607d-F, bai610e-P)
+            self.assertEqual(self.faults(self.person(hair=a, now_hair=b)), [], (a, b))
+
+    def test_a_person_the_model_cannot_find_is_left_to_the_head_count(self):
+        self.assertEqual(self.faults(self.person(found=False, now_sex="male")), [])
+
+    def test_an_unreadable_answer_is_not_a_fault(self):
+        soat.look_with = lambda refs, jpeg, question: {}
+        self.assertEqual(soat.wrong_people("x", [("Tilly", "ref")]), [])
+        self.assertEqual(self.faults({"portrait": 9, "found": True}, {"portrait": "1"}, "hỏng"), [])
+
+    def test_without_portraits_nothing_is_asked(self):
+        soat.look_with = lambda *a: self.fail("không có ảnh mẫu thì không hỏi")
+        self.assertEqual(soat.wrong_people("x", []), [])
+
+
 class ScaleTest(unittest.TestCase):
     """Thầy 17/12/2026 (bai618f-c3): bà to như khổng lồ, Rosie quá bé; ảnh phải qua soát kích thước trước khi quay."""
     def person(self, kind, h, feet, who="x"): return {"who": who, "kind": kind, "height_pct": h, "feet_pct": feet}

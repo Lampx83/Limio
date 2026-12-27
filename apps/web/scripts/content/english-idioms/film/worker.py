@@ -747,6 +747,18 @@ def redo_scene(key, problems):
     print("đổi đề", key, flush=True)
 
 
+def portraits(key):
+    """[(tên, tệp chân dung)] các nhân vật người của khung phim Book 2–35; None: không phải khung như thế thì không so người."""
+    try: import doi_canh
+    except ImportError: return None                                 # bản chạy Book 1: phim viết tay, đã duyệt
+    code, i = doi_canh.split(key)
+    found = doi_canh.find(code) if i is not None else None
+    if not found: return None
+    shots = found[2]["shots"]
+    cast = [w for w in shots[0]["who"] + (shots[3]["who"][2:3] if i == 3 else []) if books.base(w) not in books.PETS]
+    return [(BY_KEY["nv_" + books.base(w)]["name"], path_of("nv_" + w)) for w in cast if os.path.exists(path_of("nv_" + w))]
+
+
 def soat_anh(key):
     """(danh sách lỗi, lỗi hành động nếu đó là lỗi duy nhất) của tệp đang dùng."""
     problems = soat.inspect(key, path_of(key))
@@ -754,6 +766,7 @@ def soat_anh(key):
     if not problems and soat.action_due(key, verdicts.get(key)):
         why = soat.wrong_action(key, path_of(key))
         if why is not None: wrong = f"{soat.ACTION}: {why}"; problems = [wrong]
+    if not problems and (people := portraits(key)) is not None: problems = soat.wrong_people(path_of(key), people)
     return problems, wrong
 
 

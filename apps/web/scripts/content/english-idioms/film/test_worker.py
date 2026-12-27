@@ -867,6 +867,34 @@ class StrictCheckBeforeFilming(unittest.TestCase):
         self.assertTrue(worker.awaiting_review(self.CLIP))
 
 
+class WrongPersonStopsAFrame(unittest.TestCase):
+    """27/12/2026: khung vẽ sai người (Grace thành đàn ông có râu) không được quay, không được vào video dựng từ ảnh."""
+    def check(self, key="bai634f-den", cast=("pennington_b7", "grace_b7"), here=True, inspected=(), found=("sai nhân vật: Officer Grace (có râu)",)):
+        asked = []
+        film = {"shots": [{"who": list(cast)}] * 4}
+        with mock.patch.object(worker.soat, "inspect", lambda k, p: list(inspected)), mock.patch.object(worker.soat, "action_due", lambda k, e: False), \
+             mock.patch.object(worker.soat, "wrong_people", lambda path, portraits: asked.append(portraits) or list(found)), \
+             mock.patch.object(worker.os.path, "exists", lambda p: here), mock.patch("doi_canh.find", lambda code: ("p", {}, film) if code == "bai634f" else None):
+            return worker.soat_anh(key), asked
+
+    def test_the_wrong_person_is_a_fault_of_the_frame(self):
+        (problems, action), asked = self.check()
+        self.assertEqual((problems, action), (["sai nhân vật: Officer Grace (có râu)"], None))
+        self.assertEqual([[n, p.rpartition("/")[2]] for n, p in asked[0]], [["Mrs. Pennington", "pennington_b7.png"], ["Officer Grace", "grace_b7.png"]])
+
+    def test_animals_have_no_portrait_to_compare(self):
+        _, asked = self.check(cast=("tilly_b8", "pepper_b8"))
+        self.assertEqual([n for n, _ in asked[0]], ["Tilly"])
+
+    def test_a_frame_already_faulty_or_a_clip_or_a_book_1_film_is_not_asked(self):
+        self.assertEqual(self.check(inspected=("có chữ",))[1], [])
+        self.assertEqual(self.check(key="bai634f-c1")[1], [])
+        self.assertEqual(self.check(key="bai002a-F")[1], [])
+
+    def test_a_missing_portrait_file_is_skipped(self):
+        self.assertEqual(self.check(here=False)[1], [[]])
+
+
 class CapInClipPrompt(unittest.TestCase):
     def prompt(self, who):
         shot = {"who": [who], "ref": None, "img": "x", "before": "b", "voice": "a man", "en": "Hello there.", "after": "a", "sec": 10}
