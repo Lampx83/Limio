@@ -33,6 +33,8 @@ export const viAuth = {
   "auth.signin.subtitle": "Chào mừng quay lại",
   "auth.signin.google": "Đăng nhập với Google",
   "auth.signin.microsoft": "Đăng nhập với Email BK",
+  "auth.signin.ssoRedirecting": "Đang chuyển sang đăng nhập bằng Email BK…",
+  "auth.signin.ssoFailed": "Chưa mở được trang đăng nhập Email BK. Vui lòng thử lại.",
   "auth.signin.or": "hoặc",
   "auth.signin.rateLimited": "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút, hoặc dùng “Quên mật khẩu”.",
   "auth.signin.invalid": "Email hoặc mật khẩu không đúng.",
