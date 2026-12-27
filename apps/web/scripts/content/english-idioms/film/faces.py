@@ -1,6 +1,6 @@
 """Mặt, tóc, râu của từng nhân vật người, chép từ chân dung (không phải từ `look` cũ: chân dung vẽ ra có chỗ khác lời tả).
 
-Không ghi thứ thay theo Book (áo, mũ của ông Joe); mũ ông Arthur thì Book nào cũng có.
+Mũ ông Joe thay theo Book (JOE_HATS); mũ ông Arthur thì Book nào cũng có. Áo thì lời tả cảnh đã ghi.
 Lời tả cảnh chỉ gọi người bằng dáng và áo («the doctor in a sky blue lab coat»), không nói nam hay nữ, tóc râu ra sao, nên máy vẽ
 hay ghép áo người này với mặt người kia (27/12/2026: vẽ lại 6 khung sai người, 5 khung vẫn lẫn).
 """
@@ -13,7 +13,7 @@ FACES = {
     "arthur": "a man of seventy-two with a short white beard, short grey hair and a flat cap",
     "june": "a small round grandmother with fluffy white hair in a bun and half-moon glasses",
     "pennington": "a thin woman of sixty-three with tall purple hair and pointed turquoise glasses",
-    "joe": "a big man of sixty-one with a bushy white beard and a big red nose",
+    "joe": "a big man of sixty-one with a bushy white beard, a white mustache and {hat}",
     "oscar": "a nine-year-old boy with brown skin, black curly hair and big round glasses",
     "tilly": "an eight-year-old girl with white-blonde hair in one high white-blonde ponytail",
     "alfie": "a tiny four-year-old boy with ginger curls and blue eyes",
@@ -35,6 +35,8 @@ FACES = {
     "hobbs": "a short round man of fifty-eight with thin grey hair, a big grey mustache and a grey beard",
 }
 
+JOE_HATS = {"joe_b9": "a yellow flat cap", "joe_b27": "a cream headscarf", "joe_b35": "a brown flat cap"}
+
 
 def tie(img, who, numbered):
     """Chèn mặt mũi ngay sau lần đầu cảnh gọi tên từng người: «the doctor in a sky blue lab coat (reference picture 1, a Black woman…)».
@@ -43,6 +45,7 @@ def tie(img, who, numbered):
     for n, w in enumerate(who, 1):
         face, tag = FACES.get(books.base(w)), books.TAGS.get(w)
         if not face or not tag: continue
+        face = face.replace("{hat}", JOE_HATS.get(w, "a wide straw hat"))
         note = f" ({f'reference picture {n}, ' if numbered and n <= 3 else ''}{face})"
         img = re.sub(re.escape(tag) + r"(?!['\w])", lambda m: m.group(0) + note, img, count=1, flags=re.I)
     return img
