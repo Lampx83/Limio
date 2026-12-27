@@ -1122,6 +1122,36 @@ class RejectedFramesDoNotWaitForAClip(unittest.TestCase):
         self.assertEqual(seen, [False])
 
 
+class ThePromptSaysWhoIsWho(unittest.TestCase):
+    """27/12/2026: vẽ lại 6 khung sai người, 5 khung vẫn lẫn mặt hay đổi áo. Lời đề chỉ gọi «the doctor in a sky blue lab coat», không nói là phụ nữ."""
+    TAGS = {"amara_b99": "The doctor in a sky blue lab coat", "dalton_b99": "The man in a blue cardigan", "pepper_b99": "The parrot"}
+    IMG = "The man in a blue cardigan lifts a melon while the doctor in a sky blue lab coat pets The parrot."
+
+    def prompt(self, who, ref=None, part="P", img=IMG):
+        shots = [{"who": who, "ref": None, "img": "they stand"}] * 2 + [{"who": [] if ref else who, "ref": ref, "img": img}, {"who": who, "ref": None, "img": img}]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai999z": {"shots": shots}}), mock.patch.dict(worker.books.TAGS, self.TAGS), \
+             mock.patch.object(worker, "path_of", lambda key: key):
+            return worker.frame_parts("bai999z-" + part)[0]
+
+    def test_each_person_is_tied_to_a_face_and_a_portrait_where_first_named(self):
+        text = self.prompt(["amara_b99", "pepper_b99", "dalton_b99"])
+        self.assertIn("the doctor in a sky blue lab coat (reference picture 1, a Black woman", text)
+        self.assertIn("The man in a blue cardigan (reference picture 3, a tall Black man", text)
+        self.assertIn("pets The parrot.", text)
+        self.assertEqual(text.count("sky blue lab coat"), 1)            # gọi đủ cụm tả hai lần thì máy vẽ người đó thành hai
+
+    def test_a_frame_edited_from_the_previous_one_does_not_number_portraits(self):
+        self.assertIn("the doctor in a sky blue lab coat (a Black woman", self.prompt(["amara_b99"], ref="F", part="T"))
+
+    def test_a_name_that_owns_something_is_left_alone(self):
+        self.assertIn("The parrot sits on the man in a blue cardigan's hat.", self.prompt(["dalton_b99"], img="The parrot sits on the man in a blue cardigan's hat."))
+
+    def test_every_person_of_the_cast_has_a_face(self):
+        import faces
+        cast = {c["id"] for k, c in worker.BY_KEY.items() if k.startswith("nv_") and "_" not in c["id"]}
+        self.assertEqual({w for w in cast if w in worker.book_plan.AGE and worker.book_plan.AGE[w]} - set(faces.FACES), set())
+
+
 class WorkGoesOnWhileAClipWaits(unittest.TestCase):
     """27/12/2026: thợ đứng chờ một clip hơn một tiếng, 19 khung vẽ lại nằm im không soát, 44 góp ý không được nhận."""
     KEYS = ["bai998a-F", "bai998a-c1", "bai999z-F", "bai999z-c1", "bai999z-P"]

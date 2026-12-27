@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "media")); sys.path.insert(0, HERE)
 from vidgen import call
 import book_plan
 import books
+import faces
 import gop_y
 import kiem_de
 import live_books
@@ -340,6 +341,7 @@ def frame_parts(key):
     if not ref and entry.get("thua", 0) % 2:
         who = adults_first(who)
     refs = ([path_of(f"{film}-{ref}")] if ref else []) + [path_of("nv_" + w) for w in who]
+    img = faces.tie(img, who or (shots[1]["who"] if len(shots) > 1 else []), not ref)
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
     cap = (", and the old grandfather looks exactly like his character sheet: his flat cap sits snugly on his head, "
