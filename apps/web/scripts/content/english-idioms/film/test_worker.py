@@ -1146,10 +1146,12 @@ class ThePromptSaysWhoIsWho(unittest.TestCase):
     def test_a_name_that_owns_something_is_left_alone(self):
         self.assertIn("The parrot sits on the man in a blue cardigan's hat.", self.prompt(["dalton_b99"], img="The parrot sits on the man in a blue cardigan's hat."))
 
-    def test_joe_is_not_given_a_straw_hat(self):
-        # ba Book ông Joe đội mũ khác hay quấn khăn: ghi «straw hat» thì máy đưa cái khăn cho ông Hobbs (bai731c-P, 27/12/2026)
-        import faces
-        self.assertNotIn("hat", faces.FACES["joe"].split())
+    def test_joe_wears_the_hat_of_that_book(self):
+        # Không ghi mũ, hay ghi mũ rơm cho mọi Book, thì máy đưa mũ của ông cho ông Pike, ông Hobbs (bai621d-F, bai731c-P, 27/12/2026)
+        for who, hat in (("joe_b5", "a wide straw hat"), ("joe_b27", "a cream headscarf"), ("joe_b9", "a yellow flat cap"), ("joe_b35", "a brown flat cap")):
+            with mock.patch.dict(self.TAGS, {who: "The farmer"}):
+                self.assertIn(f"The farmer (reference picture 1, a big man of sixty-one with a bushy white beard, a white mustache and {hat}) waves.",
+                              self.prompt([who], img="The farmer waves."))
 
     def test_every_person_of_the_cast_has_a_face(self):
         import faces
