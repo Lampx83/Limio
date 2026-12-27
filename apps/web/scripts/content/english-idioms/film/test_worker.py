@@ -1146,6 +1146,11 @@ class ThePromptSaysWhoIsWho(unittest.TestCase):
     def test_a_name_that_owns_something_is_left_alone(self):
         self.assertIn("The parrot sits on the man in a blue cardigan's hat.", self.prompt(["dalton_b99"], img="The parrot sits on the man in a blue cardigan's hat."))
 
+    def test_joe_is_not_given_a_straw_hat(self):
+        # ba Book ông Joe đội mũ khác hay quấn khăn: ghi «straw hat» thì máy đưa cái khăn cho ông Hobbs (bai731c-P, 27/12/2026)
+        import faces
+        self.assertNotIn("hat", faces.FACES["joe"].split())
+
     def test_every_person_of_the_cast_has_a_face(self):
         import faces
         cast = {c["id"] for k, c in worker.BY_KEY.items() if k.startswith("nv_") and "_" not in c["id"]}
