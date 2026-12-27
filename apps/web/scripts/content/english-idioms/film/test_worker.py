@@ -1104,6 +1104,24 @@ class AThirdShotThatKeepsAddingPeopleIsDrawnFromPortraits(unittest.TestCase):
         self.assertIn("the same scene as the reference picture", prompt)
 
 
+class RejectedFramesDoNotWaitForAClip(unittest.TestCase):
+    """27/12/2026: 20 khung sai nhân vật bị chê đứng yên, vì vòng nhận góp ý rồi đi chờ một clip ở cuối hàng GPU, vòng sau mới cất khung cũ."""
+
+    def test_a_frame_rejected_this_round_is_sent_for_redrawing_this_round(self):
+        class Stop(Exception): pass
+        st, seeds, seen = {"bai999z-F": {"file": "/x.png", "seed": 11}}, {}, []
+        def reject(): seeds["bai999z-F"] = 21
+        def pump(keys): seen.append("bai999z-F" in st); raise Stop
+        nothing = lambda *a, **k: None
+        with mock.patch.multiple(worker, st=st, seeds=seeds, verdicts={}, KIND="idiom-film-b", PUMP=None, save=nothing, revive=nothing, close_notes=nothing,
+                                 drop_unreviewed=nothing, drop_given_up=nothing, mon_duoc_lam=nothing, admit=lambda k: k, awaiting_review=lambda k: False,
+                                 path_of=lambda k: "/khong-co.png", take_reviews=reject, pump_images=pump), \
+             mock.patch.object(worker.soat, "retry_reviews", nothing), mock.patch.object(worker.soat, "retry_errors", nothing), \
+             mock.patch.object(worker, "dang_quay_phim", lambda *a: False), contextlib.redirect_stdout(io.StringIO()), self.assertRaises(Stop):
+            worker.serve_keys(["bai999z-F"], {})
+        self.assertEqual(seen, [False])
+
+
 class Md5IsReadOncePerFile(unittest.TestCase):
     """15/12/2026: mỗi vòng serve_keys tính md5 hơn 3.000 ảnh (16 giây), chậm hơn ảnh về nên khung -T và -P đứng sau -den và -F mãi, không được soát."""
 

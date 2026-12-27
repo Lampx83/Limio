@@ -975,6 +975,7 @@ def serve_keys(keys, shots):
         revive(keys)
         close_notes()
         if KIND == "idiom-film-b": take_reviews()                   # trang duyệt chỉ dựng từ phim Book 2–35
+        sweep(keys)                                                 # khung vừa bị chê: cất và gửi vẽ ngay, đừng để đến sau clip kế tiếp
         pump_images(keys)
         waiting = unchecked(keys)
         if check(review_now(waiting)): continue
