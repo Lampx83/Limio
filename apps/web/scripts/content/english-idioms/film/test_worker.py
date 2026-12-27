@@ -1276,6 +1276,14 @@ class DungSoNguoi(unittest.TestCase):
     def test_a_scene_without_a_known_count_says_nothing_about_it(self):
         self.assertNotIn("already in the opening picture, from", self.prompt(expect={}))
 
+    def test_a_cast_larger_than_the_written_count_leaves_the_number_out(self):
+        """45 cảnh Book 2–36 ghi «exactly one person» mà danh sách hai người; 34 khung duyệt vẽ đúng hai người, nói «one person» là sai."""
+        shots = [dict(who=["penny_b3", "grace_b3"], ref=None, img="x", before="b", after="a", voice="v", en="Hi.", sec=10)]
+        with mock.patch.dict(worker.LESSON_FILMS, {"bai998a": dict(shots=shots)}), mock.patch.dict(worker.BY_KEY, self.CAST), \
+             mock.patch.dict(worker.soat.EXPECT, {"bai998a-den": worker.soat._e(1, 1)}):
+            said = worker.same_people("bai998a-c1")
+        self.assertIn("the same people and the same one animal already in the opening picture", said); self.assertNotIn("person", said)
+
     def test_the_speaker_is_named_and_the_opening_action_is_left_out(self):
         p = self.prompt()
         self.assertIn("The speaker is the tall woman in a blazer from the opening picture", p)

@@ -284,7 +284,10 @@ def same_people(key):
     """Câu nói rõ trong cảnh có đúng mấy người, mấy con vật (27/12/2026: LTX tự cho thêm người đi vào). Chỉ khẳng định, không «no one else»."""
     if soat.source_of(key) not in soat.EXPECT: return ""
     limit = soat.expected(soat.source_of(key)); people, animals = limit["people"][1], limit["animals"][1]
+    film, part = split(key); shot = LESSON_FILMS[film]["shots"][int(part[1:]) - 1]
+    cast = [w for w in shot.get("who") or [] if not soat.ANIMALS.search((BY_KEY.get("nv_" + w) or {}).get("look", ""))]
     parts = [f"the same {COUNT[n]} {one if n == 1 else many}" for n, one, many in ((people, "person", "people"), (animals, "animal", "animals")) if n in COUNT]
+    if parts and people in COUNT and len(cast) > people: parts[0] = "the same people"   # lời tả ghi thiếu người so với danh sách: khung có khi đủ, đừng nói số
     if not parts: return ""
     return (f" A single unbroken shot of {' and '.join(parts)} already in the opening picture, from the first frame to the last; "
             "the place on both sides of them stays open and fully visible.")
