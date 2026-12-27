@@ -389,9 +389,9 @@ def ready(lesson, state, md5):
 
 
 # ---- gọi máy soát trên 232 ----
-def _jpeg(path, at=None, crop=False):
+def _jpeg(path, at=None, crop=False, width=1024):
     seek = ["-ss", str(at)] if at is not None else []
-    view = (CROP + "," if crop else "") + "scale=1024:-2"
+    view = (CROP + "," if crop else "") + f"scale={width}:-2"
     return subprocess.run(["ffmpeg", "-v", "error", *seek, "-i", path, "-vf", view, "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-"],
                           capture_output=True, check=True, timeout=120).stdout
 
@@ -407,12 +407,26 @@ def black_edges(path):
 
 
 def look(jpeg, question=ASK):
+    return ask([_image(jpeg), {"type": "text", "text": question}])
+
+
+def look_with(refs, jpeg, question):
+    """Hỏi về một khung kèm ảnh mẫu (danh sách JPEG) đánh số từ 1."""
+    content = []
+    for n, ref in enumerate(refs): content += [{"type": "text", "text": f"Reference portrait {n + 1}:"}, _image(ref)]
+    return ask(content + [{"type": "text", "text": "The frame to check:"}, _image(jpeg), {"type": "text", "text": question}])
+
+
+def _image(jpeg):
+    return {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()}}
+
+
+def ask(content):
     key = next(l.split("=", 1)[1].strip() for l in open(os.path.expanduser("~/.config/qwen232/key.env")) if l.startswith("QWEN_KEY="))
     ip = subprocess.run(["docker", "inspect", "vllm-qwen35", "--format", "{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}"],
                         capture_output=True, text=True, check=True, timeout=60).stdout.split()[0]
     body = {"model": "qwen3.5-35b-a3b-int4", "temperature": 0, "max_tokens": 600, "chat_template_kwargs": {"enable_thinking": False},
-            "messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()}},
-                                                      {"type": "text", "text": question}]}]}
+            "messages": [{"role": "user", "content": content}]}
     request = urllib.request.Request(f"http://{ip}:8000/v1/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=300) as r:
@@ -606,6 +620,49 @@ def strict_faults(path):
     faults += [label for name, label in FINE_FAULTS.items() if fine.get(name) is True]
     what = seen.get("what") if any(seen.get(n) is True for n in STRICT_FAULTS) else fine.get("what")
     return faults + ([f"máy soát: {what}"] if faults and what else [])
+
+
+# 27/12/2026: cảnh sát Grace bị vẽ thành đàn ông có râu ở cả bốn khung bai634f, hai clip đã quay từ đó và đều qua soát; Tilly tóc trắng thành tóc đen
+# (bai636e-T, bai637c-F, T). Máy soát chỉ đếm người. Hỏi Qwen kèm chân dung mẫu, bắt đọc riêng từng ảnh rồi so ở đây (không để Qwen tự phán giống hay khác).
+WRONG_PERSON = "sai nhân vật"
+ASK_PEOPLE = ('The reference portraits show the characters of a cartoon. For each reference portrait, find the figure in the frame that is meant to be that character '
+              '(same clothes or same place in the story), then compare only the person, not the clothes. Look at the real pixels of each picture separately. '
+              'Answer with JSON only: {"people": [{"portrait": <number>, "portrait_sex": "<male or female>", "portrait_hair": "<colour>", "portrait_beard": <true or false>, '
+              '"found": <true or false>, "frame_sex": "<male or female>", "frame_hair": "<colour>", "frame_beard": <true or false>}]}')
+# Màu tóc trên chân dung → các chữ Qwen được phép đọc ở khung. Một chiều: tóc nâu cát của Leo đọc thành vàng là bình thường, tóc vàng của Grace đọc thành nâu là người khác.
+HAIR = {"white": "white silver grey gray platinum blonde blond", "silver": "white silver grey gray platinum black", "grey": "white silver grey gray black",
+        "blonde": "blonde blond golden light white platinum red strawberry", "brown": "brown brunette black dark blonde blond golden auburn light",
+        "black": "black brown brunette dark grey gray silver", "red": "red auburn ginger orange copper strawberry", "purple": "purple violet pink"}
+HAIR = {name: set(shades.split()) for name, shades in HAIR.items()}
+for same, name in (("gray", "grey"), ("platinum", "white"), ("blond", "blonde"), ("golden", "blonde"), ("strawberry", "red"), ("brunette", "brown"), ("dark", "black"),
+                   ("auburn", "red"), ("ginger", "red"), ("orange", "red"), ("violet", "purple")): HAIR[same] = HAIR[name]
+SHADES = set().union(*HAIR.values())
+
+
+def other_hair(portrait, frame):
+    """Màu tóc ở khung có phải của người khác không. Chữ lạ hay «bald» (đội mũ thì không biết) là không kết luận."""
+    want, got = (re.findall(r"[a-z]+", str(c).lower()) for c in (portrait, frame))
+    allowed = set().union(*(HAIR.get(w, ()) for w in want))
+    seen = SHADES.intersection(got)
+    return bool(allowed and seen and not allowed & seen)
+
+
+def wrong_people(path, portraits):
+    """Lỗi sai người của một khung. `portraits`: [(tên, tệp chân dung)] của các nhân vật phải có mặt."""
+    if not portraits: return []
+    seen = look_with([_jpeg(p, width=640) for _, p in portraits], _jpeg(path, width=1280), ASK_PEOPLE)
+    faults = []
+    for p in seen.get("people") or []:
+        if not isinstance(p, dict) or p.get("found") not in (True, False): continue
+        n = p.get("portrait")
+        if not isinstance(n, int) or not 1 <= n <= len(portraits): continue
+        if not p["found"]: faults.append(f"{WRONG_PERSON}: không thấy {portraits[n - 1][0]}"); continue
+        why = []
+        if {p.get("portrait_sex"), p.get("frame_sex")} == {"male", "female"}: why.append(f"giới tính {p['frame_sex']}, mẫu {p['portrait_sex']}")
+        if p.get("portrait_beard") is True and p.get("frame_beard") is False: why.append("không râu, mẫu có râu")     # chiều kia: râu lún phún hay bị đọc thành có râu
+        if other_hair(p.get("portrait_hair"), p.get("frame_hair")): why.append(f"tóc {p['frame_hair']}, mẫu {p['portrait_hair']}")
+        if why: faults.append(f"{WRONG_PERSON}: {portraits[n - 1][0]} ({'; '.join(why)})")
+    return faults
 
 
 # Thầy 17/12/2026 (bai618f-c3): «kích thước 2 người ko ổn, một người to như khổng lồ (bà), cháu Rosie quá bé… ảnh nên check kích thước nhân vật cho kỹ,
