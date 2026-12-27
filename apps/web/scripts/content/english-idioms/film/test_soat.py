@@ -271,7 +271,12 @@ class GrowsPeopleInClip(unittest.TestCase):
         self.assertTrue(self.problems([(1, 2)] * 4, {"people": 1, "animals": 1}, soat._e(1, 1)))
 
     def test_one_odd_count_or_a_hidden_person_is_fine(self):
-        self.assertFalse(self.problems([(2, 0), (3, 0), (1, 0), (2, 0)]))
+        # một lần vượt thì đếm thêm hai khung sát hai bên; cả hai đúng số thì là đếm nhầm
+        self.assertFalse(self.problems([(2, 0), (3, 0), (1, 0), (2, 0), (2, 0), (2, 0)]))
+
+    def test_an_extra_person_who_passes_through_quickly_fails_the_clip(self):
+        # bai614f-c3 hạt 41: người thừa đi qua trong nửa đầu clip, chỉ một trong bốn mốc thấy
+        self.assertTrue(self.problems([(3, 0), (2, 0), (2, 0), (2, 0), (2, 0), (3, 0)]))
 
     def test_people_already_in_the_approved_picture_are_not_blamed_on_the_clip(self):
         # bai636a-P, bai638b-P: người duyệt đã nhận khung nhiều hơn kịch bản một người, quay lại clip không bớt được

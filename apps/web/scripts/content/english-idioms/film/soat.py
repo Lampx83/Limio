@@ -505,21 +505,28 @@ def clip_faults(path):
 
 
 EXTRA_AT = (0.1, 0.35, 0.6, 0.9)
+EXTRA_NEAR = 0.07
 GROWN = "mọc thêm người hay con vật lúc quay"
 
 
 def extra_in_clip(key, path, d=None):
     """Clip tự mọc thêm người hay con vật (27/12/2026: 19/149 clip, ảnh nguồn đều đúng số). Trả câu nói lỗi, None là đạt.
-    Chỉ bắt khi NHIỀU hơn cả kịch bản lẫn khung nguồn, ở ít nhất hai trong EXTRA_AT; ít hơn là bị che hay đi ra khỏi hình."""
+    Chỉ bắt khi NHIỀU hơn cả kịch bản lẫn khung nguồn, ở ít nhất hai mốc; ít hơn là bị che hay đi ra khỏi hình. Chỉ một mốc trong EXTRA_AT
+    vượt thì đếm thêm hai khung sát hai bên: người thừa đi ngang qua rất nhanh (bai614f-c3), còn máy đếm nhầm thì khung bên cạnh lại đúng."""
     source = source_of(key)
     if source not in EXPECT: return None
     limit, frame = expected(source), os.path.join(os.path.dirname(os.path.dirname(path)), "khung-bai", source + ".png")
     drawn = look_counts(_jpeg(frame)) if os.path.exists(frame) else {}
     d = d or duration(path)
-    seen = [look_counts(_jpeg(path, round(d * f, 2))) for f in EXTRA_AT]
+    count = lambda f: look_counts(_jpeg(path, round(d * f, 2)))
+    seen = {f: count(f) for f in EXTRA_AT}
     for field, name in (("people", "người"), ("animals", "con vật")):
         top = max([limit[field][1]] + [n for n in [drawn.get(field)] if isinstance(n, int)])
-        over = [n for n in (look.get(field) for look in seen) if isinstance(n, int) and n > top]
+        too_many = lambda: {f: look[field] for f, look in seen.items() if isinstance(look.get(field), int) and look[field] > top}
+        if len(too_many()) == 1:
+            at = next(iter(too_many()))
+            seen.update({f: count(f) for f in (round(at - EXTRA_NEAR, 2), round(at + EXTRA_NEAR, 2))})
+        over = list(too_many().values())
         if len(over) >= 2: return f"{GROWN}: {max(over)} {name}, đúng ra {top}"
     return None
 

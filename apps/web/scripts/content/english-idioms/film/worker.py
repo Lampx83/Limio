@@ -44,11 +44,11 @@ IMAGE_SIZE = os.environ.get("IMAGE_SIZE", "hd")
 # chặn thật là lời nhắc sạch + soát phụ đề (soat.text_in_clip) rồi sinh lại. Phụ đề chỉ thêm ở bước ráp.
 # Cũng vì vậy mà đòi đúng hai tay ngay trong lời nhắc (thầy 07/12: bai601a-c3 ông bố «bị 4 tay»), nói theo hướng khẳng định,
 # không nhắc chữ «extra limbs» (CFG 1.0 có thể còn kéo hình về phía chữ đó); soát tay là soat.extra_hands.
-CLEAN = ("Every person has a normal body with exactly two arms and two hands at all times. "
+CLEAN = ("Everyone in the picture keeps a normal body with two arms and two hands. "
          "The picture stays pure clean film footage from the first frame to the last, with no writing of any kind anywhere on screen.")
 KEEP_CAP = "The old grandfather keeps his flat cap on his own head for the whole shot."
 KEEP_STILL = ("Each movement is small and stays in place, and every object keeps the same shape from the first frame to the last. "
-              "The camera stays fixed and never zooms, and each person keeps the same size in the frame.")
+              "The camera stays fixed and never zooms, and the framing stays the same.")
 QUIET_PET = "Only the person speaks; the animal stays quiet with its mouth closed."
 OUT = os.environ.get("FILM_OUT", "/Users/mac/Documents/Code/Limio/idiom-film-mau")
 ST = os.path.join(OUT, "film.json")
@@ -276,19 +276,50 @@ def fit_prompt(build, before, after):
     return build(*texts)
 
 
+SHORT_STYLE = "Animated 3d family feature film shot, smooth expressive animation."
+COUNT = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def same_people(key):
+    """Câu nói rõ trong cảnh có đúng mấy người, mấy con vật (27/12/2026: LTX tự cho thêm người đi vào). Chỉ khẳng định, không «no one else»."""
+    if soat.source_of(key) not in soat.EXPECT: return ""
+    limit = soat.expected(soat.source_of(key)); people, animals = limit["people"][1], limit["animals"][1]
+    parts = [f"the same {COUNT[n]} {one if n == 1 else many}" for n, one, many in ((people, "person", "people"), (animals, "animal", "animals")) if n in COUNT]
+    if not parts: return ""
+    return (f" A single unbroken shot of {' and '.join(parts)} already in the opening picture, from the first frame to the last; "
+            "the place on both sides of them stays open and fully visible.")
+
+
+def speaker_of(film, i):
+    """Cụm tả người nói cảnh `i` (theo giọng), chỉ với nhân vật có trang phục riêng của Book; không tra ra thì None."""
+    shots = LESSON_FILMS[film]["shots"]
+    for who in dict.fromkeys(w for s in shots for w in s["who"] or []):
+        c = BY_KEY.get("nv_" + who) or {}
+        if books.VARIANT.match(who) and c.get("voice") == shots[i]["voice"] and c.get("look"):
+            return c["look"][0].lower() + c["look"][1:]
+    return None
+
+
 def lesson_body(key, seed):
     film, part = split(key); o = OPTIONS[20]
     shots = LESSON_FILMS[film]["shots"]
     if part[0] == "c":
         i = int(part[1:]) - 1; c = shots[i]
         cap = f" {KEEP_CAP}" if books.has(c["who"] or shots[0]["who"], "arthur") else ""
-        quiet = f" {QUIET_PET}" if any(books.base(w) in books.PETS for w in (c["who"] or shots[0]["who"])) else ""
-        head = f"Animated feature film shot, {o['style_en']}, smooth expressive animation. {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} "
+        speaker = speaker_of(film, i)                               # đã gọi tên người nói («only that mouth moves») thì khỏi dặn con vật im
+        quiet = f" {QUIET_PET}" if not speaker and any(books.base(w) in books.PETS for w in (c["who"] or shots[0]["who"])) else ""
+        head = f"Animated feature film shot, {o['style_en']}, smooth expressive animation.{same_people(key)} {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} "
+        # Lời tả đầu cảnh tả lại nhân vật đang làm gì, LTX hiểu là một người mới và cho đi vào hình: đã biết ai nói thì gọi đúng người đó
+        # rồi bỏ lời tả. Bỏ mà không gọi người nói thì người khác mấp máy câu thoại (thử 27/12/2026 trên bai606e, 614f, 620e).
+        if speaker: head += f"The speaker is {speaker} from the opening picture, and only that mouth moves. "
         # Nói muộn hai lần rồi thì đổi hạt không giúp nữa (26/12/2026: 4 clip trượt 3–4 lần liền, lời tả bối cảnh đều trên 24 từ):
         # bỏ hẳn lời tả bối cảnh, khung đầu clip đã cho thấy cảnh đó.
         late = (verdicts.get(key) or {}).get("muon", 0) >= 2
-        p = fit_prompt(lambda before, after: head + speech_prompt_som(before, c["voice"], c["en"], after), "" if late else c["before"], c["after"])
-        print("lời nhắc", key, "hạt", seed, "nói sớm" + (" (bỏ bối cảnh)" if late else ""), flush=True)
+        style = f"Animated feature film shot, {o['style_en']}, smooth expressive animation."
+        if len(fit_prompt(lambda before, after: head + speech_prompt_som(before, c["voice"], c["en"], after), "", c["after"])) > PROMPT_MAX:
+            head = head.replace(style, SHORT_STYLE)                 # lời góp ý dài: khung nguồn đã mang phong cách, bớt lời tả phong cách trước
+        p = fit_prompt(lambda before, after: head + speech_prompt_som(before, c["voice"], c["en"], after), "" if late or speaker else c["before"], c["after"])
+        print("lời nhắc", key, "hạt", seed, "nói sớm" + (" (bỏ bối cảnh)" if late or speaker else ""), flush=True)
         return {"kind": "clip", "size": CLIP_SIZE, "seconds": soat.clip_seconds(c["sec"], verdicts.get(key)), "seed": seed, "image": b64(path_of(f"{film}-{FRAMES[i]}")), "prompt": p}
     prompt, refs = frame_parts(key)
     body = {"kind": "ref", "size": IMAGE_SIZE, "seed": seed, "image": b64(refs[0]), "prompt": prompt}
