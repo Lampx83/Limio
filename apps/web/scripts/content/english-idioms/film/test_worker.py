@@ -1122,6 +1122,43 @@ class RejectedFramesDoNotWaitForAClip(unittest.TestCase):
         self.assertEqual(seen, [False])
 
 
+class WorkGoesOnWhileAClipWaits(unittest.TestCase):
+    """27/12/2026: thợ đứng chờ một clip hơn một tiếng, 19 khung vẽ lại nằm im không soát, 44 góp ý không được nhận."""
+    KEYS = ["bai998a-F", "bai998a-c1", "bai999z-F", "bai999z-c1", "bai999z-P"]
+
+    def test_other_scenes_are_reviewed_swept_and_checked(self):
+        did, nothing = [], lambda *a, **k: None
+        with mock.patch.multiple(worker, KIND="idiom-film-b", take_reviews=lambda: did.append("góp ý"), sweep=lambda ks: did.append(("cất", ks)),
+                                 pump_images=lambda ks: did.append(("ảnh", len(ks))), unchecked=lambda ks: list(self.KEYS)):
+            worker.while_waiting("bai998a-c1", self.KEYS, lambda ks: did.append(("soát", ks)))
+        rest = ["bai999z-F", "bai999z-c1", "bai999z-P"]
+        self.assertEqual(did, ["góp ý", ("cất", rest), ("ảnh", 5), ("soát", ["bai999z-F", "bai999z-P"])])
+
+    def test_trouble_in_the_side_work_does_not_lose_the_clip(self):
+        def broken(): raise ValueError("góp ý hỏng")
+        with mock.patch.multiple(worker, KIND="idiom-film-b", take_reviews=broken), contextlib.redirect_stdout(io.StringIO()) as out:
+            worker.while_waiting("bai998a-c1", self.KEYS, None)
+        self.assertIn("góp ý hỏng", out.getvalue())
+
+    def finish_clip(self, reject):
+        st = {"bai999z-F": {"file": "/x.png", "seed": 11}}; seeds = {}
+        def run(job, key, shots):
+            if reject: seeds["bai999z-F"] = 21
+            return "/c.mp4", 1.0, {}
+        nothing = lambda *a, **k: None
+        with mock.patch.multiple(worker, st=st, seeds=seeds, run=run, save=nothing, blocked=nothing, via_api=nothing, needs=lambda k: "bai999z-F",
+                                 call=lambda *a, **k: {"job": {"id": "1", "params": {"key": "bai999z-c2"}}}), \
+             mock.patch.object(worker.ship, "upload", nothing), contextlib.redirect_stdout(io.StringIO()):
+            worker.take(["bai999z-c2"], {}, True)
+            return worker.soat.stale("bai999z-c2", st, seeds)
+
+    def test_a_clip_whose_frame_was_rejected_meanwhile_is_filmed_again(self):
+        self.assertTrue(self.finish_clip(reject=True))
+
+    def test_a_clip_whose_frame_still_stands_is_kept(self):
+        self.assertFalse(self.finish_clip(reject=False))
+
+
 class Md5IsReadOncePerFile(unittest.TestCase):
     """15/12/2026: mỗi vòng serve_keys tính md5 hơn 3.000 ảnh (16 giây), chậm hơn ảnh về nên khung -T và -P đứng sau -den và -F mãi, không được soát."""
 
