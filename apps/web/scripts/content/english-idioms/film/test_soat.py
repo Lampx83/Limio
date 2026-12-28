@@ -628,6 +628,13 @@ class SizeTest(unittest.TestCase):
         self.assertEqual(soat.sizes_off({"rosie": self.body(324, 900), "june": june}), "")
         self.assertIn("rosie", soat.sizes_off({"rosie": self.body(27, 900), "june": june}))
 
+    def test_a_child_must_look_clearly_shorter_than_someone_designed_much_taller(self):
+        """Xem bằng mắt 28/12: dưới ngưỡng 1,2 lần mà nhìn vẫn gần bằng nhau (637b-den Alfie 0,94 Rosie; 619a-P Oscar 0,96 bà June)."""
+        self.assertIn("alfie", soat.sizes_off({"alfie": self.body(48, 900), "rosie": self.body(0, 900)}))
+        self.assertIn("oscar", soat.sizes_off({"oscar": self.body(36, 900), "june": self.body(0, 900)}))
+        self.assertEqual(soat.sizes_off({"alfie": self.body(90, 900), "rosie": self.body(0, 900)}), "")          # 0,90: thấy rõ là thấp hơn
+        self.assertEqual(soat.sizes_off({"rosie": self.body(18, 900), "oscar": self.body(0, 900)}), "")          # thiết kế đã gần bằng nhau
+
     def test_two_children_are_compared_strictly_both_ways(self):
         self.assertIn("oscar", soat.sizes_off({"oscar": self.body(66, 900), "rosie": self.body(300, 900)}))      # 607c-den
 

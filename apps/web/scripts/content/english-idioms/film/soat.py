@@ -839,6 +839,8 @@ def scale_faults(key, path):
 # Ở đây Qwen chỉ khoanh khung từng nhân vật có tên (hai lượt đo gần như trùng nhau), rồi so mọi cặp, cả hai chiều.
 # Tỉ lệ đo được lệch quá ngần này lần so với chiều cao thiết kế (faces.HEIGHT) là sai. Ngưỡng chọn bằng mắt trên 33 ảnh bị bắt đầu tiên (28/12/2026):
 SIZE_CHILD = 1.2                  # có trẻ em, trẻ em vẽ quá to; hoặc hai trẻ em lệch nhau theo chiều nào cũng vậy
+SIZE_NEAR = 0.93                  # trẻ em thiết kế thấp hẳn hơn mà vẽ cao từ 0,93 lần người kia thì nhìn như bằng nhau
+SIZE_CLEARLY = 0.88               # «thấp hẳn hơn»: thiết kế dưới ngần này lần
 SIZE_SMALL_CHILD = 1.3            # trẻ em vẽ hơi nhỏ so với người lớn thì nhìn vẫn tự nhiên
 SIZE_ADULTS = 1.35                # hai người lớn chênh nhau tự nhiên hơn
 SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
@@ -879,6 +881,8 @@ def sizes_off(found):
             grown = [HEIGHT[w] >= HEIGHT["june"] for w in (a, b)]
             too_big = seen / real if HEIGHT[a] < HEIGHT[b] else real / seen                      # > 1: người thấp hơn bị vẽ to
             limit = SIZE_ADULTS if all(grown) else SIZE_SMALL_CHILD if any(grown) and too_big < 1 else SIZE_CHILD
+            gap = min(real, 1 / real)
+            if too_big > 1 and not all(grown) and gap <= SIZE_CLEARLY: limit = min(limit, SIZE_NEAR / gap)
             off = max(too_big, 1 / too_big) / limit
             if off > worst: worst = off; said = f"{a} cao bằng {seen:.2f} lần {b} (đúng thiết kế là {real:.2f})"
     return said
