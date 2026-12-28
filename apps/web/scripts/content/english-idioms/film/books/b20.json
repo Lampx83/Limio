@@ -59,7 +59,7 @@
   },
   "biscuit": {
    "outfit": "a royal blue bandana with cream dots tied around the neck.",
-   "tag": "the scruffy mongrel with a royal blue bandana"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana"
   },
   "pepper": {
    "outfit": "an olive blue denim bandana tied around the neck.",
@@ -76,8 +76,80 @@
    "shots": [
     {
      "who": [
-      "nina_b20",
-      "biscuit_b20"
+      "nina_b20"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the petite woman in a brown tweed blazer stands on the autumn trail wearing a giant cardboard bear costume that makes her look bigger than life while holding a tiny measuring tape; exactly one person",
+     "before": "the petite woman in a brown tweed blazer stands still in the costume looking at the tape.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "He is not really bigger than life.",
+     "after": "the petite woman in a brown tweed blazer shakes her head no while the giant bear remains visible."
+    },
+    {
+     "who": [
+      "nina_b20"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the petite woman in a brown tweed blazer stands with arms wide and body tall to show a grand personality; exactly one person",
+     "before": "the petite woman in a brown tweed blazer stands normally",
+     "voice": "a careful slightly anxious American woman",
+     "en": "She has a personality that is truly grand.",
+     "after": "the petite woman in a brown tweed blazer holds the wide pose"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown tweed blazer stands with arms wide and body tall in a sunny school classroom pointing to a stuffed bear on a chair; exactly one person",
+     "before": "the petite woman in a brown tweed blazer stands still with arms at sides",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That bear is bigger than life.",
+     "after": "the petite woman in a brown tweed blazer holds arms wide and smiles at the bear"
+    },
+    {
+     "who": [
+      "nina_b20"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the petite woman in a brown tweed blazer stands alone in the middle of the room with both arms spread wide; exactly one person",
+     "before": "the petite woman in a brown tweed blazer opens her arms",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "That show is definitely bigger than life.",
+     "after": "the petite woman in a brown tweed blazer laughs"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The scene shows a stuffed bear being used to tell a story, which does not match the idiom's meaning of a 'personality' that is impressive or dramatic. A stuffed animal cannot have a personalit"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "nina_b20"
      ],
      "ref": null,
      "img": "on a trail in the autumn woods, the petite woman in a brown tweed blazer stands next to the scruffy mongrel with a royal blue bandana who is wearing a giant cardboard cutout of a bear, while the petite woman in a brown tweed blazer holds a tiny measuring tape that looks short.; exactly one person and one dog",
@@ -87,9 +159,16 @@
      "after": "the scruffy mongrel with a royal blue bandana trips and the cutout falls over playfully."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "nina_b20",
-      "biscuit_b20"
+      "nina_b20"
      ],
      "ref": null,
      "img": "in a sunny school classroom, the petite woman in a brown tweed blazer mimes acting out a loud and dramatic story with wide arms while the scruffy mongrel with a royal blue bandana sits on the floor and tilts its head curiously.; exactly one person and one dog",
@@ -99,6 +178,14 @@
      "after": "the scruffy mongrel with a royal blue bandana barks happily and wags its tail fast."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown tweed blazer points to a quiet corner where a stuffed bear is being used to tell a scary story with a deep voice, while the scruffy mongrel with a royal blue bandana stands nearby; exactly one person and one dog",
@@ -108,9 +195,16 @@
      "after": "the scruffy mongrel with a royal blue bandana barks gently at the toy bear."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "nina_b20",
-      "biscuit_b20",
       "rosie_b20"
      ],
      "ref": null,
@@ -119,28 +213,27 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "That show is definitely bigger than life.",
      "after": "the curly-haired girl in a purple corduroy pinafore dress laughs and jumps up to clap again."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "nina_b20",
+      "rosie_b20"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the petite woman in a brown tweed blazer stands with arms wide open to show a big gesture; exactly one person",
+     "before": "the petite woman in a brown tweed blazer stands still with arms at sides",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "That show is definitely bigger than life.",
+     "after": "the petite woman in a brown tweed blazer holds arms wide open in a big pose"
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The scene shows a stuffed bear being used to tell a story, which does not match the idiom's meaning of a 'personality' that is impressive or dramatic. A stuffed animal cannot have a personalit"
    ]
   },
   "bai696b": {
@@ -287,8 +380,9 @@
      "img": "at the outdoor fruit market, the tiny boy in a green hooded sweatshirt with khaki shorts hides a red apple under a fruit stall counter while the parrot with an olive blue denim bandana pecks at a nearby orange, and the policewoman in a pink utility jacket stands close by and smiles; exactly two people and one parrot",
      "before": "the tiny boy in a green hooded sweatshirt with khaki shorts sneaks behind the counter with the apple.",
      "voice": "a very small American boy, high sweet voice, simple words",
-     "en": "I will hide it under the table.",
-     "after": "the parrot with an olive blue denim bandana the parrot grabs the apple and flies up."
+     "en": "Nothing goes under the table, please.",
+     "after": "the parrot with an olive blue denim bandana the parrot grabs the apple and flies up.",
+     "en_cu": "I will hide it under the table."
     }
    ],
    "heads": [
@@ -323,66 +417,63 @@
    "shots": [
     {
      "who": [
-      "dani_b20",
-      "biscuit_b20"
+      "dani_b20"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the athletic woman in a yellow windbreaker with blue panels tries to physically wrap her hands around a floating, giant rubber cloud while the scruffy mongrel with a royal blue bandana chases the cloud's tail, both slipping on a spilled milk puddle.; exactly one person and one dog",
-     "before": "the athletic woman in a yellow windbreaker with blue panels reaches up and grabs the air, the scruffy mongrel with a royal blue bandana jumps at the cloud, slipping on milk.",
+     "img": "in the farmhouse kitchen, the athletic woman in a yellow windbreaker with blue panels stands in the farmhouse kitchen and wraps both large hands around a floating giant rubber cloud; exactly one person",
+     "before": "the athletic woman in a yellow windbreaker with blue panels holds the cloud loosely near the chest",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I must come to grips with this.",
-     "after": "the athletic woman in a yellow windbreaker with blue panels laughs as the scruffy mongrel with a royal blue bandana slides into her yellow jacket."
+     "after": "the athletic woman in a yellow windbreaker with blue panels grips the cloud tightly with both hands and slips slightly on the milk puddle"
     },
     {
      "who": [
-      "dani_b20",
-      "biscuit_b20"
+      "dani_b20"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits on a bench with the scruffy mongrel with a royal blue bandana near her as she holds a broken kite string; exactly one person and one dog",
-     "before": "the athletic woman in a yellow windbreaker with blue panels looks down at the kite while the scruffy mongrel with a royal blue bandana leans close",
+     "img": "at the town park by the duck pond, a wide view of one empty green lawn with a single small park bench; in the middle of the bench the athletic woman in a yellow windbreaker with blue panels holds one broken red paper kite on her lap with both hands; exactly one person",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the broken kite",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Now I start to deal with this.",
-     "after": "the athletic woman in a yellow windbreaker with blue panels nods slightly with a calm expression"
+     "after": "the athletic woman in a yellow windbreaker with blue panels nods firmly"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the athletic woman in a yellow windbreaker with blue panels stands near the pond, takes a deep breath, and starts tying the kite string back together while the scruffy mongrel with a royal blue bandana watches two ducks.; exactly one person and one dog",
-     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the tangled string, the scruffy mongrel with a royal blue bandana sniffs the grass.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the athletic woman in a yellow windbreaker with blue panels sits on a park bench holding a broken kite and nods to show she will fix it; exactly one person",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the broken kite with a thoughtful expression",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I am coming to grips with this.",
-     "after": "the athletic woman in a yellow windbreaker with blue panels holds the fixed kite up for the scruffy mongrel with a royal blue bandana to see."
+     "after": "the athletic woman in a yellow windbreaker with blue panels smiles and nods confidently while holding the kite steady"
     },
     {
      "who": [
-      "dani_b20",
-      "biscuit_b20"
+      "dani_b20"
      ],
      "ref": null,
-     "img": "on a sandy beach, the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana build a sandcastle together on the beach with big smiles; exactly one person and one dog",
-     "before": "the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana watch a collapsed sandcastle",
+     "img": "on a sandy beach, the athletic woman in a yellow windbreaker with blue panels kneels on the sandy beach and rebuilds a large sandcastle with both hands; exactly one person",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the collapsed sand pile on the ground.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Let us come to grips with this.",
-     "after": "the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana smile while shaping the sand"
+     "after": "the athletic woman in a yellow windbreaker with blue panels smiles while holding the finished sandcastle steady."
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     2
+     0
     ],
     [
      1,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -427,6 +518,118 @@
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Let us come to grips with this.",
      "after": "the scruffy mongrel with a royal blue bandana barks happily as they pat the new sand."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b20"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the athletic woman in a yellow windbreaker with blue panels tries to physically wrap her hands around a floating, giant rubber cloud while the scruffy mongrel with a royal blue bandana chases the cloud's tail, both slipping on a spilled milk puddle.; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels reaches up and grabs the air, the scruffy mongrel with a royal blue bandana jumps at the cloud, slipping on milk.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I must come to grips with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels laughs as the scruffy mongrel with a royal blue bandana slides into her yellow jacket."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b20"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits on a bench with the scruffy mongrel with a royal blue bandana near her as she holds a broken kite string; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks down at the kite while the scruffy mongrel with a royal blue bandana leans close",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Now I start to deal with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels nods slightly with a calm expression"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the athletic woman in a yellow windbreaker with blue panels stands near the pond, takes a deep breath, and starts tying the kite string back together while the scruffy mongrel with a royal blue bandana watches two ducks.; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the tangled string, the scruffy mongrel with a royal blue bandana sniffs the grass.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I am coming to grips with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels holds the fixed kite up for the scruffy mongrel with a royal blue bandana to see."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b20"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana build a sandcastle together on the beach with big smiles; exactly one person and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana watch a collapsed sandcastle",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Let us come to grips with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels and the scruffy mongrel with a royal blue bandana smile while shaping the sand"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "dani_b20"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits on a park bench holding a broken kite and nods to show she will fix it; exactly one person",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks down at the kite with a worried face.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Now I start to deal with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels smiles and points to the kite string to start fixing."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "dani_b20"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the athletic woman in a yellow windbreaker with blue panels sits alone on a park bench with one broken paper kite on her lap, both hands on the kite; exactly one person",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the broken kite",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Now I start to deal with this.",
+     "after": "the athletic woman in a yellow windbreaker with blue panels nods firmly"
     }
    ]
   },
@@ -580,8 +783,9 @@
      "img": "in a sunny school classroom, the round grandmother in an orange gingham blouse stands in front of a small cardboard box with two eyes drawn on it and peers through a paper tube like a telescope, while the petite woman in a brown tweed blazer watches and laughs.; exactly two people",
      "before": "the round grandmother in an orange gingham blouse holds the paper tube up to her eye and looks through it with a silly expression.",
      "voice": "a soft cheerful elderly American woman",
-     "en": "I set her sights on that box.",
-     "after": "the petite woman in a brown tweed blazer covers her mouth while giggling at the silly look."
+     "en": "I set my sights on that box.",
+     "after": "the petite woman in a brown tweed blazer covers her mouth while giggling at the silly look.",
+     "en_cu": "I set her sights on that box."
     },
     {
      "who": [
@@ -598,11 +802,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse carefully places a small stuffed bird on a shelf high up, looking at it with a determined smile while the petite woman in a brown tweed blazer claps softly.; exactly two people",
-     "before": "the round grandmother in an orange gingham blouse reaches up with both hands to adjust the bird's spot on the shelf.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse holds one small stuffed toy bird in front of her with both hands, facing the petite woman in a brown tweed blazer; exactly two people",
+     "before": "the round grandmother in an orange gingham blouse looks at the toy bird",
      "voice": "a soft cheerful elderly American woman",
      "en": "I will set my sights on the bird.",
-     "after": "the round grandmother in an orange gingham blouse steps back to admire the perfect spot on the shelf."
+     "after": "the petite woman in a brown tweed blazer smiles"
     },
     {
      "who": [
@@ -660,6 +864,23 @@
      "voice": "a soft cheerful elderly American woman",
      "en": "We set our sights on the blue kite.",
      "after": "the elegant woman in a red silk blouse smiles and the round grandmother in an orange gingham blouse starts walking faster with purpose."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the round grandmother in an orange gingham blouse carefully places a small stuffed bird on a shelf high up, looking at it with a determined smile while the petite woman in a brown tweed blazer claps softly.; exactly two people",
+     "before": "the round grandmother in an orange gingham blouse reaches up with both hands to adjust the bird's spot on the shelf.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will set my sights on the bird.",
+     "after": "the round grandmother in an orange gingham blouse steps back to admire the perfect spot on the shelf."
     }
    ]
   },
@@ -832,8 +1053,9 @@
      "img": "in the cozy public library, the policewoman in a pink utility jacket wears a giant silver boat tack around her neck while the tall man in a burgundy corduroy blazer looks at a book with a confused smile.; exactly two people",
      "before": "the policewoman in a pink utility jacket puts on the heavy tack and strikes a pose.",
      "voice": "a firm friendly American policewoman",
-     "en": "We need to change of tack.",
-     "after": "the tall man in a burgundy corduroy blazer points at the tack with a chuckle."
+     "en": "We need a change of tack.",
+     "after": "the tall man in a burgundy corduroy blazer points at the tack with a chuckle.",
+     "en_cu": "We need to change of tack."
     },
     {
      "who": [
@@ -848,13 +1070,17 @@
      "after": "the policewoman in a pink utility jacket steps back and smiles."
     },
     {
-     "who": [],
-     "ref": "F",
-     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the policewoman in a pink utility jacket lifts the wooden box over the tall man in a burgundy corduroy blazer's head while the tall man in a burgundy corduroy blazer claps his hands in approval.; exactly two people",
-     "before": "the policewoman in a pink utility jacket stops pushing and lifts the box easily.",
+     "who": [
+      "grace_b20",
+      "dalton_b20"
+     ],
+     "ref": null,
+     "img": "in the school gym, the policewoman in a pink utility jacket walks upright and carries a wooden box in front of her chest with both arms around it, high above the floor, while the tall man in a burgundy corduroy blazer walks beside her and claps his hands in approval.; exactly two people",
+     "before": "the policewoman in a pink utility jacket stops pushing and picks the box up with both arms.",
      "voice": "a firm friendly American policewoman",
-     "en": "Let's take a change of tack.",
-     "after": "the tall man in a burgundy corduroy blazer nods and points at the floor."
+     "en": "Let's try a change of tack.",
+     "after": "the tall man in a burgundy corduroy blazer nods and keeps clapping.",
+     "en_cu": "Let's take a change of tack."
     },
     {
      "who": [
@@ -865,8 +1091,9 @@
      "img": "on the wooden front porch, the policewoman in a pink utility jacket and the tall man in a burgundy corduroy blazer hold a soft ball on the wooden porch; exactly two people",
      "before": "the policewoman in a pink utility jacket drops the ball",
      "voice": "a gentle deep-voiced American teacher",
-     "en": "Your old way failed; let's change of tack.",
-     "after": "the tall man in a burgundy corduroy blazer catches the ball"
+     "en": "The old way failed; time for a change of tack.",
+     "after": "the tall man in a burgundy corduroy blazer catches the ball",
+     "en_cu": "Your old way failed; let's change of tack."
     }
    ],
    "heads": [
@@ -911,6 +1138,40 @@
      "voice": "a gentle deep-voiced American teacher",
      "en": "Your old way failed; let's change of tack.",
      "after": "the policewoman in a pink utility jacket catches the new ball and laughs."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the policewoman in a pink utility jacket lifts the wooden box over the tall man in a burgundy corduroy blazer's head while the tall man in a burgundy corduroy blazer claps his hands in approval.; exactly two people",
+     "before": "the policewoman in a pink utility jacket stops pushing and lifts the box easily.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let's take a change of tack.",
+     "after": "the tall man in a burgundy corduroy blazer nods and points at the floor."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the policewoman in a pink utility jacket carries the wooden box in front of her chest with both arms around it, while the tall man in a burgundy corduroy blazer stands beside her and claps his hands in approval.; exactly two people",
+     "before": "the policewoman in a pink utility jacket stops pushing and picks the box up with both arms.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Let's take a change of tack.",
+     "after": "the tall man in a burgundy corduroy blazer nods and keeps clapping."
     }
    ]
   },
@@ -961,11 +1222,11 @@
       "biscuit_b20"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the athletic woman in a yellow windbreaker with blue panels and the curly-haired girl in a purple corduroy pinafore dress look in a jar while the scruffy mongrel with a royal blue bandana digs under the floorboard with paws.; exactly two people and one dog",
-     "before": "the athletic woman in a yellow windbreaker with blue panels lifts the jar lid while the curly-haired girl in a purple corduroy pinafore dress looks inside and the scruffy mongrel with a royal blue bandana sniffs the floor.",
+     "img": "in a bright modern dining room with large windows, the athletic woman in a yellow windbreaker with blue panels and the curly-haired girl in a purple corduroy pinafore dress look in a jar while the short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana digs under the floorboard with paws.; exactly two people and one dog",
+     "before": "the athletic woman in a yellow windbreaker with blue panels lifts the jar lid while the curly-haired girl in a purple corduroy pinafore dress looks inside and the short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana sniffs the floor.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "That hunt was a wild goose chase.",
-     "after": "the curly-haired girl in a purple corduroy pinafore dress laughs as the scruffy mongrel with a royal blue bandana pulls out a squeaky toy."
+     "after": "the curly-haired girl in a purple corduroy pinafore dress laughs as the short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana pulls out a squeaky toy."
     }
    ],
    "heads": [
@@ -1061,7 +1322,8 @@
    ],
    "review": [
     "line 3: The idiom 'eager beaver' is being used to describe June's action of arranging petals, but the context implies she is just being neat or organized, not necessarily working with 'great enthusias"
-   ]
+   ],
+   "old_shots": []
   },
   "bai698c": {
    "idiom": "leave no stone unturned",
@@ -1071,6 +1333,76 @@
    "ask_en": "Did we turn over every stone?",
    "shots": [
     {
+     "who": [
+      "alfie_b20"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tiny boy in a green hooded sweatshirt with khaki shorts pushes a large rock with a toy shovel; exactly one person",
+     "before": "the tiny boy in a green hooded sweatshirt with khaki shorts stands ready with the shovel",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We must leave no stone unturned.",
+     "after": "the tiny boy in a green hooded sweatshirt with khaki shorts rests on the shovel after moving the rock"
+    },
+    {
+     "who": [
+      "alfie_b20"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the tiny boy in a green hooded sweatshirt with khaki shorts lifts a stack of books from the desk; exactly one person",
+     "before": "the tiny boy in a green hooded sweatshirt with khaki shorts stands still holding the books at waist height",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We check every spot before we stop.",
+     "after": "the tiny boy in a green hooded sweatshirt with khaki shorts lifts the books higher above head"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the tiny boy in a green hooded sweatshirt with khaki shorts lifts the stack of books from the desk; exactly one person",
+     "before": "the stack of books rests on the desk",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Let us leave no stone unturned.",
+     "after": "the tiny boy in a green hooded sweatshirt with khaki shorts holds the stack of books in the air"
+    },
+    {
+     "who": [
+      "alfie_b20"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the tiny boy in a green hooded sweatshirt with khaki shorts lifts the sugar bowl high to look under the booth seat; exactly one person",
+     "before": "the tiny boy in a green hooded sweatshirt with khaki shorts holds the sugar bowl near the table edge",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We will leave no stone unturned.",
+     "after": "the tiny boy in a green hooded sweatshirt with khaki shorts keeps the bowl up while looking under the seat"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
      "who": [
       "alfie_b20",
       "biscuit_b20"
@@ -1083,9 +1415,35 @@
      "after": "the tiny boy in a green hooded sweatshirt with khaki shorts smiles and the scruffy mongrel with a royal blue bandana wags tail as the beetle scurries away."
     },
     {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "alfie_b20",
-      "biscuit_b20"
+      "alfie_b20"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tiny boy in a green hooded sweatshirt with khaki shorts and the scruffy mongrel with a royal blue bandana stand together beside a large stone that has been turned over in the red barn; exactly one person and one dog",
+     "before": "stone rests on its side",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We must leave no stone unturned.",
+     "after": "stone lies flat on the ground"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "alfie_b20"
      ],
      "ref": null,
      "img": "in an office with big windows, the tiny boy in a green hooded sweatshirt with khaki shorts lifts a stack of books from a desk while the scruffy mongrel with a royal blue bandana searches under a potted plant with its nose.; exactly one person and one dog",
@@ -1095,6 +1453,14 @@
      "after": "the tiny boy in a green hooded sweatshirt with khaki shorts finds a key under the plant and the scruffy mongrel with a royal blue bandana barks happily."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the tiny boy in a green hooded sweatshirt with khaki shorts moves a desk chair aside while the scruffy mongrel with a royal blue bandana digs gently in a box of office supplies.; exactly one person and one dog",
@@ -1104,9 +1470,16 @@
      "after": "the tiny boy in a green hooded sweatshirt with khaki shorts pats the scruffy mongrel with a royal blue bandana on the head as a lost ring appears."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "alfie_b20",
-      "biscuit_b20"
+      "alfie_b20"
      ],
      "ref": null,
      "img": "at the neighborhood diner, the tiny boy in a green hooded sweatshirt with khaki shorts lifts a sugar bowl on the table while the scruffy mongrel with a royal blue bandana sniffs a crumb under a booth seat.; exactly one person and one dog",
@@ -1115,24 +1488,6 @@
      "en": "We will leave no stone unturned.",
      "after": "the tiny boy in a green hooded sweatshirt with khaki shorts finds a lost coin and the scruffy mongrel with a royal blue bandana licks the tiny boy in a green hooded sweatshirt with khaki shorts's hand."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai698e": {
@@ -1390,49 +1745,47 @@
    "shots": [
     {
      "who": [
-      "rosie_b20",
-      "biscuit_b20"
+      "rosie_b20"
      ],
      "ref": null,
-     "img": "on a sandy beach, the curly-haired girl in a purple corduroy pinafore dress holds a bucket of sand while the scruffy mongrel with a royal blue bandana drags a giant, squirming blue whale across the sand.; exactly one person and one dog",
-     "before": "the scruffy mongrel with a royal blue bandana struggles to pull the whale, making a squeaking sound as sand flies everywhere.",
+     "img": "on a sandy beach, the curly-haired girl in a purple corduroy pinafore dress cups her hand near her mouth while the scruffy mongrel with a royal blue bandana holds a giant blue whale toy on the sand; exactly one person",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress and the dog look at the whale toy",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "never you mind about the whale.",
-     "after": "the curly-haired girl in a purple corduroy pinafore dress pats the scruffy mongrel with a royal blue bandana's head and the scruffy mongrel with a royal blue bandana drops the whale, which turns into a pile of soft blue dough."
+     "after": "the curly-haired girl in a purple corduroy pinafore dress shakes her head and the dog looks away"
     },
     {
      "who": [
-      "rosie_b20",
-      "biscuit_b20"
+      "rosie_b20"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the curly-haired girl in a purple corduroy pinafore dress looks at a spilled jar of honey covering the floor while the scruffy mongrel with a royal blue bandana tries to lick it up with its tongue.; exactly one person and one dog",
-     "before": "the scruffy mongrel with a royal blue bandana slips on the sticky floor and slides into a chair, looking guilty.",
+     "img": "in a bright modern dining room with large windows, the curly-haired girl in a purple corduroy pinafore dress crouches near a spilled honey jar and waves her hand dismissively with a calm smile; exactly one person",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress stares at the honey on the floor with a worried expression.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "it is okay to forget to be careful.",
-     "after": "the curly-haired girl in a purple corduroy pinafore dress grabs a rag and wipes the floor while the scruffy mongrel with a royal blue bandana wags its tail happily."
+     "after": "the curly-haired girl in a purple corduroy pinafore dress shrugs and points to herself as if to say it is okay."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a purple corduroy pinafore dress points at a cracked vase on the counter while the scruffy mongrel with a royal blue bandana looks at the floor with wide eyes.; exactly one person and one dog",
-     "before": "the curly-haired girl in a purple corduroy pinafore dress picks up the pieces and the scruffy mongrel with a royal blue bandana hides behind the curly-haired girl in a purple corduroy pinafore dress's legs, trembling slightly.",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a purple corduroy pinafore dress crouches near a cracked vase on the floor and waves a hand dismissively with a calm smile; exactly one person",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress looks at the vase with a furrowed brow",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "you never mind the broken vase.",
-     "after": "the curly-haired girl in a purple corduroy pinafore dress smiles and puts a new toy in the scruffy mongrel with a royal blue bandana's mouth to cheer it up."
+     "en": "Never you mind about the broken vase.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress relaxes and nods at the clean floor",
+     "en_cu": "you never mind the broken vase."
     },
     {
      "who": [
-      "rosie_b20",
-      "biscuit_b20",
-      "grace_b20"
+      "rosie_b20"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the policewoman in a pink utility jacket waves to the curly-haired girl in a purple corduroy pinafore dress and the scruffy mongrel with a royal blue bandana who look at a tangled toy kite on the grass; exactly two people and one dog",
-     "before": "the curly-haired girl in a purple corduroy pinafore dress points to the string.",
+     "img": "at the town park by the duck pond, the curly-haired girl in a purple corduroy pinafore dress waves a hand to the tree; exactly one person",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress looks at the stuck kite",
      "voice": "a firm friendly American policewoman",
-     "en": "you never mind the string.",
-     "after": "the policewoman in a pink utility jacket shakes head gently."
+     "en": "Never you mind about the string.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress relaxes and smiles",
+     "en_cu": "you never mind the string."
     }
    ],
    "heads": [
@@ -1442,15 +1795,15 @@
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
     ]
    ],
    "review": [
@@ -1478,6 +1831,101 @@
      "voice": "a firm friendly American policewoman",
      "en": "you never mind the string.",
      "after": "the policewoman in a pink utility jacket pulls a new kite from a bag and hands it to the curly-haired girl in a purple corduroy pinafore dress with a smile."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "rosie_b20",
+      "biscuit_b20"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the curly-haired girl in a purple corduroy pinafore dress holds a bucket of sand while the scruffy mongrel with a royal blue bandana drags a giant, squirming blue whale across the sand.; exactly one person and one dog",
+     "before": "the scruffy mongrel with a royal blue bandana struggles to pull the whale, making a squeaking sound as sand flies everywhere.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "never you mind about the whale.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress pats the scruffy mongrel with a royal blue bandana's head and the scruffy mongrel with a royal blue bandana drops the whale, which turns into a pile of soft blue dough."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b20"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the curly-haired girl in a purple corduroy pinafore dress stands next to the scruffy mongrel with a royal blue bandana holding a giant blue whale toy with its paws; exactly one person and one dog",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress looks at the whale and the scruffy mongrel with a royal blue bandana stands still",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "never you mind about the whale.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress smiles and the scruffy mongrel with a royal blue bandana wags its tail"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b20"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the curly-haired girl in a purple corduroy pinafore dress looks at a spilled jar of honey covering the floor while the scruffy mongrel with a royal blue bandana tries to lick it up with its tongue.; exactly one person and one dog",
+     "before": "the scruffy mongrel with a royal blue bandana slips on the sticky floor and slides into a chair, looking guilty.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "it is okay to forget to be careful.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress grabs a rag and wipes the floor while the scruffy mongrel with a royal blue bandana wags its tail happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same person and nobody else: the curly-haired girl in a purple corduroy pinafore dress points at a cracked vase on the counter while the scruffy mongrel with a royal blue bandana looks at the floor with wide eyes.; exactly one person and one dog",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress picks up the pieces and the scruffy mongrel with a royal blue bandana hides behind the curly-haired girl in a purple corduroy pinafore dress's legs, trembling slightly.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "you never mind the broken vase.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress smiles and puts a new toy in the scruffy mongrel with a royal blue bandana's mouth to cheer it up."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b20",
+      "grace_b20"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the policewoman in a pink utility jacket waves to the curly-haired girl in a purple corduroy pinafore dress and the scruffy mongrel with a royal blue bandana who look at a tangled toy kite on the grass; exactly two people and one dog",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress points to the string.",
+     "voice": "a firm friendly American policewoman",
+     "en": "you never mind the string.",
+     "after": "the policewoman in a pink utility jacket shakes head gently."
     }
    ]
   },
@@ -1709,20 +2157,20 @@
       "rosie_b20"
      ],
      "ref": null,
-     "img": "in the cozy public library, the slim girl in a navy denim jumper with blue stripes whispers to the curly-haired girl in a purple corduroy pinafore dress while pointing at two other characters who are arguing about a book on the table.; exactly two people",
-     "before": "the slim girl in a navy denim jumper with blue stripes leans in close to whisper while the curly-haired girl in a purple corduroy pinafore dress looks concerned.",
+     "img": "in the cozy public library, the slim girl in a navy denim jumper with blue stripes leans close to the curly-haired girl in a purple corduroy pinafore dress with a hand cupped beside her mouth while both look at the arguing book; exactly two people",
+     "before": "the slim girl in a navy denim jumper with blue stripes and the curly-haired girl in a purple corduroy pinafore dress sit calmly.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Stop saying things to make them mad.",
-     "after": "the curly-haired girl in a purple corduroy pinafore dress shakes head and looks at the arguing characters."
+     "after": "the slim girl in a navy denim jumper with blue stripes and the curly-haired girl in a purple corduroy pinafore dress nod seriously."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a purple corduroy pinafore dress points to a stack of books where the slim girl in a navy denim jumper with blue stripes has placed them in the wrong pile, causing a small argument between two other characters nearby.; exactly two people",
-     "before": "the curly-haired girl in a purple corduroy pinafore dress watches the argument start and points at the books.",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the slim girl in a navy denim jumper with blue stripes cups her hand beside her mouth and leans close to the curly-haired girl in a purple corduroy pinafore dress as they both look at a spilled stack of books causing tension; exactly two people",
+     "before": "the slim girl in a navy denim jumper with blue stripes and the curly-haired girl in a purple corduroy pinafore dress stand still near the table with the stack of books",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You are stirring the pot.",
-     "after": "the slim girl in a navy denim jumper with blue stripes looks surprised and then smiles sheepishly."
+     "after": "the slim girl in a navy denim jumper with blue stripes points at the books and the curly-haired girl in a purple corduroy pinafore dress nods while looking at the books"
     },
     {
      "who": [
@@ -1731,7 +2179,7 @@
       "biscuit_b20"
      ],
      "ref": null,
-     "img": "in the school gym, the slim girl in a navy denim jumper with blue stripes and the curly-haired girl in a purple corduroy pinafore dress watch the scruffy mongrel with a royal blue bandana grab a soft ball and hide it, making two arguing characters argue harder over who gets the toy first.; exactly two people and one dog",
+     "img": "in the school gym, the slim girl in a navy denim jumper with blue stripes and the curly-haired girl in a purple corduroy pinafore dress watch the short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana grab a soft ball and hide it, making two arguing characters argue harder over who gets the toy first.; exactly two people and one dog",
      "before": "the slim girl in a navy denim jumper with blue stripes and the curly-haired girl in a purple corduroy pinafore dress watch as the dog runs in circles with the ball.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "The dog stirred the pot.",
@@ -1799,6 +2247,43 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Do not stir the pot like that.",
      "after": "the curly-haired girl in a purple corduroy pinafore dress points at splash with concern"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 2"
+     ],
+     "who": [
+      "ivy_b20",
+      "rosie_b20"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the slim girl in a navy denim jumper with blue stripes whispers to the curly-haired girl in a purple corduroy pinafore dress while pointing at two other characters who are arguing about a book on the table.; exactly two people",
+     "before": "the slim girl in a navy denim jumper with blue stripes leans in close to whisper while the curly-haired girl in a purple corduroy pinafore dress looks concerned.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Stop saying things to make them mad.",
+     "after": "the curly-haired girl in a purple corduroy pinafore dress shakes head and looks at the arguing characters."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (two other characters), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the curly-haired girl in a purple corduroy pinafore dress points to a stack of books where the slim girl in a navy denim jumper with blue stripes has placed them in the wrong pile, causing a small argument between two other characters nearby.; exactly two people",
+     "before": "the curly-haired girl in a purple corduroy pinafore dress watches the argument start and points at the books.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You are stirring the pot.",
+     "after": "the slim girl in a navy denim jumper with blue stripes looks surprised and then smiles sheepishly."
     }
    ]
   },
@@ -2079,11 +2564,11 @@
       "ivy_b20"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the athletic woman in a yellow windbreaker with blue panels points to a cereal box shaped like a literal metal fork with two sharp tines, while the slim girl in a navy denim jumper with blue stripes looks confused.; exactly two people",
-     "before": "the athletic woman in a yellow windbreaker with blue panels holds up the box and spins it to show the tines.",
+     "img": "on a wide sunny country path, the athletic woman in a yellow windbreaker with blue panels and the slim girl in a navy denim jumper with blue stripes look with surprise at a giant toy fork standing in the middle of the path; exactly two people",
+     "before": "the athletic woman in a yellow windbreaker with blue panels looks at the giant toy fork and the slim girl in a navy denim jumper with blue stripes tilts her head",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Look, a literal fork in the road.",
-     "after": "the slim girl in a navy denim jumper with blue stripes tilts head and giggles at the silly box."
+     "after": "the slim girl in a navy denim jumper with blue stripes giggles and the athletic woman in a yellow windbreaker with blue panels smiles"
     },
     {
      "who": [
@@ -2109,15 +2594,14 @@
     {
      "who": [
       "dani_b20",
-      "ivy_b20",
-      "biscuit_b20"
+      "ivy_b20"
      ],
      "ref": null,
-     "img": "at the playground, the athletic woman in a yellow windbreaker with blue panels stands near the slim girl in a navy denim jumper with blue stripes and the scruffy mongrel with a royal blue bandana who is chewing a rubber toy, looking at two slides.; exactly two people and one dog",
-     "before": "the scruffy mongrel with a royal blue bandana runs in circles around the toy while the athletic woman in a yellow windbreaker with blue panels and the slim girl in a navy denim jumper with blue stripes watch.",
+     "img": "at the playground, the athletic woman in a yellow windbreaker with blue panels and the slim girl in a navy denim jumper with blue stripes stand at the playground base facing two separate slides with arms spread wide; exactly two people",
+     "before": "both look forward with open hands",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "We face a fork in the road.",
-     "after": "the slim girl in a navy denim jumper with blue stripes laughs as the scruffy mongrel with a royal blue bandana tries to chase its own tail."
+     "after": "both point one hand toward each slide"
     }
    ],
    "heads": [
@@ -2135,11 +2619,53 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "review": [
     "line 4: The situation (choosing between two slides) is trivial and does not match the idiom's meaning of a 'difficult choice between two different courses of action.' Additionally, 'We face a fork in "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "two forks held in a shop, there is no road at all"
+     ],
+     "who": [
+      "dani_b20",
+      "ivy_b20"
+     ],
+     "ref": null,
+     "img": "on a wide sunny country path, the athletic woman in a yellow windbreaker with blue panels points to a cereal box shaped like a literal metal fork with two sharp tines, while the slim girl in a navy denim jumper with blue stripes looks confused.; exactly two people",
+     "before": "the athletic woman in a yellow windbreaker with blue panels holds up the box and spins it to show the tines.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Look, a literal fork in the road.",
+     "after": "the slim girl in a navy denim jumper with blue stripes tilts head and giggles at the silly box."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b20",
+      "ivy_b20"
+     ],
+     "ref": null,
+     "img": "at the playground, the athletic woman in a yellow windbreaker with blue panels stands near the slim girl in a navy denim jumper with blue stripes and the scruffy mongrel with a royal blue bandana who is chewing a rubber toy, looking at two slides.; exactly two people and one dog",
+     "before": "the scruffy mongrel with a royal blue bandana runs in circles around the toy while the athletic woman in a yellow windbreaker with blue panels and the slim girl in a navy denim jumper with blue stripes watch.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "We face a fork in the road.",
+     "after": "the slim girl in a navy denim jumper with blue stripes laughs as the scruffy mongrel with a royal blue bandana tries to chase its own tail."
+    }
    ]
   },
   "bai698f": {
@@ -2185,15 +2711,14 @@
     {
      "who": [
       "amara_b20",
-      "alfie_b20",
-      "biscuit_b20"
+      "alfie_b20"
      ],
      "ref": null,
-     "img": "on the green soccer field, the scruffy mongrel with a royal blue bandana chases a soccer ball while the tiny boy in a green hooded sweatshirt with khaki shorts puts a small toy bill on the grass next to it, and the elegant woman in a red silk blouse stands close by and smiles; exactly two people and one dog",
-     "before": "the scruffy mongrel with a royal blue bandana runs in circles, and the tiny boy in a green hooded sweatshirt with khaki shorts places the toy bill firmly on the green grass.",
+     "img": "on the green soccer field, the tiny boy in a green hooded sweatshirt with khaki shorts places the large toy bill on the grass next to the elegant woman in a red silk blouse; exactly two people",
+     "before": "the tiny boy in a green hooded sweatshirt with khaki shorts holds the large toy bill over the grass",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "I put my money where my mouth is to win.",
-     "after": "the scruffy mongrel with a royal blue bandana kicks the ball gently at the toy bill and wags its tail."
+     "after": "the elegant woman in a red silk blouse smiles at the bill on the grass"
     }
    ],
    "heads": [
@@ -2211,11 +2736,33 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "review": [
     "line 4: The phrase 'I put my money where my mouth is to win' is unnatural and grammatically awkward in this context. The idiom means to back up a claim with action, not to simply bet money to win a ga"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "amara_b20",
+      "alfie_b20"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the scruffy mongrel with a royal blue bandana chases a soccer ball while the tiny boy in a green hooded sweatshirt with khaki shorts puts a small toy bill on the grass next to it, and the elegant woman in a red silk blouse stands close by and smiles; exactly two people and one dog",
+     "before": "the scruffy mongrel with a royal blue bandana runs in circles, and the tiny boy in a green hooded sweatshirt with khaki shorts places the toy bill firmly on the green grass.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I put my money where my mouth is to win.",
+     "after": "the scruffy mongrel with a royal blue bandana kicks the ball gently at the toy bill and wags its tail."
+    }
    ]
   },
   "bai699e": {
@@ -2303,8 +2850,80 @@
    "shots": [
     {
      "who": [
-      "grace_b20",
-      "biscuit_b20"
+      "grace_b20"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the policewoman in a pink utility jacket stands with a small wooden chip resting clearly on her shoulder; exactly one person",
+     "before": "the policewoman in a pink utility jacket stands still with the chip on her shoulder",
+     "voice": "a firm friendly American policewoman",
+     "en": "You really have a chip on your shoulder.",
+     "after": "the policewoman in a pink utility jacket keeps the chip on her shoulder and looks forward"
+    },
+    {
+     "who": [
+      "grace_b20"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the policewoman in a pink utility jacket stands with arms crossed and scowling face near the soft soccer ball on the green field; exactly one person",
+     "before": "the policewoman in a pink utility jacket stands still with arms crossed near the ball",
+     "voice": "a firm friendly American policewoman",
+     "en": "You seem really grumpy about that little thing.",
+     "after": "the policewoman in a pink utility jacket turns head sharply away from the ball with scowl deepening"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the policewoman in a pink utility jacket scowls with arms crossed near a soft soccer ball; exactly one person",
+     "before": "the policewoman in a pink utility jacket stands with arms crossed near a soft soccer ball",
+     "voice": "a firm friendly American policewoman",
+     "en": "Do not have a chip on your shoulder.",
+     "after": "the policewoman in a pink utility jacket scowls with arms crossed near a soft soccer ball"
+    },
+    {
+     "who": [
+      "grace_b20"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the policewoman in a pink utility jacket points at a toy hammer while scowling; exactly one person",
+     "before": "the policewoman in a pink utility jacket stands still with a frown.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You have a chip on your shoulder.",
+     "after": "the policewoman in a pink utility jacket keeps scowling at the hammer."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'have a chip on one's shoulder' describes a persistent attitude of resentment or defensiveness, not a momentary reaction to a specific event like a leaf hitting a nose. Using it as a"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "grace_b20"
      ],
      "ref": null,
      "img": "in a bicycle repair shop, the policewoman in a pink utility jacket looks at a tiny wood chip glued to the scruffy mongrel with a royal blue bandana's shoulder while the scruffy mongrel with a royal blue bandana shakes its head.; exactly one person and one dog",
@@ -2314,9 +2933,16 @@
      "after": "the scruffy mongrel with a royal blue bandana tries to shake off the chip with a funny wiggle."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "grace_b20",
-      "biscuit_b20"
+      "grace_b20"
      ],
      "ref": null,
      "img": "on the green soccer field, the policewoman in a pink utility jacket watches the scruffy mongrel with a royal blue bandana get annoyed when a soft soccer ball bounces near its feet.; exactly one person and one dog",
@@ -2326,6 +2952,14 @@
      "after": "the scruffy mongrel with a royal blue bandana huffs and walks away in a huff."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the scruffy mongrel with a royal blue bandana barks loudly and jumps at a stray leaf hitting its nose, while the policewoman in a pink utility jacket stands nearby; exactly one person and one dog",
@@ -2335,9 +2969,16 @@
      "after": "the scruffy mongrel with a royal blue bandana sniffs the leaf and stops barking."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "grace_b20",
-      "biscuit_b20",
       "arthur_b20"
      ],
      "ref": null,
@@ -2347,27 +2988,6 @@
      "en": "You have a chip on your shoulder.",
      "after": "the policewoman in a pink utility jacket and the scruffy mongrel with a royal blue bandana both laugh together."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'have a chip on one's shoulder' describes a persistent attitude of resentment or defensiveness, not a momentary reaction to a specific event like a leaf hitting a nose. Using it as a"
    ]
   },
   "bai696d": {
@@ -2506,8 +3126,9 @@
      "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the athletic woman in a yellow windbreaker with blue panels hands a large chocolate bar to the petite woman in a brown tweed blazer who is now smiling with wet cheeks.; exactly two people",
      "before": "the petite woman in a brown tweed blazer stops crying and looks up at the chocolate bar.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
-     "en": "You will cry my eyes out with joy.",
-     "after": "the petite woman in a brown tweed blazer hugs the chocolate bar and the athletic woman in a yellow windbreaker with blue panels smiles."
+     "en": "I will cry my eyes out with joy.",
+     "after": "the petite woman in a brown tweed blazer hugs the chocolate bar and the athletic woman in a yellow windbreaker with blue panels smiles.",
+     "en_cu": "You will cry my eyes out with joy."
     },
     {
      "who": [
@@ -2516,11 +3137,12 @@
       "dalton_b20"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the tall man in a burgundy corduroy blazer taps a watch while the petite woman in a brown tweed blazer sits on the bench looking very tired and tearful, and the athletic woman in a yellow windbreaker with blue panels stands close by and smiles; exactly three people",
-     "before": "the petite woman in a brown tweed blazer wipes a fresh tear while the tall man in a burgundy corduroy blazer checks the time.",
+     "img": "at the bus stop on a sunny street, the petite woman in a brown tweed blazer sits on the bench weeping hard with hands on face, the tall man in a burgundy corduroy blazer stands and taps wrist, the athletic woman in a yellow windbreaker with blue panels smiles nearby; exactly three people",
+     "before": "the petite woman in a brown tweed blazer sits still looking sad",
      "voice": "a gentle deep-voiced American teacher",
-     "en": "You cried my eyes out waiting here.",
-     "after": "the petite woman in a brown tweed blazer smiles sheepishly as a bus approaches."
+     "en": "I cried my eyes out waiting here.",
+     "after": "the petite woman in a brown tweed blazer continues crying while the tall man in a burgundy corduroy blazer and the athletic woman in a yellow windbreaker with blue panels watch",
+     "en_cu": "You cried my eyes out waiting here."
     }
    ],
    "heads": [
@@ -2544,6 +3166,29 @@
    "review": [
     "line 3: The idiom is misused. 'Cry my eyes out' means to weep intensely, not to feel joy. Additionally, the speaker (Dani) says 'cry my eyes out' while addressing Nina, which implies Nina will weep, b",
     "line 4: The pronoun is incorrect. Dalton is speaking to Nina, so he should say 'cry your eyes out,' not 'cry my eyes out.' A better sentence is: 'You cried your eyes out waiting here.'"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "nina_b20",
+      "dani_b20",
+      "dalton_b20"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall man in a burgundy corduroy blazer taps a watch while the petite woman in a brown tweed blazer sits on the bench looking very tired and tearful, and the athletic woman in a yellow windbreaker with blue panels stands close by and smiles; exactly three people",
+     "before": "the petite woman in a brown tweed blazer wipes a fresh tear while the tall man in a burgundy corduroy blazer checks the time.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You cried my eyes out waiting here.",
+     "after": "the petite woman in a brown tweed blazer smiles sheepishly as a bus approaches."
+    }
    ]
   },
   "bai698d": {

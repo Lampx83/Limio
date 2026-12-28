@@ -31,7 +31,7 @@
   },
   "joe": {
    "outfit": "A sky blue flannel button-down shirt with charcoal suspenders and dark charcoal work trousers tucked into sky blue rubber boots.",
-   "tag": "The bald farmer in a sky blue flannel shirt"
+   "tag": "The farmer in a sky blue flannel shirt"
   },
   "pennington": {
    "outfit": "A turquoise tweed blazer with tan lapels and a tan silk blouse featuring a turquoise floral pattern, paired with tan slacks.",
@@ -59,7 +59,7 @@
   },
   "biscuit": {
    "outfit": "A royal blue bandana tied around the neck with a cream leather collar featuring a small cream buckle.",
-   "tag": "The scruffy mongrel with a royal blue bandana"
+   "tag": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana"
   },
   "clover": {
    "outfit": "A white leather halter with blue denim straps and a small white pouch with blue denim stitching attached to the side.",
@@ -177,11 +177,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer rolls her blazer sleeves up high and grabs a wrench to fix the bike, while The young woman with braids in an olive green jumpsuit stands nearby; exactly two people",
-     "before": "The upright woman with silver hair in a mustard yellow blazer looks at the tools and then lifts her arms.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit stand side by side facing forward in front of a plain wall, each with both arms folded across her own chest, sleeves rolled up to the elbows; no bicycle; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer nods at The young woman with braids in an olive green jumpsuit",
      "voice": "a calm authoritative older American woman",
      "en": "We will roll up our sleeves.",
-     "after": "The young woman with braids in an olive green jumpsuit gives a thumbs up and hands over a wrench."
+     "after": "The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit smile"
     },
     {
      "who": [
@@ -190,11 +190,11 @@
       "biscuit_b5"
      ],
      "ref": null,
-     "img": "on the green soccer field, The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit roll up their sleeves while The scruffy mongrel with a royal blue bandana chases a soft bouncy ball.; exactly two people and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana barks at a ball and runs in circles.",
+     "img": "on the green soccer field, The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit roll up their sleeves while The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana chases a soft bouncy ball.; exactly two people and one dog",
+     "before": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana barks at a ball and runs in circles.",
      "voice": "a calm authoritative older American woman",
      "en": "Let's roll up our sleeves.",
-     "after": "The scruffy mongrel with a royal blue bandana drops the ball at The young woman with braids in an olive green jumpsuit's feet."
+     "after": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana drops the ball at The young woman with braids in an olive green jumpsuit's feet."
     }
    ],
    "heads": [
@@ -217,6 +217,59 @@
    ],
    "review": [
     "line 3: The idiom 'roll up our sleeves' is used as a future promise ('We will roll up our sleeves') while the character is already performing the action (grabbing a wrench). In this context, a native "
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer rolls her blazer sleeves up high and grabs a wrench to fix the bike, while The young woman with braids in an olive green jumpsuit stands nearby; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer looks at the tools and then lifts her arms.",
+     "voice": "a calm authoritative older American woman",
+     "en": "We will roll up our sleeves.",
+     "after": "The young woman with braids in an olive green jumpsuit gives a thumbs up and hands over a wrench."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit stand apart, each with rolled sleeves and both hands resting on the hips; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer nods at The young woman with braids in an olive green jumpsuit",
+     "voice": "a calm authoritative older American woman",
+     "en": "We will roll up our sleeves.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit smile"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "soát 24/12: câu tả không vẽ được hoặc kịch bản sai nghĩa"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit stand side by side in front of a clean workbench, forearms bare below the rolled sleeves, each with two hands on her own hips; exactly two people",
+     "before": "The upright woman with silver hair in a mustard yellow blazer nods at The young woman with braids in an olive green jumpsuit",
+     "voice": "a calm authoritative older American woman",
+     "en": "We will roll up our sleeves.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer and The young woman with braids in an olive green jumpsuit smile"
+    }
    ]
   },
   "bai621d": {
@@ -232,11 +285,11 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, The man with a pencil moustache in a yellow and tan shirt uses a giant pencil to draw a slice through a whole apple while The bald farmer in a sky blue flannel shirt watches with a hat.; exactly two people",
+     "img": "at the outdoor fruit market, The man with a pencil moustache in a yellow and tan shirt uses a giant pencil to draw a slice through a whole apple while The farmer in a sky blue flannel shirt watches with a hat.; exactly two people",
      "before": "The man with a pencil moustache in a yellow and tan shirt lifts the pencil high and slices the apple in half without washing it first.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I like to cut corners here.",
-     "after": "The man with a pencil moustache in a yellow and tan shirt takes a bite and The bald farmer in a sky blue flannel shirt shrugs."
+     "after": "The man with a pencil moustache in a yellow and tan shirt takes a bite and The farmer in a sky blue flannel shirt shrugs."
     },
     {
      "who": [
@@ -244,8 +297,8 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "at the county fair, The bald farmer in a sky blue flannel shirt holds a broken fence post while The man with a pencil moustache in a yellow and tan shirt points at the missing plank that was skipped.; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt tries to lean on the fence and it wobbles dangerously.",
+     "img": "at the county fair, The farmer in a sky blue flannel shirt stands on the left holding a broken fence post with one hand and The man with a pencil moustache in a yellow and tan shirt stands on the right pointing at the gap in a low wooden fence; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt tries to lean on the fence and it wobbles dangerously.",
      "voice": "a slow rumbling rural American man",
      "en": "Skipping the steps made this weak.",
      "after": "The man with a pencil moustache in a yellow and tan shirt nods and taps the loose wood."
@@ -253,11 +306,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt pushes a wobbly cart while The bald farmer in a sky blue flannel shirt points at the missing wheels that were never put on.; exactly two people",
-     "before": "The man with a pencil moustache in a yellow and tan shirt tries to push the cart and it tips over slowly.",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The farmer in a sky blue flannel shirt keeps one hand on the fence post, and The man with a pencil moustache in a yellow and tan shirt points down at a small wooden cart with one missing wheel, tilted on the ground in front of them; exactly two people",
+     "before": "The small wooden cart wobbles and tips slowly to one side.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "We cut corners on the wheels.",
-     "after": "The bald farmer in a sky blue flannel shirt shakes head and fixes the cart."
+     "after": "The farmer in a sky blue flannel shirt looks at the cart and slowly shakes his head."
     },
     {
      "who": [
@@ -266,7 +319,7 @@
       "alfie_b5"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, The tiny boy with ginger curls in a red hooded jacket drops a plastic toy car on the ground while The man with a pencil moustache in a yellow and tan shirt and The bald farmer in a sky blue flannel shirt watch from a bench.; exactly three people",
+     "img": "on a quiet city sidewalk, The tiny boy with ginger curls in a red hooded jacket drops a plastic toy car on the ground while The man with a pencil moustache in a yellow and tan shirt and The farmer in a sky blue flannel shirt watch from a bench.; exactly three people",
      "before": "The tiny boy with ginger curls in a red hooded jacket throws the toy away instead of picking it up properly.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "Don't cut corners with your toys.",
@@ -293,6 +346,79 @@
    ],
    "review": [
     "line 4: The idiom 'cut corners' refers to saving time or money by doing a job poorly, not to the physical act of dropping a toy. The scene shows a child dropping a toy, which does not illustrate the m"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt pushes a wobbly cart while The farmer in a sky blue flannel shirt points at the missing wheels that were never put on.; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt tries to push the cart and it tips over slowly.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We cut corners on the wheels.",
+     "after": "The farmer in a sky blue flannel shirt shakes head and fixes the cart."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12 lần 2"
+     ],
+     "who": [
+      "pike_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "at the county fair, The farmer in a sky blue flannel shirt holds a broken fence post while The man with a pencil moustache in a yellow and tan shirt points at the missing plank that was skipped.; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt tries to lean on the fence and it wobbles dangerously.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Skipping the steps made this weak.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt nods and taps the loose wood."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12 lần 3"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt and The farmer in a sky blue flannel shirt stand on either side of a small wooden cart that has one wheel missing and tilts to the ground where the fence post was; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt tries to push the cart and it tips over slowly.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We cut corners on the wheels.",
+     "after": "The farmer in a sky blue flannel shirt shakes head and fixes the cart."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12 lần 4"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The farmer in a sky blue flannel shirt stays on the left and holds the handle of a small wooden cart with both hands, and The man with a pencil moustache in a yellow and tan shirt stays on the right pointing at the empty axle where one wheel is missing; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt tries to push the cart and it tips over slowly.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We cut corners on the wheels.",
+     "after": "The farmer in a sky blue flannel shirt shakes head and fixes the cart."
+    }
    ]
   },
   "bai621e": {
@@ -379,67 +505,63 @@
    "shots": [
     {
      "who": [
-      "harper_b5",
-      "biscuit_b5"
+      "harper_b5"
      ],
      "ref": null,
-     "img": "on a sandy beach, The upright woman with silver hair in a mustard yellow blazer holds a tiny, upside-down umbrella while The scruffy mongrel with a royal blue bandana wears a full suit and tries to hold a beach ball that keeps rolling away.; exactly one person and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana slips on a wet patch of sand while trying to walk upright in the suit.",
+     "img": "on a sandy beach, The upright woman with silver hair in a mustard yellow blazer stands on the sandy beach holding a tiny upside-down umbrella while a large blue suit jacket hangs loosely from her shoulders as she looks at a beach ball rolling away; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer stands still with the umbrella and jacket",
      "voice": "a calm authoritative older American woman",
      "en": "You need to get your act together.",
-     "after": "The scruffy mongrel with a royal blue bandana trips over the beach ball and lands in a pile of sand."
+     "after": "The upright woman with silver hair in a mustard yellow blazer tilts her head looking at the ball"
     },
     {
      "who": [
-      "harper_b5",
-      "biscuit_b5"
+      "harper_b5"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, The upright woman with silver hair in a mustard yellow blazer points at a table covered in scattered papers and a tipped-over jar of flour while The scruffy mongrel with a royal blue bandana looks confused by a pile of clean dishes.; exactly one person and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana knocks over a stack of plates while trying to pick up a single one.",
+     "img": "in the farmhouse kitchen, The upright woman with silver hair in a mustard yellow blazer points at the messy table; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer stands near the table",
      "voice": "a calm authoritative older American woman",
      "en": "You must organize your things and focus.",
-     "after": "The scruffy mongrel with a royal blue bandana slowly picks up the plates and stacks them neatly."
+     "after": "The upright woman with silver hair in a mustard yellow blazer keeps pointing at the table"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches The scruffy mongrel with a royal blue bandana hold a folded towel; exactly one person and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana holds the towel still.",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer folds a towel neatly on a table while smiling and nodding; exactly one person",
+     "before": "A messy table with a crumpled towel sits in the kitchen",
      "voice": "a calm authoritative older American woman",
      "en": "That is how you get your act together.",
-     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and nods."
+     "after": "The upright woman with silver hair in a mustard yellow blazer finishes folding and nods approvingly"
     },
     {
      "who": [
-      "harper_b5",
-      "biscuit_b5",
-      "leo_b5"
+      "harper_b5"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, The lanky young man in a green varsity jacket puts a messy pile of trash into a bag while The upright woman with silver hair in a mustard yellow blazer and The scruffy mongrel with a royal blue bandana watch nearby; The lanky young man in a green varsity jacket then smiles and picks up a frisbee.; exactly two people and one dog",
-     "before": "The lanky young man in a green varsity jacket looks at the messy ground, sighs, and starts sorting items.",
+     "img": "at the town park by the duck pond, The upright woman with silver hair in a mustard yellow blazer lifts a frisbee high above head; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer holds frisbee low near waist",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "I finally get my act together.",
-     "after": "The lanky young man in a green varsity jacket high-fives The upright woman with silver hair in a mustard yellow blazer while The scruffy mongrel with a royal blue bandana runs happily with the frisbee."
+     "after": "The upright woman with silver hair in a mustard yellow blazer holds frisbee high above head"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     2
+     1,
+     0
     ]
    ],
    "old_shots": [
@@ -459,6 +581,81 @@
      "voice": "a calm authoritative older American woman",
      "en": "That is how you get your act together.",
      "after": "The scruffy mongrel with a royal blue bandana places the folded towel on the shelf and wags its tail."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, The upright woman with silver hair in a mustard yellow blazer holds a tiny, upside-down umbrella while The scruffy mongrel with a royal blue bandana wears a full suit and tries to hold a beach ball that keeps rolling away.; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana slips on a wet patch of sand while trying to walk upright in the suit.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You need to get your act together.",
+     "after": "The scruffy mongrel with a royal blue bandana trips over the beach ball and lands in a pile of sand."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, The upright woman with silver hair in a mustard yellow blazer points at a table covered in scattered papers and a tipped-over jar of flour while The scruffy mongrel with a royal blue bandana looks confused by a pile of clean dishes.; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana knocks over a stack of plates while trying to pick up a single one.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You must organize your things and focus.",
+     "after": "The scruffy mongrel with a royal blue bandana slowly picks up the plates and stacks them neatly."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer watches The scruffy mongrel with a royal blue bandana hold a folded towel; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana holds the towel still.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That is how you get your act together.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and nods."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b5",
+      "leo_b5"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, The lanky young man in a green varsity jacket puts a messy pile of trash into a bag while The upright woman with silver hair in a mustard yellow blazer and The scruffy mongrel with a royal blue bandana watch nearby; The lanky young man in a green varsity jacket then smiles and picks up a frisbee.; exactly two people and one dog",
+     "before": "The lanky young man in a green varsity jacket looks at the messy ground, sighs, and starts sorting items.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I finally get my act together.",
+     "after": "The lanky young man in a green varsity jacket high-fives The upright woman with silver hair in a mustard yellow blazer while The scruffy mongrel with a royal blue bandana runs happily with the frisbee."
     }
    ]
   },
@@ -475,11 +672,11 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "in a flower garden, The slim girl with braids in a lavender corduroy pinafore wears a red cape and holds a giant red paintbrush while The bald farmer in a sky blue flannel shirt paints a white fence red with a smile.; exactly two people",
-     "before": "The slim girl with braids in a lavender corduroy pinafore stands confidently with a paintbrush, The bald farmer in a sky blue flannel shirt begins painting the fence bright red.",
+     "img": "in a flower garden, The slim girl with braids in a lavender corduroy pinafore wears a red cape and holds a giant red paintbrush while The farmer in a sky blue flannel shirt paints a white fence red with a smile.; exactly two people",
+     "before": "The slim girl with braids in a lavender corduroy pinafore stands confidently with a paintbrush, The farmer in a sky blue flannel shirt begins painting the fence bright red.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We are in the red now.",
-     "after": "The bald farmer in a sky blue flannel shirt wipes paint on The slim girl with braids in a lavender corduroy pinafore's cheek and they both laugh."
+     "after": "The farmer in a sky blue flannel shirt wipes paint on The slim girl with braids in a lavender corduroy pinafore's cheek and they both laugh."
     },
     {
      "who": [
@@ -487,20 +684,21 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "in the sunny backyard, The bald farmer in a sky blue flannel shirt looks at an empty piggy bank while The slim girl with braids in a lavender corduroy pinafore holds a heavy sack of seeds.; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt opens the empty bank, The slim girl with braids in a lavender corduroy pinafore lifts the heavy sack of seeds.",
+     "img": "in the sunny backyard, The farmer in a sky blue flannel shirt turns an empty pink piggy bank upside down with a worried face, and The slim girl with braids in a lavender corduroy pinafore shows two empty open hands; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt shakes the piggy bank and hears nothing.",
      "voice": "a slow rumbling rural American man",
      "en": "We need to save more coins.",
-     "after": "The slim girl with braids in a lavender corduroy pinafore nods and pats the empty bank gently."
+     "after": "The slim girl with braids in a lavender corduroy pinafore and The farmer in a sky blue flannel shirt look at each other and shrug."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The bald farmer in a sky blue flannel shirt holds a red balloon string that is tangled while The slim girl with braids in a lavender corduroy pinafore looks at an empty jar.; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt pulls the tangled string, The slim girl with braids in a lavender corduroy pinafore points to the empty jar.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The farmer in a sky blue flannel shirt holds a red balloon string that is tangled while The slim girl with braids in a lavender corduroy pinafore looks at an empty jar.; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt pulls the tangled string, The slim girl with braids in a lavender corduroy pinafore points to the empty jar.",
      "voice": "a slow rumbling rural American man",
-     "en": "The debt is still in the red.",
-     "after": "The slim girl with braids in a lavender corduroy pinafore hands over a small coin to help fix the string."
+     "en": "My piggy bank is still in the red.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore hands over a small coin to help fix the string.",
+     "en_cu": "The debt is still in the red."
     },
     {
      "who": [
@@ -508,11 +706,11 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "in a small warm bakery, The bald farmer in a sky blue flannel shirt holds a fresh loaf of bread while The slim girl with braids in a lavender corduroy pinafore counts coins on the counter.; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt places bread down, The slim girl with braids in a lavender corduroy pinafore counts coins carefully.",
+     "img": "in a small warm bakery, The farmer in a sky blue flannel shirt holds a fresh loaf of bread while The slim girl with braids in a lavender corduroy pinafore counts coins on the counter.; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt places bread down, The slim girl with braids in a lavender corduroy pinafore counts coins carefully.",
      "voice": "a slow rumbling rural American man",
      "en": "Let's get out of the red.",
-     "after": "The slim girl with braids in a lavender corduroy pinafore laughs and hands the bread to The bald farmer in a sky blue flannel shirt."
+     "after": "The slim girl with braids in a lavender corduroy pinafore laughs and hands the bread to The farmer in a sky blue flannel shirt."
     }
    ],
    "heads": [
@@ -536,6 +734,28 @@
    "review": [
     "line 3: The phrase 'in the red' is an idiom for being in debt, not a physical description of a tangled string. The sentence 'The debt is still in the red' is unnatural; native speakers say 'We are sti",
     "line 4: The sentence 'Let's get out of the red' is grammatically correct but slightly unnatural for a child's dialogue in this specific context. A more natural phrasing for a child would be 'Let's get"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "ông cầm vật bìa cứng, không phải lợn đất trống"
+     ],
+     "who": [
+      "ivy_b5",
+      "joe_b5"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The farmer in a sky blue flannel shirt looks at an empty piggy bank while The slim girl with braids in a lavender corduroy pinafore holds a heavy sack of seeds.; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt opens the empty bank, The slim girl with braids in a lavender corduroy pinafore lifts the heavy sack of seeds.",
+     "voice": "a slow rumbling rural American man",
+     "en": "We need to save more coins.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore nods and pats the empty bank gently."
+    }
    ]
   },
   "bai622b": {
@@ -572,11 +792,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress wipes the table once, then wipes it again, and finally wipes the window next to it, while The young woman with braids in an olive green jumpsuit stands nearby; exactly two people",
-     "before": "The curly-haired girl in a navy corduroy jumper dress finishes wiping the table and looks at the window.",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress wipes the table with a cloth held in both hands, facing The young woman with braids in an olive green jumpsuit across the table; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress wipes the table",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I went the extra mile today.",
-     "after": "The young woman with braids in an olive green jumpsuit nods and gives The curly-haired girl in a navy corduroy jumper dress a high five."
+     "after": "The curly-haired girl in a navy corduroy jumper dress smiles proudly at The young woman with braids in an olive green jumpsuit"
     },
     {
      "who": [
@@ -652,6 +872,23 @@
      "voice": "a confident young American woman, lively voice",
      "en": "You went the extra mile to help me.",
      "after": "The young woman with braids in an olive green jumpsuit holds the book and smiles at The curly-haired girl in a navy corduroy jumper dress."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress wipes the table once, then wipes it again, and finally wipes the window next to it, while The young woman with braids in an olive green jumpsuit stands nearby; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress finishes wiping the table and looks at the window.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I went the extra mile today.",
+     "after": "The young woman with braids in an olive green jumpsuit nods and gives The curly-haired girl in a navy corduroy jumper dress a high five."
     }
    ]
   },
@@ -680,16 +917,16 @@
       "pike_b5"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, The round-faced man with ginger beard in a brown corduroy suit holds a handful of coins that fall to the floor and roll away, while The man with a pencil moustache in a yellow and tan shirt stands nearby; exactly two people",
-     "before": "The round-faced man with ginger beard in a brown corduroy suit tries to grab the coins but they slip.",
+     "img": "in a home pantry with plain jars and baskets of fruit, The round-faced man with ginger beard in a brown corduroy suit holds a big empty wallet upside down with both hands and looks very sad beside The man with a pencil moustache in a yellow and tan shirt, who throws up both arms; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit peeks into the wallet.",
      "voice": "a hearty good-natured American man around forty",
      "en": "Oh no, all that money is wasted.",
-     "after": "The round-faced man with ginger beard in a brown corduroy suit looks sad while The man with a pencil moustache in a yellow and tan shirt shrugs gently."
+     "after": "The man with a pencil moustache in a yellow and tan shirt shakes their head slowly."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit points at a dropped jar of jam rolling toward a floor drain, while The man with a pencil moustache in a yellow and tan shirt stands nearby; exactly two people",
+     "img": "in a home pantry with plain jars and baskets of fruit, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit points at a dropped jar of jam rolling toward a floor drain, while The man with a pencil moustache in a yellow and tan shirt stands nearby; exactly two people",
      "before": "The round-faced man with ginger beard in a brown corduroy suit reaches out but misses the jar.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "That jam is going down the drain.",
@@ -702,11 +939,11 @@
       "pennington_b5"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, The tall woman with purple hair in a turquoise tweed blazer holds an empty jar of jam while The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt look on with sad faces.; exactly three people",
-     "before": "The tall woman with purple hair in a turquoise tweed blazer looks at the empty jar and then at The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt.",
+     "img": "at the bus stop on a sunny street, The tall woman with purple hair in a turquoise tweed blazer sits on the bench with slumped shoulders, eyes lowered, mouth corners turned down, one empty glass jar on her lap held with both hands; The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt stand beside the bench with sorry faces and arms hanging down; exactly three people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks down into the empty jar",
      "voice": "a shrill gossipy older American woman",
      "en": "My hard work went down the drain.",
-     "after": "The tall woman with purple hair in a turquoise tweed blazer sighs and The round-faced man with ginger beard in a brown corduroy suit pats The tall woman with purple hair in a turquoise tweed blazer on the shoulder."
+     "after": "The round-faced man with ginger beard in a brown corduroy suit looks sorry"
     }
    ],
    "heads": [
@@ -726,6 +963,91 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "ben_b5",
+      "pike_b5"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The round-faced man with ginger beard in a brown corduroy suit holds a handful of coins that fall to the floor and roll away, while The man with a pencil moustache in a yellow and tan shirt stands nearby; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit tries to grab the coins but they slip.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Oh no, all that money is wasted.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit looks sad while The man with a pencil moustache in a yellow and tan shirt shrugs gently."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "ben_b5",
+      "pike_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The tall woman with purple hair in a turquoise tweed blazer holds an empty jar of jam while The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt look on with sad faces.; exactly three people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks at the empty jar and then at The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "My hard work went down the drain.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer sighs and The round-faced man with ginger beard in a brown corduroy suit pats The tall woman with purple hair in a turquoise tweed blazer on the shoulder."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "ben_b5",
+      "pike_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The tall woman with purple hair in a turquoise tweed blazer holds one empty glass jar upside down with both hands, looking sad, between The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt, both frowning with arms hanging down; exactly three people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks at the empty jar",
+     "voice": "a shrill gossipy older American woman",
+     "en": "My hard work went down the drain.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit looks sorry"
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "soát 24/12: câu tả không vẽ được hoặc kịch bản sai nghĩa"
+     ],
+     "who": [
+      "ben_b5",
+      "pike_b5",
+      "pennington_b5"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, The tall woman with purple hair in a turquoise tweed blazer holds one clear empty glass jar in front of her with both hands and looks down into it with a sad frown, between The round-faced man with ginger beard in a brown corduroy suit and The man with a pencil moustache in a yellow and tan shirt, both frowning with arms hanging down; exactly three people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks down into the empty jar",
+     "voice": "a shrill gossipy older American woman",
+     "en": "My hard work went down the drain.",
+     "after": "The round-faced man with ginger beard in a brown corduroy suit looks sorry"
+    }
    ]
   },
   "bai622d": {
@@ -737,8 +1059,81 @@
    "shots": [
     {
      "who": [
-      "alfie_b5",
-      "biscuit_b5"
+      "alfie_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket sits on the ground pulling a long rope tied to a post on the other side of a gap; exactly one person",
+     "before": "The tiny boy with ginger curls in a red hooded jacket leans back and holds the rope ends wide",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I must work hard to make ends meet.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket pulls the rope tight and smiles",
+     "en_cu": "I must make ends meet to cross."
+    },
+    {
+     "who": [
+      "alfie_b5"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tiny boy with ginger curls in a red hooded jacket holds the sandwich with both hands and shrugs; exactly one person",
+     "before": "The tiny boy with ginger curls in a red hooded jacket holds the sandwich with both hands silently",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "This money buys just enough food.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket shrugs again"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: The tiny boy with ginger curls in a red hooded jacket shrugs with empty hands while the piggy bank sits on the desk; exactly one person",
+     "before": "The tiny boy with ginger curls in a red hooded jacket holds the piggy bank and looks at it",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Now my piggy bank makes ends meet.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket shrugs with the piggy bank on the desk"
+    },
+    {
+     "who": [
+      "alfie_b5"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The tiny boy with ginger curls in a red hooded jacket spreads two plates of food on the table with both hands; exactly one person",
+     "before": "The tiny boy with ginger curls in a red hooded jacket holds two empty plates near the table",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We make ends meet with two plates.",
+     "after": "The tiny boy with ginger curls in a red hooded jacket smiles and rests hands on the filled plates"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'make ends meet' refers to a person's or household's income covering expenses, not a piggy bank itself. A piggy bank is a container, not an entity that 'meets ends.' Better sentence:"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "alfie_b5"
      ],
      "ref": null,
      "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket holds a long rope tied to The scruffy mongrel with a royal blue bandana's tail while pulling the other end, stretching it across a gap between two logs as leaves fall around them.; exactly one person and one dog",
@@ -748,9 +1143,16 @@
      "after": "The scruffy mongrel with a royal blue bandana wags its tail, accidentally pulling the rope loose and snapping it back to its owner."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "alfie_b5",
-      "biscuit_b5"
+      "alfie_b5"
      ],
      "ref": null,
      "img": "in a sunny school classroom, The tiny boy with ginger curls in a red hooded jacket counts a small stack of coins in hand while The scruffy mongrel with a royal blue bandana watches a half-eaten sandwich on a desk.; exactly one person and one dog",
@@ -760,6 +1162,14 @@
      "after": "The scruffy mongrel with a royal blue bandana licks the desk where the sandwich was, then looks at The tiny boy with ginger curls in a red hooded jacket with wide eyes."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: The tiny boy with ginger curls in a red hooded jacket carefully places the last few coins into a piggy bank while The scruffy mongrel with a royal blue bandana nudges a worn-out toy car.; exactly one person and one dog",
@@ -769,9 +1179,16 @@
      "after": "The scruffy mongrel with a royal blue bandana nudges the toy car toward the bank, and The tiny boy with ginger curls in a red hooded jacket smiles and pats the dog."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "alfie_b5",
-      "biscuit_b5"
+      "alfie_b5"
      ],
      "ref": null,
      "img": "in a cozy living room, The tiny boy with ginger curls in a red hooded jacket arranges two plates of simple food on a table while The scruffy mongrel with a royal blue bandana sits patiently waiting with a wagging tail.; exactly one person and one dog",
@@ -780,27 +1197,6 @@
      "en": "We make ends meet with two plates.",
      "after": "The scruffy mongrel with a royal blue bandana happily sits beside the table as The tiny boy with ginger curls in a red hooded jacket begins to eat."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'make ends meet' refers to a person's or household's income covering expenses, not a piggy bank itself. A piggy bank is a container, not an entity that 'meets ends.' Better sentence:"
    ]
   },
   "bai622e": {
@@ -816,11 +1212,11 @@
       "clover_b5"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The bald farmer in a sky blue flannel shirt holds a giant plush toy arm and a giant plush toy leg while The chestnut pony with a white halter and blue denim straps tries to bite the leg.; exactly one person and one pony",
-     "before": "The bald farmer in a sky blue flannel shirt lifts the plush limbs high while The chestnut pony with a white halter and blue denim straps snorts and nudges the toy leg with a soft nose.",
+     "img": "in a bicycle repair shop, The farmer in a sky blue flannel shirt holds a giant plush toy arm and a giant plush toy leg while The chestnut pony with a white halter and blue denim straps tries to bite the leg.; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt lifts the plush limbs high while The chestnut pony with a white halter and blue denim straps snorts and nudges the toy leg with a soft nose.",
      "voice": "a slow rumbling rural American man",
      "en": "That toy will cost an arm and a leg.",
-     "after": "The bald farmer in a sky blue flannel shirt laughs and drops the plush arm while The chestnut pony with a white halter and blue denim straps wags its tail happily."
+     "after": "The farmer in a sky blue flannel shirt laughs and drops the plush arm while The chestnut pony with a white halter and blue denim straps wags its tail happily."
     },
     {
      "who": [
@@ -828,20 +1224,20 @@
       "clover_b5"
      ],
      "ref": null,
-     "img": "on the green soccer field, The bald farmer in a sky blue flannel shirt points to a shiny new soccer ball while The chestnut pony with a white halter and blue denim straps kicks a soft foam ball that rolls away.; exactly one person and one pony",
-     "before": "The bald farmer in a sky blue flannel shirt gestures toward the expensive ball on the grass while The chestnut pony with a white halter and blue denim straps trots after the loose foam ball.",
+     "img": "on the green soccer field, The farmer in a sky blue flannel shirt points to a shiny new soccer ball while The chestnut pony with a white halter and blue denim straps kicks a soft foam ball that rolls away.; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt gestures toward the expensive ball on the grass while The chestnut pony with a white halter and blue denim straps trots after the loose foam ball.",
      "voice": "a slow rumbling rural American man",
      "en": "This ball is so expensive it hurts to buy.",
-     "after": "The bald farmer in a sky blue flannel shirt shakes his head and smiles while The chestnut pony with a white halter and blue denim straps nudges the foam ball with its nose."
+     "after": "The farmer in a sky blue flannel shirt shakes his head and smiles while The chestnut pony with a white halter and blue denim straps nudges the foam ball with its nose."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The bald farmer in a sky blue flannel shirt holds a small toy car while The chestnut pony with a white halter and blue denim straps nudges a large toy truck with its head.; exactly one person and one pony",
-     "before": "The bald farmer in a sky blue flannel shirt looks at the small car in his hand and points to the big truck that The chestnut pony with a white halter and blue denim straps is touching.",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The farmer in a sky blue flannel shirt and The chestnut pony with a white halter and blue denim straps stand beside the big toy truck on the green soccer field; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt and The chestnut pony with a white halter and blue denim straps stand beside the big toy truck on the green soccer field.",
      "voice": "a slow rumbling rural American man",
      "en": "The big truck costs an arm and a leg.",
-     "after": "The bald farmer in a sky blue flannel shirt shrugs and pats The chestnut pony with a white halter and blue denim straps's neck while The chestnut pony with a white halter and blue denim straps nudges the truck again."
+     "after": "The farmer in a sky blue flannel shirt and The chestnut pony with a white halter and blue denim straps stand beside the big toy truck on the green soccer field."
     },
     {
      "who": [
@@ -850,11 +1246,11 @@
       "maya_b5"
      ],
      "ref": null,
-     "img": "in the garage workshop, The young woman with braids in an olive green jumpsuit points to a large red toy truck while The chestnut pony with a white halter and blue denim straps stands nearby and The bald farmer in a sky blue flannel shirt holds a small toy car.; exactly two people and one pony",
-     "before": "The young woman with braids in an olive green jumpsuit gestures to the big truck while The chestnut pony with a white halter and blue denim straps sniffs the ground and The bald farmer in a sky blue flannel shirt looks at the small car.",
+     "img": "in the garage workshop, The young woman with braids in an olive green jumpsuit points to a large red toy truck while The chestnut pony with a white halter and blue denim straps stands nearby and The farmer in a sky blue flannel shirt holds a small toy car.; exactly two people and one pony",
+     "before": "The young woman with braids in an olive green jumpsuit gestures to the big truck while The chestnut pony with a white halter and blue denim straps sniffs the ground and The farmer in a sky blue flannel shirt looks at the small car.",
      "voice": "a confident young American woman, lively voice",
      "en": "That truck costs an arm and a leg.",
-     "after": "The young woman with braids in an olive green jumpsuit laughs and shakes her head while The chestnut pony with a white halter and blue denim straps trots over to The bald farmer in a sky blue flannel shirt."
+     "after": "The young woman with braids in an olive green jumpsuit laughs and shakes her head while The chestnut pony with a white halter and blue denim straps trots over to The farmer in a sky blue flannel shirt."
     }
    ],
    "heads": [
@@ -874,6 +1270,76 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Ông Joe bị vẽ sai người. Ông Joe phải là ông lão nông dân râu trắng rậm, tóc mai trắng, đội mũ rơm rộng vành, như ảnh mẫu."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The farmer in a sky blue flannel shirt holds a small toy car while The chestnut pony with a white halter and blue denim straps nudges a large toy truck with its head.; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt looks at the small car in his hand and points to the big truck that The chestnut pony with a white halter and blue denim straps is touching.",
+     "voice": "a slow rumbling rural American man",
+     "en": "The big truck costs an arm and a leg.",
+     "after": "The farmer in a sky blue flannel shirt shrugs and pats The chestnut pony with a white halter and blue denim straps's neck while The chestnut pony with a white halter and blue denim straps nudges the truck again."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Ông Joe bị vẽ ba bàn tay và con ngựa dính vào xe tải. Ông Joe chỉ có hai bàn tay; con ngựa đứng riêng, tách hẳn khỏi xe."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The farmer in a sky blue flannel shirt points at the large toy truck that The chestnut pony with a white halter and blue denim straps nudges with its head; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt looks at the truck and lifts a hand; The chestnut pony with a white halter and blue denim straps stands still",
+     "voice": "a slow rumbling rural American man",
+     "en": "The big truck costs an arm and a leg.",
+     "after": "The farmer in a sky blue flannel shirt shakes head sadly; The chestnut pony with a white halter and blue denim straps rests chin on the truck"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Ông Joe bị vẽ hói đầu, không râu, không mũ. Ông Joe phải có râu trắng rậm và đội mũ như ảnh mẫu."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The farmer in a sky blue flannel shirt and The chestnut pony with a white halter and blue denim straps look at the large toy truck on the green soccer field; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt and The chestnut pony with a white halter and blue denim straps stand facing the large toy truck",
+     "voice": "a slow rumbling rural American man",
+     "en": "The big truck costs an arm and a leg.",
+     "after": "The farmer in a sky blue flannel shirt raises both hands to show the high cost while The chestnut pony with a white halter and blue denim straps lowers its head"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Mũi ông Joe đỏ như mũi hề. Mũi ông Joe màu da như ảnh mẫu."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: The farmer in a sky blue flannel shirt shows The chestnut pony with a white halter and blue denim straps the large shiny soccer ball; exactly one person and one pony",
+     "before": "The farmer in a sky blue flannel shirt looks at the ball and The chestnut pony with a white halter and blue denim straps stands still",
+     "voice": "a slow rumbling rural American man",
+     "en": "The big truck costs an arm and a leg.",
+     "after": "The farmer in a sky blue flannel shirt gestures at the ball and The chestnut pony with a white halter and blue denim straps nudges the foam ball"
+    }
    ]
   },
   "bai622f": {
@@ -995,11 +1461,11 @@
       "biscuit_b5"
      ],
      "ref": null,
-     "img": "in the school gym, The tiny boy with ginger curls in a red hooded jacket runs past The round-faced man with ginger beard in a brown corduroy suit while The scruffy mongrel with a royal blue bandana chases a bouncing ball with excited wags, making The round-faced man with ginger beard in a brown corduroy suit smile.; exactly two people and one dog",
-     "before": "The tiny boy with ginger curls in a red hooded jacket stops running and points at the happy dog playing.",
+     "img": "in the school gym, The round-faced man with ginger beard in a brown corduroy suit and The tiny boy with ginger curls in a red hooded jacket kneel on the floor beside The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana sitting between them with its tongue out; exactly two people and one dog",
+     "before": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana wags its tail",
      "voice": "a hearty good-natured American man around forty",
      "en": "That dog is a breath of fresh air.",
-     "after": "The scruffy mongrel with a royal blue bandana drops the ball and wags its tail against The round-faced man with ginger beard in a brown corduroy suit's leg."
+     "after": "The round-faced man with ginger beard in a brown corduroy suit laughs"
     }
    ],
    "heads": [
@@ -1022,6 +1488,29 @@
    ],
    "review": [
     "line 2: The explanation 'The kitten is so new and fun' does not clearly convey the idiom's meaning of something 'refreshing' or 'relieving' in a good way; a better sentence is: 'The kitten is so new a"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "ben_b5",
+      "alfie_b5",
+      "biscuit_b5"
+     ],
+     "ref": null,
+     "img": "in the school gym, The tiny boy with ginger curls in a red hooded jacket runs past The round-faced man with ginger beard in a brown corduroy suit while The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana chases a bouncing ball with excited wags, making The round-faced man with ginger beard in a brown corduroy suit smile.; exactly two people and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket stops running and points at the happy dog playing.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "That dog is a breath of fresh air.",
+     "after": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana drops the ball and wags its tail against The round-faced man with ginger beard in a brown corduroy suit's leg."
+    }
    ]
   },
   "bai623b": {
@@ -1058,11 +1547,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt holds up a broken toy boat while The slim girl with braids in a lavender corduroy pinafore watches a duck swim away; exactly two people",
-     "before": "The man with a pencil moustache in a yellow and tan shirt drops the broken toy into the grass",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt holds a small broken toy boat low in front of his belt with both hands, facing The slim girl with braids in a lavender corduroy pinafore; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks down at the broken toy boat",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "broken boat is the end of the road",
-     "after": "The man with a pencil moustache in a yellow and tan shirt smiles and picks up a new boat"
+     "after": "The slim girl with braids in a lavender corduroy pinafore looks sad"
     },
     {
      "who": [
@@ -1089,7 +1578,7 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      3,
@@ -1099,6 +1588,25 @@
    "review": [
     "line 4: The sentence 'the tide ends the road for the castle' is unnatural phrasing for a child and does not correctly use the idiom 'end of the road' as a noun phrase indicating a stopping point. A na",
     "line 4: The scene description shows the sandcastle collapsing into the water, which is a natural process, but the dialogue implies the tide actively 'ends the road' rather than the tide simply being t"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: The man with a pencil moustache in a yellow and tan shirt holds up a broken toy boat while The slim girl with braids in a lavender corduroy pinafore watches a duck swim away; exactly two people",
+     "before": "The man with a pencil moustache in a yellow and tan shirt drops the broken toy into the grass",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "broken boat is the end of the road",
+     "after": "The man with a pencil moustache in a yellow and tan shirt smiles and picks up a new boat"
+    }
    ]
   },
   "bai623d": {
@@ -1110,8 +1618,114 @@
    "shots": [
     {
      "who": [
-      "harper_b5",
-      "biscuit_b5"
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, The upright woman with silver hair in a mustard yellow blazer holds a giant colorful gift box shaped like a broken umbrella; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer lifts the gift-umbrella",
+     "voice": "a calm authoritative older American woman",
+     "en": "That broken umbrella is a blessing in disguise.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles at the gift-umbrella"
+    },
+    {
+     "who": [
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The upright woman with silver hair in a mustard yellow blazer bends down near a red barn as apples roll from her hands to the ground; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer holds the basket upright",
+     "voice": "a calm authoritative older American woman",
+     "en": "Dropping apples helped the rabbit get a snack.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles as the rabbit eats the apples"
+    },
+    {
+     "who": [],
+     "ref": null,
+     "img": "in a red barn with hay bales, The upright woman with silver hair in a mustard yellow blazer lifts a big muddy boot high to show a shiny whistle hidden in the mud clump; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer stands in the red barn holding the boot low",
+     "voice": "a calm authoritative older American woman",
+     "en": "That muddy mess was a blessing in disguise.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles while holding the boot up with the whistle visible"
+    },
+    {
+     "who": [
+      "harper_b5"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, The upright woman with silver hair in a mustard yellow blazer holds a broken toy car and smiles while showing a new toy car; exactly one person",
+     "before": "The upright woman with silver hair in a mustard yellow blazer looks at the broken toy car with concern",
+     "voice": "a confident young American woman, lively voice",
+     "en": "The broken car was a blessing in disguise.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and pats her own shoulder"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The scene shows a muddy boot containing a hidden whistle, which is a positive surprise, but the dialogue 'That muddy mess was a blessing in disguise' is grammatically correct yet logically wea"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "không thấy chiếc còi trong bùn, vẽ thừa một con chó"
+     ],
+     "who": [],
+     "ref": null,
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer holds a muddy boot that was left behind while The scruffy mongrel with a royal blue bandana shakes mud off its fur to reveal a shiny metal whistle hidden inside the mud clump.; exactly one person and one dog",
+     "before": "The upright woman with silver hair in a mustard yellow blazer picks up the boot looking confused while The scruffy mongrel with a royal blue bandana shakes vigorously.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That muddy mess was a blessing in disguise.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer blows the whistle and The scruffy mongrel with a royal blue bandana barks happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Không hợp trẻ em"
+     ],
+     "who": [],
+     "ref": null,
+     "img": "in a red barn with hay bales, The upright woman with silver hair in a mustard yellow blazer happily holds up a small silver referee whistle on a red neck cord, pinched between two fingers and splashed with brown mud, beside The scruffy mongrel with a royal blue bandana, whose paws and nose are covered in mud; exactly one person and one dog",
+     "before": "The scruffy mongrel with a royal blue bandana digs in a mud puddle.",
+     "voice": "a calm authoritative older American woman",
+     "en": "That muddy mess was a blessing in disguise.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer laughs and pats The scruffy mongrel with a royal blue bandana."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b5"
      ],
      "ref": null,
      "img": "at the neighborhood diner, The upright woman with silver hair in a mustard yellow blazer holds a toy umbrella that is actually a giant colorful gift box while The scruffy mongrel with a royal blue bandana wears a tiny raincoat and tries to bite the handle.; exactly one person and one dog",
@@ -1121,9 +1735,16 @@
      "after": "The scruffy mongrel with a royal blue bandana drops the raincoat and jumps up to lick the gift box."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "harper_b5",
-      "biscuit_b5"
+      "harper_b5"
      ],
      "ref": null,
      "img": "in a red barn with hay bales, The upright woman with silver hair in a mustard yellow blazer trips over a loose hay bale and drops a basket of red apples that roll under a wooden fence where a rabbit hops out to eat them, while The scruffy mongrel with a royal blue bandana stands nearby; exactly one person and one dog",
@@ -1133,18 +1754,33 @@
      "after": "The upright woman with silver hair in a mustard yellow blazer laughs and pets the rabbit while The scruffy mongrel with a royal blue bandana wags tail."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
-     "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: The upright woman with silver hair in a mustard yellow blazer holds a muddy boot that was left behind while The scruffy mongrel with a royal blue bandana shakes mud off its fur to reveal a shiny metal whistle hidden inside the mud clump.; exactly one person and one dog",
-     "before": "The upright woman with silver hair in a mustard yellow blazer picks up the boot looking confused while The scruffy mongrel with a royal blue bandana shakes vigorously.",
+     "ref": null,
+     "img": "in a red barn with hay bales, The upright woman with silver hair in a mustard yellow blazer hugs The scruffy mongrel with a royal blue bandana who stands with muddy fur; exactly one person and one dog",
+     "before": "The upright woman with silver hair in a mustard yellow blazer stands near The scruffy mongrel with a royal blue bandana with a muddy face",
      "voice": "a calm authoritative older American woman",
      "en": "That muddy mess was a blessing in disguise.",
-     "after": "The upright woman with silver hair in a mustard yellow blazer blows the whistle and The scruffy mongrel with a royal blue bandana barks happily."
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles at The scruffy mongrel with a royal blue bandana with muddy fur"
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "harper_b5",
-      "biscuit_b5",
       "maya_b5"
      ],
      "ref": null,
@@ -1154,27 +1790,6 @@
      "en": "The broken car was a blessing in disguise.",
      "after": "The young woman with braids in an olive green jumpsuit hugs the new toy car and The scruffy mongrel with a royal blue bandana does a happy spin."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The scene shows a muddy boot containing a hidden whistle, which is a positive surprise, but the dialogue 'That muddy mess was a blessing in disguise' is grammatically correct yet logically wea"
    ]
   },
   "bai623e": {
@@ -1295,15 +1910,14 @@
     {
      "who": [
       "alfie_b5",
-      "ben_b5",
-      "biscuit_b5"
+      "ben_b5"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit walk away while The scruffy mongrel with a royal blue bandana chases its own tail happily.; exactly two people and one dog",
-     "before": "The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit walk side by side leaving a pile of toys behind.",
+     "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit make a large chopping motion together to end the game; exactly two people",
+     "before": "the two characters stand still on the autumn trail",
      "voice": "a hearty good-natured American man around forty",
      "en": "Let's pull the plug on this game.",
-     "after": "The scruffy mongrel with a royal blue bandana stops chasing its tail and looks back at the toys."
+     "after": "The round-faced man with ginger beard in a brown corduroy suit nods and smiles in agreement"
     }
    ],
    "heads": [
@@ -1321,8 +1935,30 @@
     ],
     [
      2,
-     1
+     0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "alfie_b5",
+      "ben_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit walk away while The scruffy mongrel with a royal blue bandana chases its own tail happily.; exactly two people and one dog",
+     "before": "The tiny boy with ginger curls in a red hooded jacket and The round-faced man with ginger beard in a brown corduroy suit walk side by side leaving a pile of toys behind.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Let's pull the plug on this game.",
+     "after": "The scruffy mongrel with a royal blue bandana stops chasing its tail and looks back at the toys."
+    }
    ]
   },
   "bai624a": {
@@ -1362,8 +1998,9 @@
      "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: The lanky young man in a green varsity jacket hands a dirty rag to The curly-haired girl in a navy corduroy jumper dress while pointing at a smudge on the wall.; exactly two people",
      "before": "The lanky young man in a green varsity jacket gestures to the smudge and then hands the rag over.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "I did not do that, pass the buck.",
-     "after": "The lanky young man in a green varsity jacket rolls eyes and sighs."
+     "en": "Do not pass the buck to me.",
+     "after": "The lanky young man in a green varsity jacket rolls eyes and sighs.",
+     "en_cu": "I did not do that, pass the buck."
     },
     {
      "who": [
@@ -1372,11 +2009,12 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress holds a broken toy wagon, points to The lanky young man in a green varsity jacket, and The bald farmer in a sky blue flannel shirt shrugs with empty hands; exactly three people",
+     "img": "in a tidy garage with plain bare walls, The curly-haired girl in a navy corduroy jumper dress holds a broken toy wagon, points to The lanky young man in a green varsity jacket, and The farmer in a sky blue flannel shirt shrugs with empty hands; exactly three people",
      "before": "The curly-haired girl in a navy corduroy jumper dress looks at the broken toy wagon",
      "voice": "a slow rumbling rural American man",
-     "en": "He broke it, you pass the buck.",
-     "after": "The bald farmer in a sky blue flannel shirt gestures to The lanky young man in a green varsity jacket while The lanky young man in a green varsity jacket looks away"
+     "en": "He broke it, and he passed the buck.",
+     "after": "The farmer in a sky blue flannel shirt gestures to The lanky young man in a green varsity jacket while The lanky young man in a green varsity jacket looks away",
+     "en_cu": "He broke it, you pass the buck."
     }
    ],
    "heads": [
@@ -1417,7 +2055,7 @@
       "joe_b5"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress stands with The bald farmer in a sky blue flannel shirt, who wears a cap, and The curly-haired girl in a navy corduroy jumper dress hands a broken chain to The bald farmer in a sky blue flannel shirt while pointing at The lanky young man in a green varsity jacket.; exactly three people",
+     "img": "in a bicycle repair shop, The curly-haired girl in a navy corduroy jumper dress stands with The farmer in a sky blue flannel shirt, who wears a cap, and The curly-haired girl in a navy corduroy jumper dress hands a broken chain to The farmer in a sky blue flannel shirt while pointing at The lanky young man in a green varsity jacket.; exactly three people",
      "before": "The curly-haired girl in a navy corduroy jumper dress points at the broken chain and then at The lanky young man in a green varsity jacket.",
      "voice": "a slow rumbling rural American man",
      "en": "He broke it, you pass the buck.",
@@ -1441,8 +2079,9 @@
      "img": "on a quiet city sidewalk, The man with a pencil moustache in a yellow and tan shirt wears a literal ice bucket on his head while The chestnut pony with a white halter and blue denim straps blows soft cotton clouds with a hand fan.; exactly one person and one pony",
      "before": "The man with a pencil moustache in a yellow and tan shirt looks overheated and fans himself with his hat.",
      "voice": "a smooth boastful American man in his fifties",
-     "en": "I have to keep your cool",
-     "after": "The chestnut pony with a white halter and blue denim straps laughs and kicks a pile of soft leaves."
+     "en": "I have to keep my cool.",
+     "after": "The chestnut pony with a white halter and blue denim straps laughs and kicks a pile of soft leaves.",
+     "en_cu": "I have to keep your cool"
     },
     {
      "who": [
@@ -1474,8 +2113,9 @@
      "img": "at the county fair, The man with a pencil moustache in a yellow and tan shirt holds a wobbly stack of soft pillows while The chestnut pony with a white halter and blue denim straps bounces a large rubber ball on them.; exactly one person and one pony",
      "before": "The chestnut pony with a white halter and blue denim straps bounces the ball high and the pillows wobble precariously.",
      "voice": "a smooth boastful American man in his fifties",
-     "en": "Let's keep your cool and save the day",
-     "after": "The chestnut pony with a white halter and blue denim straps catches the ball and The man with a pencil moustache in a yellow and tan shirt pats the balanced pillows."
+     "en": "Let's keep our cool and save the day.",
+     "after": "The chestnut pony with a white halter and blue denim straps catches the ball and The man with a pencil moustache in a yellow and tan shirt pats the balanced pillows.",
+     "en_cu": "Let's keep your cool and save the day"
     }
    ],
    "heads": [
@@ -1617,11 +2257,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot on the sandy beach; exactly two people",
-     "before": "The tall woman with purple hair in a turquoise tweed blazer stands with arms crossed and a grumpy pouting face while The young woman with braids in an olive green jumpsuit points at her",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer and The young woman with braids in an olive green jumpsuit share a big friendly hug with warm happy smiles; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer opens both arms.",
      "voice": "a shrill gossipy older American woman",
      "en": "I won't give you a hard time now.",
-     "after": "The young woman with braids in an olive green jumpsuit laughs as The tall woman with purple hair in a turquoise tweed blazer lowers her arms"
+     "after": "The young woman with braids in an olive green jumpsuit pats The tall woman with purple hair in a turquoise tweed blazer on the shoulder."
     },
     {
      "who": [
@@ -1674,6 +2314,23 @@
      "voice": "a shrill gossipy older American woman",
      "en": "I won't give you a hard time now.",
      "after": "The young woman with braids in an olive green jumpsuit peeks through fingers and smiles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer playfully pokes The young woman with braids in an olive green jumpsuit with a soft foam carrot on the sandy beach; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer stands with arms crossed and a grumpy pouting face while The young woman with braids in an olive green jumpsuit points at her",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I won't give you a hard time now.",
+     "after": "The young woman with braids in an olive green jumpsuit laughs as The tall woman with purple hair in a turquoise tweed blazer lowers her arms"
     }
    ]
   },
@@ -1690,11 +2347,11 @@
       "rosie_b5"
      ],
      "ref": null,
-     "img": "in a small warm bakery, The bald farmer in a sky blue flannel shirt opens his mouth wide to reveal a swarm of soft yellow plush butterflies fluttering inside his chest while The curly-haired girl in a navy corduroy jumper dress points in shock.; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt takes a deep breath and his shirt flutters as soft yellow butterflies appear inside his open mouth.",
+     "img": "in a small warm bakery, The farmer in a sky blue flannel shirt opens his mouth wide to reveal a swarm of soft yellow plush butterflies fluttering inside his chest while The curly-haired girl in a navy corduroy jumper dress points in shock.; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt takes a deep breath and his shirt flutters as soft yellow butterflies appear inside his open mouth.",
      "voice": "a slow rumbling rural American man",
      "en": "I have butterflies in my stomach.",
-     "after": "The curly-haired girl in a navy corduroy jumper dress giggles and taps The bald farmer in a sky blue flannel shirt's shirt where the plush bugs are still moving."
+     "after": "The curly-haired girl in a navy corduroy jumper dress giggles and taps The farmer in a sky blue flannel shirt's shirt where the plush bugs are still moving."
     },
     {
      "who": [
@@ -1702,16 +2359,16 @@
       "rosie_b5"
      ],
      "ref": null,
-     "img": "in a flower garden, The curly-haired girl in a navy corduroy jumper dress stands shaking before a large podium while The bald farmer in a sky blue flannel shirt gently pats The curly-haired girl in a navy corduroy jumper dress's back and smiles.; exactly two people",
+     "img": "in a flower garden, The curly-haired girl in a navy corduroy jumper dress stands shaking before a large podium while The farmer in a sky blue flannel shirt gently pats The curly-haired girl in a navy corduroy jumper dress's back and smiles.; exactly two people",
      "before": "The curly-haired girl in a navy corduroy jumper dress takes a shaky step forward and grips the podium with white knuckles.",
      "voice": "a slow rumbling rural American man",
      "en": "You feel nervous before speaking to a crowd.",
-     "after": "The curly-haired girl in a navy corduroy jumper dress takes a deep breath and smiles at The bald farmer in a sky blue flannel shirt while the shaking stops."
+     "after": "The curly-haired girl in a navy corduroy jumper dress takes a deep breath and smiles at The farmer in a sky blue flannel shirt while the shaking stops."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress holds a microphone with a worried look while The bald farmer in a sky blue flannel shirt nods encouragingly nearby.; exactly two people",
+     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: The curly-haired girl in a navy corduroy jumper dress holds a microphone with a worried look while The farmer in a sky blue flannel shirt nods encouragingly nearby.; exactly two people",
      "before": "The curly-haired girl in a navy corduroy jumper dress looks at the empty space in front of them and swallows hard.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I get butterflies in my stomach before singing.",
@@ -1720,15 +2377,14 @@
     {
      "who": [
       "joe_b5",
-      "rosie_b5",
-      "biscuit_b5"
+      "rosie_b5"
      ],
      "ref": null,
-     "img": "in the sunny backyard, The curly-haired girl in a navy corduroy jumper dress stands on a small stage holding a trophy while The scruffy mongrel with a royal blue bandana chases a soft plush butterfly toy around The curly-haired girl in a navy corduroy jumper dress's feet, and The bald farmer in a sky blue flannel shirt stands close by and smiles; exactly two people and one dog",
-     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the trophy in The scruffy mongrel with a royal blue bandana's mouth and then at the sky.",
+     "img": "in the sunny backyard, The curly-haired girl in a navy corduroy jumper dress hugs The farmer in a sky blue flannel shirt while holding a plush butterfly toy; exactly two people",
+     "before": "The curly-haired girl in a navy corduroy jumper dress takes a deep breath",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I still have butterflies in my stomach.",
-     "after": "The curly-haired girl in a navy corduroy jumper dress laughs and pets The scruffy mongrel with a royal blue bandana while The scruffy mongrel with a royal blue bandana drops the toy at The curly-haired girl in a navy corduroy jumper dress's feet."
+     "after": "The farmer in a sky blue flannel shirt pats The curly-haired girl in a navy corduroy jumper dress's back"
     }
    ],
    "heads": [
@@ -1746,8 +2402,30 @@
     ],
     [
      2,
-     1
+     0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "joe_b5",
+      "rosie_b5"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, The curly-haired girl in a navy corduroy jumper dress stands on a small stage holding a trophy while The scruffy mongrel with a royal blue bandana chases a soft plush butterfly toy around The curly-haired girl in a navy corduroy jumper dress's feet, and The farmer in a sky blue flannel shirt stands close by and smiles; exactly two people and one dog",
+     "before": "The curly-haired girl in a navy corduroy jumper dress looks at the trophy in The scruffy mongrel with a royal blue bandana's mouth and then at the sky.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I still have butterflies in my stomach.",
+     "after": "The curly-haired girl in a navy corduroy jumper dress laughs and pets The scruffy mongrel with a royal blue bandana while The scruffy mongrel with a royal blue bandana drops the toy at The curly-haired girl in a navy corduroy jumper dress's feet."
+    }
    ]
   },
   "bai624f": {
@@ -1930,8 +2608,78 @@
    "shots": [
     {
      "who": [
-      "pike_b5",
-      "biscuit_b5"
+      "pike_b5"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The man with a pencil moustache in a yellow and tan shirt holds a frying pan with a cartoon fish toy jumping inside; exactly one person",
+     "before": "The man with a pencil moustache in a yellow and tan shirt stands still holding the pan with a toy fish inside",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have other fish to fry.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt jumps with eyes wide and the toy fish bounces in the pan"
+    },
+    {
+     "who": [
+      "pike_b5"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, The man with a pencil moustache in a yellow and tan shirt points to the broken shoe on the ground; exactly one person",
+     "before": "The man with a pencil moustache in a yellow and tan shirt looks at the broken shoe",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I am busy with more important things.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt waves toward the woods"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: The man with a pencil moustache in a yellow and tan shirt points to a broken shoe on the ground and waves goodbye; exactly one person",
+     "before": "The man with a pencil moustache in a yellow and tan shirt stands on the trail looking at the broken shoe",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have other fish to fry today.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt finishes waving and looks forward",
+     "en_cu": "I have other things to fry."
+    },
+    {
+     "who": [
+      "pike_b5"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The man with a pencil moustache in a yellow and tan shirt shrugs with palms up in a classroom; exactly one person",
+     "before": "The man with a pencil moustache in a yellow and tan shirt stands holding a pencil",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "She has other fish to fry.",
+     "after": "The man with a pencil moustache in a yellow and tan shirt gestures widely with both hands"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pike_b5"
      ],
      "ref": null,
      "img": "in a cozy living room, The man with a pencil moustache in a yellow and tan shirt holds a frying pan with a live The man with a pencil moustache in a yellow and tan shirt jumping out while The scruffy mongrel with a royal blue bandana tries to catch it with a ladle.; exactly one person and one dog",
@@ -1941,9 +2689,16 @@
      "after": "The man with a pencil moustache in a yellow and tan shirt shakes head and the pike jumps back in the pan."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "pike_b5",
-      "biscuit_b5"
+      "pike_b5"
      ],
      "ref": null,
      "img": "on a trail in the autumn woods, The man with a pencil moustache in a yellow and tan shirt points to a broken shoe while The scruffy mongrel with a royal blue bandana sits on a log chewing a toy shoe.; exactly one person and one dog",
@@ -1953,6 +2708,14 @@
      "after": "The man with a pencil moustache in a yellow and tan shirt walks away while The scruffy mongrel with a royal blue bandana drops the toy."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: The man with a pencil moustache in a yellow and tan shirt waves goodbye while The scruffy mongrel with a royal blue bandana runs ahead carrying a large stick.; exactly one person and one dog",
@@ -1962,9 +2725,16 @@
      "after": "The man with a pencil moustache in a yellow and tan shirt smiles and continues walking slowly."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "pike_b5",
-      "biscuit_b5",
       "leo_b5"
      ],
      "ref": null,
@@ -1974,24 +2744,6 @@
      "en": "She has other fish to fry.",
      "after": "The lanky young man in a green varsity jacket turns the page and The scruffy mongrel with a royal blue bandana barks once."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
    ]
   },
   "bai625e": {
@@ -2318,11 +3070,11 @@
       "ivy_b5"
      ],
      "ref": null,
-     "img": "in the garage workshop, The bald farmer in a sky blue flannel shirt wears a large dinner plate on his head with a hammer and wrench stuck into it, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt looks confused while holding the tools inside the plate.",
+     "img": "in the garage workshop, The farmer in a sky blue flannel shirt wears a large dinner plate on his head with a hammer and wrench stuck into it, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt looks confused while holding the tools inside the plate.",
      "voice": "a slow rumbling rural American man",
      "en": "I have a lot on my plate.",
-     "after": "The bald farmer in a sky blue flannel shirt laughs and taps the tools gently."
+     "after": "The farmer in a sky blue flannel shirt laughs and taps the tools gently."
     },
     {
      "who": [
@@ -2330,7 +3082,7 @@
       "ivy_b5"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The slim girl with braids in a lavender corduroy pinafore stands surrounded by loose parts, tools, and a pile of boxes, while The bald farmer in a sky blue flannel shirt stands nearby; exactly two people",
+     "img": "in a bicycle repair shop, The slim girl with braids in a lavender corduroy pinafore stands surrounded by loose parts, tools, and a pile of boxes, while The farmer in a sky blue flannel shirt stands nearby; exactly two people",
      "before": "The slim girl with braids in a lavender corduroy pinafore looks overwhelmed while holding a tire in one hand and a wrench in the other.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "I have too many things to fix now.",
@@ -2339,11 +3091,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The bald farmer in a sky blue flannel shirt wipes sweat from his forehead while holding a child's bike and a stack of tires, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
-     "before": "The bald farmer in a sky blue flannel shirt looks at the pile of work in the corner and then at The slim girl with braids in a lavender corduroy pinafore.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The farmer in a sky blue flannel shirt wipes sweat while holding a bicycle, The slim girl with braids in a lavender corduroy pinafore stands among tools; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt wipes forehead, The slim girl with braids in a lavender corduroy pinafore stands still",
      "voice": "a slow rumbling rural American man",
      "en": "I have a lot on my plate today.",
-     "after": "The slim girl with braids in a lavender corduroy pinafore nods and hands The bald farmer in a sky blue flannel shirt a small screwdriver."
+     "after": "The farmer in a sky blue flannel shirt gestures with bike, The slim girl with braids in a lavender corduroy pinafore nods"
     },
     {
      "who": [
@@ -2351,7 +3103,7 @@
       "ivy_b5"
      ],
      "ref": null,
-     "img": "on the green soccer field, The slim girl with braids in a lavender corduroy pinafore runs past a row of cones while holding a water bottle and a whistle, and The bald farmer in a sky blue flannel shirt stands close by and smiles; exactly two people",
+     "img": "on the green soccer field, The slim girl with braids in a lavender corduroy pinafore runs past a row of cones while holding a water bottle and a whistle, and The farmer in a sky blue flannel shirt stands close by and smiles; exactly two people",
      "before": "The slim girl with braids in a lavender corduroy pinafore looks at the sky and then points to the cones.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "I have a lot on my plate after practice.",
@@ -2375,6 +3127,25 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Ông Joe bị vẽ sai người. Ông Joe phải là ông lão nông dân râu trắng rậm, tóc mai trắng, đội mũ rơm rộng vành, như ảnh mẫu."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The farmer in a sky blue flannel shirt wipes sweat from his forehead while holding a child's bike and a stack of tires, while The slim girl with braids in a lavender corduroy pinafore stands nearby; exactly two people",
+     "before": "The farmer in a sky blue flannel shirt looks at the pile of work in the corner and then at The slim girl with braids in a lavender corduroy pinafore.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I have a lot on my plate today.",
+     "after": "The slim girl with braids in a lavender corduroy pinafore nods and hands The farmer in a sky blue flannel shirt a small screwdriver."
+    }
    ]
   },
   "bai625d": {
@@ -2411,11 +3182,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer taps The tall woman with purple hair in a turquoise tweed blazer gently on the foot as they stand behind a booth counter.; exactly two people",
-     "before": "The tall woman with purple hair in a turquoise tweed blazer tries to step over the ribbon to reach a prize but is stopped.",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer and The upright woman with silver hair in a mustard yellow blazer stand straight with their shoe tips against a white line running sideways across the grass, with only grass and blue sky behind in place of the stalls and wheel; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks down at the line.",
      "voice": "a calm authoritative older American woman",
      "en": "Please toe the line.",
-     "after": "The tall woman with purple hair in a turquoise tweed blazer steps back onto the ribbon and hands over a treat."
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and nods."
     },
     {
      "who": [
@@ -2424,11 +3195,11 @@
       "biscuit_b5"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, The scruffy mongrel with a royal blue bandana pulls The tall woman with purple hair in a turquoise tweed blazer by the leash to stop just before the plain yellow edge of the curb, and The upright woman with silver hair in a mustard yellow blazer stands close by and smiles; exactly two people and one dog",
-     "before": "The scruffy mongrel with a royal blue bandana walks forward excitedly but stops suddenly with The tall woman with purple hair in a turquoise tweed blazer holding the leash tight at the curb.",
+     "img": "on a quiet city sidewalk, The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana pulls The tall woman with purple hair in a turquoise tweed blazer by the leash to stop just before the plain yellow edge of the curb, and The upright woman with silver hair in a mustard yellow blazer stands close by and smiles; exactly two people and one dog",
+     "before": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana walks forward excitedly but stops suddenly with The tall woman with purple hair in a turquoise tweed blazer holding the leash tight at the curb.",
      "voice": "a shrill gossipy older American woman",
      "en": "We have to toe the line.",
-     "after": "The scruffy mongrel with a royal blue bandana sits politely on the spot while The tall woman with purple hair in a turquoise tweed blazer looks up to cross the street."
+     "after": "The short-haired mongrel with fine, thin, smooth, silky fur with a royal blue bandana sits politely on the spot while The tall woman with purple hair in a turquoise tweed blazer looks up to cross the street."
     }
    ],
    "heads": [
@@ -2451,6 +3222,42 @@
    ],
    "review": [
     "line 3: The idiom 'toe the line' means to obey rules or follow expectations, not to physically stand on a line. The scene shows Harper tapping Pennington's foot while they stand behind a counter, whic"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: chữ méo bên phải; đứng thẳng mũi chân chạm một vạch, không quầy, không biển"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The upright woman with silver hair in a mustard yellow blazer taps The tall woman with purple hair in a turquoise tweed blazer gently on the foot as they stand behind a booth counter.; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer tries to step over the ribbon to reach a prize but is stopped.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Please toe the line.",
+     "after": "The tall woman with purple hair in a turquoise tweed blazer steps back onto the ribbon and hands over a treat."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: biển chữ méo bên phải, vạch chạy giữa hai người"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the county fair, the same scene as the reference picture with the same two people and nobody else: The tall woman with purple hair in a turquoise tweed blazer and The upright woman with silver hair in a mustard yellow blazer stand very straight side by side on open grass, the tips of their shoes touching one long white line on the ground; exactly two people",
+     "before": "The tall woman with purple hair in a turquoise tweed blazer looks down at the line.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Please toe the line.",
+     "after": "The upright woman with silver hair in a mustard yellow blazer smiles and nods."
+    }
    ]
   }
  },

@@ -82,8 +82,9 @@
      "img": "in a cozy living room, the young woman with braids in a gray denim jacket sits on a large inflatable boat made of soft fabric while the plump ginger cat wearing a green bandana chews the rope holding it to a wall, making the boat sag.; exactly one person and one cat",
      "before": "the young woman with braids in a gray denim jacket holds the boat steady while the plump ginger cat wearing a green bandana looks at the rope.",
      "voice": "a confident young American woman, lively voice",
-     "en": "I burn my boats!",
-     "after": "the young woman with braids in a gray denim jacket laughs as the boat collapses into a pile of soft fabric."
+     "en": "I burned my boats!",
+     "after": "the young woman with braids in a gray denim jacket laughs as the boat collapses into a pile of soft fabric.",
+     "en_cu": "I burn my boats!"
     },
     {
      "who": [
@@ -155,11 +156,11 @@
       "tilly_b36"
      ],
      "ref": null,
-     "img": "in the garage workshop, the wiry girl with a ponytail in royal blue athletic wear wears a bird costume and squawks loudly while the upright woman in a mustard blazer and trousers points at a real bird in a cage.; exactly two people",
-     "before": "the wiry girl with a ponytail in royal blue athletic wear stands stiffly in the costume and the upright woman in a mustard blazer and trousers gestures toward the bird.",
+     "img": "in the garage workshop, the upright woman in a mustard blazer and trousers points at a bird toy on the floor for the wiry girl with a ponytail in royal blue athletic wear; exactly two people",
+     "before": "both characters stand still looking forward",
      "voice": "a calm authoritative older American woman",
      "en": "You'll sing a different tune.",
-     "after": "the wiry girl with a ponytail in royal blue athletic wear hops in place and the bird in the cage flaps its wings."
+     "after": "the wiry girl with a ponytail in royal blue athletic wear tilts head down looking at the toy"
     },
     {
      "who": [
@@ -198,7 +199,7 @@
    "heads": [
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -215,6 +216,28 @@
    ],
    "review": [
     "line 3: The idiom 'sing a different tune' means to change one's opinion or behavior after previously refusing or complaining. In this scene, Tilly is simply stating a future intention to fix a bike, n"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 1, kịch bản 2"
+     ],
+     "who": [
+      "harper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the wiry girl with a ponytail in royal blue athletic wear wears a bird costume and squawks loudly while the upright woman in a mustard blazer and trousers points at a real bird in a cage.; exactly two people",
+     "before": "the wiry girl with a ponytail in royal blue athletic wear stands stiffly in the costume and the upright woman in a mustard blazer and trousers gestures toward the bird.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You'll sing a different tune.",
+     "after": "the wiry girl with a ponytail in royal blue athletic wear hops in place and the bird in the cage flaps its wings."
+    }
    ]
   },
   "bai776c": {

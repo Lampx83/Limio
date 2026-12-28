@@ -59,7 +59,7 @@
   },
   "biscuit": {
    "outfit": "an olive bandana tied around the neck.",
-   "tag": "the scruffy mongrel dog with an olive bandana"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive bandana"
   },
   "clover": {
    "outfit": "a red leather halter and a khaki saddle blanket.",
@@ -76,8 +76,83 @@
    "shots": [
     {
      "who": [
-      "harper_b11",
-      "biscuit_b11"
+      "harper_b11"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall upright woman in a green silk blouse stands with both hands on the hips, looking up at one giant green weed taller than she is; exactly one person",
+     "before": "the tall upright woman in a green silk blouse looks up at the weed",
+     "voice": "a calm authoritative older American woman",
+     "en": "That weed seems to grow like a weed.",
+     "after": "the tall upright woman in a green silk blouse shakes her head in surprise"
+    },
+    {
+     "who": [
+      "harper_b11"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall upright woman in a green silk blouse stands with arms wide open beside a stack of old boots on the workbench; exactly one person",
+     "before": "the tall upright woman in a green silk blouse stands alone with hands at sides",
+     "voice": "a calm authoritative older American woman",
+     "en": "Things can get big very fast here.",
+     "after": "the tall upright woman in a green silk blouse keeps arms wide with a surprised smile"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the tall upright woman in a green silk blouse stands with arms wide open beside a stack of toys on the workbench; exactly one person",
+     "before": "the toys sit quietly on the workbench",
+     "voice": "a calm authoritative older American woman",
+     "en": "Look how those toys grow like weeds.",
+     "after": "the tall upright woman in a green silk blouse smiles and gestures toward the growing pile of toys",
+     "en_cu": "Look how those toys grow like a weed."
+    },
+    {
+     "who": [
+      "harper_b11"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall upright woman in a green silk blouse points at the stack of new tires; exactly one person",
+     "before": "the tall upright woman in a green silk blouse stands near the stack of tires",
+     "voice": "a slow rumbling rural American man",
+     "en": "Those tires grow like weeds.",
+     "after": "the tall upright woman in a green silk blouse keeps pointing at the stack and smiles",
+     "en_cu": "Those tires grow like a weed today."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'grow like a weed' implies rapid, natural growth of living things (plants, children, hair), not inanimate objects like toys stacking themselves. Using it for toys is a misuse of the ",
+    "line 4: The idiom 'grow like a weed' is incorrectly applied to tires, which are manufactured objects that do not grow. Additionally, the phrasing 'grow like a weed today' is unnatural. Better sentence"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b11"
      ],
      "ref": null,
      "img": "on the green soccer field, the tall upright woman in a green silk blouse stands next to a giant cartoon weed wearing a tiny soccer jersey that is popping up fast from the ground while the scruffy mongrel dog with an olive bandana tries to bite its top leaf.; exactly one person and one dog",
@@ -87,9 +162,16 @@
      "after": "the tall upright woman in a green silk blouse laughs and the scruffy mongrel dog with an olive bandana chases the moving plant."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "harper_b11",
-      "biscuit_b11"
+      "harper_b11"
      ],
      "ref": null,
      "img": "in the garage workshop, the tall upright woman in a green silk blouse holds a small seedling while the scruffy mongrel dog with an olive bandana watches a tall stack of old boots that have suddenly appeared on the workbench.; exactly one person and one dog",
@@ -99,6 +181,14 @@
      "after": "the scruffy mongrel dog with an olive bandana barks happily at the tall boots."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the tall upright woman in a green silk blouse points at a pile of toys that have stacked themselves high while the scruffy mongrel dog with an olive bandana looks surprised and wags its tail.; exactly one person and one dog",
@@ -108,9 +198,16 @@
      "after": "the scruffy mongrel dog with an olive bandana tries to knock the tower over gently."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "harper_b11",
-      "biscuit_b11",
       "joe_b11"
      ],
      "ref": null,
@@ -119,29 +216,26 @@
      "voice": "a slow rumbling rural American man",
      "en": "Those tires grow like a weed today.",
      "after": "the scruffy mongrel dog with an olive bandana wags its tail as the tall upright woman in a green silk blouse smiles."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "harper_b11"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall upright woman in a green silk blouse points at the giant cartoon weed wearing a tiny soccer jersey that pops up from the ground; exactly one person",
+     "before": "the weed is small and the tall upright woman in a green silk blouse stands next to it",
+     "voice": "a calm authoritative older American woman",
+     "en": "That weed seems to grow like a weed.",
+     "after": "the weed is tall and the tall upright woman in a green silk blouse points at its leaf"
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'grow like a weed' implies rapid, natural growth of living things (plants, children, hair), not inanimate objects like toys stacking themselves. Using it for toys is a misuse of the ",
-    "line 4: The idiom 'grow like a weed' is incorrectly applied to tires, which are manufactured objects that do not grow. Additionally, the phrasing 'grow like a weed today' is unnatural. Better sentence"
    ]
   },
   "bai651b": {
@@ -181,8 +275,9 @@
      "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a coral corduroy pinafore dress holds a strawberry and smiles while showing it to the young Black woman in a burgundy tunic top; exactly two people",
      "before": "the little curly-haired girl in a coral corduroy pinafore dress takes a deep breath and holds the fruit out.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "I get your feet wet by selling fruit.",
-     "after": "the little curly-haired girl in a coral corduroy pinafore dress giggles and waves the strawberry happily."
+     "en": "I get my feet wet by selling fruit.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress giggles and waves the strawberry happily.",
+     "en_cu": "I get your feet wet by selling fruit."
     },
     {
      "who": [
@@ -324,66 +419,63 @@
    "shots": [
     {
      "who": [
-      "jasper_b11",
-      "biscuit_b11"
+      "jasper_b11"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the lanky fifteen-year-old boy in a gray oversized track jacket tries to kick a large toy soccer ball toward two inflatable green goalposts while the scruffy mongrel dog with an olive bandana pulls the posts away with its paws.; exactly one person and one dog",
-     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket winds up to kick the ball.",
+     "img": "in a small warm bakery, the lanky fifteen-year-old boy in a gray oversized track jacket pulls two green inflatable goalposts sideways; exactly one person",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket holds a large toy soccer ball ready to kick",
      "voice": "a dry bored American teenage boy",
      "en": "Stop, you cannot move the goalposts.",
-     "after": "the scruffy mongrel dog with an olive bandana trips over the moving posts while the lanky fifteen-year-old boy in a gray oversized track jacket laughs."
+     "after": "the goalposts slide away from the ball"
     },
     {
      "who": [
-      "jasper_b11",
-      "biscuit_b11"
+      "jasper_b11"
      ],
      "ref": null,
-     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket holds a basket of flowers and points to a line drawn in the dirt that the scruffy mongrel dog with an olive bandana has pushed further back.; exactly one person and one dog",
-     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket looks at the line and then at the scruffy mongrel dog with an olive bandana.",
+     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket crouches alone, drawing a straight line in the soil with a stick held in both hands; exactly one person",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket draws a line in the soil",
      "voice": "a dry bored American teenage boy",
      "en": "Do not change the winning line.",
-     "after": "the scruffy mongrel dog with an olive bandana wags its tail and drops a flower in the basket."
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket looks up with a sly smile"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the lanky fifteen-year-old boy in a gray oversized track jacket points to a drawing of a race track on a clipboard while the scruffy mongrel dog with an olive bandana moves a small flag to a different spot.; exactly one person and one dog",
-     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket looks confused at the moved flag.",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the lanky fifteen-year-old boy in a gray oversized track jacket points to a line in the dirt; exactly one person",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket stands in a flower garden holding a basket of flowers",
      "voice": "a dry bored American teenage boy",
      "en": "Do not move the goalposts like this.",
-     "after": "the scruffy mongrel dog with an olive bandana tilts its head and chases a butterfly."
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket points to a line in the dirt that is further back"
     },
     {
      "who": [
-      "jasper_b11",
-      "biscuit_b11"
+      "jasper_b11"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the lanky fifteen-year-old boy in a gray oversized track jacket drags a toy cart with the scruffy mongrel dog with an olive bandana tugging its handle; exactly one person and one dog",
-     "before": "cart sits still",
+     "img": "in the sunny backyard, the lanky fifteen-year-old boy in a gray oversized track jacket pulls the net backward; exactly one person",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket holds the net steady",
      "voice": "a dry bored American teenage boy",
      "en": "You keep moving the goalposts.",
-     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket gestures at the cart"
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket leans back with the net"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -406,6 +498,99 @@
      "voice": "a dry bored American teenage boy",
      "en": "You keep moving the goalposts.",
      "after": "the scruffy mongrel dog with an olive bandana shakes off water and the lanky fifteen-year-old boy in a gray oversized track jacket sighs with a smile."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "jasper_b11"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the lanky fifteen-year-old boy in a gray oversized track jacket tries to kick a large toy soccer ball toward two inflatable green goalposts while the scruffy mongrel dog with an olive bandana pulls the posts away with its paws.; exactly one person and one dog",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket winds up to kick the ball.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Stop, you cannot move the goalposts.",
+     "after": "the scruffy mongrel dog with an olive bandana trips over the moving posts while the lanky fifteen-year-old boy in a gray oversized track jacket laughs."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "jasper_b11"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket holds a basket of flowers and points to a line drawn in the dirt that the scruffy mongrel dog with an olive bandana has pushed further back.; exactly one person and one dog",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket looks at the line and then at the scruffy mongrel dog with an olive bandana.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Do not change the winning line.",
+     "after": "the scruffy mongrel dog with an olive bandana wags its tail and drops a flower in the basket."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the lanky fifteen-year-old boy in a gray oversized track jacket points to a drawing of a race track on a clipboard while the scruffy mongrel dog with an olive bandana moves a small flag to a different spot.; exactly one person and one dog",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket looks confused at the moved flag.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Do not move the goalposts like this.",
+     "after": "the scruffy mongrel dog with an olive bandana tilts its head and chases a butterfly."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "jasper_b11"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the lanky fifteen-year-old boy in a gray oversized track jacket drags a toy cart with the scruffy mongrel dog with an olive bandana tugging its handle; exactly one person and one dog",
+     "before": "cart sits still",
+     "voice": "a dry bored American teenage boy",
+     "en": "You keep moving the goalposts.",
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket gestures at the cart"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "jasper_b11"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket holds a basket of flowers and points to a line in the dirt that he has pushed further back; exactly one person",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket holds the basket and stands near the line",
+     "voice": "a dry bored American teenage boy",
+     "en": "Do not change the winning line.",
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket points to the moved line with a surprised look"
     }
    ]
   },
@@ -443,11 +628,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a white athletic tank top sits on a swing, holding the chains tight while the soft-shouldered man in a mustard cardigan pushes the wiry eight-year-old girl in a white athletic tank top gently higher.; exactly two people",
-     "before": "the wiry eight-year-old girl in a white athletic tank top looks at the top of the swing arc with a tiny, nervous smile.",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a white athletic tank top sits on a still swing low above the ground, both arms wrapped around one soccer ball on her lap, in front of the soft-shouldered man in a mustard cardigan standing behind her with both arms hanging down; exactly two people",
+     "before": "the wiry eight-year-old girl in a white athletic tank top hugs the ball on her lap",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I hold my breath for the highest peak.",
-     "after": "the wiry eight-year-old girl in a white athletic tank top laughs and swings back down as the soft-shouldered man in a mustard cardigan claps softly."
+     "after": "the soft-shouldered man in a mustard cardigan smiles at the girl"
     },
     {
      "who": [
@@ -503,6 +688,40 @@
      "voice": "a bold energetic eight-year-old American girl",
      "en": "We just wait for the ball.",
      "after": "the soft-shouldered man in a mustard cardigan nods and points to a gentle wind blowing the branch."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a white athletic tank top sits on a swing, holding the chains tight while the soft-shouldered man in a mustard cardigan pushes the wiry eight-year-old girl in a white athletic tank top gently higher.; exactly two people",
+     "before": "the wiry eight-year-old girl in a white athletic tank top looks at the top of the swing arc with a tiny, nervous smile.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I hold my breath for the highest peak.",
+     "after": "the wiry eight-year-old girl in a white athletic tank top laughs and swings back down as the soft-shouldered man in a mustard cardigan claps softly."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a white athletic tank top sits on a still swing low above the ground, holding the two chains, in front of the soft-shouldered man in a mustard cardigan standing behind her; exactly two people",
+     "before": "the wiry eight-year-old girl in a white athletic tank top takes a deep breath",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I hold my breath for the highest peak.",
+     "after": "the wiry eight-year-old girl in a white athletic tank top smiles at the soft-shouldered man in a mustard cardigan"
     }
    ]
   },
@@ -522,8 +741,9 @@
      "img": "in a cozy living room, the young Black woman in a burgundy tunic top holds a giant yellow umbrella while the tall thin woman with a sky blue blazer wears a red raincoat and a bucket on their head as heavy rain falls from the ceiling.; exactly two people",
      "before": "Heavy animated rain pours down from the ceiling while the young Black woman in a burgundy tunic top opens a massive umbrella and the tall thin woman with a sky blue blazer struggles with a bucket on their head.",
      "voice": "a confident young American woman, lively voice",
-     "en": "We come rain or shine.",
-     "after": "the tall thin woman with a sky blue blazer tips the bucket off their head and smiles while the young Black woman in a burgundy tunic top closes the umbrella."
+     "en": "We are always here, come rain or shine.",
+     "after": "the tall thin woman with a sky blue blazer tips the bucket off their head and smiles while the young Black woman in a burgundy tunic top closes the umbrella.",
+     "en_cu": "We come rain or shine."
     },
     {
      "who": [
@@ -543,8 +763,9 @@
      "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a burgundy tunic top and the tall thin woman with a sky blue blazer continue walking under a light drizzle while the tall thin woman with a sky blue blazer shakes a wet umbrella and the young Black woman in a burgundy tunic top laughs.; exactly two people",
      "before": "Light rain starts falling on the trail as the young Black woman in a burgundy tunic top and the tall thin woman with a sky blue blazer laugh while the tall thin woman with a sky blue blazer tries to keep the umbrella dry.",
      "voice": "a confident young American woman, lively voice",
-     "en": "I will come rain or shine.",
-     "after": "the tall thin woman with a sky blue blazer smiles and offers the young Black woman in a burgundy tunic top a dry handkerchief."
+     "en": "I will be there, come rain or shine.",
+     "after": "the tall thin woman with a sky blue blazer smiles and offers the young Black woman in a burgundy tunic top a dry handkerchief.",
+     "en_cu": "I will come rain or shine."
     },
     {
      "who": [
@@ -556,8 +777,9 @@
      "img": "in a sunny school classroom, the young Black woman in a burgundy tunic top stands at a desk while the tall thin woman with a sky blue blazer and the stocky chestnut pony with a red leather halter enter the room; the stocky chestnut pony with a red leather halter spins a red toy wagon in circles.; exactly two people and one pony",
      "before": "Sunlight fills the room as the young Black woman in a burgundy tunic top greets the tall thin woman with a sky blue blazer and the stocky chestnut pony with a red leather halter, who is happily spinning a toy wagon.",
      "voice": "a shrill gossipy older American woman",
-     "en": "We will come rain or shine.",
-     "after": "the stocky chestnut pony with a red leather halter stops spinning the wagon and bows while the young Black woman in a burgundy tunic top claps."
+     "en": "We will go on, come rain or shine.",
+     "after": "the stocky chestnut pony with a red leather halter stops spinning the wagon and bows while the young Black woman in a burgundy tunic top claps.",
+     "en_cu": "We will come rain or shine."
     }
    ],
    "heads": [
@@ -661,8 +883,77 @@
    "shots": [
     {
      "who": [
-      "rosie_b11",
-      "biscuit_b11"
+      "rosie_b11"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the little curly-haired girl in a coral corduroy pinafore dress holds a glowing red toy bar while swinging a rubber mallet at it; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress holds the red bar still and lifts the mallet high",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You must strike while the iron is hot.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress flinches back as soft steam fizzes from the bar"
+    },
+    {
+     "who": [
+      "rosie_b11"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the little curly-haired girl in a coral corduroy pinafore dress points at the colorful ribbon on the game booth; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress stands still looking at the ribbon",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Grab the prize now before the game ends.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress points and smiles"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a coral corduroy pinafore dress points at the ribbon on the booth; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress stands near the booth",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We must strike while the iron is hot.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress keeps pointing at the ribbon"
+    },
+    {
+     "who": [
+      "rosie_b11"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the little curly-haired girl in a coral corduroy pinafore dress leans forward to grab a large red balloon from a vendor's box; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress stands still facing the box",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Let's strike while the iron is hot.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress holds the balloon with both hands"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b11"
      ],
      "ref": null,
      "img": "at the outdoor fruit market, the little curly-haired girl in a coral corduroy pinafore dress holds a toy metal bar glowing red from a hidden heater; the scruffy mongrel dog with an olive bandana tries to hit the bar with a rubber mallet but jumps back as soft steam fizzes.; exactly one person and one dog",
@@ -672,9 +963,16 @@
      "after": "the scruffy mongrel dog with an olive bandana wags tail and licks the little curly-haired girl in a coral corduroy pinafore dress's hand as steam clears."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "rosie_b11",
-      "biscuit_b11"
+      "rosie_b11"
      ],
      "ref": null,
      "img": "on a grassy field beside plain striped tents and balloons, the little curly-haired girl in a coral corduroy pinafore dress points excitedly at a colorful ribbon hanging on a simple game booth while the scruffy mongrel dog with an olive bandana tugs on the little curly-haired girl in a coral corduroy pinafore dress's dress sleeve.; exactly one person and one dog",
@@ -684,6 +982,14 @@
      "after": "the little curly-haired girl in a coral corduroy pinafore dress runs toward the booth as the scruffy mongrel dog with an olive bandana trots alongside."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a coral corduroy pinafore dress grabs the ribbon from the booth just as the curtain is about to close; the scruffy mongrel dog with an olive bandana sits nearby wearing a paper crown.; exactly one person and one dog",
@@ -693,9 +999,16 @@
      "after": "the little curly-haired girl in a coral corduroy pinafore dress hugs the ribbon and the scruffy mongrel dog with an olive bandana barks in delight."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "rosie_b11",
-      "biscuit_b11"
+      "rosie_b11"
      ],
      "ref": null,
      "img": "on a quiet city sidewalk, the little curly-haired girl in a coral corduroy pinafore dress grabs the last balloon from a street vendor's box while the scruffy mongrel dog with an olive bandana watches the birds fly away nearby.; exactly one person and one dog",
@@ -704,24 +1017,6 @@
      "en": "Let's strike while the iron is hot.",
      "after": "the little curly-haired girl in a coral corduroy pinafore dress holds up the balloons and the scruffy mongrel dog with an olive bandana jumps up happily."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai652e": {
@@ -813,11 +1108,11 @@
       "dalton_b11"
      ],
      "ref": null,
-     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket holds a large open book to their face while the soft-shouldered man in a mustard cardigan points to a tiny cartoon worm crawling on the page.; exactly two people",
-     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket looks confused at the book while the soft-shouldered man in a mustard cardigan laughs and gestures to the insect.",
+     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket holds a large book open showing a cartoon worm to the soft-shouldered man in a mustard cardigan; exactly two people",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket holds the book closed facing away from the soft-shouldered man in a mustard cardigan",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You are such a bookworm!",
-     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket pulls the book away and smiles at the worm."
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket keeps the book open while the soft-shouldered man in a mustard cardigan points at the worm"
     },
     {
      "who": [
@@ -847,17 +1142,17 @@
       "biscuit_b11"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the lanky fifteen-year-old boy in a gray oversized track jacket sits at a table eating a cookie while reading a thick book, and the scruffy mongrel dog with an olive bandana rests on their lap, and the soft-shouldered man in a mustard cardigan stands close by and smiles; exactly two people and one dog",
-     "before": "the scruffy mongrel dog with an olive bandana sniffs the cookie but the lanky fifteen-year-old boy in a gray oversized track jacket keeps reading with a happy grin.",
+     "img": "in a small warm bakery, the lanky fifteen-year-old boy in a gray oversized track jacket sits at a table eating a cookie while reading a thick book, and the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive bandana rests on their lap, and the soft-shouldered man in a mustard cardigan stands close by and smiles; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive bandana sniffs the cookie but the lanky fifteen-year-old boy in a gray oversized track jacket keeps reading with a happy grin.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "I guess you are a real bookworm.",
-     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket takes a bite and offers the book to the scruffy mongrel dog with an olive bandana."
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket takes a bite and offers the book to the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive bandana."
     }
    ],
    "heads": [
     [
      2,
-     0
+     1
     ],
     [
      2,
@@ -871,6 +1166,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "con vật: thấy 1, kịch bản 0"
+     ],
+     "who": [
+      "jasper_b11",
+      "dalton_b11"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the lanky fifteen-year-old boy in a gray oversized track jacket holds a large open book to their face while the soft-shouldered man in a mustard cardigan points to a tiny cartoon worm crawling on the page.; exactly two people",
+     "before": "the lanky fifteen-year-old boy in a gray oversized track jacket looks confused at the book while the soft-shouldered man in a mustard cardigan laughs and gestures to the insect.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You are such a bookworm!",
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket pulls the book away and smiles at the worm."
+    }
    ]
   },
   "bai653c": {
@@ -882,66 +1199,64 @@
    "shots": [
     {
      "who": [
-      "dani_b11",
-      "biscuit_b11"
+      "dani_b11"
      ],
      "ref": null,
-     "img": "at the playground, the athletic woman in a turquoise windbreaker and the scruffy mongrel dog with an olive bandana hold two foam balls near their heads; exactly one person and one dog",
-     "before": "They look at the balls",
+     "img": "at the playground, the athletic woman in a turquoise windbreaker balances a large round foam ball on her head; exactly one person",
+     "before": "the athletic woman in a turquoise windbreaker stands still holding the ball",
      "voice": "a loud encouraging American woman, clipped sporty voice",
-     "en": "Do you put two and two together?",
-     "after": "They point to their heads"
+     "en": "Can you put two and two together?",
+     "after": "the ball falls onto her head",
+     "en_cu": "Do you put two and two together?"
     },
     {
      "who": [
-      "dani_b11",
-      "biscuit_b11"
+      "dani_b11"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the athletic woman in a turquoise windbreaker points to a spilled milk carton and a small muddy paw print on the floor while the scruffy mongrel dog with an olive bandana holds a dripping wet sponge.; exactly one person and one dog",
-     "before": "the athletic woman in a turquoise windbreaker crouches to look at the mess while the scruffy mongrel dog with an olive bandana looks guilty and wags its tail.",
+     "img": "in a bright grocery store aisle, the athletic woman in a turquoise windbreaker points to the spilled milk and muddy paw print on the floor; exactly one person",
+     "before": "the athletic woman in a turquoise windbreaker stands near the spill looking down",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "You see the spill and paw print.",
-     "after": "the scruffy mongrel dog with an olive bandana hides the sponge behind its back and looks away as the athletic woman in a turquoise windbreaker smiles gently."
+     "after": "the athletic woman in a turquoise windbreaker points to the evidence with a big gesture"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the athletic woman in a turquoise windbreaker points to a torn bag of chips and a crumb trail on the floor while the scruffy mongrel dog with an olive bandana chews a chip loudly.; exactly one person and one dog",
-     "before": "the athletic woman in a turquoise windbreaker follows the crumbs with a finger while the scruffy mongrel dog with an olive bandana stands with crumbs on its nose.",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the athletic woman in a turquoise windbreaker points to spilled milk and a muddy paw print on the floor with a big hand gesture; exactly one person",
+     "before": "the athletic woman in a turquoise windbreaker looks at the floor with a confused face",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I put two and two together.",
-     "after": "the scruffy mongrel dog with an olive bandana offers the last chip to the athletic woman in a turquoise windbreaker and wipes its mouth with a paw."
+     "after": "the athletic woman in a turquoise windbreaker smiles and nods with hands open to show understanding"
     },
     {
      "who": [
-      "dani_b11",
-      "biscuit_b11"
+      "dani_b11"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the athletic woman in a turquoise windbreaker points to the scruffy mongrel dog with an olive bandana shaking water off its fur near the wet umbrella; exactly one person and one dog",
-     "before": "the athletic woman in a turquoise windbreaker looks at the puddle and umbrella",
+     "img": "at the bus stop on a sunny street, the athletic woman in a turquoise windbreaker points to the wet umbrella on the bench and nods with understanding; exactly one person",
+     "before": "the athletic woman in a turquoise windbreaker looks at the wet umbrella on the bench",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "We put two and two together.",
-     "after": "the athletic woman in a turquoise windbreaker smiles and speaks"
+     "after": "the athletic woman in a turquoise windbreaker smiles and nods again"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -984,6 +1299,80 @@
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "We put two and two together.",
      "after": "the athletic woman in a turquoise windbreaker shrugs and smiles while the scruffy mongrel dog with an olive bandana shakes off more water onto the dry pavement."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b11"
+     ],
+     "ref": null,
+     "img": "at the playground, the athletic woman in a turquoise windbreaker and the scruffy mongrel dog with an olive bandana hold two foam balls near their heads; exactly one person and one dog",
+     "before": "They look at the balls",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Do you put two and two together?",
+     "after": "They point to their heads"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b11"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the athletic woman in a turquoise windbreaker points to a spilled milk carton and a small muddy paw print on the floor while the scruffy mongrel dog with an olive bandana holds a dripping wet sponge.; exactly one person and one dog",
+     "before": "the athletic woman in a turquoise windbreaker crouches to look at the mess while the scruffy mongrel dog with an olive bandana looks guilty and wags its tail.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You see the spill and paw print.",
+     "after": "the scruffy mongrel dog with an olive bandana hides the sponge behind its back and looks away as the athletic woman in a turquoise windbreaker smiles gently."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the athletic woman in a turquoise windbreaker points to a torn bag of chips and a crumb trail on the floor while the scruffy mongrel dog with an olive bandana chews a chip loudly.; exactly one person and one dog",
+     "before": "the athletic woman in a turquoise windbreaker follows the crumbs with a finger while the scruffy mongrel dog with an olive bandana stands with crumbs on its nose.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I put two and two together.",
+     "after": "the scruffy mongrel dog with an olive bandana offers the last chip to the athletic woman in a turquoise windbreaker and wipes its mouth with a paw."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b11"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the athletic woman in a turquoise windbreaker points to the scruffy mongrel dog with an olive bandana shaking water off its fur near the wet umbrella; exactly one person and one dog",
+     "before": "the athletic woman in a turquoise windbreaker looks at the puddle and umbrella",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "We put two and two together.",
+     "after": "the athletic woman in a turquoise windbreaker smiles and speaks"
     }
    ]
   },
@@ -1000,11 +1389,11 @@
       "clover_b11"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the little curly-haired girl in a coral corduroy pinafore dress wears a heavy cardboard box with two holes cut out as eyes over her head while the stocky chestnut pony with a red leather halter tries to pull the box off with its tail.; exactly one person and one pony",
-     "before": "the little curly-haired girl in a coral corduroy pinafore dress bumps into a tree trunk while stumbling forward.",
+     "img": "on a trail in the autumn woods, the little curly-haired girl in a coral corduroy pinafore dress and the stocky chestnut pony with a red leather halter gaze happily at a big round glowing toy lantern on the leafy path; exactly one person and one pony",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress and the stocky chestnut pony with a red leather halter look at the dim lantern on the path",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I need to see the light!",
-     "after": "the stocky chestnut pony with a red leather halter successfully pulls the box off the little curly-haired girl in a coral corduroy pinafore dress's head."
+     "after": "the stocky chestnut pony with a red leather halter nods gently and the little curly-haired girl in a coral corduroy pinafore dress smiles at the warm glow"
     },
     {
      "who": [
@@ -1058,6 +1447,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child walks blind with a box on the head"
+     ],
+     "who": [
+      "rosie_b11",
+      "clover_b11"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the little curly-haired girl in a coral corduroy pinafore dress wears a heavy cardboard box with two holes cut out as eyes over her head while the stocky chestnut pony with a red leather halter tries to pull the box off with its tail.; exactly one person and one pony",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress bumps into a tree trunk while stumbling forward.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I need to see the light!",
+     "after": "the stocky chestnut pony with a red leather halter successfully pulls the box off the little curly-haired girl in a coral corduroy pinafore dress's head."
+    }
    ]
   },
   "bai653e": {
@@ -1183,11 +1594,11 @@
       "biscuit_b11"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the scruffy mongrel dog with an olive bandana chases the big sunburnt farmer in a navy denim button-down shirt's dropped hat while the big sunburnt farmer in a navy denim button-down shirt tries to remember what fruit to buy, and the athletic woman in a turquoise windbreaker stands close by and smiles; exactly two people and one dog",
-     "before": "the scruffy mongrel dog with an olive bandana snatches the hat from the ground and runs away.",
+     "img": "at the outdoor fruit market, the athletic woman in a turquoise windbreaker points at the big sunburnt farmer in a navy denim button-down shirt's empty head and the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive bandana sits nearby; exactly two people and one dog",
+     "before": "the big sunburnt farmer in a navy denim button-down shirt pats his empty head looking confused",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "You have a memory like a sieve.",
-     "after": "the big sunburnt farmer in a navy denim button-down shirt laughs and chases the dog to get his hat."
+     "after": "the athletic woman in a turquoise windbreaker smiles and the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive bandana tilts head"
     }
    ],
    "heads": [
@@ -1207,6 +1618,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "dani_b11",
+      "joe_b11",
+      "biscuit_b11"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the scruffy mongrel dog with an olive bandana chases the big sunburnt farmer in a navy denim button-down shirt's dropped hat while the big sunburnt farmer in a navy denim button-down shirt tries to remember what fruit to buy, and the athletic woman in a turquoise windbreaker stands close by and smiles; exactly two people and one dog",
+     "before": "the scruffy mongrel dog with an olive bandana snatches the hat from the ground and runs away.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You have a memory like a sieve.",
+     "after": "the big sunburnt farmer in a navy denim button-down shirt laughs and chases the dog to get his hat."
+    }
    ]
   },
   "bai654a": {
@@ -1363,67 +1797,63 @@
    "shots": [
     {
      "who": [
-      "maya_b11",
-      "biscuit_b11"
+      "maya_b11"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the young Black woman in a burgundy tunic top holds a giant oversized teddy bear that is much wider than the garden gate, while the scruffy mongrel dog with an olive bandana stands on a stack of empty crates trying to push the bear through the opening.; exactly one person and one dog",
-     "before": "the scruffy mongrel dog with an olive bandana pushes hard against the bear, bouncing the whole stack of crates.",
+     "img": "in the sunny backyard, the young Black woman in a burgundy tunic top holds a giant teddy bear wider than the gate and tries to push it through; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top lifts the bear high",
      "voice": "a confident young American woman, lively voice",
      "en": "I think I live beyond my means.",
-     "after": "the young Black woman in a burgundy tunic top laughs and gently lifts the bear off the crates as the scruffy mongrel dog with an olive bandana sits down, dizzy."
+     "after": "the young Black woman in a burgundy tunic top shakes head in surprise"
     },
     {
      "who": [
-      "maya_b11",
-      "biscuit_b11"
+      "maya_b11"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the young Black woman in a burgundy tunic top holds an empty coin purse near the scruffy mongrel dog with an olive bandana who sits with a toy pastry; exactly one person and one dog",
-     "before": "the young Black woman in a burgundy tunic top looks at the shelf",
+     "img": "in a small warm bakery, the young Black woman in a burgundy tunic top stands in a bakery and pushes an empty burgundy coin purse away with a big hand gesture while looking at pastries; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top holds the purse near her pocket",
      "voice": "a confident young American woman, lively voice",
      "en": "I bought treats I could not afford.",
-     "after": "the young Black woman in a burgundy tunic top shakes her head"
+     "after": "the young Black woman in a burgundy tunic top shakes her head and pushes the purse back"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the young Black woman in a burgundy tunic top pushes away a large basket of cookies and points to a single small bread roll on the counter, while the scruffy mongrel dog with an olive bandana stands nearby; exactly one person and one dog",
-     "before": "the young Black woman in a burgundy tunic top looks at the big basket, then pushes it away toward the baker.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the young Black woman in a burgundy tunic top pushes an empty burgundy coin purse away and points to a single bread roll; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top holds the coin purse near the bread roll",
      "voice": "a confident young American woman, lively voice",
      "en": "I cannot live beyond my means today.",
-     "after": "the scruffy mongrel dog with an olive bandana nods slowly and wags his tail at the small roll."
+     "after": "the young Black woman in a burgundy tunic top keeps the purse pushed away and points at the roll"
     },
     {
      "who": [
-      "maya_b11",
-      "biscuit_b11",
-      "dalton_b11"
+      "maya_b11"
      ],
      "ref": null,
-     "img": "in a flower garden, the young Black woman in a burgundy tunic top and the soft-shouldered man in a mustard cardigan stand together looking at a huge bag of soil, while the young Black woman in a burgundy tunic top shakes her head and holds up a tiny, empty money jar, and the scruffy mongrel dog with an olive bandana sits close by; exactly two people and one dog",
-     "before": "the soft-shouldered man in a mustard cardigan lifts the heavy bag of soil, then the young Black woman in a burgundy tunic top stops him and shows the empty jar.",
+     "img": "in a flower garden, the young Black woman in a burgundy tunic top shakes head and holds up tiny empty money jar next to big soil bag; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top holds jar up",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We should not live beyond our means.",
-     "after": "the soft-shouldered man in a mustard cardigan nods and sets the bag down, patting the scruffy mongrel dog with an olive bandana who is sniffing the soil."
+     "after": "the young Black woman in a burgundy tunic top shakes head"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
     ]
    ],
    "old_shots": [
@@ -1446,6 +1876,81 @@
      "voice": "a confident young American woman, lively voice",
      "en": "I bought treats I could not afford.",
      "after": "the scruffy mongrel dog with an olive bandana sighs, drops a single crumb on the floor, and rests his head on his paws."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "maya_b11"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the young Black woman in a burgundy tunic top holds a giant oversized teddy bear that is much wider than the garden gate, while the scruffy mongrel dog with an olive bandana stands on a stack of empty crates trying to push the bear through the opening.; exactly one person and one dog",
+     "before": "the scruffy mongrel dog with an olive bandana pushes hard against the bear, bouncing the whole stack of crates.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I think I live beyond my means.",
+     "after": "the young Black woman in a burgundy tunic top laughs and gently lifts the bear off the crates as the scruffy mongrel dog with an olive bandana sits down, dizzy."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "maya_b11"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the young Black woman in a burgundy tunic top holds an empty coin purse near the scruffy mongrel dog with an olive bandana who sits with a toy pastry; exactly one person and one dog",
+     "before": "the young Black woman in a burgundy tunic top looks at the shelf",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I bought treats I could not afford.",
+     "after": "the young Black woman in a burgundy tunic top shakes her head"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the young Black woman in a burgundy tunic top pushes away a large basket of cookies and points to a single small bread roll on the counter, while the scruffy mongrel dog with an olive bandana stands nearby; exactly one person and one dog",
+     "before": "the young Black woman in a burgundy tunic top looks at the big basket, then pushes it away toward the baker.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I cannot live beyond my means today.",
+     "after": "the scruffy mongrel dog with an olive bandana nods slowly and wags his tail at the small roll."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "maya_b11",
+      "dalton_b11"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the young Black woman in a burgundy tunic top and the soft-shouldered man in a mustard cardigan stand together looking at a huge bag of soil, while the young Black woman in a burgundy tunic top shakes her head and holds up a tiny, empty money jar, and the scruffy mongrel dog with an olive bandana sits close by; exactly two people and one dog",
+     "before": "the soft-shouldered man in a mustard cardigan lifts the heavy bag of soil, then the young Black woman in a burgundy tunic top stops him and shows the empty jar.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We should not live beyond our means.",
+     "after": "the soft-shouldered man in a mustard cardigan nods and sets the bag down, patting the scruffy mongrel dog with an olive bandana who is sniffing the soil."
     }
    ]
   },
@@ -1608,11 +2113,11 @@
       "joe_b11"
      ],
      "ref": null,
-     "img": "on a sandy beach, the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt dig a sandy hole together with great energy; exactly two people",
-     "before": "the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt stand on the beach and start digging fast",
+     "img": "on a sandy beach, the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt dig the sand with great energy using their hands; exactly two people",
+     "before": "They stand ready to dig.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "We are digging this hole with great energy.",
-     "after": "the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt stop and smile at the deep hole"
+     "after": "They pause with hands raised in the air."
     },
     {
      "who": [],
@@ -1676,6 +2181,26 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "We are digging this hole with great energy.",
      "after": "the big sunburnt farmer in a navy denim button-down shirt wiggles a hand and smiles from under the sand."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Hai người bị lẫn: ông Pike mất ria mép và gầy tong, ông Joe lại có ria của Pike."
+     ],
+     "who": [
+      "pike_b11",
+      "joe_b11"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt dig a sandy hole together with great energy; exactly two people",
+     "before": "the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt stand on the beach and start digging fast",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We are digging this hole with great energy.",
+     "after": "the thin man with a yellow linen shirt and the big sunburnt farmer in a navy denim button-down shirt stop and smile at the deep hole"
     }
    ]
   },
@@ -1783,8 +2308,84 @@
    "shots": [
     {
      "who": [
-      "maya_b11",
-      "biscuit_b11"
+      "maya_b11"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the young Black woman in a burgundy tunic top stands on tiptoes in a red barn holding a giant hay bale high above her head; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top bends knees to prepare lifting the hay",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I give my all to lift this hay.",
+     "after": "the young Black woman in a burgundy tunic top holds the hay steady with arms fully extended"
+    },
+    {
+     "who": [
+      "maya_b11"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the young Black woman in a burgundy tunic top leans over a tall stack of papers and pushes them forward with both hands; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top rests hands on the desk",
+     "voice": "a confident young American woman, lively voice",
+     "en": "You must try your very best.",
+     "after": "the young Black woman in a burgundy tunic top leans forward with wide eyes"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the young Black woman in a burgundy tunic top leans forward pushing a tall stack of papers with both hands; exactly one person",
+     "before": "the young Black woman in a burgundy tunic top stands still holding the stack of papers",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We give our all to finish the project.",
+     "after": "the young Black woman in a burgundy tunic top pushes the stack slightly forward with a determined face",
+     "en_cu": "We give all to finish the project."
+    },
+    {
+     "who": [
+      "maya_b11"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the young Black woman in a burgundy tunic top pushes a large empty table across the floor with bent body; exactly one person",
+     "before": "hands on table legs, body leaning forward",
+     "voice": "a confident young American woman, lively voice",
+     "en": "We give our all to clean this place.",
+     "after": "table moved slightly, body still leaning",
+     "en_cu": "We give all to clean this place."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'We give all to finish the project' is grammatically incorrect and unnatural. The idiom requires the possessive pronoun 'our' (e.g., 'We give our all'). Additionally, 'project' is",
+    "line 4: The sentence 'We give all to clean this place' has the same grammatical error as line 3, missing the possessive pronoun 'our'. It should be 'We give our all to clean this place.'",
+    "line 4: The phrase 'clean this place' is slightly awkward for a children's video; 'clean up this room' or 'clean this room' is more natural and specific for a child's vocabulary."
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "maya_b11"
      ],
      "ref": null,
      "img": "in a red barn with hay bales, the young Black woman in a burgundy tunic top wears a giant sack on the young Black woman in a burgundy tunic top's head and the scruffy mongrel dog with an olive bandana pulls the sack off while the young Black woman in a burgundy tunic top stands on tiptoes holding a heavy hay bale.; exactly one person and one dog",
@@ -1794,9 +2395,16 @@
      "after": "the scruffy mongrel dog with an olive bandana wags tail and the young Black woman in a burgundy tunic top smiles holding the bale."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "maya_b11",
-      "biscuit_b11"
+      "maya_b11"
      ],
      "ref": null,
      "img": "in an office with big windows, the young Black woman in a burgundy tunic top sits at a desk with a tall stack of papers, rubbing the young Black woman in a burgundy tunic top's eyes while the scruffy mongrel dog with an olive bandana nudges the young Black woman in a burgundy tunic top's hand with a wet nose.; exactly one person and one dog",
@@ -1806,6 +2414,14 @@
      "after": "the young Black woman in a burgundy tunic top sits up straight and starts stacking papers with a new smile."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the young Black woman in a burgundy tunic top pushes a rolling office chair while the scruffy mongrel dog with an olive bandana rides on the back of the chair, both moving fast with determined faces.; exactly one person and one dog",
@@ -1815,9 +2431,16 @@
      "after": "the scruffy mongrel dog with an olive bandana jumps off and the young Black woman in a burgundy tunic top gives a thumbs up."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "maya_b11",
-      "biscuit_b11"
+      "maya_b11"
      ],
      "ref": null,
      "img": "at the neighborhood diner, the young Black woman in a burgundy tunic top and the scruffy mongrel dog with an olive bandana push a large empty table across the floor while two other dogs watch from a corner.; exactly one person and one dog",
@@ -1826,29 +2449,6 @@
      "en": "We give all to clean this place.",
      "after": "the young Black woman in a burgundy tunic top and the scruffy mongrel dog with an olive bandana high five with a paw and smile."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     3
-    ]
-   ],
-   "review": [
-    "line 3: The sentence 'We give all to finish the project' is grammatically incorrect and unnatural. The idiom requires the possessive pronoun 'our' (e.g., 'We give our all'). Additionally, 'project' is",
-    "line 4: The sentence 'We give all to clean this place' has the same grammatical error as line 3, missing the possessive pronoun 'our'. It should be 'We give our all to clean this place.'",
-    "line 4: The phrase 'clean this place' is slightly awkward for a children's video; 'clean up this room' or 'clean this room' is more natural and specific for a child's vocabulary."
    ]
   },
   "bai654e": {
@@ -1936,67 +2536,64 @@
    "shots": [
     {
      "who": [
-      "rosie_b11",
-      "biscuit_b11"
+      "rosie_b11"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the little curly-haired girl in a coral corduroy pinafore dress pulls a toy train with a giant metal whistle that shoots a cloud of white steam all over her face while the scruffy mongrel dog with an olive bandana chases the steam puff.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a coral corduroy pinafore dress pulls the toy hard and the whistle blows, filling the frame with white fog.",
+     "img": "on a quiet city sidewalk, the little curly-haired girl in a coral corduroy pinafore dress pulls a toy train that blows a large white steam cloud over her face; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress stands holding the train with a smile",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "I run out of steam!",
-     "after": "the little curly-haired girl in a coral corduroy pinafore dress wipes steam from eyes and giggles as the scruffy mongrel dog with an olive bandana licks her hand."
+     "en": "I am running out of steam!",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress wipes the steam from her eyes with a confused look",
+     "en_cu": "I run out of steam!"
     },
     {
      "who": [
-      "rosie_b11",
-      "biscuit_b11"
+      "rosie_b11"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the little curly-haired girl in a coral corduroy pinafore dress tries to lift a heavy basket of apples but stops, panting heavily while the scruffy mongrel dog with an olive bandana drops a grape on her foot.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a coral corduroy pinafore dress lifts the basket, shakes, and lowers it to the ground with a sigh.",
+     "img": "at the outdoor fruit market, the little curly-haired girl in a coral corduroy pinafore dress stands behind a big basket of apples with knees bent and head down showing no energy left; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress tries to lift the basket",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I have no energy left now.",
-     "after": "the little curly-haired girl in a coral corduroy pinafore dress sits on a crate while the scruffy mongrel dog with an olive bandana wags tail and nudges the basket."
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress lowers shoulders and stops moving"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a coral corduroy pinafore dress walks slowly past fruit stands while the scruffy mongrel dog with an olive bandana drags a watermelon with a tiny leash.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a coral corduroy pinafore dress takes slow steps and the scruffy mongrel dog with an olive bandana struggles to pull the heavy fruit.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a coral corduroy pinafore dress stands behind a big basket of apples with knees bent and head down showing no energy left; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress stands upright holding the apple basket",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We ran out of steam walking here.",
-     "after": "the little curly-haired girl in a coral corduroy pinafore dress pats the scruffy mongrel dog with an olive bandana's head and they both sit down to rest."
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress drops shoulders and leans on the basket"
     },
     {
      "who": [
-      "rosie_b11",
-      "biscuit_b11",
-      "jasper_b11"
+      "rosie_b11"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the lanky fifteen-year-old boy in a gray oversized track jacket leans on a fence while the little curly-haired girl in a coral corduroy pinafore dress and the scruffy mongrel dog with an olive bandana sit on the ground holding a deflated balloon, looking tired; exactly two people and one dog",
-     "before": "the little curly-haired girl in a coral corduroy pinafore dress and the scruffy mongrel dog with an olive bandana lie on the grass, the lanky fifteen-year-old boy in a gray oversized track jacket watches.",
+     "img": "on a grassy field beside plain striped tents and balloons, the little curly-haired girl in a coral corduroy pinafore dress slumps on the grassy field beside plain striped tents and balloons, dropping shoulders to show no energy left; exactly one person",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress sits upright holding a balloon with an open mouth",
      "voice": "a dry bored American teenage boy",
      "en": "You guys ran out of steam.",
-     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket speaks, the little curly-haired girl in a coral corduroy pinafore dress and the scruffy mongrel dog with an olive bandana sigh."
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress remains slumped with head down and hands resting on knees"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
     ]
    ],
    "old_shots": [
@@ -2020,6 +2617,81 @@
      "voice": "a dry bored American teenage boy",
      "en": "You guys ran out of steam.",
      "after": "the lanky fifteen-year-old boy in a gray oversized track jacket smiles and offers the little curly-haired girl in a coral corduroy pinafore dress a candy bar."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b11"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the little curly-haired girl in a coral corduroy pinafore dress pulls a toy train with a giant metal whistle that shoots a cloud of white steam all over her face while the scruffy mongrel dog with an olive bandana chases the steam puff.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress pulls the toy hard and the whistle blows, filling the frame with white fog.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I run out of steam!",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress wipes steam from eyes and giggles as the scruffy mongrel dog with an olive bandana licks her hand."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b11"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the little curly-haired girl in a coral corduroy pinafore dress tries to lift a heavy basket of apples but stops, panting heavily while the scruffy mongrel dog with an olive bandana drops a grape on her foot.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress lifts the basket, shakes, and lowers it to the ground with a sigh.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I have no energy left now.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress sits on a crate while the scruffy mongrel dog with an olive bandana wags tail and nudges the basket."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a coral corduroy pinafore dress walks slowly past fruit stands while the scruffy mongrel dog with an olive bandana drags a watermelon with a tiny leash.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress takes slow steps and the scruffy mongrel dog with an olive bandana struggles to pull the heavy fruit.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We ran out of steam walking here.",
+     "after": "the little curly-haired girl in a coral corduroy pinafore dress pats the scruffy mongrel dog with an olive bandana's head and they both sit down to rest."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b11",
+      "jasper_b11"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the lanky fifteen-year-old boy in a gray oversized track jacket leans on a fence while the little curly-haired girl in a coral corduroy pinafore dress and the scruffy mongrel dog with an olive bandana sit on the ground holding a deflated balloon, looking tired; exactly two people and one dog",
+     "before": "the little curly-haired girl in a coral corduroy pinafore dress and the scruffy mongrel dog with an olive bandana lie on the grass, the lanky fifteen-year-old boy in a gray oversized track jacket watches.",
+     "voice": "a dry bored American teenage boy",
+     "en": "You guys ran out of steam.",
+     "after": "the lanky fifteen-year-old boy in a gray oversized track jacket speaks, the little curly-haired girl in a coral corduroy pinafore dress and the scruffy mongrel dog with an olive bandana sigh."
     }
    ]
   },
@@ -2248,8 +2920,9 @@
      "img": "at the town park by the duck pond, the big sunburnt farmer in a navy denim button-down shirt and the little curly-haired girl in a coral corduroy pinafore dress stand near the water while a duck swims away; the big sunburnt farmer in a navy denim button-down shirt points to the duck.; exactly two people",
      "before": "the little curly-haired girl in a coral corduroy pinafore dress watches the duck and refuses to walk.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "Please stop dragging your feet before the ducks.",
-     "after": "the big sunburnt farmer in a navy denim button-down shirt laughs and the little curly-haired girl in a coral corduroy pinafore dress skips forward happily."
+     "en": "Please stop dragging your feet now.",
+     "after": "the big sunburnt farmer in a navy denim button-down shirt laughs and the little curly-haired girl in a coral corduroy pinafore dress skips forward happily.",
+     "en_cu": "Please stop dragging your feet before the ducks."
     }
    ],
    "heads": [

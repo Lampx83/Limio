@@ -464,8 +464,9 @@
      "img": "in a red barn with hay bales, The young woman in a lavender hoodie and blue denim jeans tosses a straw hat into a cardboard box ring while The sturdy boy in a navy track jacket and charcoal shorts watches and laughs.; exactly two people",
      "before": "The young woman in a lavender hoodie and blue denim jeans picks up the hat and looks at The sturdy boy in a navy track jacket and charcoal shorts with a silly grin.",
      "voice": "a confident young American woman, lively voice",
-     "en": "I will throw your hat in the ring!",
-     "after": "The young woman in a lavender hoodie and blue denim jeans laughs as The sturdy boy in a navy track jacket and charcoal shorts covers eyes with hands."
+     "en": "I will throw my hat in the ring!",
+     "after": "The young woman in a lavender hoodie and blue denim jeans laughs as The sturdy boy in a navy track jacket and charcoal shorts covers eyes with hands.",
+     "en_cu": "I will throw your hat in the ring!"
     },
     {
      "who": [
@@ -495,11 +496,11 @@
       "pennington_b27"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, The tall woman in a royal blue blazer and denim accents holds a paper ballot in a booth while The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts listen.; exactly three people",
-     "before": "The tall woman in a royal blue blazer and denim accents stands up straight and smiles confidently.",
+     "img": "at the neighborhood diner, The tall woman in a royal blue blazer and denim accents holds a paper ballot up with both hands for The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts to see; exactly three people",
+     "before": "The tall woman in a royal blue blazer and denim accents lowers the ballot and looks at The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts",
      "voice": "a shrill gossipy older American woman",
      "en": "I am throwing my hat in the ring.",
-     "after": "The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts cheer with soft plastic cups."
+     "after": "The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts nod at The tall woman in a royal blue blazer and denim accents"
     }
    ],
    "heads": [
@@ -519,6 +520,29 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "maya_b27",
+      "oscar_b27",
+      "pennington_b27"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, The tall woman in a royal blue blazer and denim accents holds a paper ballot in a booth while The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts listen.; exactly three people",
+     "before": "The tall woman in a royal blue blazer and denim accents stands up straight and smiles confidently.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I am throwing my hat in the ring.",
+     "after": "The young woman in a lavender hoodie and blue denim jeans and The sturdy boy in a navy track jacket and charcoal shorts cheer with soft plastic cups."
+    }
    ]
   },
   "bai733d": {
@@ -568,11 +592,11 @@
       "pennington_b27"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, The tall woman in a royal blue blazer and denim accents shakes her head at The young woman in a lavender hoodie and blue denim jeans who is holding a puzzle piece, then putting it down, then picking it up again, and The fluffy cat in a white collar with khaki trim sits close by; exactly two people and one cat",
-     "before": "The tall woman in a royal blue blazer and denim accents watches The young woman in a lavender hoodie and blue denim jeans struggle with the puzzle piece.",
+     "img": "in a sunny school classroom, The tall woman in a royal blue blazer and denim accents shakes her head at The young woman in a lavender hoodie and blue denim jeans and The fluffy cat in a white collar with khaki trim sits nearby; exactly two people and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans holds a puzzle piece then puts it down",
      "voice": "a shrill gossipy older American woman",
      "en": "Do not chop and change the rules.",
-     "after": "The tall woman in a royal blue blazer and denim accents smiles and points to the puzzle box."
+     "after": "The young woman in a lavender hoodie and blue denim jeans picks the puzzle piece up again"
     }
    ],
    "heads": [
@@ -634,6 +658,90 @@
      "voice": "a confident young American woman, lively voice",
      "en": "Stop trying to chop and change the plan.",
      "after": "The young woman in a lavender hoodie and blue denim jeans sighs and finally puts the red jacket on."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27",
+      "pennington_b27"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tall woman in a royal blue blazer and denim accents shakes her head at The young woman in a lavender hoodie and blue denim jeans who is holding a puzzle piece, then putting it down, then picking it up again, and The fluffy cat in a white collar with khaki trim sits close by; exactly two people and one cat",
+     "before": "The tall woman in a royal blue blazer and denim accents watches The young woman in a lavender hoodie and blue denim jeans struggle with the puzzle piece.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Do not chop and change the rules.",
+     "after": "The tall woman in a royal blue blazer and denim accents smiles and points to the puzzle box."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27",
+      "pennington_b27"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tall woman in a royal blue blazer and denim accents points at The young woman in a lavender hoodie and blue denim jeans who sits with The fluffy cat in a white collar with khaki trim and holds a puzzle piece; exactly two people and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans looks at the puzzle piece",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Do not chop and change the rules.",
+     "after": "The young woman in a lavender hoodie and blue denim jeans looks at The tall woman in a royal blue blazer and denim accents with The fluffy cat in a white collar with khaki trim watching"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27",
+      "pennington_b27"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tall woman in a royal blue blazer and denim accents shakes her head at The young woman in a lavender hoodie and blue denim jeans holding the puzzle piece with The fluffy cat in a white collar with khaki trim sitting nearby; exactly two people and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans holds the puzzle piece still and The fluffy cat in a white collar with khaki trim sits quietly.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Do not chop and change the rules.",
+     "after": "The young woman in a lavender hoodie and blue denim jeans keeps holding the piece as The tall woman in a royal blue blazer and denim accents finishes shaking her head."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Vẽ thừa một cô Maya. Chỉ có một cô Maya và bà Pennington."
+     ],
+     "who": [
+      "maya_b27",
+      "marmalade_b27",
+      "pennington_b27"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, The tall woman in a royal blue blazer and denim accents shakes head at The young woman in a lavender hoodie and blue denim jeans holding a puzzle piece with The fluffy cat in a white collar with khaki trim sitting nearby; exactly two people and one cat",
+     "before": "The young woman in a lavender hoodie and blue denim jeans holds the puzzle piece still",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Do not chop and change the rules.",
+     "after": "The young woman in a lavender hoodie and blue denim jeans keeps holding the puzzle piece"
     }
    ]
   },
@@ -653,8 +761,9 @@
      "img": "at the outdoor fruit market, The baker in a gray henley and tan chinos holds a steaming mug in one hand and a frozen ice cream cone in the other, shaking them as warm and cold steam clouds swirl around them while The produce seller in a sky blue shirt and khaki overalls watches.; exactly two people",
      "before": "The baker in a gray henley and tan chinos looks confused holding the two opposite items while The produce seller in a sky blue shirt and khaki overalls watches.",
      "voice": "a hearty good-natured American man around forty",
-     "en": "Why blow hot and cold?",
-     "after": "The produce seller in a sky blue shirt and khaki overalls shakes head and shrugs at the silly steam swirl."
+     "en": "Why do you blow hot and cold?",
+     "after": "The produce seller in a sky blue shirt and khaki overalls shakes head and shrugs at the silly steam swirl.",
+     "en_cu": "Why blow hot and cold?"
     },
     {
      "who": [
@@ -662,11 +771,11 @@
       "hobbs_b27"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, The produce seller in a sky blue shirt and khaki overalls points to a wobbly ring toss game while The baker in a gray henley and tan chinos holds a hot dog in one hand and pops a snow cone in the other, looking indecisive.; exactly two people",
-     "before": "The baker in a gray henley and tan chinos stares at the game, then looks at the treat, then back at the game.",
+     "img": "on a grassy field beside plain striped tents and balloons, The baker in a gray henley and tan chinos and The produce seller in a sky blue shirt and khaki overalls both hold a red ball and switch it between their hands rapidly; exactly two people",
+     "before": "both characters hold the ball still facing each other",
      "voice": "a booming cheerful American market trader",
      "en": "You keep changing your mind too much.",
-     "after": "The baker in a gray henley and tan chinos laughs and takes a big bite of the hot dog."
+     "after": "they suddenly pull the ball away from the center simultaneously"
     },
     {
      "who": [],
@@ -736,6 +845,26 @@
      "voice": "a booming cheerful American market trader",
      "en": "That cat is blowing hot and cold.",
      "after": "The fluffy cat in a white collar with khaki trim puffs up and purrs while The baker in a gray henley and tan chinos giggles."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b27",
+      "hobbs_b27"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, The produce seller in a sky blue shirt and khaki overalls points to a wobbly ring toss game while The baker in a gray henley and tan chinos holds a hot dog in one hand and pops a snow cone in the other, looking indecisive.; exactly two people",
+     "before": "The baker in a gray henley and tan chinos stares at the game, then looks at the treat, then back at the game.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You keep changing your mind too much.",
+     "after": "The baker in a gray henley and tan chinos laughs and takes a big bite of the hot dog."
     }
    ]
   },
@@ -1493,11 +1622,11 @@
       "hobbs_b27"
      ],
      "ref": null,
-     "img": "in the cozy public library, The farmer in a green flannel shirt and cream jeans holds a scraped knee while The produce seller in a sky blue shirt and khaki overalls hands over a bandage with a kind smile.; exactly two people",
-     "before": "The farmer in a green flannel shirt and cream jeans shows a small scrape to The produce seller in a sky blue shirt and khaki overalls.",
+     "img": "in the cozy public library, The farmer in a green flannel shirt and cream jeans shows The produce seller in a sky blue shirt and khaki overalls the bandaged knee; exactly two people",
+     "before": "The farmer in a green flannel shirt and cream jeans sits on the library floor",
      "voice": "a booming cheerful American market trader",
      "en": "You learned that lesson the hard way.",
-     "after": "The produce seller in a sky blue shirt and khaki overalls gently tapes the bandage on the knee."
+     "after": "The produce seller in a sky blue shirt and khaki overalls smiles and pats The farmer in a green flannel shirt and cream jeans"
     },
     {
      "who": [],
@@ -1515,11 +1644,11 @@
       "marmalade_b27"
      ],
      "ref": null,
-     "img": "in the school gym, The farmer in a green flannel shirt and cream jeans helps The fluffy cat in a white collar with khaki trim up after The fluffy cat in a white collar with khaki trim clumsily knocks over a stack of soft foam blocks, and The produce seller in a sky blue shirt and khaki overalls stands close by and smiles; exactly two people and one cat",
-     "before": "The fluffy cat in a white collar with khaki trim trips and knocks down the soft blocks.",
+     "img": "in the school gym, The farmer in a green flannel shirt and cream jeans helps The fluffy cat in a white collar with khaki trim up near The produce seller in a sky blue shirt and khaki overalls in the gym; exactly two people and one cat",
+     "before": "cat sits among soft blocks",
      "voice": "a slow rumbling rural American man",
      "en": "The cat knows the school of hard knocks.",
-     "after": "The fluffy cat in a white collar with khaki trim shakes off dust and bats at a soft block."
+     "after": "cat stands holding a block"
     }
    ],
    "heads": [
@@ -1542,6 +1671,49 @@
    ],
    "review": [
     "line 4: The situation does not match the meaning of the idiom. The idiom refers to learning from difficult life experiences, not a single clumsy accident with soft foam blocks. Additionally, the phras"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Vẽ thừa một ông Hobbs. Chỉ có ông Joe và một ông Hobbs. Ông Joe quấn khăn trên đầu như ảnh mẫu."
+     ],
+     "who": [
+      "joe_b27",
+      "hobbs_b27"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The farmer in a green flannel shirt and cream jeans holds a scraped knee while The produce seller in a sky blue shirt and khaki overalls hands over a bandage with a kind smile.; exactly two people",
+     "before": "The farmer in a green flannel shirt and cream jeans shows a small scrape to The produce seller in a sky blue shirt and khaki overalls.",
+     "voice": "a booming cheerful American market trader",
+     "en": "You learned that lesson the hard way.",
+     "after": "The produce seller in a sky blue shirt and khaki overalls gently tapes the bandage on the knee."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Mũ bị lẫn. Ông Joe (áo kẻ xanh lá) quấn khăn trên đầu; ông Hobbs (áo xanh dương, yếm nâu) để đầu trần."
+     ],
+     "who": [
+      "joe_b27",
+      "hobbs_b27",
+      "marmalade_b27"
+     ],
+     "ref": null,
+     "img": "in the school gym, The farmer in a green flannel shirt and cream jeans helps The fluffy cat in a white collar with khaki trim up after The fluffy cat in a white collar with khaki trim clumsily knocks over a stack of soft foam blocks, and The produce seller in a sky blue shirt and khaki overalls stands close by and smiles; exactly two people and one cat",
+     "before": "The fluffy cat in a white collar with khaki trim trips and knocks down the soft blocks.",
+     "voice": "a slow rumbling rural American man",
+     "en": "The cat knows the school of hard knocks.",
+     "after": "The fluffy cat in a white collar with khaki trim shakes off dust and bats at a soft block."
+    }
    ]
   },
   "bai731e": {
@@ -1818,11 +1990,11 @@
       "clover_b27"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, The slim girl in a burgundy plaid jumper and tan blouse sits on a hay bale explaining to The pony in a pink halter with charcoal straps that The pony in a pink halter with charcoal straps cannot punish a cow for eating hay without calling a real handler.; exactly one person and one pony",
-     "before": "The slim girl in a burgundy plaid jumper and tan blouse gestures with open palms while The pony in a pink halter with charcoal straps nudges a hay bale with its nose.",
+     "img": "in a red barn with hay bales, The slim girl in a burgundy plaid jumper and tan blouse sits on a hay bale and cups a hand near The pony in a pink halter with charcoal straps's ear to explain; exactly one person and one pony",
+     "before": "The slim girl in a burgundy plaid jumper and tan blouse sits calmly looking at the pony",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We need a real person to fix this mess.",
-     "after": "The pony in a pink halter with charcoal straps nods and gently pushes the hay back into place."
+     "after": "The slim girl in a burgundy plaid jumper and tan blouse gestures broadly with an open palm"
     },
     {
      "who": [],
@@ -1881,6 +2053,27 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Don't take the law into your own hands here.",
      "after": "The pony in a pink halter with charcoal straps stops, looks at the cart, and waits for The slim girl in a burgundy plaid jumper and tan blouse to call for help."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once",
+      "an extra animal is described (cow) that the picture count does not allow: remove it or use a toy"
+     ],
+     "who": [
+      "ivy_b27",
+      "clover_b27"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, The slim girl in a burgundy plaid jumper and tan blouse sits on a hay bale explaining to The pony in a pink halter with charcoal straps that The pony in a pink halter with charcoal straps cannot punish a cow for eating hay without calling a real handler.; exactly one person and one pony",
+     "before": "The slim girl in a burgundy plaid jumper and tan blouse gestures with open palms while The pony in a pink halter with charcoal straps nudges a hay bale with its nose.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We need a real person to fix this mess.",
+     "after": "The pony in a pink halter with charcoal straps nods and gently pushes the hay back into place."
     }
    ]
   },

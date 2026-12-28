@@ -83,8 +83,9 @@
      "img": "in a small warm bakery, the slim eleven-year-old in a red denim jacket holds a toy hammer and a soft foam cake while the fluffy cat wearing a sky blue bandana tries to bite a plastic flower, both looking confused.; exactly one person and one cat",
      "before": "the slim eleven-year-old in a red denim jacket looks at the toy hammer and the soft cake with a puzzled expression.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "We can make it up as one goes along.",
-     "after": "the slim eleven-year-old in a red denim jacket smiles and taps the soft cake with the foam hammer gently."
+     "en": "We can make it up as we go along.",
+     "after": "the slim eleven-year-old in a red denim jacket smiles and taps the soft cake with the foam hammer gently.",
+     "en_cu": "We can make it up as one goes along."
     },
     {
      "who": [
@@ -104,8 +105,9 @@
      "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the slim eleven-year-old in a red denim jacket arranges the mismatched pots around the plant while the fluffy cat wearing a sky blue bandana chases a butterfly that lands on a soft toy.; exactly one person and one cat",
      "before": "the slim eleven-year-old in a red denim jacket quickly moves a pot and the fluffy cat wearing a sky blue bandana pounces on the toy.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "Let's make it up as one goes along.",
-     "after": "the slim eleven-year-old in a red denim jacket nods and the fluffy cat wearing a sky blue bandana catches the butterfly toy in its mouth."
+     "en": "Let's make it up as we go along.",
+     "after": "the slim eleven-year-old in a red denim jacket nods and the fluffy cat wearing a sky blue bandana catches the butterfly toy in its mouth.",
+     "en_cu": "Let's make it up as one goes along."
     },
     {
      "who": [
@@ -117,8 +119,9 @@
      "img": "in the sunny backyard, the slim eleven-year-old in a red denim jacket and the quick reporter in a coral blazer stand by a picnic table with scattered toys while the fluffy cat wearing a sky blue bandana wears a tiny hat and holds a soft ball.; exactly two people and one cat",
      "before": "the quick reporter in a coral blazer looks at the scattered toys and then at the slim eleven-year-old in a red denim jacket.",
      "voice": "a rapid eager American woman reporter",
-     "en": "We will make it up as one goes along.",
-     "after": "the quick reporter in a coral blazer smiles and hands a toy to the slim eleven-year-old in a red denim jacket."
+     "en": "We will make it up as we go along.",
+     "after": "the quick reporter in a coral blazer smiles and hands a toy to the slim eleven-year-old in a red denim jacket.",
+     "en_cu": "We will make it up as one goes along."
     }
    ],
    "heads": [
@@ -165,11 +168,11 @@
       "joe_b15"
      ],
      "ref": null,
-     "img": "at the playground, the relaxed man in an olive linen shirt points at a broken swing while the big sunburnt farmer in a yellow flannel shirt shakes his head and waves a hand to stop him.; exactly two people",
-     "before": "the relaxed man in an olive linen shirt looks angry and points at the swing, then stops when the big sunburnt farmer in a yellow flannel shirt puts a hand out.",
+     "img": "at the playground, the relaxed man in an olive linen shirt stands near a swing and raises a hand to stop the big sunburnt farmer in a yellow flannel shirt from touching it; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt reaches toward the swing with both arms",
      "voice": "a slow rumbling rural American man",
      "en": "Wait, do not jump to conclusions yet.",
-     "after": "the relaxed man in an olive linen shirt nods and gently touches the swing chain to check it."
+     "after": "the big sunburnt farmer in a yellow flannel shirt pulls back his hands and looks surprised"
     },
     {
      "who": [],
@@ -211,6 +214,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình",
+      "có dải đen ở mép hình"
+     ],
+     "who": [
+      "marcus_b15",
+      "joe_b15"
+     ],
+     "ref": null,
+     "img": "at the playground, the relaxed man in an olive linen shirt points at a broken swing while the big sunburnt farmer in a yellow flannel shirt shakes his head and waves a hand to stop him.; exactly two people",
+     "before": "the relaxed man in an olive linen shirt looks angry and points at the swing, then stops when the big sunburnt farmer in a yellow flannel shirt puts a hand out.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Wait, do not jump to conclusions yet.",
+     "after": "the relaxed man in an olive linen shirt nods and gently touches the swing chain to check it."
+    }
    ]
   },
   "bai671e": {
@@ -250,8 +276,9 @@
      "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a pink corduroy jumper waves at the small pony wearing a lavender halter who is standing still, holding a soft squeegee in its mouth.; exactly one person and one pony",
      "before": "the little curly-haired girl in a pink corduroy jumper looks toward the entrance.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "Let's catch up with you later.",
-     "after": "the small pony wearing a lavender halter drops the squeegee and wiggles its ears."
+     "en": "Let's catch up later.",
+     "after": "the small pony wearing a lavender halter drops the squeegee and wiggles its ears.",
+     "en_cu": "Let's catch up with you later."
     },
     {
      "who": [
@@ -514,11 +541,11 @@
       "marcus_b15"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the relaxed man in an olive linen shirt waves while the slim eleven-year-old in a red denim jacket watches a cat sleep on a chair instead of looking at the relaxed man in an olive linen shirt, and the sturdy policewoman in a gray utility vest stands close by and smiles; exactly three people",
-     "before": "the relaxed man in an olive linen shirt hands a cookie to the slim eleven-year-old in a red denim jacket who is distracted.",
+     "img": "in an empty quiet community hall, the sturdy policewoman in a gray utility vest touches the slim eleven-year-old in a red denim jacket to show the relaxed man in an olive linen shirt watching a stuffed cat toy; exactly three people",
+     "before": "the relaxed man in an olive linen shirt looks at the slim eleven-year-old in a red denim jacket",
      "voice": "a laid-back low-voiced American man",
      "en": "Don't be asleep at the wheel now.",
-     "after": "the slim eleven-year-old in a red denim jacket winks and takes the cookie."
+     "after": "the slim eleven-year-old in a red denim jacket looks at the relaxed man in an olive linen shirt"
     }
    ],
    "heads": [
@@ -541,6 +568,113 @@
    ],
    "review": [
     "line 3: The idiom 'asleep at the wheel' implies a failure to pay attention to a task that requires active monitoring, often with negative consequences. Ivy watching a butterfly while playing catch is "
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      3,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "grace_b15",
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the relaxed man in an olive linen shirt waves while the slim eleven-year-old in a red denim jacket watches a cat sleep on a chair instead of looking at the relaxed man in an olive linen shirt, and the sturdy policewoman in a gray utility vest stands close by and smiles; exactly three people",
+     "before": "the relaxed man in an olive linen shirt hands a cookie to the slim eleven-year-old in a red denim jacket who is distracted.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Don't be asleep at the wheel now.",
+     "after": "the slim eleven-year-old in a red denim jacket winks and takes the cookie."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "grace_b15",
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the sturdy policewoman in a gray utility vest guides the slim eleven-year-old in a red denim jacket to look at the relaxed man in an olive linen shirt who waves; exactly three people",
+     "before": "the slim eleven-year-old in a red denim jacket looks away from the relaxed man in an olive linen shirt",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Don't be asleep at the wheel now.",
+     "after": "the slim eleven-year-old in a red denim jacket looks at the relaxed man in an olive linen shirt smiling"
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "grace_b15",
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the sturdy policewoman in a gray utility vest guides the slim eleven-year-old in a red denim jacket to look at the relaxed man in an olive linen shirt; exactly three people",
+     "before": "the slim eleven-year-old in a red denim jacket looks at the sleeping cat",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Don't be asleep at the wheel now.",
+     "after": "the slim eleven-year-old in a red denim jacket looks at the relaxed man in an olive linen shirt"
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "grace_b15",
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the relaxed man in an olive linen shirt waves at the slim eleven-year-old in a red denim jacket who watches a toy cat on a chair near the sturdy policewoman in a gray utility vest; exactly three people",
+     "before": "the slim eleven-year-old in a red denim jacket looks at the toy cat, the relaxed man in an olive linen shirt starts waving, the sturdy policewoman in a gray utility vest stands smiling",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Don't be asleep at the wheel now.",
+     "after": "the slim eleven-year-old in a red denim jacket turns to the relaxed man in an olive linen shirt, the relaxed man in an olive linen shirt stops waving, the sturdy policewoman in a gray utility vest keeps smiling"
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 3"
+     ],
+     "who": [
+      "grace_b15",
+      "ivy_b15",
+      "marcus_b15"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the sturdy policewoman in a gray utility vest points at the slim eleven-year-old in a red denim jacket who ignores the relaxed man in an olive linen shirt to stare at a sleeping cat toy; exactly three people",
+     "before": "the slim eleven-year-old in a red denim jacket looks at cat toy",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Don't be asleep at the wheel now.",
+     "after": "the slim eleven-year-old in a red denim jacket turns to the relaxed man in an olive linen shirt and the sturdy policewoman in a gray utility vest"
+    }
    ]
   },
   "bai673a": {
@@ -976,8 +1110,9 @@
      "img": "in a bright grocery store aisle, the slim eleven-year-old in a red denim jacket tries to balance a shopping cart while a cartoon duck wobbles on the floor, and the relaxed man in an olive linen shirt gently sets the duck upright.; exactly two people",
      "before": "the slim eleven-year-old in a red denim jacket drops a bag of chips and a rubber duck rolls out.",
      "voice": "a laid-back low-voiced American man",
-     "en": "We must get your ducks in a row first.",
-     "after": "the slim eleven-year-old in a red denim jacket nods and places the duck back in the bag."
+     "en": "We must get our ducks in a row first.",
+     "after": "the slim eleven-year-old in a red denim jacket nods and places the duck back in the bag.",
+     "en_cu": "We must get your ducks in a row first."
     },
     {
      "who": [
@@ -1010,8 +1145,9 @@
      "img": "at the playground, the big sunburnt farmer in a yellow flannel shirt watches the slim eleven-year-old in a red denim jacket and the relaxed man in an olive linen shirt finish setting up a sandcastle while the big sunburnt farmer in a yellow flannel shirt adjusts his cap.; exactly three people",
      "before": "the slim eleven-year-old in a red denim jacket and the relaxed man in an olive linen shirt place the final bucket and shovel on the castle.",
      "voice": "a slow rumbling rural American man",
-     "en": "You finally get your ducks in a row.",
-     "after": "the big sunburnt farmer in a yellow flannel shirt gives a thumbs up and smiles."
+     "en": "You finally got your ducks in a row.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt gives a thumbs up and smiles.",
+     "en_cu": "You finally get your ducks in a row."
     }
    ],
    "heads": [
@@ -1440,8 +1576,9 @@
      "img": "in a red barn with hay bales, the slim eleven-year-old in a red denim jacket holds a musical instrument while the fluffy cat wearing a sky blue bandana stands on a hay bale with a tiny conductor baton, pretending to direct the wind blowing through the barn cracks.; exactly one person and one cat",
      "before": "the fluffy cat wearing a sky blue bandana taps the baton on the hay while the slim eleven-year-old in a red denim jacket looks confused.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "That cat will change your tune.",
-     "after": "the fluffy cat wearing a sky blue bandana knocks over the instrument with its tail."
+     "en": "That cat will change its tune.",
+     "after": "the fluffy cat wearing a sky blue bandana knocks over the instrument with its tail.",
+     "en_cu": "That cat will change your tune."
     },
     {
      "who": [
@@ -1866,20 +2003,20 @@
       "marmalade_b15"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand by a wobbly waffle table while three other characters in the background push a heavy table together.; exactly one person and one cat",
-     "before": "the petite woman in a brown cardigan watches the table shake while the fluffy cat wearing a sky blue bandana hides under the booth.",
+     "img": "at the neighborhood diner, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana shake heads at the broken waffle; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan wobbly waffle sits on the table",
      "voice": "a careful slightly anxious American woman",
      "en": "too many helpers ruin the waffle.",
-     "after": "the petite woman in a brown cardigan laughs as the waffle slides off the tilted table."
+     "after": "the petite woman in a brown cardigan points at the messy plate"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana watch a third character try to stir a bowl while the petite woman in a brown cardigan points at the mess.; exactly one person and one cat",
-     "before": "the petite woman in a brown cardigan gestures to the bowl while the fluffy cat wearing a sky blue bandana looks up with wide eyes.",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana shake heads at the broken waffle; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana look at the waffle",
      "voice": "a careful slightly anxious American woman",
      "en": "too many cooks ruin the soup.",
-     "after": "the petite woman in a brown cardigan shrugs as the third character spills the soup."
+     "after": "the petite woman in a brown cardigan points at the broken waffle while the fluffy cat wearing a sky blue bandana shakes head"
     },
     {
      "who": [
@@ -1887,11 +2024,11 @@
       "marmalade_b15"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near a pile of soft hay while three other characters try to push a single hay bale into a small hole.; exactly one person and one cat",
-     "before": "the petite woman in a brown cardigan points at the pile while the fluffy cat wearing a sky blue bandana hops over the hay.",
+     "img": "in a red barn with hay bales, the petite woman in a brown cardigan in a brown cardigan and the fluffy cat wearing a sky blue bandana in a sky blue bandana stand near a hay pile and shake their heads; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near the hay pile",
      "voice": "a careful slightly anxious American woman",
      "en": "too many cooks ruin the hay pile.",
-     "after": "the petite woman in a brown cardigan smiles as the hay scatters everywhere."
+     "after": "the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana shake their heads"
     }
    ],
    "heads": [
@@ -1914,6 +2051,125 @@
    ],
    "review": [
     "line 4: The situation does not match the meaning of the idiom. The idiom refers to a task being ruined by too many people working on it (like cooking or building), but pushing a hay bale into a hole i"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 5, kịch bản 1"
+     ],
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand by a wobbly waffle table while three other characters in the background push a heavy table together.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan watches the table shake while the fluffy cat wearing a sky blue bandana hides under the booth.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many helpers ruin the waffle.",
+     "after": "the petite woman in a brown cardigan laughs as the waffle slides off the tilted table."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana watch a third character try to stir a bowl while the petite woman in a brown cardigan points at the mess.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan gestures to the bowl while the fluffy cat wearing a sky blue bandana looks up with wide eyes.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the soup.",
+     "after": "the petite woman in a brown cardigan shrugs as the third character spills the soup."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 1"
+     ],
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near a pile of soft hay while three other characters try to push a single hay bale into a small hole.; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan points at the pile while the fluffy cat wearing a sky blue bandana hops over the hay.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the hay pile.",
+     "after": "the petite woman in a brown cardigan smiles as the hay scatters everywhere."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 1"
+     ],
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near the hay pile as three characters push a hay bale into a small hole; exactly one person and one cat",
+     "before": "three characters push the hay bale.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the hay pile.",
+     "after": "the petite woman in a brown cardigan points at the messy hay with a worried face."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 1"
+     ],
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near a big hay pile while three other characters push a single hay bale into a small hole; exactly one person and one cat",
+     "before": "three characters hold a hay bale above the ground",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the hay pile.",
+     "after": "three characters drop the hay bale into the hole"
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 1"
+     ],
+     "who": [
+      "nina_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near a hay pile as three other characters push a single hay bale together in one shared motion; exactly one person and one cat",
+     "before": "the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana stand near a hay pile as three other characters stand near a hay bale",
+     "voice": "a careful slightly anxious American woman",
+     "en": "too many cooks ruin the hay pile.",
+     "after": "the petite woman in a brown cardigan and the fluffy cat wearing a sky blue bandana look concerned while three other characters hold the hay bale still"
+    }
    ]
   },
   "bai672e": {
@@ -1953,8 +2209,9 @@
      "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the petite woman in a brown cardigan points to a giant soft pillow representing the dark night sky while the fluffy cat wearing a sky blue bandana carries a glowing toy lamp.; exactly one person and one cat",
      "before": "the petite woman in a brown cardigan points and the fluffy cat wearing a sky blue bandana lifts the pillow.",
      "voice": "a careful slightly anxious American woman",
-     "en": "We keep working to burn the midnight oil.",
-     "after": "the fluffy cat wearing a sky blue bandana naps on the pillow."
+     "en": "We are burning the midnight oil again.",
+     "after": "the fluffy cat wearing a sky blue bandana naps on the pillow.",
+     "en_cu": "We keep working to burn the midnight oil."
     },
     {
      "who": [
@@ -2039,11 +2296,11 @@
       "grace_b15"
      ],
      "ref": null,
-     "img": "in a cozy living room, the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest are folding laundry on the floor while a dog runs circles around them happily.; exactly two people",
-     "before": "the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest fold clothes quickly while the dog watches.",
+     "img": "in a cozy living room, the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest fold laundry on the floor; exactly two people",
+     "before": "they hold a shirt and a sock",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We are firing on all cylinders today.",
-     "after": "the sturdy policewoman in a gray utility vest laughs and the dog jumps onto the clean pile."
+     "after": "they hold the folded items higher"
     }
    ],
    "heads": [
@@ -2061,8 +2318,30 @@
     ],
     [
      2,
-     1
+     0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "ivy_b15",
+      "grace_b15"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest are folding laundry on the floor while a dog runs circles around them happily.; exactly two people",
+     "before": "the slim eleven-year-old in a red denim jacket and the sturdy policewoman in a gray utility vest fold clothes quickly while the dog watches.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We are firing on all cylinders today.",
+     "after": "the sturdy policewoman in a gray utility vest laughs and the dog jumps onto the clean pile."
+    }
    ]
   },
   "bai674c": {
@@ -2328,8 +2607,9 @@
      "img": "in the farmhouse kitchen, the petite woman in a brown cardigan holds a steaming teapot over a toy airplane while the small pony wearing a lavender halter chews on the wing, pretending it is a hot engine.; exactly one person and one pony",
      "before": "the petite woman in a brown cardigan shakes the teapot wildly as steam shoots out, making the small pony wearing a lavender halter jump and spin in circles.",
      "voice": "a careful slightly anxious American woman",
-     "en": "We need to cool your jets.",
-     "after": "the petite woman in a brown cardigan gently sets the pot down and fans the steam away with a cloth."
+     "en": "You need to cool your jets.",
+     "after": "the petite woman in a brown cardigan gently sets the pot down and fans the steam away with a cloth.",
+     "en_cu": "We need to cool your jets."
     },
     {
      "who": [
@@ -2477,11 +2757,11 @@
       "penny_b15"
      ],
      "ref": null,
-     "img": "in the school gym, the big sunburnt farmer in a yellow flannel shirt wears a tiny plastic seal toy on his nose while the quick reporter in a coral blazer points at it.; exactly two people",
-     "before": "the big sunburnt farmer in a yellow flannel shirt tries to balance the toy on his nose.",
+     "img": "in the school gym, Big sunburnt the big sunburnt farmer in a yellow flannel shirt presses a tiny plastic seal toy against his nose while quick reporter the quick reporter in a coral blazer points at it in the school gym; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt holds toy near nose, the quick reporter in a coral blazer stands ready",
      "voice": "a rapid eager American woman reporter",
      "en": "You need to seal the deal.",
-     "after": "the big sunburnt farmer in a yellow flannel shirt laughs and the toy falls."
+     "after": "the big sunburnt farmer in a yellow flannel shirt keeps toy on nose, the quick reporter in a coral blazer points firmly"
     },
     {
      "who": [
@@ -2552,6 +2832,26 @@
      "voice": "a rapid eager American woman reporter",
      "en": "Now let us seal the deal.",
      "after": "the big sunburnt farmer in a yellow flannel shirt waves happily."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "con vật: thấy 1, kịch bản 0"
+     ],
+     "who": [
+      "joe_b15",
+      "penny_b15"
+     ],
+     "ref": null,
+     "img": "in the school gym, the big sunburnt farmer in a yellow flannel shirt wears a tiny plastic seal toy on his nose while the quick reporter in a coral blazer points at it.; exactly two people",
+     "before": "the big sunburnt farmer in a yellow flannel shirt tries to balance the toy on his nose.",
+     "voice": "a rapid eager American woman reporter",
+     "en": "You need to seal the deal.",
+     "after": "the big sunburnt farmer in a yellow flannel shirt laughs and the toy falls."
     }
    ]
   },
@@ -2675,11 +2975,11 @@
       "marmalade_b15"
      ],
      "ref": null,
-     "img": "in a cozy living room, the tiny chubby four-year-old in a royal blue hoodie struggles to lift a heavy pillow off a chair while the fluffy cat wearing a sky blue bandana pulls the other end.; exactly one person and one cat",
-     "before": "the tiny chubby four-year-old in a royal blue hoodie pushes the pillow down and the fluffy cat wearing a sky blue bandana tugs the corner with its paws.",
+     "img": "in a cozy living room, the tiny chubby four-year-old in a royal blue hoodie pulls one big heavy pillow across the carpet with both hands, helped by the fluffy cat wearing a sky blue bandana pushing it from behind; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie grips the pillow",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "We must use all our strength.",
-     "after": "the tiny chubby four-year-old in a royal blue hoodie and the fluffy cat wearing a sky blue bandana both fall back laughing as the pillow stays put."
+     "after": "the tiny chubby four-year-old in a royal blue hoodie puffs and smiles"
     },
     {
      "who": [],
@@ -2720,6 +3020,28 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "alfie_b15",
+      "marmalade_b15"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tiny chubby four-year-old in a royal blue hoodie struggles to lift a heavy pillow off a chair while the fluffy cat wearing a sky blue bandana pulls the other end.; exactly one person and one cat",
+     "before": "the tiny chubby four-year-old in a royal blue hoodie pushes the pillow down and the fluffy cat wearing a sky blue bandana tugs the corner with its paws.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We must use all our strength.",
+     "after": "the tiny chubby four-year-old in a royal blue hoodie and the fluffy cat wearing a sky blue bandana both fall back laughing as the pillow stays put."
+    }
    ]
   }
  },

@@ -80,11 +80,11 @@
       "marmalade_b7"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the sturdy policewoman in an orange windbreaker gently pulls the reins of a toy horse while the plump fluffy cat with a green bandana sits on the saddle, looking confused.; exactly one person and one cat",
-     "before": "the sturdy policewoman in an orange windbreaker leans forward and grips the reins tightly as the plump fluffy cat with a green bandana tries to bounce.",
+     "img": "in the sunny backyard, the sturdy policewoman in an orange windbreaker holds the bridle of a wooden rocking horse with both hands, facing the plump fluffy cat with a green bandana sitting on its saddle; exactly one person and one cat",
+     "before": "the sturdy policewoman in an orange windbreaker holds the rocking horse still",
      "voice": "a firm friendly American policewoman",
      "en": "You must hold your horses now.",
-     "after": "the plump fluffy cat with a green bandana stops bouncing and nods slowly."
+     "after": "the plump fluffy cat with a green bandana blinks"
     },
     {
      "who": [
@@ -114,17 +114,17 @@
       "ivy_b7"
      ],
      "ref": null,
-     "img": "in a flower garden, the sturdy policewoman in an orange windbreaker and the slim eleven-year-old girl in a brown wool blazer stand together watching the plump fluffy cat with a green bandana chase a butterfly near a patch of tulips.; exactly two people and one cat",
-     "before": "the plump fluffy cat with a green bandana runs fast toward the flowers while the sturdy policewoman in an orange windbreaker and the slim eleven-year-old girl in a brown wool blazer smile and wait.",
+     "img": "in a flower garden, the sturdy policewoman in an orange windbreaker holds up one big open palm, and the plump fluffy cat with a green bandana and the slim eleven-year-old girl in a brown wool blazer stand perfectly still, waiting beside the tulips; exactly two people and one cat",
+     "before": "the sturdy policewoman in an orange windbreaker raises a hand.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We must hold our horses to see it.",
-     "after": "the plump fluffy cat with a green bandana stops and sits quietly to watch."
+     "after": "the slim eleven-year-old girl in a brown wool blazer nods."
     }
    ],
    "heads": [
     [
      1,
-     2
+     1
     ],
     [
      1,
@@ -136,8 +136,51 @@
     ],
     [
      2,
-     2
+     1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "grace_b7",
+      "marmalade_b7",
+      "ivy_b7"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the sturdy policewoman in an orange windbreaker and the slim eleven-year-old girl in a brown wool blazer stand together watching the plump fluffy cat with a green bandana chase a butterfly near a patch of tulips.; exactly two people and one cat",
+     "before": "the plump fluffy cat with a green bandana runs fast toward the flowers while the sturdy policewoman in an orange windbreaker and the slim eleven-year-old girl in a brown wool blazer smile and wait.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We must hold our horses to see it.",
+     "after": "the plump fluffy cat with a green bandana stops and sits quietly to watch."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "grace_b7",
+      "marmalade_b7"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the sturdy policewoman in an orange windbreaker gently pulls the reins of a toy horse while the plump fluffy cat with a green bandana sits on the saddle, looking confused.; exactly one person and one cat",
+     "before": "the sturdy policewoman in an orange windbreaker leans forward and grips the reins tightly as the plump fluffy cat with a green bandana tries to bounce.",
+     "voice": "a firm friendly American policewoman",
+     "en": "You must hold your horses now.",
+     "after": "the plump fluffy cat with a green bandana stops bouncing and nods slowly."
+    }
    ]
   },
   "bai631c": {
@@ -165,7 +208,7 @@
       "dalton_b7"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the elegant woman in a mustard linen cardigan points to a bus approaching while the tall soft-shouldered man in a royal blue suit smiles and waves.; exactly two people",
+     "img": "on a sunny grassy country lane, the elegant woman in a mustard linen cardigan points to a bus approaching while the tall soft-shouldered man in a royal blue suit smiles and waves.; exactly two people",
      "before": "the elegant woman in a mustard linen cardigan and the tall soft-shouldered man in a royal blue suit stand patiently waiting as the sun shines on the empty bench.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We move right away when the signal comes.",
@@ -174,7 +217,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan and the tall soft-shouldered man in a royal blue suit point at the toy bus on the ground; exactly two people",
+     "img": "on a sunny grassy country lane, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan and the tall soft-shouldered man in a royal blue suit point at the toy bus on the ground; exactly two people",
      "before": "the elegant woman in a mustard linen cardigan and the tall soft-shouldered man in a royal blue suit wait calmly",
      "voice": "a calm kind American woman doctor",
      "en": "We leave at the drop of a hat.",
@@ -248,11 +291,11 @@
       "dani_b7"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the short sturdy boy in a purple hooded windbreaker holds a plate with a tiny blue moon candy on it while the strong athletic woman in a navy athletic vest looks at a bright yellow sun on the wall through the window; exactly two people",
-     "before": "the short sturdy boy in a purple hooded windbreaker points to the tiny candy on the plate with a confused look.",
+     "img": "in a cozy home dining nook with a checkered tablecloth, the short sturdy boy in a purple hooded windbreaker and the strong athletic woman in a navy athletic vest stand near the diner window where a large blue moon drawing hangs on the wall; exactly two people",
+     "before": "two characters stand near the diner window",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Do you see once in a blue moon?",
-     "after": "the strong athletic woman in a navy athletic vest laughs and shakes their head while the short sturdy boy in a purple hooded windbreaker shrugs."
+     "after": "the short sturdy boy in a purple hooded windbreaker smiles and the strong athletic woman in a navy athletic vest nods at the blue moon"
     },
     {
      "who": [
@@ -329,6 +372,47 @@
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "It happens once in a blue moon.",
      "after": "B smiles and they both wave at the toy."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "oscar_b7",
+      "dani_b7"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the short sturdy boy in a purple hooded windbreaker holds a plate with a tiny blue moon candy on it while the strong athletic woman in a navy athletic vest looks at a bright yellow sun on the wall through the window; exactly two people",
+     "before": "the short sturdy boy in a purple hooded windbreaker points to the tiny candy on the plate with a confused look.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Do you see once in a blue moon?",
+     "after": "the strong athletic woman in a navy athletic vest laughs and shakes their head while the short sturdy boy in a purple hooded windbreaker shrugs."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm",
+      "chữ méo trên giấy, sách, biển"
+     ],
+     "who": [
+      "oscar_b7",
+      "dani_b7"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the short sturdy boy in a purple hooded windbreaker holds up a giant round blue moon cushion with both hands, and the strong athletic woman in a navy athletic vest stares with amazed wide eyes; exactly two people",
+     "before": "the short sturdy boy in a purple hooded windbreaker lifts the cushion a little.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Do you see once in a blue moon?",
+     "after": "the strong athletic woman in a navy athletic vest smiles."
     }
    ]
   },
@@ -341,38 +425,76 @@
    "shots": [
     {
      "who": [
-      "oscar_b7",
-      "biscuit_b7"
+      "oscar_b7"
      ],
      "ref": null,
-     "img": "on the green soccer field, the short sturdy boy in a purple hooded windbreaker presses a giant cartoon button on the ground and freezes mid-kick while the scruffy wire-haired mongrel with a sky blue bandana tilts its head.; exactly one person and one dog",
-     "before": "the short sturdy boy in a purple hooded windbreaker runs toward a soccer ball and the scruffy wire-haired mongrel with a sky blue bandana barks happily.",
+     "img": "on the green soccer field, the short sturdy boy in a purple hooded windbreaker in a purple hooded windbreaker presses a giant cartoon button on the green soccer field and freezes mid-kick with one leg high; exactly one person",
+     "before": "the short sturdy boy in a purple hooded windbreaker runs toward the giant button",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I need to hit the pause button.",
-     "after": "the short sturdy boy in a purple hooded windbreaker smiles and the ball stays still."
+     "after": "the short sturdy boy in a purple hooded windbreaker remains frozen in the mid-kick pose"
     },
     {
      "who": [
-      "oscar_b7",
-      "biscuit_b7"
+      "oscar_b7"
      ],
      "ref": null,
-     "img": "in the garage workshop, the short sturdy boy in a purple hooded windbreaker waves hands to show stopping while the scruffy wire-haired mongrel with a sky blue bandana chews a soft toy slowly.; exactly one person and one dog",
-     "before": "the short sturdy boy in a purple hooded windbreaker and the scruffy wire-haired mongrel with a sky blue bandana are playing fast with a toy car.",
+     "img": "in the garage workshop, the short sturdy boy in a purple hooded windbreaker stands with hands flat and still while the wire-haired mongrel with a sky blue bandana sits calmly chewing a soft toy; exactly one person",
+     "before": "the short sturdy boy in a purple hooded windbreaker moves hands slowly then freezes in a wide stopping pose",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "We need to stop moving for a bit.",
-     "after": "the scruffy wire-haired mongrel with a sky blue bandana drops the toy and looks calm."
+     "after": "the dog pauses chewing and looks up at the short sturdy boy in a purple hooded windbreaker"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a purple hooded windbreaker holds a toy robot and presses its belly to make it stop moving, while the scruffy wire-haired mongrel with a sky blue bandana stands nearby; exactly one person and one dog",
-     "before": "the short sturdy boy in a purple hooded windbreaker and the scruffy wire-haired mongrel with a sky blue bandana are racing toy cars around the room.",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a purple hooded windbreaker raises both hands in a large flat stop gesture toward a toy robot on the floor; exactly one person",
+     "before": "the robot moves and the short sturdy boy in a purple hooded windbreaker walks into frame",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Let's hit the pause button on this race.",
-     "after": "the scruffy wire-haired mongrel with a sky blue bandana sits down and watches the stop car."
+     "after": "the short sturdy boy in a purple hooded windbreaker freezes with hands up and the robot stops"
     },
     {
+     "who": [
+      "oscar_b7"
+     ],
+     "ref": null,
+     "img": "in a tidy garage with plain bare walls, the short sturdy boy in a purple hooded windbreaker points to a wobbly bike wheel while holding a soft wrench in the garage; exactly one person",
+     "before": "the short sturdy boy in a purple hooded windbreaker stands still near the bike with the wrench",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's hit the pause button to check.",
+     "after": "the short sturdy boy in a purple hooded windbreaker holds the wrench steady against the wheel"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "chữ méo trên giấy, sách, biển",
+      "thừa tay (một người có hơn hai bàn tay)"
+     ],
      "who": [
       "oscar_b7",
       "biscuit_b7"
@@ -383,25 +505,81 @@
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Let's hit the pause button to check.",
      "after": "the scruffy wire-haired mongrel with a sky blue bandana looks at the quiet wheel with a wag."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "oscar_b7"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the short sturdy boy in a purple hooded windbreaker presses a giant cartoon button on the ground and freezes mid-kick while the scruffy wire-haired mongrel with a sky blue bandana tilts its head.; exactly one person and one dog",
+     "before": "the short sturdy boy in a purple hooded windbreaker runs toward a soccer ball and the scruffy wire-haired mongrel with a sky blue bandana barks happily.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I need to hit the pause button.",
+     "after": "the short sturdy boy in a purple hooded windbreaker smiles and the ball stays still."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "oscar_b7"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the short sturdy boy in a purple hooded windbreaker waves hands to show stopping while the scruffy wire-haired mongrel with a sky blue bandana chews a soft toy slowly.; exactly one person and one dog",
+     "before": "the short sturdy boy in a purple hooded windbreaker and the scruffy wire-haired mongrel with a sky blue bandana are playing fast with a toy car.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We need to stop moving for a bit.",
+     "after": "the scruffy wire-haired mongrel with a sky blue bandana drops the toy and looks calm."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a purple hooded windbreaker holds a toy robot and presses its belly to make it stop moving, while the scruffy wire-haired mongrel with a sky blue bandana stands nearby; exactly one person and one dog",
+     "before": "the short sturdy boy in a purple hooded windbreaker and the scruffy wire-haired mongrel with a sky blue bandana are racing toy cars around the room.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's hit the pause button on this race.",
+     "after": "the scruffy wire-haired mongrel with a sky blue bandana sits down and watches the stop car."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "oscar_b7"
+     ],
+     "ref": null,
+     "img": "in a tidy garage with plain bare walls, the short sturdy boy in a purple hooded windbreaker points to a wobbly bike wheel and the scruffy wire-haired mongrel with a sky blue bandana sits nearby watching; exactly one person and one dog",
+     "before": "the short sturdy boy in a purple hooded windbreaker and the scruffy wire-haired mongrel with a sky blue bandana look at the bike wheel",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's hit the pause button to check.",
+     "after": "the short sturdy boy in a purple hooded windbreaker and the scruffy wire-haired mongrel with a sky blue bandana stay still watching"
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai631f": {
@@ -413,67 +591,63 @@
    "shots": [
     {
      "who": [
-      "dani_b7",
-      "biscuit_b7"
+      "dani_b7"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the strong athletic woman in a navy athletic vest watches as the scruffy wire-haired mongrel with a sky blue bandana chews a giant toy cloud that is dripping water onto a tiny toy umbrella; exactly one person and one dog",
-     "before": "the strong athletic woman in a navy athletic vest points at the cloud and the umbrella.",
+     "img": "on a quiet city sidewalk, the strong athletic woman in a navy athletic vest holds a giant fluffy cloud toy above a tiny umbrella; exactly one person",
+     "before": "the strong athletic woman in a navy athletic vest lifts the cloud toy slowly",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "This is the calm before the storm.",
-     "after": "the scruffy wire-haired mongrel with a sky blue bandana drops the cloud and wags its tail."
+     "after": "the strong athletic woman in a navy athletic vest stops and smiles at the umbrella"
     },
     {
      "who": [
-      "dani_b7",
-      "biscuit_b7"
+      "dani_b7"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the strong athletic woman in a navy athletic vest and the scruffy wire-haired mongrel with a sky blue bandana sit together with a stack of oranges between them; exactly one person and one dog",
-     "before": "they wait silently",
+     "img": "at the outdoor fruit market, the strong athletic woman in a navy athletic vest stands perfectly still holding her breath while balancing a stack of oranges on her head; exactly one person",
+     "before": "one small movement in place",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Everything is so quiet right now.",
-     "after": "a sudden noise startles them"
+     "after": "one small movement in place"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the strong athletic woman in a navy athletic vest and the scruffy wire-haired mongrel with a sky blue bandana wait for the wind to blow the hats off the fruit stands; exactly one person and one dog",
-     "before": "the strong athletic woman in a navy athletic vest and the scruffy wire-haired mongrel with a sky blue bandana look up at the sky.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the strong athletic woman in a navy athletic vest balances a stack of oranges on her head; exactly one person",
+     "before": "the strong athletic woman in a navy athletic vest stands still with oranges steady",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Enjoy this calm before the storm.",
-     "after": "A gust of wind blows a hat away."
+     "after": "the strong athletic woman in a navy athletic vest smiles as oranges wobble slightly"
     },
     {
      "who": [
-      "dani_b7",
-      "biscuit_b7",
-      "rosie_b7"
+      "dani_b7"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the strong athletic woman in a navy athletic vest, the scruffy wire-haired mongrel with a sky blue bandana, and the little curly-haired girl in an olive corduroy pinafore watch a large toy tornado spin harmlessly in a display case.; exactly two people and one dog",
-     "before": "the strong athletic woman in a navy athletic vest points at the spinning toy.",
+     "img": "on a grassy field beside plain striped tents and balloons, the strong athletic woman in a navy athletic vest stands beside a large toy tornado in a display case; exactly one person",
+     "before": "hands at sides looking at toy",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Look at the calm before the storm.",
-     "after": "the little curly-haired girl in an olive corduroy pinafore giggles and the scruffy wire-haired mongrel with a sky blue bandana licks the glass."
+     "after": "gesturing calmly at the toy"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
     ]
    ],
    "review": [
@@ -499,6 +673,81 @@
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Everything is so quiet right now.",
      "after": "the scruffy wire-haired mongrel with a sky blue bandana sneezes and the oranges tumble."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b7"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the strong athletic woman in a navy athletic vest watches as the scruffy wire-haired mongrel with a sky blue bandana chews a giant toy cloud that is dripping water onto a tiny toy umbrella; exactly one person and one dog",
+     "before": "the strong athletic woman in a navy athletic vest points at the cloud and the umbrella.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "This is the calm before the storm.",
+     "after": "the scruffy wire-haired mongrel with a sky blue bandana drops the cloud and wags its tail."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b7"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the strong athletic woman in a navy athletic vest and the scruffy wire-haired mongrel with a sky blue bandana sit together with a stack of oranges between them; exactly one person and one dog",
+     "before": "they wait silently",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Everything is so quiet right now.",
+     "after": "a sudden noise startles them"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the strong athletic woman in a navy athletic vest and the scruffy wire-haired mongrel with a sky blue bandana wait for the wind to blow the hats off the fruit stands; exactly one person and one dog",
+     "before": "the strong athletic woman in a navy athletic vest and the scruffy wire-haired mongrel with a sky blue bandana look up at the sky.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Enjoy this calm before the storm.",
+     "after": "A gust of wind blows a hat away."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b7",
+      "rosie_b7"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the strong athletic woman in a navy athletic vest, the scruffy wire-haired mongrel with a sky blue bandana, and the little curly-haired girl in an olive corduroy pinafore watch a large toy tornado spin harmlessly in a display case.; exactly two people and one dog",
+     "before": "the strong athletic woman in a navy athletic vest points at the spinning toy.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Look at the calm before the storm.",
+     "after": "the little curly-haired girl in an olive corduroy pinafore giggles and the scruffy wire-haired mongrel with a sky blue bandana licks the glass."
     }
    ]
   },
@@ -539,8 +788,9 @@
      "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the sturdy policewoman in an orange windbreaker helps the slim eleven-year-old girl in a brown wool blazer stack chairs and they both smile while breathing heavy.; exactly two people",
      "before": "the slim eleven-year-old girl in a brown wool blazer and the sturdy policewoman in an orange windbreaker quickly finish stacking all the chairs.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "We worked like a dog to finish this.",
-     "after": "the sturdy policewoman in an orange windbreaker nods and points to the tidy room."
+     "en": "We worked like dogs to finish this.",
+     "after": "the sturdy policewoman in an orange windbreaker nods and points to the tidy room.",
+     "en_cu": "We worked like a dog to finish this."
     },
     {
      "who": [
@@ -625,11 +875,11 @@
       "clover_b7"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat firmly lifts a heavy, stubborn mixing bowl onto a high shelf while the pony the small stocky pony with a lavender ribbon halter watches closely, and the elegant woman in a mustard linen cardigan stands close by and smiles; exactly two people and one pony",
-     "before": "the tall thin woman in a red tweed coat strains slightly but grips the bowl tight.",
+     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat grips a big mixing bowl firmly with both hands and a determined face beside the elegant woman in a mustard linen cardigan and the small stocky pony with a lavender ribbon halter; exactly two people and one pony",
+     "before": "the tall thin woman in a red tweed coat takes a breath.",
      "voice": "a shrill gossipy older American woman",
      "en": "We take the bull by the horns.",
-     "after": "the small stocky pony with a lavender ribbon halter does a happy little spin while the tall thin woman in a red tweed coat smiles."
+     "after": "the elegant woman in a mustard linen cardigan nods."
     }
    ],
    "heads": [
@@ -652,6 +902,29 @@
    ],
    "review": [
     "line 4: The phrase 'take the bull by the horns' is an idiom for facing a difficult or challenging situation bravely. Lifting a heavy bowl onto a shelf is a physical task, not a metaphorical confrontat"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "pennington_b7",
+      "amara_b7",
+      "clover_b7"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat firmly lifts a heavy, stubborn mixing bowl onto a high shelf while the pony the small stocky pony with a lavender ribbon halter watches closely, and the elegant woman in a mustard linen cardigan stands close by and smiles; exactly two people and one pony",
+     "before": "the tall thin woman in a red tweed coat strains slightly but grips the bowl tight.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We take the bull by the horns.",
+     "after": "the small stocky pony with a lavender ribbon halter does a happy little spin while the tall thin woman in a red tweed coat smiles."
+    }
    ]
   },
   "bai632c": {
@@ -667,7 +940,7 @@
       "joe_b7"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the tall soft-shouldered man in a royal blue suit and the big sunburnt farmer in a white denim jacket look up at a giant inflatable moon hanging from the bakery ceiling while the tall soft-shouldered man in a royal blue suit holds a giant marshmallow cannon.; exactly two people",
+     "img": "in a cozy home kitchen with fresh bread on a wooden table, the tall soft-shouldered man in a royal blue suit and the big sunburnt farmer in a white denim jacket look up at a giant inflatable moon hanging from the bakery ceiling while the tall soft-shouldered man in a royal blue suit holds a giant marshmallow cannon.; exactly two people",
      "before": "the tall soft-shouldered man in a royal blue suit loads the marshmallow cannon and aims it straight up at the moon.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We should shoot for the moon.",
@@ -763,7 +1036,7 @@
       "clover_b7"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the elegant woman in a mustard linen cardigan holds a bag of giant bread rolls while the small stocky pony with a lavender ribbon halter has a mouth full of them and looks stuffed.; exactly one person and one pony",
+     "img": "on a sunny grassy country lane, the elegant woman in a mustard linen cardigan holds a bag of giant bread rolls while the small stocky pony with a lavender ribbon halter has a mouth full of them and looks stuffed.; exactly one person and one pony",
      "before": "the small stocky pony with a lavender ribbon halter tries to fit three large rolls into its mouth at once, eyes bulging.",
      "voice": "a calm kind American woman doctor",
      "en": "You bite off more than you can chew.",
@@ -800,8 +1073,9 @@
      "img": "in a bright grocery store aisle, the sturdy policewoman in an orange windbreaker sees the elegant woman in a mustard linen cardigan trying to lift a towering stack of cereal boxes while the small stocky pony with a lavender ribbon halter watches from a basket.; exactly two people and one pony",
      "before": "the elegant woman in a mustard linen cardigan wobbles as the stack of boxes threatens to fall on the elegant woman in a mustard linen cardigan.",
      "voice": "a calm kind American woman doctor",
-     "en": "I bite off more than I can chew.",
-     "after": "the sturdy policewoman in an orange windbreaker steps in to help stack the boxes neatly on the shelf."
+     "en": "I bit off more than I can chew.",
+     "after": "the sturdy policewoman in an orange windbreaker steps in to help stack the boxes neatly on the shelf.",
+     "en_cu": "I bite off more than I can chew."
     }
    ],
    "heads": [
@@ -869,11 +1143,11 @@
       "joe_b7"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the little curly-haired girl in an olive corduroy pinafore grabs a pencil and starts drawing a huge smile on the desk, and the big sunburnt farmer in a white denim jacket stands close by and smiles; exactly two people",
-     "before": "the little curly-haired girl in an olive corduroy pinafore stands at an empty desk looking at a blank surface.",
+     "img": "in a sunny school classroom, the little curly-haired girl in an olive corduroy pinafore jumps up from a chair with both fists pumped and an eager smile, and the big sunburnt farmer in a white denim jacket claps; exactly two people",
+     "before": "the little curly-haired girl in an olive corduroy pinafore sits up straight.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I will hit the ground running on this.",
-     "after": "the big sunburnt farmer in a white denim jacket smiles and points at the bright drawing."
+     "after": "the big sunburnt farmer in a white denim jacket smiles."
     }
    ],
    "heads": [
@@ -917,6 +1191,26 @@
      "voice": "a slow rumbling rural American man",
      "en": "We start the hike with energy now.",
      "after": "the little curly-haired girl in an olive corduroy pinafore points ahead at the trail while stepping forward."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "rosie_b7",
+      "joe_b7"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the little curly-haired girl in an olive corduroy pinafore grabs a pencil and starts drawing a huge smile on the desk, and the big sunburnt farmer in a white denim jacket stands close by and smiles; exactly two people",
+     "before": "the little curly-haired girl in an olive corduroy pinafore stands at an empty desk looking at a blank surface.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I will hit the ground running on this.",
+     "after": "the big sunburnt farmer in a white denim jacket smiles and points at the bright drawing."
     }
    ]
   },
@@ -933,11 +1227,11 @@
       "dalton_b7"
      ],
      "ref": null,
-     "img": "in the garage workshop, the tall thin woman in a red tweed coat holds a pair of scissors very close to the hem of the tall soft-shouldered man in a royal blue suit's royal blue suit while the tall soft-shouldered man in a royal blue suit stands rigid with arms stiff at sides.; exactly two people",
-     "before": "the tall thin woman in a red tweed coat points the scissors at the fabric with a serious expression.",
+     "img": "in the garage workshop, the tall thin woman in a red tweed coat holds giant cardboard scissors open around the loose end of a thick soft rope that the tall soft-shouldered man in a royal blue suit holds with both hands; exactly two people",
+     "before": "the tall thin woman in a red tweed coat lifts the scissors.",
      "voice": "a shrill gossipy older American woman",
      "en": "I will cut you some slack.",
-     "after": "the tall soft-shouldered man in a royal blue suit looks relieved and the tall thin woman in a red tweed coat smiles while putting the scissors away."
+     "after": "the tall soft-shouldered man in a royal blue suit smiles with relief."
     },
     {
      "who": [
@@ -945,7 +1239,7 @@
       "dalton_b7"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the tall thin woman in a red tweed coat in a red tweed coat sits on the floor fixing a bicycle tire with the tall soft-shouldered man in a royal blue suit in a royal blue suit watching gently; exactly two people",
+     "img": "in a tidy garage with plain bare walls, the tall thin woman in a red tweed coat in a red tweed coat sits on the floor fixing a bicycle tire with the tall soft-shouldered man in a royal blue suit in a royal blue suit watching gently; exactly two people",
      "before": "the tall thin woman in a red tweed coat pauses wiping forehead",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Let them take it easy for a bit.",
@@ -954,11 +1248,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a red tweed coat in a red tweed coat guides the tall soft-shouldered man in a royal blue suit in a royal blue suit to spin a bicycle wheel on the floor; exactly two people",
-     "before": "the tall soft-shouldered man in a royal blue suit holds the wobbly wheel",
+     "img": "in a tidy garage with plain bare walls, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a red tweed coat sits on the floor fixing a bicycle tire with the tall soft-shouldered man in a royal blue suit watching gently nearby; exactly two people",
+     "before": "the tall thin woman in a red tweed coat holds the tire steady and the tall soft-shouldered man in a royal blue suit stands watching with open hands",
      "voice": "a shrill gossipy older American woman",
      "en": "Just cut them some slack and try again.",
-     "after": "the tall thin woman in a red tweed coat smiles and points to the wheel"
+     "after": "the tall thin woman in a red tweed coat looks up and the tall soft-shouldered man in a royal blue suit smiles softly"
     },
     {
      "who": [
@@ -1050,6 +1344,60 @@
      "voice": "a gentle deep-voiced American teacher",
      "en": "Just cut the dog some slack.",
      "after": "the tall thin woman in a red tweed coat and the tall soft-shouldered man in a royal blue suit clap while the scruffy wire-haired mongrel with a sky blue bandana shakes the grass off and wags its tail."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "pennington_b7",
+      "dalton_b7"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall thin woman in a red tweed coat holds a pair of scissors very close to the hem of the tall soft-shouldered man in a royal blue suit's royal blue suit while the tall soft-shouldered man in a royal blue suit stands rigid with arms stiff at sides.; exactly two people",
+     "before": "the tall thin woman in a red tweed coat points the scissors at the fabric with a serious expression.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I will cut you some slack.",
+     "after": "the tall soft-shouldered man in a royal blue suit looks relieved and the tall thin woman in a red tweed coat smiles while putting the scissors away."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 2"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a tidy garage with plain bare walls, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a red tweed coat in a red tweed coat guides the tall soft-shouldered man in a royal blue suit in a royal blue suit to spin a bicycle wheel on the floor; exactly two people",
+     "before": "the tall soft-shouldered man in a royal blue suit holds the wobbly wheel",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Just cut them some slack and try again.",
+     "after": "the tall thin woman in a red tweed coat smiles and points to the wheel"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a tidy garage with plain bare walls, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in a red tweed coat leans on a workbench watching the tall soft-shouldered man in a royal blue suit hold a bicycle wheel; exactly two people",
+     "before": "the tall thin woman in a red tweed coat watches the tall soft-shouldered man in a royal blue suit struggle with the wheel",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Just cut them some slack and try again.",
+     "after": "the tall soft-shouldered man in a royal blue suit steadies the wheel and smiles"
     }
    ]
   },
@@ -1066,11 +1414,11 @@
       "marmalade_b7"
      ],
      "ref": null,
-     "img": "in the school gym, the short sturdy boy in a purple hooded windbreaker lies on the gym floor upside down with legs in the air, the plump fluffy cat with a green bandana sits nearby watching; exactly one person and one cat",
-     "before": "the short sturdy boy in a purple hooded windbreaker stands upright, then gently rolls backward onto the soft floor",
+     "img": "in the school gym, the short sturdy boy in a purple hooded windbreaker stands with his feet apart, bending forward to look back between his own knees, next to the plump fluffy cat with a green bandana sitting on the floor; exactly one person and one cat",
+     "before": "the short sturdy boy in a purple hooded windbreaker bends down and giggles",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Look, I am head over heels!",
-     "after": "the short sturdy boy in a purple hooded windbreaker stays on back smiling, the plump fluffy cat with a green bandana blinks with wide eyes"
+     "after": "the short sturdy boy in a purple hooded windbreaker laughs at the plump fluffy cat with a green bandana"
     },
     {
      "who": [
@@ -1087,11 +1435,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a purple hooded windbreaker hugs the plump fluffy cat with a green bandana tightly while the plump fluffy cat with a green bandana leans against the short sturdy boy in a purple hooded windbreaker.; exactly one person and one cat",
-     "before": "the short sturdy boy in a purple hooded windbreaker and the plump fluffy cat with a green bandana sit close together on the porch.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a purple hooded windbreaker lies head over heels on the wooden front porch beside the plump fluffy cat with a green bandana; exactly one person and one cat",
+     "before": "the short sturdy boy in a purple hooded windbreaker sits normally beside the plump fluffy cat with a green bandana",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I am head over heels for him.",
-     "after": "the plump fluffy cat with a green bandana purrs and rubs against the short sturdy boy in a purple hooded windbreaker's hand."
+     "after": "the short sturdy boy in a purple hooded windbreaker rolls onto back smiling beside the plump fluffy cat with a green bandana"
     },
     {
      "who": [
@@ -1099,11 +1447,11 @@
       "marmalade_b7"
      ],
      "ref": null,
-     "img": "in the cozy public library, the short sturdy boy in a purple hooded windbreaker and the plump fluffy cat with a green bandana sit on the floor smiling at a toy robot.; exactly one person and one cat",
-     "before": "the short sturdy boy in a purple hooded windbreaker picks up a soft toy robot and shows it to the plump fluffy cat with a green bandana.",
+     "img": "in a cozy reading room with soft armchairs, the short sturdy boy in a purple hooded windbreaker and the plump fluffy cat with a green bandana hug a big toy robot tightly with delighted faces; exactly one person and one cat",
+     "before": "the short sturdy boy in a purple hooded windbreaker opens both arms.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "We are head over heels for toys.",
-     "after": "the plump fluffy cat with a green bandana bats the toy gently with a paw."
+     "after": "the plump fluffy cat with a green bandana closes its eyes happily."
     }
    ],
    "heads": [
@@ -1147,6 +1495,63 @@
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Look, I am head over heels!",
      "after": "the plump fluffy cat with a green bandana blinks and the short sturdy boy in a purple hooded windbreaker lands softly on a mat."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "oscar_b7",
+      "marmalade_b7"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short sturdy boy in a purple hooded windbreaker and the plump fluffy cat with a green bandana sit on the floor smiling at a toy robot.; exactly one person and one cat",
+     "before": "the short sturdy boy in a purple hooded windbreaker picks up a soft toy robot and shows it to the plump fluffy cat with a green bandana.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We are head over heels for toys.",
+     "after": "the plump fluffy cat with a green bandana bats the toy gently with a paw."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "thừa tay (một người có hơn hai bàn tay)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a purple hooded windbreaker hugs the plump fluffy cat with a green bandana tightly while the plump fluffy cat with a green bandana leans against the short sturdy boy in a purple hooded windbreaker.; exactly one person and one cat",
+     "before": "the short sturdy boy in a purple hooded windbreaker and the plump fluffy cat with a green bandana sit close together on the porch.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am head over heels for him.",
+     "after": "the plump fluffy cat with a green bandana purrs and rubs against the short sturdy boy in a purple hooded windbreaker's hand."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "oscar_b7",
+      "marmalade_b7"
+     ],
+     "ref": null,
+     "img": "in the school gym, the short sturdy boy in a purple hooded windbreaker lies on the gym floor upside down with legs in the air, the plump fluffy cat with a green bandana sits nearby watching; exactly one person and one cat",
+     "before": "the short sturdy boy in a purple hooded windbreaker stands upright, then gently rolls backward onto the soft floor",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Look, I am head over heels!",
+     "after": "the short sturdy boy in a purple hooded windbreaker stays on back smiling, the plump fluffy cat with a green bandana blinks with wide eyes"
     }
    ]
   },
@@ -1159,6 +1564,76 @@
    "shots": [
     {
      "who": [
+      "joe_b7"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the big sunburnt farmer in a white denim jacket runs in place on the sand holding a tiny toy flag high; exactly one person",
+     "before": "the big sunburnt farmer in a white denim jacket stands still on the beach with the flag low",
+     "voice": "a slow rumbling rural American man",
+     "en": "I can't run the show!",
+     "after": "the big sunburnt farmer in a white denim jacket jumps up and down waving the flag"
+    },
+    {
+     "who": [
+      "joe_b7"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the big sunburnt farmer in a white denim jacket stirs a toy pot with a large wooden spoon; exactly one person",
+     "before": "the big sunburnt farmer in a white denim jacket holds the spoon still above the pot",
+     "voice": "a slow rumbling rural American man",
+     "en": "The person in charge is cooking now.",
+     "after": "the big sunburnt farmer in a white denim jacket nods with a big smile"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the big sunburnt farmer in a white denim jacket places the wooden spoon on the counter and steps back with open hands; exactly one person",
+     "before": "the big sunburnt farmer in a white denim jacket holds the wooden spoon while stirring a toy pot",
+     "voice": "a slow rumbling rural American man",
+     "en": "Now you run the show.",
+     "after": "the big sunburnt farmer in a white denim jacket stands with open hands while the spoon rests on the counter"
+    },
+    {
+     "who": [
+      "joe_b7"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the big sunburnt farmer in a white denim jacket holds the megaphone up high; exactly one person",
+     "before": "the big sunburnt farmer in a white denim jacket stands still ready",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I will run the show today.",
+     "after": "the big sunburnt farmer in a white denim jacket smiles"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
       "joe_b7",
       "biscuit_b7"
      ],
@@ -1170,9 +1645,35 @@
      "after": "the scruffy wire-haired mongrel with a sky blue bandana trips over the flag and wags tail happily."
     },
     {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "joe_b7",
-      "biscuit_b7"
+      "joe_b7"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the big sunburnt farmer in a white denim jacket and the scruffy wire-haired mongrel with a sky blue bandana run together on the sand in front of a striped puppet theater; exactly one person and one dog",
+     "before": "the big sunburnt farmer in a white denim jacket points ahead.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I can't run the show!",
+     "after": "the scruffy wire-haired mongrel with a sky blue bandana wags its tail."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "joe_b7"
      ],
      "ref": null,
      "img": "in the farmhouse kitchen, the big sunburnt farmer in a white denim jacket stands at the stove stirring a pot while the scruffy wire-haired mongrel with a sky blue bandana watches.; exactly one person and one dog",
@@ -1182,6 +1683,14 @@
      "after": "the scruffy wire-haired mongrel with a sky blue bandana barks once and wags tail."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the big sunburnt farmer in a white denim jacket hands the wooden spoon to the scruffy wire-haired mongrel with a sky blue bandana and steps back.; exactly one person and one dog",
@@ -1191,9 +1700,16 @@
      "after": "the scruffy wire-haired mongrel with a sky blue bandana holds the spoon and spins in a circle."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "joe_b7",
-      "biscuit_b7",
       "pennington_b7"
      ],
      "ref": null,
@@ -1203,24 +1719,6 @@
      "en": "I will run the show today.",
      "after": "the scruffy wire-haired mongrel with a sky blue bandana chases a duck and the big sunburnt farmer in a white denim jacket laughs."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     2
-    ]
    ]
   },
   "bai633b": {
@@ -1270,11 +1768,11 @@
       "grace_b7"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the short sturdy boy in a purple hooded windbreaker, the tall soft-shouldered man in a royal blue suit, and the sturdy policewoman in an orange windbreaker look at a plush toy together; exactly three people",
-     "before": "they stand on the sidewalk",
+     "img": "on a quiet city sidewalk, the short sturdy boy in a purple hooded windbreaker, the tall soft-shouldered man in a royal blue suit and the sturdy policewoman in an orange windbreaker each raise one hand high with eager faces around a big plush toy; exactly three people",
+     "before": "the short sturdy boy in a purple hooded windbreaker looks at the toy.",
      "voice": "a firm friendly American policewoman",
      "en": "We all have a say.",
-     "after": "they all smile"
+     "after": "the sturdy policewoman in an orange windbreaker smiles."
     }
    ],
    "heads": [
@@ -1339,6 +1837,27 @@
      "voice": "a firm friendly American policewoman",
      "en": "We all have a say.",
      "after": "the sturdy policewoman in an orange windbreaker and the short sturdy boy in a purple hooded windbreaker both laugh and pat the soft toy."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "oscar_b7",
+      "dalton_b7",
+      "grace_b7"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the short sturdy boy in a purple hooded windbreaker, the tall soft-shouldered man in a royal blue suit, and the sturdy policewoman in an orange windbreaker look at a plush toy together; exactly three people",
+     "before": "they stand on the sidewalk",
+     "voice": "a firm friendly American policewoman",
+     "en": "We all have a say.",
+     "after": "they all smile"
     }
    ]
   },
@@ -1530,11 +2049,11 @@
       "joe_b7"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket hold hands and sprint in a circle around a hay bale while a dog barks.; exactly two people",
-     "before": "the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket link arms and start jogging in place with exaggerated speed.",
+     "img": "on a grassy field beside plain striped tents and balloons, the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket hold hands and run in a tight circle on the grass; exactly two people",
+     "before": "they stand still holding hands",
      "voice": "a calm kind American woman doctor",
      "en": "it runs in the family",
-     "after": "the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket stop laughing and bow slightly."
+     "after": "they stop in place smiling"
     },
     {
      "who": [
@@ -1542,7 +2061,7 @@
       "joe_b7"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the big sunburnt farmer in a white denim jacket points to the elegant woman in a mustard linen cardigan's mustache while the elegant woman in a mustard linen cardigan touches her own mustache, showing they match.; exactly two people",
+     "img": "on a quiet garden path beside a low white fence, the big sunburnt farmer in a white denim jacket points to the elegant woman in a mustard linen cardigan's mustache while the elegant woman in a mustard linen cardigan touches her own mustache, showing they match.; exactly two people",
      "before": "the big sunburnt farmer in a white denim jacket looks at the elegant woman in a mustard linen cardigan and then at his reflection in a shop window.",
      "voice": "a slow rumbling rural American man",
      "en": "This trait is shared by us.",
@@ -1551,7 +2070,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket both trip over the same small rock on the sidewalk at the same time.; exactly two people",
+     "img": "on a quiet garden path beside a low white fence, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket both trip over the same small rock on the sidewalk at the same time.; exactly two people",
      "before": "the elegant woman in a mustard linen cardigan steps forward carefully while the big sunburnt farmer in a white denim jacket looks at his feet.",
      "voice": "a calm kind American woman doctor",
      "en": "Clumsy feet run in the family.",
@@ -1563,7 +2082,7 @@
       "joe_b7"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the big sunburnt farmer in a white denim jacket and the elegant woman in a mustard linen cardigan both pick up a red apple and start eating it with identical big bites.; exactly two people",
+     "img": "on a grassy yard beside a wooden table piled with fresh fruit, the big sunburnt farmer in a white denim jacket and the elegant woman in a mustard linen cardigan both pick up a red apple and start eating it with identical big bites.; exactly two people",
      "before": "the big sunburnt farmer in a white denim jacket reaches for an apple while the elegant woman in a mustard linen cardigan looks at a basket nearby.",
      "voice": "a slow rumbling rural American man",
      "en": "Loving apples run in the family.",
@@ -1573,7 +2092,7 @@
    "heads": [
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -1587,6 +2106,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "amara_b7",
+      "joe_b7"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket hold hands and sprint in a circle around a hay bale while a dog barks.; exactly two people",
+     "before": "the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket link arms and start jogging in place with exaggerated speed.",
+     "voice": "a calm kind American woman doctor",
+     "en": "it runs in the family",
+     "after": "the elegant woman in a mustard linen cardigan and the big sunburnt farmer in a white denim jacket stop laughing and bow slightly."
+    }
    ]
   },
   "bai634e": {
@@ -1626,21 +2167,22 @@
      "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a purple hooded windbreaker and the tall soft-shouldered man in a royal blue suit sit on the library floor sharing a broken toy; exactly two people",
      "before": "the short sturdy boy in a purple hooded windbreaker points at the toy while the tall soft-shouldered man in a royal blue suit smiles",
      "voice": "a gentle deep-voiced American teacher",
-     "en": "Our blood is thicker than friends.",
-     "after": "the tall soft-shouldered man in a royal blue suit puts an arm around the short sturdy boy in a purple hooded windbreaker and they laugh"
+     "en": "Yes, blood is thicker than water.",
+     "after": "the tall soft-shouldered man in a royal blue suit puts an arm around the short sturdy boy in a purple hooded windbreaker and they laugh",
+     "en_cu": "Our blood is thicker than friends."
     },
     {
      "who": [
       "oscar_b7",
-      "dalton_b7",
-      "biscuit_b7"
+      "dalton_b7"
      ],
      "ref": null,
-     "img": "in the school gym, the short sturdy boy in a purple hooded windbreaker trips and falls on the soft gym mat; the tall soft-shouldered man in a royal blue suit rushes over to help the short sturdy boy in a purple hooded windbreaker up while the scruffy wire-haired mongrel with a sky blue bandana brings a soft toy to cheer the short sturdy boy in a purple hooded windbreaker up.; exactly two people and one dog",
-     "before": "the short sturdy boy in a purple hooded windbreaker falls down and looks surprised.",
+     "img": "in the school gym, the short sturdy boy in a purple hooded windbreaker and the tall soft-shouldered man in a royal blue suit hold a soft toy together on the gym mat; exactly two people",
+     "before": "the short sturdy boy in a purple hooded windbreaker sits on the mat looking down",
      "voice": "a lively nine-year-old American boy, quick excited voice",
-     "en": "My blood is thicker than water.",
-     "after": "the short sturdy boy in a purple hooded windbreaker stands up, hugs the tall soft-shouldered man in a royal blue suit, and pets the scruffy wire-haired mongrel with a sky blue bandana."
+     "en": "For us, blood is thicker than water.",
+     "after": "the tall soft-shouldered man in a royal blue suit lifts the toy near the short sturdy boy in a purple hooded windbreaker's face",
+     "en_cu": "My blood is thicker than water."
     }
    ],
    "heads": [
@@ -1658,7 +2200,7 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -1719,6 +2261,47 @@
      "voice": "a gentle deep-voiced American teacher",
      "en": "Our blood is thicker than friends.",
      "after": "the short sturdy boy in a purple hooded windbreaker nods and leans into the tall soft-shouldered man in a royal blue suit's side."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "vẽ hai con chó, không ai ôm cậu bé"
+     ],
+     "who": [
+      "oscar_b7",
+      "dalton_b7",
+      "biscuit_b7"
+     ],
+     "ref": null,
+     "img": "in the school gym, the short sturdy boy in a purple hooded windbreaker trips and falls on the soft gym mat; the tall soft-shouldered man in a royal blue suit rushes over to help the short sturdy boy in a purple hooded windbreaker up while the scruffy wire-haired mongrel with a sky blue bandana brings a soft toy to cheer the short sturdy boy in a purple hooded windbreaker up.; exactly two people and one dog",
+     "before": "the short sturdy boy in a purple hooded windbreaker falls down and looks surprised.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "My blood is thicker than water.",
+     "after": "the short sturdy boy in a purple hooded windbreaker stands up, hugs the tall soft-shouldered man in a royal blue suit, and pets the scruffy wire-haired mongrel with a sky blue bandana."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "oscar_b7",
+      "dalton_b7"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall soft-shouldered man in a royal blue suit kneels on the soft gym mat and gives the short sturdy boy in a purple hooded windbreaker a big warm hug, with the scruffy wire-haired mongrel with a sky blue bandana sitting close beside them; exactly two people and one dog",
+     "before": "the short sturdy boy in a purple hooded windbreaker sits on the mat with a sad face.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "My blood is thicker than water.",
+     "after": "the short sturdy boy in a purple hooded windbreaker smiles and pats the scruffy wire-haired mongrel with a sky blue bandana."
     }
    ]
   },
@@ -1735,11 +2318,11 @@
       "grace_b7"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat holds a giant clay pod split open while two tiny clay peas sit inside wearing matching red coats, while the sturdy policewoman in an orange windbreaker stands nearby; exactly two people",
-     "before": "the tall thin woman in a red tweed coat looks confused holding the clay pod, the sturdy policewoman in an orange windbreaker leans in laughing.",
+     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat and the sturdy policewoman in an orange windbreaker stand side by side in a red coat and orange windbreaker holding a giant open clay pod with two matching clay peas inside; exactly two people",
+     "before": "they hold the pod steady facing forward",
      "voice": "a shrill gossipy older American woman",
      "en": "Look, we are two peas in a pod.",
-     "after": "the sturdy policewoman in an orange windbreaker wipes a tear of laughter while the clay peas wobble."
+     "after": "they smile at the camera"
     },
     {
      "who": [
@@ -1747,11 +2330,11 @@
       "grace_b7"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the tall thin woman in a red tweed coat and the sturdy policewoman in an orange windbreaker sit side by side wearing identical orange sweaters and drinking from matching metal mugs.; exactly two people",
-     "before": "the tall thin woman in a red tweed coat sips coffee, the sturdy policewoman in an orange windbreaker points to their matching outfits.",
+     "img": "at the town park by the duck pond, the tall thin woman in a red tweed coat and the sturdy policewoman in an orange windbreaker stand side by side in the park wearing identical orange sweaters with arms linked; exactly two people",
+     "before": "They stand still holding hands.",
      "voice": "a firm friendly American policewoman",
      "en": "We love the same coffee and colors.",
-     "after": "the tall thin woman in a red tweed coat smiles and nudges the sturdy policewoman in an orange windbreaker with an elbow."
+     "after": "They smile at each other."
     },
     {
      "who": [],
@@ -1769,7 +2352,7 @@
       "ivy_b7"
      ],
      "ref": null,
-     "img": "on a sandy beach, the tall thin woman in a red tweed coat and the slim eleven-year-old girl in a brown wool blazer stand side by side wearing identical brown wool blazers and holding matching blue buckets, while the sturdy policewoman in an orange windbreaker watches from a distance.; exactly three people",
+     "img": "on a sandy beach, the tall thin woman in a red tweed coat and the slim eleven-year-old girl in a brown wool blazer stand side by side in the same pose, each holding the same blue bucket, while the sturdy policewoman in an orange windbreaker watches from a distance; exactly three people",
      "before": "the slim eleven-year-old girl in a brown wool blazer holds up a bucket, the tall thin woman in a red tweed coat nods while smiling.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "We are two peas in a pod.",
@@ -1783,7 +2366,7 @@
     ],
     [
      2,
-     2
+     0
     ],
     [
      2,
@@ -1793,6 +2376,89 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "pennington_b7",
+      "grace_b7"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat holds a giant clay pod split open while two tiny clay peas sit inside wearing matching red coats, while the sturdy policewoman in an orange windbreaker stands nearby; exactly two people",
+     "before": "the tall thin woman in a red tweed coat looks confused holding the clay pod, the sturdy policewoman in an orange windbreaker leans in laughing.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Look, we are two peas in a pod.",
+     "after": "the sturdy policewoman in an orange windbreaker wipes a tear of laughter while the clay peas wobble."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Viên cảnh sát Grace bị vẽ thành đàn ông có râu. Grace phải là phụ nữ, mặt nhẵn, dáng nữ, tóc vàng tết một bím dài."
+     ],
+     "who": [
+      "pennington_b7",
+      "grace_b7"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the tall thin woman in a red tweed coat and the sturdy policewoman in an orange windbreaker sit side by side inside a giant open green pea pod cushion with identical happy smiles; exactly two people",
+     "before": "the tall thin woman in a red tweed coat settles in.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Look, we are two peas in a pod.",
+     "after": "the sturdy policewoman in an orange windbreaker giggles."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Viên cảnh sát Grace bị vẽ thành đàn ông có râu. Grace phải là phụ nữ, mặt nhẵn, dáng nữ, tóc vàng tết một bím dài."
+     ],
+     "who": [
+      "pennington_b7",
+      "grace_b7"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the tall thin woman in a red tweed coat and the sturdy policewoman in an orange windbreaker sit side by side wearing identical orange sweaters and drinking from matching metal mugs.; exactly two people",
+     "before": "the tall thin woman in a red tweed coat sips coffee, the sturdy policewoman in an orange windbreaker points to their matching outfits.",
+     "voice": "a firm friendly American policewoman",
+     "en": "We love the same coffee and colors.",
+     "after": "the tall thin woman in a red tweed coat smiles and nudges the sturdy policewoman in an orange windbreaker with an elbow."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [
+      "pennington_b7",
+      "grace_b7",
+      "ivy_b7"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the tall thin woman in a red tweed coat and the slim eleven-year-old girl in a brown wool blazer stand side by side wearing identical brown wool blazers and holding matching blue buckets, while the sturdy policewoman in an orange windbreaker watches from a distance.; exactly three people",
+     "before": "the slim eleven-year-old girl in a brown wool blazer holds up a bucket, the tall thin woman in a red tweed coat nods while smiling.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We are two peas in a pod.",
+     "after": "the tall thin woman in a red tweed coat and the sturdy policewoman in an orange windbreaker high-five the slim eleven-year-old girl in a brown wool blazer with their buckets."
+    }
    ]
   },
   "bai635a": {
@@ -1901,24 +2567,24 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the sturdy policewoman in an orange windbreaker leans forward with big eyes while the short sturdy boy in a purple hooded windbreaker whispers a secret into a cupped hand.; exactly two people",
-     "before": "the short sturdy boy in a purple hooded windbreaker leans in and the sturdy policewoman in an orange windbreaker leans in to listen.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a purple hooded windbreaker leans forward with both hands cupped behind the ears and a big eager smile toward the sturdy policewoman in an orange windbreaker, who holds the storybook; exactly two people",
+     "before": "the short sturdy boy in a purple hooded windbreaker scoots closer.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I am all ears for your story.",
-     "after": "the sturdy policewoman in an orange windbreaker nods with a big smile."
+     "after": "the sturdy policewoman in an orange windbreaker smiles."
     },
     {
      "who": [
       "oscar_b7",
-      "grace_b7",
-      "biscuit_b7"
+      "grace_b7"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the sturdy policewoman in an orange windbreaker crouches low to listen while the short sturdy boy in a purple hooded windbreaker points at a bush and the scruffy wire-haired mongrel with a sky blue bandana sits with a tilted head.; exactly two people and one dog",
-     "before": "the sturdy policewoman in an orange windbreaker crouches low and the short sturdy boy in a purple hooded windbreaker points at a bush.",
+     "img": "on a trail in the autumn woods, the short sturdy boy in a purple hooded windbreaker and the sturdy policewoman in an orange windbreaker crouch low with hands cupped beside their ears to listen to the noise; exactly two people",
+     "before": "the short sturdy boy in a purple hooded windbreaker and the sturdy policewoman in an orange windbreaker stand upright on the trail",
      "voice": "a lively nine-year-old American boy, quick excited voice",
-     "en": "We are all ears for the noise.",
-     "after": "the scruffy wire-haired mongrel with a sky blue bandana perks up ears and the sturdy policewoman in an orange windbreaker smiles."
+     "en": "We are all ears now.",
+     "after": "the short sturdy boy in a purple hooded windbreaker and the sturdy policewoman in an orange windbreaker nod at each other",
+     "en_cu": "We are all ears for the noise."
     }
    ],
    "heads": [
@@ -1936,8 +2602,47 @@
     ],
     [
      2,
-     1
+     0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the sturdy policewoman in an orange windbreaker leans forward with big eyes while the short sturdy boy in a purple hooded windbreaker whispers a secret into a cupped hand.; exactly two people",
+     "before": "the short sturdy boy in a purple hooded windbreaker leans in and the sturdy policewoman in an orange windbreaker leans in to listen.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I am all ears for your story.",
+     "after": "the sturdy policewoman in an orange windbreaker nods with a big smile."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "oscar_b7",
+      "grace_b7"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the sturdy policewoman in an orange windbreaker crouches low to listen while the short sturdy boy in a purple hooded windbreaker points at a bush and the scruffy wire-haired mongrel with a sky blue bandana sits with a tilted head.; exactly two people and one dog",
+     "before": "the sturdy policewoman in an orange windbreaker crouches low and the short sturdy boy in a purple hooded windbreaker points at a bush.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We are all ears for the noise.",
+     "after": "the scruffy wire-haired mongrel with a sky blue bandana perks up ears and the sturdy policewoman in an orange windbreaker smiles."
+    }
    ]
   },
   "bai635e": {
@@ -1953,11 +2658,11 @@
       "rosie_b7"
      ],
      "ref": null,
-     "img": "on the green soccer field, the strong athletic woman in a navy athletic vest accidentally knocks over a giant plastic teapot, causing hot liquid to pour all over the grass while the little curly-haired girl in an olive corduroy pinafore watches with wide eyes.; exactly two people",
-     "before": "the strong athletic woman in a navy athletic vest swings a soccer ball, hits the teapot, and liquid splashes everywhere.",
+     "img": "on the green soccer field, the strong athletic woman in a navy athletic vest presses both hands on both cheeks beside a giant tipped-over toy teapot and a big brown puddle on the grass, and the little curly-haired girl in an olive corduroy pinafore stares; exactly two people",
+     "before": "the strong athletic woman in a navy athletic vest gasps.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I did not mean to spill the tea.",
-     "after": "the strong athletic woman in a navy athletic vest shrugs helplessly while the little curly-haired girl in an olive corduroy pinafore giggles at the mess."
+     "after": "the little curly-haired girl in an olive corduroy pinafore smiles."
     },
     {
      "who": [
@@ -1974,11 +2679,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an olive corduroy pinafore grabs a mug from the workbench and playfully pretends to dump imaginary liquid into the strong athletic woman in a navy athletic vest's hands while laughing.; exactly two people",
-     "before": "the little curly-haired girl in an olive corduroy pinafore gestures wildly with the mug and the strong athletic woman in a navy athletic vest leans forward excitedly.",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy athletic vest leans close to the little curly-haired girl in an olive corduroy pinafore with a big hand cupped beside the mouth, sharing a secret next to the hidden box; exactly two people",
+     "before": "the strong athletic woman in a navy athletic vest looks around.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Okay, I will spill the tea.",
-     "after": "the little curly-haired girl in an olive corduroy pinafore claps hands happily while the strong athletic woman in a navy athletic vest starts talking fast."
+     "after": "the little curly-haired girl in an olive corduroy pinafore opens both eyes wide."
     },
     {
      "who": [
@@ -2016,6 +2721,45 @@
     "line 2: The sentence 'You need to tell the secret now' is a direct command that does not naturally introduce or explain the idiom 'spill the tea' to a child. It fails to connect the action of telling ",
     "line 3: The action of 'pretending to dump imaginary liquid' while saying 'I will spill the tea' is confusing because the speaker is promising to reveal information, not performing the physical act of ",
     "line 4: The phrase 'spilling the tea' is used correctly, but the context of 'whispering loudly' while pointing at a 'broken bike chain' is illogical. A bike chain is a mechanical object, not gossip or"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "dani_b7",
+      "rosie_b7"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the strong athletic woman in a navy athletic vest accidentally knocks over a giant plastic teapot, causing hot liquid to pour all over the grass while the little curly-haired girl in an olive corduroy pinafore watches with wide eyes.; exactly two people",
+     "before": "the strong athletic woman in a navy athletic vest swings a soccer ball, hits the teapot, and liquid splashes everywhere.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I did not mean to spill the tea.",
+     "after": "the strong athletic woman in a navy athletic vest shrugs helplessly while the little curly-haired girl in an olive corduroy pinafore giggles at the mess."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an olive corduroy pinafore grabs a mug from the workbench and playfully pretends to dump imaginary liquid into the strong athletic woman in a navy athletic vest's hands while laughing.; exactly two people",
+     "before": "the little curly-haired girl in an olive corduroy pinafore gestures wildly with the mug and the strong athletic woman in a navy athletic vest leans forward excitedly.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "Okay, I will spill the tea.",
+     "after": "the little curly-haired girl in an olive corduroy pinafore claps hands happily while the strong athletic woman in a navy athletic vest starts talking fast."
+    }
    ]
   },
   "bai634c": {
@@ -2031,11 +2775,11 @@
       "clover_b7"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the tall soft-shouldered man in a royal blue suit holds a tiny rain cloud that drops water on a giant paper check while the small stocky pony with a lavender ribbon halter watches with a confused pony expression.; exactly one person and one pony",
-     "before": "the tall soft-shouldered man in a royal blue suit holds a tiny rain cloud that drops water on a giant paper check while the small stocky pony with a lavender ribbon halter watches with a confused pony expression.",
+     "img": "in a tidy garage with plain bare walls, the tall soft-shouldered man in a royal blue suit proudly holds out a giant fluffy toy rain cloud with both hands toward the small stocky pony with a lavender ribbon halter; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a royal blue suit smiles.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Can I take a rain check?",
-     "after": "the small stocky pony with a lavender ribbon halter snorts and shakes its head as the paper check floats away."
+     "after": "the small stocky pony with a lavender ribbon halter blinks in surprise."
     },
     {
      "who": [
@@ -2052,11 +2796,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a royal blue suit offers the soccer ball to the small stocky pony with a lavender ribbon halter who shakes its head and holds up a paw for a future promise.; exactly one person and one pony",
-     "before": "the tall soft-shouldered man in a royal blue suit offers the soccer ball to the small stocky pony with a lavender ribbon halter who shakes its head and holds up a paw for a future promise.",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a royal blue suit holds the soccer ball close and points far into the distance with a hopeful smile beside the small stocky pony with a lavender ribbon halter; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a royal blue suit looks at the ball.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Can we take a rain check?",
-     "after": "the small stocky pony with a lavender ribbon halter nods enthusiastically and trots in a small circle."
+     "after": "the small stocky pony with a lavender ribbon halter nods its head."
     },
     {
      "who": [
@@ -2089,6 +2833,45 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "dalton_b7",
+      "clover_b7"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall soft-shouldered man in a royal blue suit holds a tiny rain cloud that drops water on a giant paper check while the small stocky pony with a lavender ribbon halter watches with a confused pony expression.; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a royal blue suit holds a tiny rain cloud that drops water on a giant paper check while the small stocky pony with a lavender ribbon halter watches with a confused pony expression.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Can I take a rain check?",
+     "after": "the small stocky pony with a lavender ribbon halter snorts and shakes its head as the paper check floats away."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a royal blue suit offers the soccer ball to the small stocky pony with a lavender ribbon halter who shakes its head and holds up a paw for a future promise.; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a royal blue suit offers the soccer ball to the small stocky pony with a lavender ribbon halter who shakes its head and holds up a paw for a future promise.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Can we take a rain check?",
+     "after": "the small stocky pony with a lavender ribbon halter nods enthusiastically and trots in a small circle."
+    }
    ]
   },
   "bai635c": {
@@ -2334,11 +3117,11 @@
       "marmalade_b7"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the little curly-haired girl in an olive corduroy pinafore holds a tiny megaphone to her ear while the plump fluffy cat with a green bandana tries to catch invisible sound waves with a butterfly net.; exactly one person and one cat",
-     "before": "the little curly-haired girl in an olive corduroy pinafore points the megaphone at the plump fluffy cat with a green bandana who is chasing floating speech bubbles.",
+     "img": "in a cozy home dining nook with a checkered tablecloth, the little curly-haired girl in an olive corduroy pinafore calls into a giant toy megaphone, and the plump fluffy cat with a green bandana listens with both ears perked forward; exactly one person and one cat",
+     "before": "the little curly-haired girl in an olive corduroy pinafore lifts the megaphone.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "It spreads by word of mouth.",
-     "after": "the plump fluffy cat with a green bandana accidentally nets a floating pie crust."
+     "after": "the plump fluffy cat with a green bandana twitches its ears."
     },
     {
      "who": [
@@ -2355,11 +3138,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an olive corduroy pinafore whispers to a duck who quacks loudly to the cows, while the plump fluffy cat with a green bandana stands nearby; exactly one person and one cat",
-     "before": "the little curly-haired girl in an olive corduroy pinafore puts a hand to her mouth and looks at the duck.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an olive corduroy pinafore cups both hands around the mouth and calls out loudly beside the plump fluffy cat with a green bandana, who perks up both ears; exactly one person and one cat",
+     "before": "the little curly-haired girl in an olive corduroy pinafore takes a breath.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "The news travels by word of mouth.",
-     "after": "The ducks and cows all look at the little curly-haired girl in an olive corduroy pinafore and smile."
+     "after": "the plump fluffy cat with a green bandana listens."
     },
     {
      "who": [
@@ -2386,12 +3169,51 @@
     ],
     [
      1,
-     3
+     2
     ],
     [
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "rosie_b7",
+      "marmalade_b7"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the little curly-haired girl in an olive corduroy pinafore holds a tiny megaphone to her ear while the plump fluffy cat with a green bandana tries to catch invisible sound waves with a butterfly net.; exactly one person and one cat",
+     "before": "the little curly-haired girl in an olive corduroy pinafore points the megaphone at the plump fluffy cat with a green bandana who is chasing floating speech bubbles.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "It spreads by word of mouth.",
+     "after": "the plump fluffy cat with a green bandana accidentally nets a floating pie crust."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an olive corduroy pinafore whispers to a duck who quacks loudly to the cows, while the plump fluffy cat with a green bandana stands nearby; exactly one person and one cat",
+     "before": "the little curly-haired girl in an olive corduroy pinafore puts a hand to her mouth and looks at the duck.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The news travels by word of mouth.",
+     "after": "The ducks and cows all look at the little curly-haired girl in an olive corduroy pinafore and smile."
+    }
    ]
   },
   "bai633e": {
@@ -2427,12 +3249,12 @@
     },
     {
      "who": [],
-     "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan leans in close to the little curly-haired girl in an olive corduroy pinafore who is staring at a butterfly on a flower while holding a stuffed cat toy.; exactly two people",
-     "before": "the little curly-haired girl in an olive corduroy pinafore watches the butterfly fly away without moving or making a sound.",
+     "ref": null,
+     "img": "in the sunny backyard, the elegant woman in a mustard linen cardigan cups one hand behind one ear and leans toward the little curly-haired girl in an olive corduroy pinafore, who covers her mouth shyly with both hands; exactly two people",
+     "before": "the elegant woman in a mustard linen cardigan waits and smiles.",
      "voice": "a calm kind American woman doctor",
      "en": "Has the cat got your tongue?",
-     "after": "the little curly-haired girl in an olive corduroy pinafore shakes head and giggles while pointing at the flower."
+     "after": "the little curly-haired girl in an olive corduroy pinafore looks down shyly."
     },
     {
      "who": [
@@ -2440,11 +3262,11 @@
       "rosie_b7"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the elegant woman in a mustard linen cardigan stands behind a counter with a tray of muffins while the little curly-haired girl in an olive corduroy pinafore stands with hands in pockets looking at a stuffed cat on the table.; exactly two people",
-     "before": "the elegant woman in a mustard linen cardigan offers a muffin to the little curly-haired girl in an olive corduroy pinafore who stays silent and looks down.",
+     "img": "in a cozy home kitchen with fresh bread on a wooden table, the elegant woman in a mustard linen cardigan tilts the head with a curious face and both hands on the hips, and the little curly-haired girl in an olive corduroy pinafore hides both hands behind the back and looks shyly down; exactly two people",
+     "before": "the elegant woman in a mustard linen cardigan waits.",
      "voice": "a calm kind American woman doctor",
      "en": "I wonder if the cat got your tongue?",
-     "after": "the little curly-haired girl in an olive corduroy pinafore looks up and smiles while reaching for a muffin."
+     "after": "the little curly-haired girl in an olive corduroy pinafore smiles a little."
     }
    ],
    "heads": [
@@ -2458,11 +3280,11 @@
     ],
     [
      2,
-     2
+     0
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -2485,6 +3307,60 @@
      "voice": "a calm kind American woman doctor",
      "en": "Did the cat get your tongue?",
      "after": "the elegant woman in a mustard linen cardigan pulls the puppet away and the little curly-haired girl in an olive corduroy pinafore laughs happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan leans in close to the little curly-haired girl in an olive corduroy pinafore who is staring at a butterfly on a flower while holding a stuffed cat toy.; exactly two people",
+     "before": "the little curly-haired girl in an olive corduroy pinafore watches the butterfly fly away without moving or making a sound.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Has the cat got your tongue?",
+     "after": "the little curly-haired girl in an olive corduroy pinafore shakes head and giggles while pointing at the flower."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "amara_b7",
+      "rosie_b7"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the elegant woman in a mustard linen cardigan stands behind a counter with a tray of muffins while the little curly-haired girl in an olive corduroy pinafore stands with hands in pockets looking at a stuffed cat on the table.; exactly two people",
+     "before": "the elegant woman in a mustard linen cardigan offers a muffin to the little curly-haired girl in an olive corduroy pinafore who stays silent and looks down.",
+     "voice": "a calm kind American woman doctor",
+     "en": "I wonder if the cat got your tongue?",
+     "after": "the little curly-haired girl in an olive corduroy pinafore looks up and smiles while reaching for a muffin."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "hai bà cháu ngồi ghế, không ai gặng hỏi"
+     ],
+     "who": [],
+     "ref": null,
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a mustard linen cardigan leans far toward the little curly-haired girl in an olive corduroy pinafore with both hands on both knees and a curious raised eyebrow; exactly two people",
+     "before": "the elegant woman in a mustard linen cardigan waits.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Has the cat got your tongue?",
+     "after": "the little curly-haired girl in an olive corduroy pinafore looks shyly down."
     }
    ]
   },
@@ -2671,11 +3547,11 @@
       "clover_b7"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the tall soft-shouldered man in a royal blue suit points at a tiny blue bird perched on the small stocky pony with a lavender ribbon halter's ear while the small stocky pony with a lavender ribbon halter looks confused.; exactly one person and one pony",
-     "before": "the tall soft-shouldered man in a royal blue suit leans close to the small stocky pony with a lavender ribbon halter and gestures toward the bird on the small stocky pony with a lavender ribbon halter's head.",
+     "img": "on a quiet city sidewalk, the tall soft-shouldered man in a royal blue suit cups one hand behind the ear and leans toward a big round blue toy bird on a post beside the small stocky pony with a lavender ribbon halter; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a royal blue suit leans in.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "A little bird told me.",
-     "after": "the small stocky pony with a lavender ribbon halter gently pats the bird off its ear with a hoof."
+     "after": "the small stocky pony with a lavender ribbon halter blinks."
     },
     {
      "who": [
@@ -2683,7 +3559,7 @@
       "clover_b7"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the tall soft-shouldered man in a royal blue suit shows apples to the small stocky pony with a lavender ribbon halter at the fruit market; exactly one person and one pony",
+     "img": "on a grassy yard beside a wooden table piled with fresh fruit, the tall soft-shouldered man in a royal blue suit shows apples to the small stocky pony with a lavender ribbon halter at the fruit market; exactly one person and one pony",
      "before": "the tall soft-shouldered man in a royal blue suit holds bag near the small stocky pony with a lavender ribbon halter",
      "voice": "a gentle deep-voiced American teacher",
      "en": "I know where the apples are.",
@@ -2692,7 +3568,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a royal blue suit whispers to the small stocky pony with a lavender ribbon halter while pointing at a hidden basket of oranges.; exactly one person and one pony",
+     "img": "on a grassy yard beside a wooden table piled with fresh fruit, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a royal blue suit whispers to the small stocky pony with a lavender ribbon halter while pointing at a hidden basket of oranges.; exactly one person and one pony",
      "before": "the tall soft-shouldered man in a royal blue suit looks around to make sure no one else is listening.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "A little bird told me about the oranges.",
@@ -2714,7 +3590,7 @@
    "heads": [
     [
      1,
-     1
+     2
     ],
     [
      1,
@@ -2749,6 +3625,26 @@
      "voice": "a gentle deep-voiced American teacher",
      "en": "I know where the apples are.",
      "after": "the small stocky pony with a lavender ribbon halter nudges the tall soft-shouldered man in a royal blue suit playfully with its nose."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: ý chính phải nhìn thấy được trong ảnh tĩnh"
+     ],
+     "who": [
+      "dalton_b7",
+      "clover_b7"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall soft-shouldered man in a royal blue suit points at a tiny blue bird perched on the small stocky pony with a lavender ribbon halter's ear while the small stocky pony with a lavender ribbon halter looks confused.; exactly one person and one pony",
+     "before": "the tall soft-shouldered man in a royal blue suit leans close to the small stocky pony with a lavender ribbon halter and gestures toward the bird on the small stocky pony with a lavender ribbon halter's head.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "A little bird told me.",
+     "after": "the small stocky pony with a lavender ribbon halter gently pats the bird off its ear with a hoof."
     }
    ]
   }

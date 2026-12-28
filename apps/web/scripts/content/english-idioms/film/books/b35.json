@@ -59,7 +59,7 @@
   },
   "biscuit": {
    "outfit": "a burgundy bandana tied around his neck.",
-   "tag": "the scruffy mongrel with a burgundy bandana"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana"
   },
   "clover": {
    "outfit": "a sky blue halter with blue denim side ties.",
@@ -76,17 +76,78 @@
    "shots": [
     {
      "who": [
-      "pennington_b35",
-      "biscuit_b35"
+      "pennington_b35"
      ],
      "ref": null,
-     "img": "on the green soccer field, the tall thin woman in an orange blazer set steps over a giant soft red pillow while the scruffy mongrel with a burgundy bandana bounces on it.; exactly one person and one dog",
-     "before": "the tall thin woman in an orange blazer set looks at a huge soft red pillow blocking the path.",
+     "img": "on the green soccer field, the tall thin woman in an orange blazer set steps over a giant soft red pillow placed on the green soccer field; exactly one person",
+     "before": "the tall thin woman in an orange blazer set approaches the red pillow with a calm smile",
      "voice": "a shrill gossipy older American woman",
      "en": "I will take this in stride.",
-     "after": "the scruffy mongrel with a burgundy bandana chases the pillow happily as the tall thin woman in an orange blazer set keeps walking."
+     "after": "the tall thin woman in an orange blazer set lands on the other side of the pillow without stopping"
     },
     {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall thin woman in an orange blazer set kneels alone beside one bicycle, holding its front wheel with both hands, next to a small puddle of spilled oil; exactly one person",
+     "before": "the tall thin woman in an orange blazer set looks at the puddle",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We handle small spills by staying calm.",
+     "after": "the tall thin woman in an orange blazer set smiles calmly"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set takes one long step over a small dark oil puddle on the floor, one foot on each side of the puddle, with a calm smile and arms relaxed; no bicycle in front of her; exactly one person",
+     "before": "the tall thin woman in an orange blazer set stands near the bike and puddle",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We learn to take the mess in stride.",
+     "after": "the tall thin woman in an orange blazer set keeps walking calmly"
+    },
+    {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the tall thin woman in an orange blazer set and the reporter in a mustard yellow trench coat hold the bicycle tire together; exactly one person",
+     "before": "the reporter holds the tire upright",
+     "voice": "a rapid eager American woman reporter",
+     "en": "She took that surprise in stride.",
+     "after": "the reporter smiles at the tall thin woman in an orange blazer set"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The pronoun 'She' is incorrect because the character Penny (C) is speaking about herself in the third person, which is unnatural for a child in this context. It should be 'I' or the character'"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
      "who": [
       "pennington_b35",
       "biscuit_b35"
@@ -99,6 +160,52 @@
      "after": "the scruffy mongrel with a burgundy bandana sniffs the wrench and the tall thin woman in an orange blazer set picks it up gently."
     },
     {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the tall thin woman in an orange blazer set steps over a giant soft red pillow while the scruffy mongrel with a burgundy bandana bounces on it.; exactly one person and one dog",
+     "before": "the tall thin woman in an orange blazer set looks at a huge soft red pillow blocking the path.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "I will take this in stride.",
+     "after": "the scruffy mongrel with a burgundy bandana chases the pillow happily as the tall thin woman in an orange blazer set keeps walking."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall thin woman in an orange blazer set stands calmly in the garage with a wrench on the floor beside the scruffy mongrel with a burgundy bandana; exactly one person and one dog",
+     "before": "the wrench is held high then dropped.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We handle small spills by staying calm.",
+     "after": "the tall thin woman in an orange blazer set keeps fixing the bike without looking down."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set steps over a puddle of oil, laughing while the scruffy mongrel with a burgundy bandana slides on it.; exactly one person and one dog",
@@ -108,9 +215,16 @@
      "after": "the scruffy mongrel with a burgundy bandana slides on the oil and spins around happily."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "pennington_b35",
-      "biscuit_b35",
       "penny_b35"
      ],
      "ref": null,
@@ -119,28 +233,43 @@
      "voice": "a rapid eager American woman reporter",
      "en": "She took that surprise in stride.",
      "after": "the tall thin woman in an orange blazer set and the scruffy mongrel with a burgundy bandana both give a happy thumbs up."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the tall thin woman in an orange blazer set drops a wrench, watches it clatter, and keeps fixing a bike calmly; exactly one person",
+     "before": "the tall thin woman in an orange blazer set holds the wrench above the floor",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We handle small spills by staying calm.",
+     "after": "the tall thin woman in an orange blazer set looks at the fallen wrench and continues working"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "soát 24/12: câu tả không vẽ được hoặc kịch bản sai nghĩa"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set steps over the oil puddle calmly; exactly one person",
+     "before": "the tall thin woman in an orange blazer set stands near the bike and puddle",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We learn to take the mess in stride.",
+     "after": "the tall thin woman in an orange blazer set keeps fixing the bike"
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 4: The pronoun 'She' is incorrect because the character Penny (C) is speaking about herself in the third person, which is unnatural for a child in this context. It should be 'I' or the character'"
    ]
   },
   "bai771d": {
@@ -168,11 +297,11 @@
       "joe_b35"
      ],
      "ref": null,
-     "img": "on a sandy beach, the big sunburnt farmer in a lavender shirt and cap tries to build a perfect castle while the relaxed man in a yellow polo shirt gently pushes a small sand dune away to stop the tide from washing it.; exactly two people",
-     "before": "the big sunburnt farmer in a lavender shirt and cap looks worried about the water rising near the sand castle.",
+     "img": "on a sandy beach, the relaxed man in a yellow polo shirt walks beside the big sunburnt farmer in a lavender shirt and cap with one hand on his shoulder, leaving a small sand dune behind them; exactly two people",
+     "before": "the big sunburnt farmer in a lavender shirt and cap stares stiffly at the dune",
      "voice": "a slow rumbling rural American man",
      "en": "Ignore the small waves and save your energy.",
-     "after": "the relaxed man in a yellow polo shirt smiles and they both watch the ocean calmly."
+     "after": "the big sunburnt farmer in a lavender shirt and cap relaxes and turns slightly"
     },
     {
      "who": [],
@@ -253,6 +382,46 @@
      "voice": "a booming cheerful American market trader",
      "en": "I will pick my battles.",
      "after": "the short round produce seller in a pink apron puts the cat down and starts wiping the floor with a smile."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Ông Joe đội nhầm mũ rơm. Ông Joe phải đội mũ lưỡi trai nâu như ảnh mẫu."
+     ],
+     "who": [
+      "marcus_b35",
+      "joe_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the big sunburnt farmer in a lavender shirt and cap tries to build a perfect castle while the relaxed man in a yellow polo shirt gently pushes a small sand dune away to stop the tide from washing it.; exactly two people",
+     "before": "the big sunburnt farmer in a lavender shirt and cap looks worried about the water rising near the sand castle.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Ignore the small waves and save your energy.",
+     "after": "the relaxed man in a yellow polo shirt smiles and they both watch the ocean calmly."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12 lần 2"
+     ],
+     "who": [
+      "marcus_b35",
+      "joe_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the relaxed man in a yellow polo shirt guides the big sunburnt farmer in a lavender shirt and cap away from the small dune; exactly two people",
+     "before": "the big sunburnt farmer in a lavender shirt and cap stares stiffly at the dune",
+     "voice": "a slow rumbling rural American man",
+     "en": "Ignore the small waves and save your energy.",
+     "after": "the big sunburnt farmer in a lavender shirt and cap relaxes and turns slightly"
     }
    ]
   },
@@ -397,8 +566,8 @@
       "biscuit_b35"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the scruffy mongrel with a burgundy bandana chases a red ball while the little curly-haired girl in a white pinafore dress laughs and gently pats the dog's head, and the woman in her late thirties in a coral cardigan stands close by and smiles; exactly two people and one dog",
-     "before": "the scruffy mongrel with a burgundy bandana trips over the ball and rolls happily on the floor.",
+     "img": "in a sunny school classroom, the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana chases a red ball while the little curly-haired girl in a white pinafore dress laughs and gently pats the dog's head, and the woman in her late thirties in a coral cardigan stands close by and smiles; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana trips over the ball and rolls happily on the floor.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I have a soft spot for that dog.",
      "after": "the woman in her late thirties in a coral cardigan smiles and gives the dog a treat."
@@ -544,8 +713,9 @@
      "img": "at the town park by the duck pond, the quick reporter in a mustard yellow trench coat stands by the water looking at the big sunburnt farmer in a lavender shirt and cap with starry eyes while the big sunburnt farmer in a lavender shirt and cap tells a story.; exactly two people",
      "before": "the big sunburnt farmer in a lavender shirt and cap tells a funny story about a duck that stole a shoe, and the quick reporter in a mustard yellow trench coat leans in close to hear every detail.",
      "voice": "a rapid eager American woman reporter",
-     "en": "I hang on every word you tell.",
-     "after": "the quick reporter in a mustard yellow trench coat laughs out loud and waves at a duck that waddles closer."
+     "en": "Everyone hangs on every word.",
+     "after": "the quick reporter in a mustard yellow trench coat laughs out loud and waves at a duck that waddles closer.",
+     "en_cu": "I hang on every word you tell."
     }
    ],
    "heads": [
@@ -690,8 +860,9 @@
      "img": "in a red barn with hay bales, the relaxed man in a yellow polo shirt, the slim eleven-year-old girl in an olive tunic dress, and the tall thin woman in an orange blazer set sit on hay bales while a real clam sits on a stump.; exactly three people",
      "before": "the tall thin woman in an orange blazer set points at the clam and smiles warmly.",
      "voice": "a shrill gossipy older American woman",
-     "en": "We are all happy as a clam.",
-     "after": "All three nod and clap softly."
+     "en": "We are all happy as clams.",
+     "after": "All three nod and clap softly.",
+     "en_cu": "We are all happy as a clam."
     }
    ],
    "heads": [
@@ -759,11 +930,11 @@
       "clover_b35"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the little curly-haired girl in a white pinafore dress and the stocky pony in a sky blue halter pull a heavy toy cart together on the ground; exactly one person and one pony",
-     "before": "the little curly-haired girl in a white pinafore dress grips the cart handle while the stocky pony in a sky blue halter pushes from behind.",
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in a white pinafore dress lifts the stocky pony in a sky blue halter onto her back; exactly one person and one pony",
+     "before": "the little curly-haired girl in a white pinafore dress stands with arms ready.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "She was strong as an ox.",
-     "after": "the little curly-haired girl in a white pinafore dress smiles as the cart rolls smoothly."
+     "after": "the little curly-haired girl in a white pinafore dress stands holding the stocky pony in a sky blue halter securely."
     }
    ],
    "heads": [
@@ -828,6 +999,26 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "My muscles are very powerful.",
      "after": "the stocky pony in a sky blue halter nudges the empty bag with its nose happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "rosie_b35",
+      "clover_b35"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the little curly-haired girl in a white pinafore dress and the stocky pony in a sky blue halter pull a heavy toy cart together on the ground; exactly one person and one pony",
+     "before": "the little curly-haired girl in a white pinafore dress grips the cart handle while the stocky pony in a sky blue halter pushes from behind.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "She was strong as an ox.",
+     "after": "the little curly-haired girl in a white pinafore dress smiles as the cart rolls smoothly."
     }
    ]
   },
@@ -840,8 +1031,80 @@
    "shots": [
     {
      "who": [
-      "pennington_b35",
-      "biscuit_b35"
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the tall thin woman in an orange blazer set holds a giant soft pillow and balances a single dandelion seed on a nearby stump; exactly one person",
+     "before": "the tall thin woman in an orange blazer set bends to lift the pillow",
+     "voice": "a shrill gossipy older American woman",
+     "en": "This is heavy, not light as a feather.",
+     "after": "the tall thin woman in an orange blazer set strains with the pillow and points to the seed"
+    },
+    {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the tall thin woman in an orange blazer set lifts a small empty paper cup high and holds it lightly on her fingertip to show it has no weight; exactly one person",
+     "before": "the tall thin woman in an orange blazer set holds the cup in her hand.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "It feels so tiny and has no weight.",
+     "after": "the tall thin woman in an orange blazer set smiles while balancing the cup on her finger."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set lifts a small empty paper cup high and holds it lightly on her fingertip; exactly one person",
+     "before": "the tall thin woman in an orange blazer set stands still holding the cup near her waist.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "This feather is light as a feather.",
+     "after": "the tall thin woman in an orange blazer set smiles while balancing the cup on her fingertip."
+    },
+    {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the tall thin woman in an orange blazer set holds the large yellow balloon on one finger; exactly one person",
+     "before": "balloon floats still near the floor",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "This balloon is light as a feather.",
+     "after": "the tall thin woman in an orange blazer set smiles at the floating balloon"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'It feels so tiny and has no weight' is unsuitable for a 6-year-old and does not accurately explain the idiom. A paper cup has weight, and saying it has 'no weight' is factually i"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pennington_b35"
      ],
      "ref": null,
      "img": "on a trail in the autumn woods, the tall thin woman in an orange blazer set holds a giant soft pillow and struggles to lift it, while the scruffy mongrel with a burgundy bandana balances a single dandelion seed on its nose.; exactly one person and one dog",
@@ -851,9 +1114,16 @@
      "after": "the tall thin woman in an orange blazer set laughs and the scruffy mongrel with a burgundy bandana wags its tail while balancing the seed."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "pennington_b35",
-      "biscuit_b35"
+      "pennington_b35"
      ],
      "ref": null,
      "img": "in a sunny school classroom, the tall thin woman in an orange blazer set holds a small empty paper cup and tosses it into a nearby wastepaper basket from a distance, while the scruffy mongrel with a burgundy bandana stands nearby.; exactly one person and one dog",
@@ -863,6 +1133,14 @@
      "after": "the tall thin woman in an orange blazer set smiles at the scruffy mongrel with a burgundy bandana who barks happily."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set picks up a fluffy white feather that the scruffy mongrel with a burgundy bandana just dropped and holds it up for the camera.; exactly one person and one dog",
@@ -872,9 +1150,16 @@
      "after": "the tall thin woman in an orange blazer set gently blows the feather into the air."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "pennington_b35",
-      "biscuit_b35",
       "ivy_b35"
      ],
      "ref": null,
@@ -884,27 +1169,6 @@
      "en": "This balloon is light as a feather.",
      "after": "the slim eleven-year-old girl in an olive tunic dress lets the balloon float to the ceiling."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 2: The sentence 'It feels so tiny and has no weight' is unsuitable for a 6-year-old and does not accurately explain the idiom. A paper cup has weight, and saying it has 'no weight' is factually i"
    ]
   },
   "bai773f": {
@@ -954,11 +1218,11 @@
       "biscuit_b35"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the scruffy mongrel with a burgundy bandana stands on a crate near the big sunburnt farmer in a lavender shirt and cap who is sprawled on a fruit cart, chewing on a stuffed toy, and the tiny chubby boy in purple corduroy overalls stands close by and smiles; exactly two people and one dog",
-     "before": "the big sunburnt farmer in a lavender shirt and cap snores loudly while the scruffy mongrel with a burgundy bandana balances a melon on its head.",
+     "img": "at the outdoor fruit market, the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana stands on a crate near the big sunburnt farmer in a lavender shirt and cap who is sprawled on a fruit cart, chewing on a stuffed toy, and the tiny chubby boy in purple corduroy overalls stands close by and smiles; exactly two people and one dog",
+     "before": "the big sunburnt farmer in a lavender shirt and cap snores loudly while the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana balances a melon on its head.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "Look, he is dead to the world again.",
-     "after": "the scruffy mongrel with a burgundy bandana drops the melon and the big sunburnt farmer in a lavender shirt and cap snores louder."
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana drops the melon and the big sunburnt farmer in a lavender shirt and cap snores louder."
     }
    ],
    "heads": [
@@ -1203,11 +1467,12 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the woman in her late thirties in a coral cardigan sits on a hay bale eating a carrot while the short round produce seller in a pink apron sits on the other end eating a cookie, both chewing happily.; exactly two people",
-     "before": "the woman in her late thirties in a coral cardigan offers the cookie to the short round produce seller in a pink apron, the short round produce seller in a pink apron offers the carrot to the woman in her late thirties in a coral cardigan, they both laugh.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the woman in her late thirties in a coral cardigan and the short round produce seller in a pink apron nod at each other's fruit baskets in a red barn; exactly two people",
+     "before": "Characters sit on hay bales looking at baskets.",
      "voice": "a brisk friendly American woman in her thirties",
-     "en": "To each their own treats.",
-     "after": "the short round produce seller in a pink apron nods and takes a big bite of the cookie."
+     "en": "To each their own, enjoy your treat.",
+     "after": "Characters smile and keep nodding.",
+     "en_cu": "To each their own treats."
     },
     {
      "who": [
@@ -1218,8 +1483,9 @@
      "img": "in an office with big windows, the woman in her late thirties in a coral cardigan wears a bright pink hat while the short round produce seller in a pink apron wears a soft blue cap, both standing near the window looking out.; exactly two people",
      "before": "the woman in her late thirties in a coral cardigan touches the pink hat, the short round produce seller in a pink apron touches the blue cap, they smile at the view.",
      "voice": "a booming cheerful American market trader",
-     "en": "To each their own style.",
-     "after": "the woman in her late thirties in a coral cardigan smiles and adjusts the pink hat."
+     "en": "To each their own, I like my style.",
+     "after": "the woman in her late thirties in a coral cardigan smiles and adjusts the pink hat.",
+     "en_cu": "To each their own style."
     }
    ],
    "heads": [
@@ -1239,6 +1505,26 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Ông Hobbs bị vẽ không râu cằm. Ông Hobbs phải có cả ria mép lớn và râu cằm xám như ảnh mẫu."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the woman in her late thirties in a coral cardigan sits on a hay bale eating a carrot while the short round produce seller in a pink apron sits on the other end eating a cookie, both chewing happily.; exactly two people",
+     "before": "the woman in her late thirties in a coral cardigan offers the cookie to the short round produce seller in a pink apron, the short round produce seller in a pink apron offers the carrot to the woman in her late thirties in a coral cardigan, they both laugh.",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "To each their own, enjoy your treat.",
+     "after": "the short round produce seller in a pink apron nods and takes a big bite of the cookie.",
+     "en_cu": "To each their own treats."
+    }
    ]
   },
   "bai774e": {
@@ -1348,11 +1634,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress watch a large dog rearranging a cushion and moving a small rug with its nose.; exactly two people",
-     "before": "the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress watch silently as the dog pushes a cushion into a new spot.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress watch the pile of blocks rearrange itself; exactly two people",
+     "before": "the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress sit on the floor with a neat pile of sorted blocks between them",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "Look, the new broom changes everything.",
-     "after": "the little curly-haired girl in a white pinafore dress giggles and waves at the dog."
+     "after": "the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress smile as the blocks form a new shape"
     },
     {
      "who": [
@@ -1379,7 +1665,7 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      3,
@@ -1429,6 +1715,23 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "The fresh helper fixed the mess so fast.",
      "after": "the tiny chubby boy in purple corduroy overalls nods and smiles at the tidy corner."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress watch a large dog rearranging a cushion and moving a small rug with its nose.; exactly two people",
+     "before": "the tiny chubby boy in purple corduroy overalls and the little curly-haired girl in a white pinafore dress watch silently as the dog pushes a cushion into a new spot.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "Look, the new broom changes everything.",
+     "after": "the little curly-haired girl in a white pinafore dress giggles and waves at the dog."
     }
    ]
   },
@@ -1513,8 +1816,78 @@
    "shots": [
     {
      "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall thin woman in an orange blazer set stands on the sidewalk drawing a giant line with a crayon between two rubber ducks on the pavement; exactly one person",
+     "before": "the tall thin woman in an orange blazer set holds the crayon above the ground",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Let us connect the dots.",
+     "after": "the tall thin woman in an orange blazer set finishes the line between the ducks"
+    },
+    {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the tall thin woman in an orange blazer set holds torn fruit puzzle pieces and connects them with both hands to show a whole apple shape; exactly one person",
+     "before": "the tall thin woman in an orange blazer set holds separate fruit pieces apart",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Put the pieces together to see.",
+     "after": "the tall thin woman in an orange blazer set holds the connected fruit pieces together"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set points from scattered fruit slices to a whole apple on the table to show the pieces fit together; exactly one person",
+     "before": "the tall thin woman in an orange blazer set stands still looking at loose fruit slices on the table",
+     "voice": "a shrill gossipy older American woman",
+     "en": "We must connect the dots here.",
+     "after": "the tall thin woman in an orange blazer set holds the slices together to form a whole apple"
+    },
+    {
+     "who": [
       "pennington_b35",
-      "biscuit_b35"
+      "claire_b35"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall thin woman in an orange blazer set points at a broken kite lying beside a muddy puddle, while the woman in her late thirties in a coral cardigan stands next to her and looks at the kite with a bright smile of understanding; exactly two people",
+     "before": "the tall thin woman in an orange blazer set points at the broken kite on the grass",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I can connect the dots now.",
+     "after": "the woman in her late thirties in a coral cardigan looks up and nods"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pennington_b35"
      ],
      "ref": null,
      "img": "on a quiet city sidewalk, the tall thin woman in an orange blazer set uses a giant crayon to draw literal lines between scattered rubber ducks on the pavement while the scruffy mongrel with a burgundy bandana tries to eat the string.; exactly one person and one dog",
@@ -1524,9 +1897,16 @@
      "after": "the scruffy mongrel with a burgundy bandana trips over the string and tumbles onto the sidewalk."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "pennington_b35",
-      "biscuit_b35"
+      "pennington_b35"
      ],
      "ref": null,
      "img": "at the outdoor fruit market, the tall thin woman in an orange blazer set holds a torn puzzle of fruit slices and shows the scruffy mongrel with a burgundy bandana how the pieces fit together to reveal a whole apple.; exactly one person and one dog",
@@ -1536,6 +1916,14 @@
      "after": "the scruffy mongrel with a burgundy bandana barks happily and nuzzles the revealed apple picture."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "at the outdoor fruit market, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set points to a spilled basket and a dropped hat to show the scruffy mongrel with a burgundy bandana that the messy pile caused the fall.; exactly one person and one dog",
@@ -1545,9 +1933,16 @@
      "after": "the scruffy mongrel with a burgundy bandana shakes its head and nudges the spilled fruit with its nose."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "pennington_b35",
-      "biscuit_b35",
       "claire_b35"
      ],
      "ref": null,
@@ -1556,25 +1951,27 @@
      "voice": "a brisk friendly American woman in her thirties",
      "en": "I can connect the dots now.",
      "after": "the tall thin woman in an orange blazer set smiles and the woman in her late thirties in a coral cardigan waves the kite piece in the air."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "pennington_b35",
+      "claire_b35"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall thin woman in an orange blazer set points to a broken kite tail and a muddy puddle; exactly one person",
+     "before": "the tall thin woman in an orange blazer set looks at the ground",
+     "voice": "a brisk friendly American woman in her thirties",
+     "en": "I can connect the dots now.",
+     "after": "the tall thin woman in an orange blazer set looks up and nods"
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
    ]
   },
   "bai775c": {
@@ -1605,8 +2002,9 @@
      "img": "in the school gym, the quick reporter in a mustard yellow trench coat pours water from a bottle into the big sunburnt farmer in a lavender shirt and cap's cup; exactly two people",
      "before": "the quick reporter in a mustard yellow trench coat holds bottle over the big sunburnt farmer in a lavender shirt and cap's cup",
      "voice": "a slow rumbling rural American man",
-     "en": "Just add the water.",
-     "after": "the big sunburnt farmer in a lavender shirt and cap looks at the full cup"
+     "en": "Just count the cups carefully.",
+     "after": "the big sunburnt farmer in a lavender shirt and cap looks at the full cup",
+     "en_cu": "Just add the water."
     },
     {
      "who": [],
@@ -1726,11 +2124,11 @@
       "marcus_b35"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the broad man in a red flannel shirt holds a transparent plastic duck that looks like a real duck while the relaxed man in a yellow polo shirt points at it.; exactly two people",
-     "before": "the broad man in a red flannel shirt presents the fake duck with a proud grin.",
+     "img": "at the town park by the duck pond, the broad man in a red flannel shirt holds a large rubber duck in front of the relaxed man in a yellow polo shirt who points at it; exactly two people",
+     "before": "the broad man in a red flannel shirt holds the duck still and the relaxed man in a yellow polo shirt points at it",
      "voice": "a hearty good-natured American man around forty",
      "en": "This is your moment of truth.",
-     "after": "the relaxed man in a yellow polo shirt laughs and pats the plastic duck."
+     "after": "the broad man in a red flannel shirt smiles and the relaxed man in a yellow polo shirt shakes head"
     },
     {
      "who": [
@@ -1738,11 +2136,11 @@
       "marcus_b35"
      ],
      "ref": null,
-     "img": "on a sandy beach, the relaxed man in a yellow polo shirt holds a small sandcastle that is about to collapse while the broad man in a red flannel shirt watches with wide eyes.; exactly two people",
-     "before": "The wind blows sand onto the tower.",
+     "img": "on a sandy beach, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt stand side by side with their hands at their sides, looking at one tall sand tower on the empty sand; nothing else on the beach; exactly two people",
+     "before": "the sand tower stands tall and steady.",
      "voice": "a laid-back low-voiced American man",
      "en": "We wait to see if it stands.",
-     "after": "the broad man in a red flannel shirt nods slowly as the tower holds."
+     "after": "the relaxed man in a yellow polo shirt smiles as the sand tower remains standing without falling."
     },
     {
      "who": [],
@@ -1756,8 +2154,231 @@
     {
      "who": [
       "ben_b35",
-      "marcus_b35",
-      "biscuit_b35"
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt hold a large cake together; exactly two people",
+     "before": "the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt lift the cake slightly",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Now is the moment of truth.",
+     "after": "the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt smile at each other"
+    }
+   ],
+   "heads": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the broad man in a red flannel shirt holds a transparent plastic duck that looks like a real duck while the relaxed man in a yellow polo shirt points at it.; exactly two people",
+     "before": "the broad man in a red flannel shirt presents the fake duck with a proud grin.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "This is your moment of truth.",
+     "after": "the relaxed man in a yellow polo shirt laughs and pats the plastic duck."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt look at the plastic duck toy; exactly two people",
+     "before": "the broad man in a red flannel shirt holds the plastic duck toy still while the relaxed man in a yellow polo shirt looks at it",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "This is your moment of truth.",
+     "after": "the broad man in a red flannel shirt keeps holding the plastic duck toy while the relaxed man in a yellow polo shirt keeps looking at it"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the relaxed man in a yellow polo shirt holds a small sandcastle that is about to collapse while the broad man in a red flannel shirt watches with wide eyes.; exactly two people",
+     "before": "The wind blows sand onto the tower.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "the broad man in a red flannel shirt nods slowly as the tower holds."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình",
+      "có dải đen ở mép hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the broad man in a red flannel shirt watches the relaxed man in a yellow polo shirt hold the sandcastle upright; exactly two people",
+     "before": "the relaxed man in a yellow polo shirt holds the sandcastle still.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "the relaxed man in a yellow polo shirt keeps the sandcastle standing."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the broad man in a red flannel shirt stands on the beach watching the relaxed man in a yellow polo shirt kneel beside a large sandcastle that stands firmly; exactly two people",
+     "before": "the sandcastle is built and stable for 3 seconds",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "the broad man in a red flannel shirt smiles and the relaxed man in a yellow polo shirt nods for 2 seconds"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình",
+      "có dải đen ở mép hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt watch a large sandcastle leaning on the sand; exactly two people",
+     "before": "the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt stand still with wide eyes looking at the sandcastle.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt look at the sandcastle as it falls flat on the sand."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2",
+      "có chữ vẽ vào hình",
+      "có dải đen ở mép hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt stand on sand beside a large sandcastle that is slightly tipping; exactly two people",
+     "before": "castle stands upright",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "castle falls over"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt watch a large sand tower on the ground; exactly two people",
+     "before": "tower stands steady",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "tower collapses slowly"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt watch the sandcastle stand; exactly two people",
+     "before": "The sandcastle stands still",
+     "voice": "a laid-back low-voiced American man",
+     "en": "We wait to see if it stands.",
+     "after": "The sandcastle remains standing"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35",
+      "marcus_b35"
      ],
      "ref": null,
      "img": "in the farmhouse kitchen, the scruffy mongrel with a burgundy bandana wears a tiny paper crown and stands on a chair next to a large cake while the broad man in a red flannel shirt and the relaxed man in a yellow polo shirt watch.; exactly two people and one dog",
@@ -1766,24 +2387,6 @@
      "en": "Now is the moment of truth.",
      "after": "the scruffy mongrel with a burgundy bandana wags tail fast and knocks over a spoon."
     }
-   ],
-   "heads": [
-    [
-     2,
-     2
-    ],
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     0
-    ],
-    [
-     2,
-     1
-    ]
    ]
   },
   "bai775e": {
@@ -1991,11 +2594,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the slim eleven-year-old girl in an olive tunic dress and the little curly-haired girl in a white pinafore dress stack apples with helpers to finish the job easily.; exactly two people",
-     "before": "The group works together to stack the fruit.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the slim eleven-year-old girl in an olive tunic dress and the little curly-haired girl in a white pinafore dress push a heavy crate of apples together; exactly two people",
+     "before": "the slim eleven-year-old girl in an olive tunic dress struggles alone with the crate",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Many hands make light work now.",
-     "after": "They high-five and the apples stay stable."
+     "after": "the little curly-haired girl in a white pinafore dress joins to push the crate easily"
     },
     {
      "who": [
@@ -2003,11 +2606,11 @@
       "rosie_b35"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the slim eleven-year-old girl in an olive tunic dress and the little curly-haired girl in a white pinafore dress push a large wagon filled with prizes together with helpers.; exactly two people",
-     "before": "The wagon rolls smoothly past the group.",
+     "img": "on a grassy field beside plain striped tents and balloons, the slim eleven-year-old girl in an olive tunic dress and the little curly-haired girl in a white pinafore dress lift a small striped box together with one large shared upward push; exactly two people",
+     "before": "the box rests on the grass while they bend low",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Many hands make light work here.",
-     "after": "The group waves at each other while walking."
+     "after": "the box tilts up slightly as their arms straighten"
     }
    ],
    "heads": [
@@ -2027,6 +2630,45 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (helpers), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the slim eleven-year-old girl in an olive tunic dress and the little curly-haired girl in a white pinafore dress stack apples with helpers to finish the job easily.; exactly two people",
+     "before": "The group works together to stack the fruit.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Many hands make light work now.",
+     "after": "They high-five and the apples stay stable."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (helpers), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [
+      "ivy_b35",
+      "rosie_b35"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the slim eleven-year-old girl in an olive tunic dress and the little curly-haired girl in a white pinafore dress push a large wagon filled with prizes together with helpers.; exactly two people",
+     "before": "The wagon rolls smoothly past the group.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Many hands make light work here.",
+     "after": "The group waves at each other while walking."
+    }
    ]
   },
   "bai771c": {
@@ -2209,11 +2851,11 @@
       "rosie_b35"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the broad man in a red flannel shirt holds a giant plastic mouse while the little curly-haired girl in a white pinafore dress covers the broad man in a red flannel shirt's ears, then the broad man in a red flannel shirt drops the mouse silently on the floor.; exactly two people",
-     "before": "the broad man in a red flannel shirt holds the toy mouse up to his ear while the little curly-haired girl in a white pinafore dress watches with wide eyes.",
+     "img": "in a bicycle repair shop, the broad man in a red flannel shirt holds one single plush toy mouse flat on both palms, facing the little curly-haired girl in a white pinafore dress with one finger on her own lips; exactly two people",
+     "before": "the broad man in a red flannel shirt looks at the toy mouse",
      "voice": "a hearty good-natured American man around forty",
      "en": "It is quiet as a church mouse.",
-     "after": "the little curly-haired girl in a white pinafore dress giggles and points at the silent toy on the floor."
+     "after": "the little curly-haired girl in a white pinafore dress smiles"
     },
     {
      "who": [
@@ -2242,17 +2884,17 @@
       "rosie_b35"
      ],
      "ref": null,
-     "img": "in the garage workshop, the broad man in a red flannel shirt holds a soft toy dog while the little curly-haired girl in a white pinafore dress whispers a secret, both moving slowly and silently.; exactly two people",
-     "before": "the broad man in a red flannel shirt places the toy on a table and the little curly-haired girl in a white pinafore dress leans in close.",
+     "img": "in the garage workshop, the little curly-haired girl in a white pinafore dress leans close to the broad man in a red flannel shirt with a hand cupped beside her mouth in the garage workshop; exactly two people",
+     "before": "they stand still and silent",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We must be quiet as a church mouse.",
-     "after": "the broad man in a red flannel shirt gives a thumbs up while the little curly-haired girl in a white pinafore dress nods softly."
+     "after": "they smile and stay in place"
     }
    ],
    "heads": [
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -2287,6 +2929,46 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I am staying very quiet and still.",
      "after": "the broad man in a red flannel shirt walks away looking confused while the little curly-haired girl in a white pinafore dress stays perfectly motionless."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35",
+      "rosie_b35"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the broad man in a red flannel shirt holds a soft toy dog while the little curly-haired girl in a white pinafore dress whispers a secret, both moving slowly and silently.; exactly two people",
+     "before": "the broad man in a red flannel shirt places the toy on a table and the little curly-haired girl in a white pinafore dress leans in close.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We must be quiet as a church mouse.",
+     "after": "the broad man in a red flannel shirt gives a thumbs up while the little curly-haired girl in a white pinafore dress nods softly."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "ben_b35",
+      "rosie_b35"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the broad man in a red flannel shirt holds a giant plastic mouse while the little curly-haired girl in a white pinafore dress covers the broad man in a red flannel shirt's ears, then the broad man in a red flannel shirt drops the mouse silently on the floor.; exactly two people",
+     "before": "the broad man in a red flannel shirt holds the toy mouse up to his ear while the little curly-haired girl in a white pinafore dress watches with wide eyes.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "It is quiet as a church mouse.",
+     "after": "the little curly-haired girl in a white pinafore dress giggles and points at the silent toy on the floor."
     }
    ]
   },
@@ -2299,8 +2981,80 @@
    "shots": [
     {
      "who": [
-      "pennington_b35",
-      "biscuit_b35"
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall thin woman in an orange blazer set stands smiling with a giant metal oven full of lemons, holding one lemon up high in her hand; exactly one person",
+     "before": "the oven sits on the ground with lemons inside",
+     "voice": "a shrill gossipy older American woman",
+     "en": "when life gives you lemons, make lemonade",
+     "after": "the tall thin woman in an orange blazer set keeps the lemon held high while smiling"
+    },
+    {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the tall thin woman in an orange blazer set bends low to lift a tray of burnt cookies with a hopeful smile; exactly one person",
+     "before": "the tall thin woman in an orange blazer set stands holding the tray of burnt cookies",
+     "voice": "a shrill gossipy older American woman",
+     "en": "we can turn bad things into something sweet.",
+     "after": "the tall thin woman in an orange blazer set holds the tray up higher with a big smile"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set lifts a tray of burnt cookies with a hopeful smile; exactly one person",
+     "before": "the tall thin woman in an orange blazer set looks at the tray with a frown",
+     "voice": "a shrill gossipy older American woman",
+     "en": "when life gives you a mess, you make lemonade",
+     "after": "the tall thin woman in an orange blazer set holds the tray up higher"
+    },
+    {
+     "who": [
+      "pennington_b35"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tall thin woman in an orange blazer set lifts the sad plant pot high above her head; exactly one person",
+     "before": "the tall thin woman in an orange blazer set holds the pot near her waist",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "when life gives you sad plants, you make lemonade",
+     "after": "the tall thin woman in an orange blazer set holds the pot high above her head"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The situation (a broken vase) is a mess, but the idiom 'make lemonade' implies creating something positive or sweet from a negative event. Simply saying 'you make lemonade' when holding broken"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pennington_b35"
      ],
      "ref": null,
      "img": "in the sunny backyard, the tall thin woman in an orange blazer set stands next to a giant metal oven filled with whole lemons while the scruffy mongrel with a burgundy bandana tries to pull a lemon out of the tall thin woman in an orange blazer set's mouth with its paws.; exactly one person and one dog",
@@ -2310,9 +3064,16 @@
      "after": "the scruffy mongrel with a burgundy bandana sneezes a puff of lemon zest and the tall thin woman in an orange blazer set laughs."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "pennington_b35",
-      "biscuit_b35"
+      "pennington_b35"
      ],
      "ref": null,
      "img": "in a small warm bakery, the tall thin woman in an orange blazer set drops a tray of burnt cookies on the floor while the scruffy mongrel with a burgundy bandana watches with wide eyes.; exactly one person and one dog",
@@ -2322,6 +3083,14 @@
      "after": "the tall thin woman in an orange blazer set picks up the crumbs and smiles while the scruffy mongrel with a burgundy bandana wags its tail."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the tall thin woman in an orange blazer set holds a small broken vase while the scruffy mongrel with a burgundy bandana looks at the pieces on the counter.; exactly one person and one dog",
@@ -2331,9 +3100,16 @@
      "after": "the tall thin woman in an orange blazer set glues the vase back together and the scruffy mongrel with a burgundy bandana nudges it with its nose."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "pennington_b35",
-      "biscuit_b35",
       "ivy_b35"
      ],
      "ref": null,
@@ -2343,27 +3119,6 @@
      "en": "when life gives you sad plants, you make lemonade",
      "after": "the slim eleven-year-old girl in an olive tunic dress waters the plant happily as the scruffy mongrel with a burgundy bandana licks a flower."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The situation (a broken vase) is a mess, but the idiom 'make lemonade' implies creating something positive or sweet from a negative event. Simply saying 'you make lemonade' when holding broken"
    ]
   },
   "bai771f": {
@@ -2375,67 +3130,63 @@
    "shots": [
     {
      "who": [
-      "ben_b35",
-      "biscuit_b35"
+      "ben_b35"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the broad man in a red flannel shirt holds a giant steaming pudding on a tray while the scruffy mongrel with a burgundy bandana tries to eat it but gets stuck in the side.; exactly one person and one dog",
-     "before": "the broad man in a red flannel shirt presents the pudding and the scruffy mongrel with a burgundy bandana approaches with wide eyes.",
+     "img": "in a red barn with hay bales, the broad man in a red flannel shirt holds a giant steaming pudding on a tray; exactly one person",
+     "before": "the broad man in a red flannel shirt stands still holding the tray",
      "voice": "a hearty good-natured American man around forty",
      "en": "the proof is in the pudding",
-     "after": "the scruffy mongrel with a burgundy bandana shakes its head and the broad man in a red flannel shirt laughs."
+     "after": "the broad man in a red flannel shirt smiles with eyes closed"
     },
     {
      "who": [
-      "ben_b35",
-      "biscuit_b35"
+      "ben_b35"
      ],
      "ref": null,
-     "img": "in an office with big windows, the broad man in a red flannel shirt gestures to a broken radio while the scruffy mongrel with a burgundy bandana looks at a new remote control on the desk.; exactly one person and one dog",
-     "before": "the broad man in a red flannel shirt points to the radio then picks up the new remote.",
+     "img": "in an office with big windows, the broad man in a red flannel shirt points to the broken radio and the new remote; exactly one person",
+     "before": "the broad man in a red flannel shirt holds out a hand",
      "voice": "a hearty good-natured American man around forty",
      "en": "you must try it to know if it works",
-     "after": "the scruffy mongrel with a burgundy bandana presses the button and the radio turns on."
+     "after": "the broad man in a red flannel shirt nods with a big smile"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the broad man in a red flannel shirt points to a wobbly toy tower while the scruffy mongrel with a burgundy bandana reaches for a new block.; exactly one person and one dog",
-     "before": "the broad man in a red flannel shirt pushes the tower and it falls, then points to the new block.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the broad man in a red flannel shirt points to the broken radio; exactly one person",
+     "before": "the broad man in a red flannel shirt holds the broken radio",
      "voice": "a hearty good-natured American man around forty",
      "en": "the proof is in the pudding here",
-     "after": "the scruffy mongrel with a burgundy bandana places the block and the tower stands tall."
+     "after": "the broad man in a red flannel shirt points to the new remote"
     },
     {
      "who": [
-      "ben_b35",
-      "biscuit_b35",
-      "joe_b35"
+      "ben_b35"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the big sunburnt farmer in a lavender shirt and cap serves pancakes to the broad man in a red flannel shirt and the scruffy mongrel with a burgundy bandana who eat together; exactly two people and one dog",
-     "before": "the big sunburnt farmer in a lavender shirt and cap places the plate down.",
+     "img": "at the neighborhood diner, the broad man in a red flannel shirt holds the spoon with both hands; exactly one person",
+     "before": "the broad man in a red flannel shirt sits at the table with the plate in front",
      "voice": "a slow rumbling rural American man",
      "en": "just eat some, the proof is in the pudding",
-     "after": "the broad man in a red flannel shirt and the scruffy mongrel with a burgundy bandana smile while eating."
+     "after": "the broad man in a red flannel shirt looks at the plate with a thoughtful expression"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
     ]
    ],
    "review": [
@@ -2462,6 +3213,81 @@
      "voice": "a slow rumbling rural American man",
      "en": "just eat some, the proof is in the pudding",
      "after": "the broad man in a red flannel shirt and the scruffy mongrel with a burgundy bandana take a bite and nod happily."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the broad man in a red flannel shirt holds a giant steaming pudding on a tray while the scruffy mongrel with a burgundy bandana tries to eat it but gets stuck in the side.; exactly one person and one dog",
+     "before": "the broad man in a red flannel shirt presents the pudding and the scruffy mongrel with a burgundy bandana approaches with wide eyes.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "the proof is in the pudding",
+     "after": "the scruffy mongrel with a burgundy bandana shakes its head and the broad man in a red flannel shirt laughs."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the broad man in a red flannel shirt gestures to a broken radio while the scruffy mongrel with a burgundy bandana looks at a new remote control on the desk.; exactly one person and one dog",
+     "before": "the broad man in a red flannel shirt points to the radio then picks up the new remote.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "you must try it to know if it works",
+     "after": "the scruffy mongrel with a burgundy bandana presses the button and the radio turns on."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the broad man in a red flannel shirt points to a wobbly toy tower while the scruffy mongrel with a burgundy bandana reaches for a new block.; exactly one person and one dog",
+     "before": "the broad man in a red flannel shirt pushes the tower and it falls, then points to the new block.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "the proof is in the pudding here",
+     "after": "the scruffy mongrel with a burgundy bandana places the block and the tower stands tall."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35",
+      "joe_b35"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the big sunburnt farmer in a lavender shirt and cap serves pancakes to the broad man in a red flannel shirt and the scruffy mongrel with a burgundy bandana who eat together; exactly two people and one dog",
+     "before": "the big sunburnt farmer in a lavender shirt and cap places the plate down.",
+     "voice": "a slow rumbling rural American man",
+     "en": "just eat some, the proof is in the pudding",
+     "after": "the broad man in a red flannel shirt and the scruffy mongrel with a burgundy bandana smile while eating."
     }
    ]
   },
@@ -2550,67 +3376,63 @@
    "shots": [
     {
      "who": [
-      "ben_b35",
-      "biscuit_b35"
+      "ben_b35"
      ],
      "ref": null,
-     "img": "in the school gym, the broad man in a red flannel shirt lifts the scruffy mongrel with a burgundy bandana who grips a small inflatable globe with paws; exactly one person and one dog",
-     "before": "the broad man in a red flannel shirt lifts the scruffy mongrel with a burgundy bandana holding a small inflatable globe",
+     "img": "in the school gym, the broad man in a red flannel shirt lifts a large inflatable globe with both hands; exactly one person",
+     "before": "the broad man in a red flannel shirt bends down to the gym floor",
      "voice": "a hearty good-natured American man around forty",
      "en": "He means the world to me",
-     "after": "the scruffy mongrel with a burgundy bandana looks at the globe while the broad man in a red flannel shirt smiles"
+     "after": "the broad man in a red flannel shirt holds the globe up high and smiles"
     },
     {
      "who": [
-      "ben_b35",
-      "biscuit_b35"
+      "ben_b35"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the broad man in a red flannel shirt sits on a rocking chair while the scruffy mongrel with a burgundy bandana brings a worn stuffed bear to the broad man in a red flannel shirt's lap.; exactly one person and one dog",
-     "before": "the scruffy mongrel with a burgundy bandana runs from the yard and drops the toy gently.",
+     "img": "on the wooden front porch, the broad man in a red flannel shirt holds a worn stuffed bear close to his chest; exactly one person",
+     "before": "the broad man in a red flannel shirt sits on a rocking chair with arms open",
      "voice": "a hearty good-natured American man around forty",
      "en": "You are the most special thing",
-     "after": "the broad man in a red flannel shirt hugs the dog tight while the scruffy mongrel with a burgundy bandana wags its tail."
+     "after": "the broad man in a red flannel shirt hugs the bear tight against his shoulder"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the scruffy mongrel with a burgundy bandana drapes a blanket over the broad man in a red flannel shirt as the wind blows leaves around their feet.; exactly one person and one dog",
-     "before": "the broad man in a red flannel shirt shivers, and the scruffy mongrel with a burgundy bandana runs to fetch the soft covering.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the broad man in a red flannel shirt holds a worn stuffed bear close to his chest; exactly one person",
+     "before": "the broad man in a red flannel shirt looks down at the bear",
      "voice": "a hearty good-natured American man around forty",
      "en": "She means the whole world to him.",
-     "after": "the broad man in a red flannel shirt pats the scruffy mongrel with a burgundy bandana's head with a warm smile."
+     "after": "the broad man in a red flannel shirt hugs the bear tighter"
     },
     {
      "who": [
-      "ben_b35",
-      "biscuit_b35",
-      "hobbs_b35"
+      "ben_b35"
      ],
      "ref": null,
-     "img": "in the cozy public library, the short round produce seller in a pink apron hands a book to the broad man in a red flannel shirt who looks at the scruffy mongrel with a burgundy bandana sleeping on a soft cushion.; exactly two people and one dog",
-     "before": "the short round produce seller in a pink apron smiles as the broad man in a red flannel shirt gently pets the resting dog.",
+     "img": "in the cozy public library, the broad man in a red flannel shirt hugs the book tightly to his chest; exactly one person",
+     "before": "the broad man in a red flannel shirt holds the book in his hands",
      "voice": "a hearty good-natured American man around forty",
      "en": "My dog means the world to me",
-     "after": "the scruffy mongrel with a burgundy bandana snores louder while the short round produce seller in a pink apron laughs softly."
+     "after": "the broad man in a red flannel shirt presses the book against his chest and smiles"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
     ]
    ],
    "review": [
@@ -2637,6 +3459,102 @@
      "voice": "a hearty good-natured American man around forty",
      "en": "He means the world to me",
      "after": "the scruffy mongrel with a burgundy bandana wiggles the globe, making both laugh."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "ben_b35",
+      "biscuit_b35",
+      "hobbs_b35"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short round produce seller in a pink apron hands a book to the broad man in a red flannel shirt who looks at the scruffy mongrel with a burgundy bandana sleeping on a soft cushion.; exactly two people and one dog",
+     "before": "the short round produce seller in a pink apron smiles as the broad man in a red flannel shirt gently pets the resting dog.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "My dog means the world to me",
+     "after": "the scruffy mongrel with a burgundy bandana snores louder while the short round produce seller in a pink apron laughs softly."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35"
+     ],
+     "ref": null,
+     "img": "in the school gym, the broad man in a red flannel shirt lifts the scruffy mongrel with a burgundy bandana who grips a small inflatable globe with paws; exactly one person and one dog",
+     "before": "the broad man in a red flannel shirt lifts the scruffy mongrel with a burgundy bandana holding a small inflatable globe",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "He means the world to me",
+     "after": "the scruffy mongrel with a burgundy bandana looks at the globe while the broad man in a red flannel shirt smiles"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the broad man in a red flannel shirt sits on a rocking chair while the scruffy mongrel with a burgundy bandana brings a worn stuffed bear to the broad man in a red flannel shirt's lap.; exactly one person and one dog",
+     "before": "the scruffy mongrel with a burgundy bandana runs from the yard and drops the toy gently.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "You are the most special thing",
+     "after": "the broad man in a red flannel shirt hugs the dog tight while the scruffy mongrel with a burgundy bandana wags its tail."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the scruffy mongrel with a burgundy bandana drapes a blanket over the broad man in a red flannel shirt as the wind blows leaves around their feet.; exactly one person and one dog",
+     "before": "the broad man in a red flannel shirt shivers, and the scruffy mongrel with a burgundy bandana runs to fetch the soft covering.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "She means the whole world to him.",
+     "after": "the broad man in a red flannel shirt pats the scruffy mongrel with a burgundy bandana's head with a warm smile."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ben_b35",
+      "hobbs_b35"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the short round produce seller in a pink apron watches the broad man in a red flannel shirt hugging the scruffy mongrel with a burgundy bandana on a cushion; exactly two people and one dog",
+     "before": "the short round produce seller in a pink apron leans forward with a smile.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "My dog means the world to me",
+     "after": "the broad man in a red flannel shirt smiles back at the short round produce seller in a pink apron."
     }
    ]
   }

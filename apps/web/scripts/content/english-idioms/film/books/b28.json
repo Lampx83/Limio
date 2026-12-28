@@ -55,7 +55,7 @@
   },
   "biscuit": {
    "outfit": "a burgundy bandana tied around the neck.",
-   "tag": "the scruffy mongrel with a burgundy bandana"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana"
   },
   "marmalade": {
    "outfit": "a sky blue collar with a tiny brass bell.",
@@ -80,11 +80,11 @@
       "marmalade_b28"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore holds a large blue balloon shaped like a dog while a small cardboard cutout of a figure stands on the floor, while the plump ginger cat with a sky blue collar stands nearby; exactly one person and one cat",
-     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore looks confused at the balloon dog and the cutout figure.",
+     "img": "in a sunny school classroom, the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore and the plump ginger cat with a sky blue collar stare curiously at a small round toy snowman that holds a leash with a soft toy dog; exactly one person and one cat",
+     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore looks at the toy snowman and the plump ginger cat with a sky blue collar sits still",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I must see a man about a dog.",
-     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore waves and walks away with the balloon dog."
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore waves at the toy snowman and the plump ginger cat with a sky blue collar twitches its tail"
     },
     {
      "who": [
@@ -141,6 +141,28 @@
    ],
    "review": [
     "line 3: The scene shows the character holding a leash attached to a stuffed animal, which implies a literal action of walking a pet. This contradicts the idiom's meaning of a polite excuse to leave, a"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "someone without a name was described, so an extra person was drawn"
+     ],
+     "who": [
+      "rosie_b28",
+      "marmalade_b28"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore holds a large blue balloon shaped like a dog while a small cardboard cutout of a figure stands on the floor, while the plump ginger cat with a sky blue collar stands nearby; exactly one person and one cat",
+     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore looks confused at the balloon dog and the cutout figure.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I must see a man about a dog.",
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore waves and walks away with the balloon dog."
+    }
    ]
   },
   "bai736b": {
@@ -267,11 +289,12 @@
       "biscuit_b28"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the scruffy mongrel with a burgundy bandana jumps on the strong athletic woman in a turquoise windbreaker and tan shorts's back while the sturdy policewoman in a coral utility jacket and blue denim cargo pants laughs and waves at a friendly cow nearby.; exactly two people and one dog",
-     "before": "the scruffy mongrel with a burgundy bandana jumps on the strong athletic woman in a turquoise windbreaker and tan shorts's back while the sturdy policewoman in a coral utility jacket and blue denim cargo pants laughs at the silly dog.",
+     "img": "on a grassy field beside plain striped tents and balloons, the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana jumps on the strong athletic woman in a turquoise windbreaker and tan shorts's back while the sturdy policewoman in a coral utility jacket and blue denim cargo pants laughs and waves at a friendly cow nearby.; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana jumps on the strong athletic woman in a turquoise windbreaker and tan shorts's back while the sturdy policewoman in a coral utility jacket and blue denim cargo pants laughs at the silly dog.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
-     "en": "Even the dog is not throwing weight around.",
-     "after": "the scruffy mongrel with a burgundy bandana slides off and the sturdy policewoman in a coral utility jacket and blue denim cargo pants pets the dog gently."
+     "en": "Even the dog is throwing its weight around.",
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana slides off and the sturdy policewoman in a coral utility jacket and blue denim cargo pants pets the dog gently.",
+     "en_cu": "Even the dog is not throwing weight around."
     }
    ],
    "heads": [
@@ -294,7 +317,8 @@
    ],
    "review": [
     "line 4: The phrase 'throwing weight around' is grammatically incorrect; it requires a possessive pronoun (e.g., 'throwing *their* weight around'). Additionally, the context is confusing: a dog jumping"
-   ]
+   ],
+   "old_shots": []
   },
   "bai736d": {
    "idiom": "spin a yarn",
@@ -551,8 +575,80 @@
    "shots": [
     {
      "who": [
-      "amara_b28",
-      "biscuit_b28"
+      "amara_b28"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the elegant woman in a pink medical tunic and cream blouse points at a teddy bear with one missing eye and torn ear; exactly one person",
+     "before": "the elegant woman in a pink medical tunic and cream blouse stands near the bear looking at it",
+     "voice": "a calm kind American woman doctor",
+     "en": "The bear is the worse for wear.",
+     "after": "the elegant woman in a pink medical tunic and cream blouse keeps pointing at the damaged bear"
+    },
+    {
+     "who": [
+      "amara_b28"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the elegant woman in a pink medical tunic and cream blouse holds a bent bicycle handlebar with both hands and shakes it to show the damage; exactly one person",
+     "before": "the elegant woman in a pink medical tunic and cream blouse holds the handlebar still.",
+     "voice": "a calm kind American woman doctor",
+     "en": "It is broken and very old.",
+     "after": "the elegant woman in a pink medical tunic and cream blouse shakes the handlebar gently."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the elegant woman in a pink medical tunic and cream blouse holds the squished soccer ball with both hands and shakes it to show damage; exactly one person",
+     "before": "the elegant woman in a pink medical tunic and cream blouse holds the deflated ball still",
+     "voice": "a calm kind American woman doctor",
+     "en": "That ball is the worse for wear.",
+     "after": "the elegant woman in a pink medical tunic and cream blouse shakes the ball vigorously"
+    },
+    {
+     "who": [
+      "amara_b28"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the elegant woman in a pink medical tunic and cream blouse stands on the green field with a muddy, tattered soccer jersey draped over her tired shoulders; exactly one person",
+     "before": "standing upright holding the jersey",
+     "voice": "a calm kind American woman doctor",
+     "en": "We are the worse for wear.",
+     "after": "slumping shoulders while holding the jersey"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The explanation 'It is broken and very old' is too literal and misses the core meaning of exhaustion or damage from use/hardship; a better sentence is 'It has been used so much it is broken an"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "amara_b28"
      ],
      "ref": null,
      "img": "in the garage workshop, the elegant woman in a pink medical tunic and cream blouse points at a teddy bear with one eye missing and a torn ear while the scruffy mongrel with a burgundy bandana wears a giant, floppy sock hat.; exactly one person and one dog",
@@ -562,9 +658,16 @@
      "after": "the scruffy mongrel with a burgundy bandana barks happily and spins in a circle."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "amara_b28",
-      "biscuit_b28"
+      "amara_b28"
      ],
      "ref": null,
      "img": "in a bicycle repair shop, the elegant woman in a pink medical tunic and cream blouse holds a bent bicycle handlebar while the scruffy mongrel with a burgundy bandana chews on a soft rubber brake cable.; exactly one person and one dog",
@@ -574,6 +677,14 @@
      "after": "the scruffy mongrel with a burgundy bandana drops the cable and wags its tail."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the scruffy mongrel with a burgundy bandana sits next to a deflated soccer ball that looks squished and dusty while the elegant woman in a pink medical tunic and cream blouse pats the ball.; exactly one person and one dog",
@@ -583,9 +694,16 @@
      "after": "the scruffy mongrel with a burgundy bandana gives the ball a playful kick."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "amara_b28",
-      "biscuit_b28"
+      "amara_b28"
      ],
      "ref": null,
      "img": "on the green soccer field, the elegant woman in a pink medical tunic and cream blouse holds a muddy, tattered soccer jersey while the scruffy mongrel with a burgundy bandana wears a small, wet towel on its head.; exactly one person and one dog",
@@ -594,27 +712,6 @@
      "en": "We are the worse for wear.",
      "after": "the scruffy mongrel with a burgundy bandana shakes the towel again and jumps."
     }
-   ],
-   "heads": [
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
-   ],
-   "review": [
-    "line 2: The explanation 'It is broken and very old' is too literal and misses the core meaning of exhaustion or damage from use/hardship; a better sentence is 'It has been used so much it is broken an"
    ]
   },
   "bai737f": {
@@ -883,8 +980,9 @@
      "img": "in a cozy living room, the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore hands a soft blue blanket to the elegant woman in a pink medical tunic and cream blouse while sitting on the rug.; exactly two people",
      "before": "the elegant woman in a pink medical tunic and cream blouse shivers slightly while sitting on a cushion.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "I throw a bone for the cold.",
-     "after": "the elegant woman in a pink medical tunic and cream blouse wraps the blanket and smiles warmly."
+     "en": "Here, let me throw you a bone.",
+     "after": "the elegant woman in a pink medical tunic and cream blouse wraps the blanket and smiles warmly.",
+     "en_cu": "I throw a bone for the cold."
     }
    ],
    "heads": [
@@ -1154,8 +1252,77 @@
    "shots": [
     {
      "who": [
-      "arthur_b28",
-      "biscuit_b28"
+      "arthur_b28"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall bearded grandfather in a white flat tweed cap and blue denim vest stands on the wooden front porch holding a large tangled ball of yarn with both hands while speaking; exactly one person",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest stands still holding the yarn ball at chest height.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You must hold the reins.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest keeps the yarn ball steady."
+    },
+    {
+     "who": [
+      "arthur_b28"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall bearded grandfather in a white flat tweed cap and blue denim vest leans forward with both hands cupped beside his mouth to speak urgently while steadying a tall stack of wobbling books with his other hand; exactly one person",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest holds the books steady and leans forward",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You need to steer the direction.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest keeps the books steady while leaning forward"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in a white flat tweed cap and blue denim vest steadies a tall stack of wobbling books with both hands; exactly one person",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest leans forward over the books",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I will hold the reins now.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest holds the stack still"
+    },
+    {
+     "who": [
+      "arthur_b28"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall bearded grandfather in a white flat tweed cap and blue denim vest stands in the school gym holding a long soft rope with both hands; exactly one person",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest looks at the rope with a calm face",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "Let me hold the reins.",
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest pulls the rope gently to the side"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "arthur_b28"
      ],
      "ref": null,
      "img": "on the wooden front porch, the tall bearded grandfather in a white flat tweed cap and blue denim vest holds a tangled ball of yarn with both hands while the scruffy mongrel with a burgundy bandana tries to eat it.; exactly one person and one dog",
@@ -1165,9 +1332,16 @@
      "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest shakes head and smiles as the scruffy mongrel with a burgundy bandana drops the yarn."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "arthur_b28",
-      "biscuit_b28"
+      "arthur_b28"
      ],
      "ref": null,
      "img": "in the cozy public library, the tall bearded grandfather in a white flat tweed cap and blue denim vest gently guides the scruffy mongrel with a burgundy bandana away from a tall stack of books that is wobbling.; exactly one person and one dog",
@@ -1177,6 +1351,14 @@
      "after": "the scruffy mongrel with a burgundy bandana sits calmly and watches the tall bearded grandfather in a white flat tweed cap and blue denim vest straighten the books."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in a white flat tweed cap and blue denim vest raises one hand to stop the scruffy mongrel with a burgundy bandana from jumping on a table while other dogs bark nearby.; exactly one person and one dog",
@@ -1186,9 +1368,16 @@
      "after": "the scruffy mongrel with a burgundy bandana sits obediently next to the tall bearded grandfather in a white flat tweed cap and blue denim vest and looks calm."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "arthur_b28",
-      "biscuit_b28"
+      "arthur_b28"
      ],
      "ref": null,
      "img": "in the school gym, the tall bearded grandfather in a white flat tweed cap and blue denim vest stands near a group of playing dogs and uses a long soft rope to guide them back to a mat, and the scruffy mongrel with a burgundy bandana sits close by; exactly one person and one dog",
@@ -1197,24 +1386,6 @@
      "en": "Let me hold the reins.",
      "after": "the scruffy mongrel with a burgundy bandana stops and looks at the tall bearded grandfather in a white flat tweed cap and blue denim vest expectantly."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     3
-    ],
-    [
-     1,
-     3
-    ]
    ]
   },
   "bai740c": {
@@ -1288,6 +1459,45 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (grandfather), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore hands a big apple to the grandfather who playfully chases the tiny chubby boy in a purple corduroy jumpsuit with tan stripes around the stall.; exactly two people",
+     "before": "The grandfather puts on his cap and smiles at the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Grandpa is young at heart.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes runs away laughing as the grandfather jogs after him."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "someone who is not in the cast was described (the grandfather), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [
+      "rosie_b28",
+      "alfie_b28"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, The grandfather rides a pony with the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes while bouncing happily.; exactly two people",
+     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes look at the grandfather on the pony.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "He is so young at heart.",
+     "after": "The grandfather waves to the camera and pats the pony."
+    }
    ]
   },
   "bai740e": {
@@ -1486,20 +1696,20 @@
       "pepper_b28"
      ],
      "ref": null,
-     "img": "in a flower garden, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes cups hands behind the lively parrot with a navy bandana's ear while the lively parrot with a navy bandana listens intently to a nearby hummingbird.; exactly one person and one parrot",
-     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes leans close to the lively parrot with a navy bandana to hear a soft sound from the flowers.",
+     "img": "in a flower garden, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes cups a hand beside the lively parrot with a navy bandana's ear; exactly one person and one parrot",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes leans in with a hand raised near the lively parrot with a navy bandana.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "We listen closely for what is happening nearby.",
-     "after": "the lively parrot with a navy bandana nods excitedly at a fluttering butterfly."
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes holds still beside the lively parrot with a navy bandana with a hand cupped."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes crouches low to listen to a toy dog barking while the lively parrot with a navy bandana holds a toy megaphone.; exactly one person and one parrot",
-     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes puts a soft toy ear down near a blooming daisy.",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes crouches low with a hand cupped beside the lively parrot with a navy bandana's ear; exactly one person and one parrot",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the lively parrot with a navy bandana stand in the garden",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "I keep an ear to the ground for news.",
-     "after": "the lively parrot with a navy bandana tips the toy megaphone toward the flowers."
+     "after": "the lively parrot with a navy bandana nods with eyes wide"
     },
     {
      "who": [
@@ -1522,11 +1732,11 @@
     ],
     [
      1,
-     1
+     2
     ],
     [
      1,
-     2
+     1
     ],
     [
      2,
@@ -1535,6 +1745,66 @@
    ],
    "review": [
     "line 4: The pronoun 'She' is incorrect because Tilly is referring to Alfie (male), so it should be 'He'. Additionally, the context of listening to a toy dog does not match the idiom's meaning of gathe"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "alfie_b28",
+      "pepper_b28"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes cups hands behind the lively parrot with a navy bandana's ear while the lively parrot with a navy bandana listens intently to a nearby hummingbird.; exactly one person and one parrot",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes leans close to the lively parrot with a navy bandana to hear a soft sound from the flowers.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We listen closely for what is happening nearby.",
+     "after": "the lively parrot with a navy bandana nods excitedly at a fluttering butterfly."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes crouches low to listen to a toy dog barking while the lively parrot with a navy bandana holds a toy megaphone.; exactly one person and one parrot",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes puts a soft toy ear down near a blooming daisy.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I keep an ear to the ground for news.",
+     "after": "the lively parrot with a navy bandana tips the toy megaphone toward the flowers."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "alfie_b28",
+      "pepper_b28",
+      "tilly_b28"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the wiry eight-year-old in an orange track jacket and cream shorts points at the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the lively parrot with a navy bandana who are listening to a toy dog barking.; exactly two people and one parrot",
+     "before": "the wiry eight-year-old in an orange track jacket and cream shorts sneaks up and points at the toy dog.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "She keeps an ear to the ground for gossip.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes laughs and pats the toy dog."
+    }
    ]
   },
   "bai737c": {
@@ -2197,24 +2467,23 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit side by side on a bench eating identical sandwiches and laughing while wiping crumbs from their chins.; exactly two people",
-     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes takes a bite while the sturdy policewoman in a coral utility jacket and blue denim cargo pants watches and smiles.",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit side by side on the floor hugging identical purple teddy bears; exactly two people",
+     "before": "they look at each other with wide eyes",
      "voice": "a firm friendly American policewoman",
      "en": "It is easy to see how we flock together.",
-     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes laughs and points at the crumbs on the sturdy policewoman in a coral utility jacket and blue denim cargo pants's shirt."
+     "after": "they lean their heads together smiling"
     },
     {
      "who": [
       "alfie_b28",
-      "grace_b28",
-      "biscuit_b28"
+      "grace_b28"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes, the sturdy policewoman in a coral utility jacket and blue denim cargo pants, and the scruffy mongrel with a burgundy bandana sit in a row on a bench wearing matching purple scarves while the scruffy mongrel with a burgundy bandana chases a toy duck across the grass.; exactly two people and one dog",
-     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants watch the scruffy mongrel with a burgundy bandana run back and forth with the toy.",
+     "img": "at the town park by the duck pond, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit on a bench wearing matching purple scarves; exactly two people",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit together on the bench",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "We all flock together because we are alike.",
-     "after": "the scruffy mongrel with a burgundy bandana brings the toy duck back and drops it at the tiny chubby boy in a purple corduroy jumpsuit with tan stripes's feet."
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants smile and lean closer to each other"
     }
    ],
    "heads": [
@@ -2228,15 +2497,88 @@
     ],
     [
      2,
-     0
+     2
     ],
     [
      2,
-     2
+     0
     ]
    ],
    "review": [
     "line 3: The sentence 'It is easy to see how we flock together' is unnatural and does not correctly use the idiom. Native speakers would not say 'how we flock together' in this context; the idiom is 'b"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit side by side on a bench eating identical sandwiches and laughing while wiping crumbs from their chins.; exactly two people",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes takes a bite while the sturdy policewoman in a coral utility jacket and blue denim cargo pants watches and smiles.",
+     "voice": "a firm friendly American policewoman",
+     "en": "It is easy to see how we flock together.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes laughs and points at the crumbs on the sturdy policewoman in a coral utility jacket and blue denim cargo pants's shirt."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit side by side on a bench wearing identical purple corduroy outfits and holding matching wooden spoons while stirring the same pot together; exactly two people",
+     "before": "they stand still holding spoons upright",
+     "voice": "a firm friendly American policewoman",
+     "en": "It is easy to see how we flock together.",
+     "after": "they smile and lift spoons slightly in unison"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants sit side by side on a bench wearing identical purple corduroy outfits and holding matching wooden spoons while stirring the same pot; exactly two people",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants stand near the table holding spoons.",
+     "voice": "a firm friendly American policewoman",
+     "en": "It is easy to see how we flock together.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants smile and nod at each other."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "alfie_b28",
+      "grace_b28"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes, the sturdy policewoman in a coral utility jacket and blue denim cargo pants, and the scruffy mongrel with a burgundy bandana sit in a row on a bench wearing matching purple scarves while the scruffy mongrel with a burgundy bandana chases a toy duck across the grass.; exactly two people and one dog",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes and the sturdy policewoman in a coral utility jacket and blue denim cargo pants watch the scruffy mongrel with a burgundy bandana run back and forth with the toy.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We all flock together because we are alike.",
+     "after": "the scruffy mongrel with a burgundy bandana brings the toy duck back and drops it at the tiny chubby boy in a purple corduroy jumpsuit with tan stripes's feet."
+    }
    ]
   },
   "bai739c": {
@@ -2314,7 +2656,8 @@
    "review": [
     "line 3: The character Dani says 'That parrot is the top dog,' but the picture description explicitly states she is feeding ducks and the ducks swim to Pepper. There is no parrot in the scene, creating",
     "line 4: The character Grace says 'The tall one is the top dog now,' but the picture description states that Grace arrives and directs the others to build a tower, implying Grace is the leader. Referri"
-   ]
+   ],
+   "old_shots": []
   },
   "bai739e": {
    "idiom": "put the hammer down",
@@ -2363,11 +2706,11 @@
       "biscuit_b28"
      ],
      "ref": null,
-     "img": "in an office with big windows, the strong athletic woman in a turquoise windbreaker and tan shorts races a toy car across a desk while the scruffy mongrel with a burgundy bandana chases it, and the small round grandmother in a yellow floral dress and khaki cardigan stands close by and smiles; exactly two people and one dog",
-     "before": "the scruffy mongrel with a burgundy bandana wags its tail and runs alongside the toy car.",
+     "img": "in an office with big windows, the strong athletic woman in a turquoise windbreaker and tan shorts races a toy car across a desk while the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana chases it, and the small round grandmother in a yellow floral dress and khaki cardigan stands close by and smiles; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana wags its tail and runs alongside the toy car.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "We put the hammer down now.",
-     "after": "the scruffy mongrel with a burgundy bandana catches the toy and drops it gently."
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur with a burgundy bandana catches the toy and drops it gently."
     }
    ],
    "heads": [
@@ -2502,8 +2845,9 @@
      "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the wiry eight-year-old in an orange track jacket and cream shorts tries to ride a small bike but the pedals are too high for their legs, while the lively parrot with a navy bandana stands nearby.; exactly one person and one parrot",
      "before": "the wiry eight-year-old in an orange track jacket and cream shorts stands next to the bike and looks at the high seat.",
      "voice": "a bold energetic eight-year-old American girl",
-     "en": "I am not a spring chicken.",
-     "after": "the lively parrot with a navy bandana shakes its head and pecks a wrench on the table."
+     "en": "I am no spring chicken.",
+     "after": "the lively parrot with a navy bandana shakes its head and pecks a wrench on the table.",
+     "en_cu": "I am not a spring chicken."
     },
     {
      "who": [
@@ -2515,8 +2859,9 @@
      "img": "in a bicycle repair shop, the tall soft-shouldered man in an olive corduroy blazer and charcoal shirt adjusts the seat height on a small bike while the wiry eight-year-old in an orange track jacket and cream shorts sits on it comfortably, and the lively parrot with a navy bandana perches close by; exactly two people and one parrot",
      "before": "the tall soft-shouldered man in an olive corduroy blazer and charcoal shirt smiles and nods at the lower seat position.",
      "voice": "a gentle deep-voiced American teacher",
-     "en": "You are not a spring chicken.",
-     "after": "the tall soft-shouldered man in an olive corduroy blazer and charcoal shirt puts on a cap and waves happily."
+     "en": "You are no spring chicken.",
+     "after": "the tall soft-shouldered man in an olive corduroy blazer and charcoal shirt puts on a cap and waves happily.",
+     "en_cu": "You are not a spring chicken."
     }
    ],
    "heads": [
@@ -2579,8 +2924,9 @@
      "img": "in the cozy public library, the wiry eight-year-old in an orange track jacket and cream shorts struggles to pull a heavy, bent metal coat rack that is visibly welded to the floor while the tiny chubby boy in a purple corduroy jumpsuit with tan stripes points and laughs.; exactly two people",
      "before": "the wiry eight-year-old in an orange track jacket and cream shorts pulls hard on the bent metal coat rack.",
      "voice": "a bold energetic eight-year-old American girl",
-     "en": "This rack is set in her ways.",
-     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes giggles and pats the rack."
+     "en": "This old rack is set in its ways.",
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes giggles and pats the rack.",
+     "en_cu": "This rack is set in her ways."
     },
     {
      "who": [
@@ -2606,15 +2952,14 @@
     {
      "who": [
       "tilly_b28",
-      "alfie_b28",
-      "biscuit_b28"
+      "alfie_b28"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the wiry eight-year-old in an orange track jacket and cream shorts sits in a large rocking chair refusing to move, while the tiny chubby boy in a purple corduroy jumpsuit with tan stripes tries to lead the scruffy mongrel with a burgundy bandana away; the scruffy mongrel with a burgundy bandana licks the wiry eight-year-old in an orange track jacket and cream shorts's hand repeatedly.; exactly two people and one dog",
-     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes gently tugs at the wiry eight-year-old in an orange track jacket and cream shorts's sleeve.",
+     "img": "on the wooden front porch, the wiry eight-year-old in an orange track jacket and cream shorts and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes hold the rocking chair together; exactly two people",
+     "before": "the wiry eight-year-old in an orange track jacket and cream shorts sits firmly in the rocking chair",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I am set in my ways.",
-     "after": "the scruffy mongrel with a burgundy bandana wags tail and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes shrugs."
+     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes holds the chair steady while the wiry eight-year-old in an orange track jacket and cream shorts stays put"
     }
    ],
    "heads": [
@@ -2632,13 +2977,35 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "review": [
     "line 1: The pronoun 'her' is incorrect because the coat rack is an inanimate object. A native speaker would use 'it' or rephrase to avoid personification in this context. Better sentence: 'This rack i",
     "line 2: The sentence 'She won't change her jumping style' does not explain the idiom 'set in one's ways' (unwilling to change old habits) because it describes a specific refusal to warm up rather than",
     "line 3: The situation does not match the meaning of the idiom. Refusing to use a safety mat for a single jump is a momentary choice or recklessness, not being 'set in one's ways' (unwilling to change "
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "tilly_b28",
+      "alfie_b28"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the wiry eight-year-old in an orange track jacket and cream shorts sits in a large rocking chair refusing to move, while the tiny chubby boy in a purple corduroy jumpsuit with tan stripes tries to lead the scruffy mongrel with a burgundy bandana away; the scruffy mongrel with a burgundy bandana licks the wiry eight-year-old in an orange track jacket and cream shorts's hand repeatedly.; exactly two people and one dog",
+     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes gently tugs at the wiry eight-year-old in an orange track jacket and cream shorts's sleeve.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I am set in my ways.",
+     "after": "the scruffy mongrel with a burgundy bandana wags tail and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes shrugs."
+    }
    ]
   }
  },
