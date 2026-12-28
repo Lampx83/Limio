@@ -835,8 +835,10 @@ def scale_faults(key, path):
 
 # Thầy 28/12/2026 (bai609d-F): bé trai 9 tuổi cao hơn chị 11 tuổi. scale_off chỉ bắt người lớn cao quá so với trẻ em và để Qwen ước chiều cao.
 # Ở đây Qwen chỉ khoanh khung từng nhân vật có tên (hai lượt đo gần như trùng nhau), rồi so mọi cặp, cả hai chiều.
-SIZE_TOLERANCE = 1.15             # tỉ lệ đo được lệch quá ngần này lần so với chiều cao thiết kế (faces.HEIGHT) là sai
-SIZE_ADULTS = 1.25                # hai người lớn thì chênh nhau tự nhiên hơn
+# Tỉ lệ đo được lệch quá ngần này lần so với chiều cao thiết kế (faces.HEIGHT) là sai. Ngưỡng chọn bằng mắt trên 33 ảnh bị bắt đầu tiên (28/12/2026):
+SIZE_CHILD = 1.2                  # có trẻ em, trẻ em vẽ quá to; hoặc hai trẻ em lệch nhau theo chiều nào cũng vậy
+SIZE_SMALL_CHILD = 1.3            # trẻ em vẽ hơi nhỏ so với người lớn thì nhìn vẫn tự nhiên
+SIZE_ADULTS = 1.35                # hai người lớn chênh nhau tự nhiên hơn
 SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
 
 
@@ -872,7 +874,10 @@ def sizes_off(found):
         for b, other, ground in people[n + 1:]:
             if abs(feet - ground) > SIZE_SAME_DEPTH: continue
             real, seen = HEIGHT[a] / HEIGHT[b], high / other
-            off = max(seen / real, real / seen) / (SIZE_ADULTS if min(HEIGHT[a], HEIGHT[b]) >= HEIGHT["june"] else SIZE_TOLERANCE)
+            grown = [HEIGHT[w] >= HEIGHT["june"] for w in (a, b)]
+            too_big = seen / real if HEIGHT[a] < HEIGHT[b] else real / seen                      # > 1: người thấp hơn bị vẽ to
+            limit = SIZE_ADULTS if all(grown) else SIZE_SMALL_CHILD if any(grown) and too_big < 1 else SIZE_CHILD
+            off = max(too_big, 1 / too_big) / limit
             if off > worst: worst = off; said = f"{a} cao bằng {seen:.2f} lần {b} (đúng thiết kế là {real:.2f})"
     return said
 

@@ -42,6 +42,8 @@ HEIGHT = {
     "pennington": 175, "harper": 176, "marcus": 178, "pike": 176, "arthur": 180, "ben": 180, "joe": 182, "leo": 186, "dalton": 186,
 }
 
+WOMEN = {w for w, text in FACES.items() if re.search(r"\b(?:girl|woman|grandmother)\b", text)}
+
 JOE_HATS = {"joe_b9": "a yellow flat cap", "joe_b27": "a cream headscarf", "joe_b35": "a brown flat cap"}
 
 
@@ -75,5 +77,9 @@ def heights(who):
         part = HEIGHT[b] / HEIGHT[a]
         if part > 0.96: said.append(f"{name(a)} and {name(b)} are about the same height")
         elif part > 0.88: said.append(f"{name(a)} is half a head taller than {name(b)}")
-        else: said.append(f"the top of {name(b)}'s head reaches the {'shoulder' if part > 0.8 else 'chest' if part > 0.7 else 'waist'} of {name(a)}")
+        else:
+            reach = "shoulder" if part > 0.8 else "chest" if part > 0.7 else "waist"
+            line = f"{name(b)} is much smaller than {name(a)}, the top of {name(b)}'s head only reaches {'her' if a in WOMEN else 'his'} {reach}"
+            if part > 0.8: line += f" and {'her' if b in WOMEN else 'his'} head is no bigger than {'hers' if a in WOMEN else 'his'}"      # hai trẻ em: đầu to dễ kéo cả người to theo
+            said.append(line)
     return f"True heights on level ground: {'; '.join(said)}." if said else ""

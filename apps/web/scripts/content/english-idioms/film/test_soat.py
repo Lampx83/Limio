@@ -620,7 +620,16 @@ class SizeTest(unittest.TestCase):
 
     def test_two_grown_ups_get_more_room_than_a_child(self):
         self.assertEqual(soat.sizes_off({"dani": self.body(200, 900), "grace": self.body(75, 900)}), "")
-        self.assertIn("dani", soat.sizes_off({"dani": self.body(280, 900), "grace": self.body(75, 900)}))
+        self.assertIn("dani", soat.sizes_off({"dani": self.body(340, 900), "grace": self.body(75, 900)}))
+
+    def test_a_child_drawn_too_big_is_worse_than_one_drawn_a_little_small(self):
+        """Xem bằng mắt 28/12: Rosie = 0,64 bà June (618f-F) nhìn vẫn tự nhiên; Rosie = 0,97 bà June (619a-P) là sai."""
+        june = self.body(0, 900)
+        self.assertEqual(soat.sizes_off({"rosie": self.body(324, 900), "june": june}), "")
+        self.assertIn("rosie", soat.sizes_off({"rosie": self.body(27, 900), "june": june}))
+
+    def test_two_children_are_compared_strictly_both_ways(self):
+        self.assertIn("oscar", soat.sizes_off({"oscar": self.body(66, 900), "rosie": self.body(300, 900)}))      # 607c-den
 
     def test_natural_sizes_pass(self):
         self.assertEqual(soat.sizes_off({"oscar": self.body(228, 943), "dani": self.body(35, 921)}), "")
@@ -659,7 +668,8 @@ class HeightsTest(unittest.TestCase):
 
     def test_a_child_reaches_a_part_of_the_grown_up(self):
         import faces
-        self.assertEqual(faces.heights(["tilly", "amara"]), "True heights on level ground: the top of the eight-year-old girl's head reaches the chest of the Black woman of forty-four.")
+        self.assertEqual(faces.heights(["tilly", "amara"]), "True heights on level ground: the eight-year-old girl is much smaller than the Black woman of forty-four, the top of the eight-year-old girl's head only reaches her chest.")
+        self.assertIn("the tiny four-year-old boy is much smaller than the seven-year-old girl, the top of the tiny four-year-old boy's head only reaches her shoulder and his head is no bigger than hers", faces.heights(["alfie", "rosie"]))
 
     def test_every_person_has_a_height_that_follows_the_design(self):
         import faces
