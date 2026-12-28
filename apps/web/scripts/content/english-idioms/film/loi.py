@@ -12,6 +12,7 @@ import argparse, collections, difflib, json, os, re, shutil, subprocess, sys
 
 Window = collections.namedtuple("Window", "start end mute ok heard lead", defaults=(0,))   # lead: số chữ máy nói thừa TRƯỚC câu thoại
 STRAY = 3        # từ ngần này chữ thừa trước câu là lời vô nghĩa (máy quay đọc lời dặn, 28/12/2026); một hai chữ có thể là nghe nhầm tiếng thở
+LONGEST = 0.8    # máy nghe hay kéo giờ bắt đầu chữ đầu câu về trước, đè lên tiếng thừa; một chữ thật hiếm khi dài hơn chừng này (giây)
 SAME = {"ms": "miss", "mrs": "missus", "mr": "mister", "um": "um", "uh": "um", "okay": "ok", "z's": "zs",
         **{str(n): w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}}
 
@@ -35,13 +36,14 @@ def window(words, line):
     low = max(0, tail - len(script) - 1)
     head = low + next((b.b for b in difflib.SequenceMatcher(a=script, b=heard[low:tail + 1], autojunk=False).get_matching_blocks() if b.size), 0)
     ok, mute = len(hits) >= 0.8 * len(script), []
+    begin = round(max(words[head][1], words[head][2] - LONGEST), 2)     # chữ đầu câu bị kéo dài về trước thì tính lùi từ lúc nó hết
     if ok and head >= STRAY:
-        mute = [(round(max(0.0, words[0][1] - 0.1), 2), round(min(words[head - 1][2] + 0.1, words[head][1] - 0.03), 2))]
+        mute = [(round(max(0.0, words[0][1] - 0.1), 2), round(begin - 0.03 if begin > words[head][1] + 0.01 else min(words[head - 1][2] + 0.1, begin - 0.03), 2))]
     if words[tail + 1:]:
         first, last = words[tail + 1], words[-1]
         start = first[1] - 0.12 if first[1] - end >= 0.15 else min(end + 0.03, first[1])   # chừa đuôi chữ cuối câu
         mute.append((round(start, 2), round(last[2] + 0.25, 2)))
-    return Window(words[head][1] if ok else words[0][1], end, mute, ok, text, head)
+    return Window(begin if ok else words[0][1], end, mute, ok, text, head)
 
 
 def shot_line(key):
