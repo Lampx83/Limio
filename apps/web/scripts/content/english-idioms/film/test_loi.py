@@ -61,6 +61,16 @@ class NoiThuaTruocCau(unittest.TestCase):
         close = [(x, a, b) if a < 6 else (x, a - 4.7, b - 4.7) for x, a, b in self.BABBLE]
         self.assertEqual(window(close, "You know, love is blind.").mute, [(0.2, 2.13)])
 
+    def test_a_first_word_stretched_back_over_leftover_babble_starts_late(self):
+        """bai616b-c2: máy nghe ghi «It» dài 1,84 giây, đè lên một chữ thừa «Good.»; tắt tiếng phải tới sát chữ thật."""
+        heard = words(("about", 2.02, 2.66), ("two", 2.66, 2.84), ("seconds", 2.84, 3.24), ("It", 5.36, 7.2), ("looks", 7.2, 8.54), ("perfect.", 8.54, 9.04))
+        w = window(heard, "It looks perfect.")
+        self.assertEqual((w.start, w.mute), (6.4, [(1.92, 6.37)]))
+
+    def test_a_stretched_first_word_without_babble_is_not_muted(self):
+        w = window(words(("That", 0.0, 1.3), ("helmet", 1.3, 1.78)), "That helmet")
+        self.assertEqual((w.start, w.mute), (0.5, []))
+
     def test_a_word_or_two_is_left_alone(self):
         w = window(words(("Oh", 0.3, 0.6)) + self.BABBLE[4:], "You know, love is blind.")
         self.assertEqual((w.lead, w.mute), (1, []))
