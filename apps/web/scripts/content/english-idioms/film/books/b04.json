@@ -335,11 +335,11 @@
       "grace_b4"
      ],
      "ref": null,
-     "img": "in the school gym, the policewoman in a yellow windbreaker jacket points to a large red wagon parked just outside the gym door while the curly-haired girl in a turquoise tunic dress runs inside carrying a ball.; exactly two people",
-     "before": "the policewoman in a yellow windbreaker jacket watches the curly-haired girl in a turquoise tunic dress sprint past the wagon toward the gym.",
+     "img": "in the school gym, the policewoman in a yellow windbreaker jacket stands beside a large red wagon and points to it while the curly-haired girl in a turquoise tunic dress stands right next to her holding a ball and looks at the wagon.; exactly two people",
+     "before": "the policewoman in a yellow windbreaker jacket pats the side of the wagon and looks down at the curly-haired girl in a turquoise tunic dress, who hugs her ball.",
      "voice": "a firm friendly American policewoman",
      "en": "If you are late, you lose the ride.",
-     "after": "the curly-haired girl in a turquoise tunic dress stops and looks at the empty wagon."
+     "after": "the curly-haired girl in a turquoise tunic dress nods and looks at the empty wagon."
     },
     {
      "who": [],

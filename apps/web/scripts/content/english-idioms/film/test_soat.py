@@ -641,6 +641,16 @@ class SizeTest(unittest.TestCase):
     def test_natural_sizes_pass(self):
         self.assertEqual(soat.sizes_off({"oscar": self.body(228, 943), "dani": self.body(35, 921)}), "")
 
+    def test_a_running_child_is_compared_with_a_little_more_room(self):
+        """Xem bằng mắt 28/12: 651c-T Tilly đang chạy cao bằng ông Pike, 729e-F cao hơn cô Nina là sai; 655c-T 0,88 bà Pennington nhìn vẫn ổn."""
+        pike = self.body(0, 900)
+        self.assertIn("tilly", soat.sizes_off({"tilly": self.body(9, 900, "running"), "pike": pike}))
+        self.assertIn("tilly", soat.sizes_off({"tilly": self.body(0, 900, "walking"), "nina": self.body(90, 900, "running")}))
+        self.assertEqual(soat.sizes_off({"tilly": self.body(108, 900, "running"), "pennington": pike}), "")
+
+    def test_someone_bent_by_running_is_never_called_too_small(self):
+        self.assertEqual(soat.sizes_off({"rosie": self.body(500, 900, "running"), "grace": self.body(0, 900)}), "")
+
     def test_only_people_standing_in_full_view_at_the_same_depth_are_compared(self):
         ivy = self.body(178, 922)
         for other in (self.body(110, 928, "sitting"), self.body(110, 928, seen=False), self.body(10, 820)):

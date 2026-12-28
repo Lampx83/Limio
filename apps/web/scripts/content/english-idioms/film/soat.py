@@ -842,6 +842,7 @@ SIZE_CHILD = 1.2                  # có trẻ em, trẻ em vẽ quá to; hoặc 
 SIZE_NEAR = 0.93                  # trẻ em thiết kế thấp hẳn hơn mà vẽ cao từ 0,93 lần người kia thì nhìn như bằng nhau
 SIZE_CLEARLY = 0.88               # «thấp hẳn hơn»: thiết kế dưới ngần này lần
 SIZE_SMALL_CHILD = 1.3            # trẻ em vẽ hơi nhỏ so với người lớn thì nhìn vẫn tự nhiên
+SIZE_MOVING = 1.23                # có người đang chạy, đi: thân nghiêng nên nới thêm một chút, và chỉ bắt trẻ em quá to
 SIZE_ADULTS = 1.35                # hai người lớn chênh nhau tự nhiên hơn
 SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
 
@@ -866,13 +867,15 @@ def people_of(key):
 
 
 def sizes_off(found):
-    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, thấy chân, cùng tầm xa gần."""
+    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, đi, chạy, thấy chân, cùng tầm xa gần."""
     from faces import HEIGHT
-    people = []
+    people, moving = [], set()
     for who, p in found.items():
         try: top, feet = float(p["body"][1]), float(p["body"][3])
         except (TypeError, ValueError, KeyError, IndexError): continue
-        if feet > top and p.get("feet_visible") is True and str(p.get("posture", "")).lower().startswith("stand"): people.append((who, feet - top, feet))
+        posture = str(p.get("posture", "")).lower()
+        if feet > top and p.get("feet_visible") is True and posture.startswith(("stand", "walk", "run")): people.append((who, feet - top, feet))
+        if posture.startswith(("walk", "run")): moving.add(who)
     worst, said = 1.0, ""
     for n, (a, high, feet) in enumerate(people):
         for b, other, ground in people[n + 1:]:
@@ -882,6 +885,9 @@ def sizes_off(found):
             too_big = seen / real if HEIGHT[a] < HEIGHT[b] else real / seen                      # > 1: người thấp hơn bị vẽ to
             limit = SIZE_ADULTS if all(grown) else SIZE_SMALL_CHILD if any(grown) and too_big < 1 else SIZE_CHILD
             gap = min(real, 1 / real)
+            if moving & {a, b}:
+                if too_big < 1 or all(grown): continue
+                limit = SIZE_MOVING
             if too_big > 1 and not all(grown) and gap <= SIZE_CLEARLY: limit = min(limit, SIZE_NEAR / gap)
             off = max(too_big, 1 / too_big) / limit
             if off > worst: worst = off; said = f"{a} cao bằng {seen:.2f} lần {b} (đúng thiết kế là {real:.2f})"
