@@ -473,7 +473,7 @@ class LookCountsTest(unittest.TestCase):
 
 
 class StrictFaultsTest(unittest.TestCase):
-    def setUp(self): self.old = (soat.look, soat._jpeg); soat._jpeg = lambda path: b""
+    def setUp(self): self.old = (soat.look, soat._jpeg); soat._jpeg = lambda path, **k: b""
     def tearDown(self): soat.look, soat._jpeg = self.old
 
     def test_each_true_answer_is_one_fault_with_the_reason(self):
@@ -494,6 +494,13 @@ class StrictFaultsTest(unittest.TestCase):
     def test_a_clean_answer_to_the_fine_question_adds_nothing(self):
         clean = {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
         soat.look = lambda jpeg, question=None: {"detached_limb": False, "through_body": False, "glitch": False, "what": ""} if question == soat.ASK_FINE else clean
+        self.assertEqual(soat.strict_faults("x"), [])
+
+    def test_a_blank_eye_is_a_fault(self):
+        # bai754a-P 28/12/2026: mắt Jasper trắng hoàn toàn, không con ngươi, mà mọi câu soát đều cho đạt
+        soat.look = lambda jpeg, question=None: {"blank_eye": True, "who": "boy on right"} if question == soat.ASK_EYES else {}
+        self.assertEqual(soat.strict_faults("x"), [soat.EYES, "máy soát: boy on right"])
+        soat.look = lambda jpeg, question=None: {"blank_eye": False, "who": ""} if question == soat.ASK_EYES else {}
         self.assertEqual(soat.strict_faults("x"), [])
 
 

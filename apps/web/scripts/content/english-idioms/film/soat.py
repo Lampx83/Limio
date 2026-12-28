@@ -718,13 +718,21 @@ FINE_FAULTS = {"detached_limb": "tay, chân rời hay một tay làm hai việc"
                "glitch": "hình vỡ: ô vuông, nhiễu số"}
 
 
+# bai754a-P 28/12/2026: mắt Jasper trắng hoàn toàn mà ASK_STRICT và ASK_FINE đều cho đạt. Hỏi riêng về mắt trên cả ảnh rộng 1280 là bắt được.
+EYES = "mắt trắng, thiếu con ngươi hay vẽ méo"
+ASK_EYES = ("Look at the eyes of every person in this picture. An eye is blank when it is open and visible but is plain white with no iris and no pupil. "
+            "Eyes covered by hair, closed or turned away are not blank. Is there any person with a blank or deformed eye? "
+            'Answer with JSON only: {"blank_eye": <true or false>, "who": "<short, or empty>"}')
+
+
 def strict_faults(path):
-    """Lỗi vẽ của một khung theo ASK_STRICT và ASK_FINE; rỗng là quay được."""
+    """Lỗi vẽ của một khung theo ASK_STRICT, ASK_FINE và ASK_EYES; rỗng là quay được."""
     jpeg = _jpeg(path)
     seen, fine = look(jpeg, ASK_STRICT), look(jpeg, ASK_FINE)
     faults = [label for name, label in STRICT_FAULTS.items() if seen.get(name) is True]
     faults += [label for name, label in FINE_FAULTS.items() if fine.get(name) is True]
     what = seen.get("what") if any(seen.get(n) is True for n in STRICT_FAULTS) else fine.get("what")
+    if not faults and (eyes := look(_jpeg(path, width=1280), ASK_EYES)).get("blank_eye") is True: faults, what = [EYES], eyes.get("who")
     return faults + ([f"máy soát: {what}"] if faults and what else [])
 
 
