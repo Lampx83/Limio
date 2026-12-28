@@ -121,6 +121,17 @@ class FingerprintTest(unittest.TestCase):
         s.put("bai606a-c4")
         self.assertNotEqual(before, self.prints(s))
 
+    def test_a_new_way_of_cutting_clips_rebuilds_only_videos_that_have_clips(self):
+        s = Stage(); s.frames("606a"); pictures = self.prints(s); s.put("bai606a-c4"); with_clip = self.prints(s)
+        old, b.CUT = b.CUT, "other"
+        try: self.assertEqual(pictures, self.prints_without(s, "bai606a-c4")); self.assertNotEqual(with_clip, self.prints(s))
+        finally: b.CUT = old
+
+    def prints_without(self, stage, key):
+        verdict = stage.verdicts.pop(key)
+        try: return self.prints(stage)
+        finally: stage.verdicts[key] = verdict
+
     def test_another_line_or_voice_or_idiom_name_changes_it(self):
         s = Stage(); s.frames("606a"); before = self.prints(s)
         for change in (lambda f: f["shots"][0].update(en="Other."), lambda f: f["shots"][1].update(voice="a booming cheerful American market trader"),
@@ -189,6 +200,46 @@ class RenderTest(unittest.TestCase):
         text = " ".join(graph)
         self.assertIn("rubberband=pitch=1.24", text)
         self.assertIn(f"adelay={int(b.LEAD * 1000)}:all=1", text)
+
+
+class CutTest(unittest.TestCase):
+    """28/12/2026: clip LTX hay nói lời vô nghĩa trước hoặc sau câu thoại, hay im đến giây thứ bảy; video chỉ lấy quãng nói câu."""
+    def test_a_clip_is_cut_close_to_its_line(self):
+        self.assertEqual(b.cut_of({"ok": True, "at": [5.0, 8.0]}, 10.04), (4.0, 9.5))
+
+    def test_a_cut_never_leaves_the_clip(self):
+        self.assertEqual(b.cut_of({"ok": True, "at": [0.4, 9.8]}, 10.04), (0.0, 10.04))
+
+    def test_a_short_line_still_fills_the_minimum_scene_first_after_then_before_the_line(self):
+        self.assertEqual(b.cut_of({"ok": True, "at": [2.0, 3.0]}, 10.0), (1.0, 5.0))
+        self.assertEqual(b.cut_of({"ok": True, "at": [8.5, 9.5]}, 10.0), (6.0, 10.0))
+
+    def test_a_clip_whose_line_was_not_heard_is_used_whole(self):
+        self.assertEqual(b.cut_of({"ok": False, "at": [5.0, 8.0]}, 10.0), (0.0, 10.0))
+        self.assertEqual(b.cut_of({}, 10.0), (0.0, 10.0))
+
+    def test_picture_and_sound_are_cut_at_the_same_place_and_stray_words_are_silent(self):
+        scenes = RenderTest().scenes(["clip", "image", "image", "image"])
+        scenes[0].update(cut=(4.0, 9.5), mute=[[0.2, 4.6]])
+        cmd = b.render_command(scenes, [None, "/w/1.wav", "/w/2.wav", "/w/3.wav"], [5.5, 4.0, 4.0, 4.0], "/o/x.mp4")
+        graph = cmd[cmd.index("-filter_complex") + 1]
+        self.assertIn("[0:v]trim=4.000:9.500,setpts=PTS-STARTPTS,", graph)
+        self.assertIn("volume=0:enable='between(t,0.2,4.6)',atrim=4.000:9.500,asetpts=PTS-STARTPTS,", graph)
+
+    def test_what_was_heard_is_kept_per_take(self):
+        calls, folder, old = [], tempfile.mkdtemp(), (b.HEARD, b.run)
+        path = os.path.join(folder, "bai606a-c1.mp4")
+        with open(path, "wb") as f: f.write(b"take one")
+        b.HEARD = os.path.join(folder, "nghe")
+        b.run = lambda *cmd, **k: calls.append(cmd) or 'log\n{"ok": true, "heard": "x", "lead": 0, "at": [1.0, 2.0], "mute": []}\n'
+        try:
+            self.assertEqual(b.heard_in("bai606a-c1", path)["at"], [1.0, 2.0]); b.heard_in("bai606a-c1", path)
+            self.assertEqual(len(calls), 1)
+            self.assertIn(f"{os.path.realpath(path)}:/nghe/clips/bai606a-c1.mp4:ro", calls[0])
+            with open(path, "wb") as f: f.write(b"another take")
+            b.heard_in("bai606a-c1", path)
+            self.assertEqual(len(calls), 2)
+        finally: b.HEARD, b.run = old
 
 
 class VoicesTest(unittest.TestCase):

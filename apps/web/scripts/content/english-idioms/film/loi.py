@@ -70,7 +70,7 @@ def main():
     load = lambda: WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=8, download_root="/hf/whisper", local_files_only=True)
     if o.check:
         w = hear(load(), os.path.join(clips, o.check + ".mp4"), shot_line(o.check))
-        print(json.dumps({"ok": w.ok, "heard": w.heard, "lead": w.lead, "at": [round(w.start, 2), round(w.end, 2)]}, ensure_ascii=False))
+        print(json.dumps({"ok": w.ok, "heard": w.heard, "lead": w.lead, "at": [round(w.start, 2), round(w.end, 2)], "mute": w.mute}, ensure_ascii=False))
         return
     import rosie
     rel = os.path.join("assets", o.folder)

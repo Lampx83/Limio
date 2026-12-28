@@ -6,7 +6,7 @@ thì cũng đưa vào nhé»). Chạy mãi trên 232 như dịch vụ người d
   python3 build_anh.py install    # cài và bật dịch vụ
 
 Mỗi thành ngữ một video 4 cảnh (mã khung bai<600+bài><a-f>-<den|F|T|P>, clip -c1..c4):
-  - cảnh nào đã có clip phim đạt đúng bản đang có thì dùng clip (tiếng nói của clip giữ nguyên);
+  - cảnh nào đã có clip phim đạt đúng bản đang có thì dùng clip (tiếng nói của clip giữ nguyên), cắt sát quãng nói câu thoại;
   - cảnh chưa có clip thì dùng khung ảnh đã soát đạt, lia máy nhẹ, đọc câu thoại bằng giọng Vidgen của nhân vật
     (cùng bảng giọng với video dọc, short/anh.py) và dài bằng câu nói.
 Phụ đề .vtt mỗi cảnh một dòng, lấy câu thoại `en` trong books/bNN.json. Khung chưa đạt thì bỏ qua cả thành ngữ (ghi lý do ở build-anh-skip.json).
@@ -32,6 +32,7 @@ OUT = os.environ.get("FILM_OUT_B", os.path.join(FILM, "out-b"))                 
 BOOKS = os.environ.get("FILM_BOOKS", os.path.join(FILM, "code-b", "film", "books"))  # kịch bản trên 232 là bản đang chạy, bản trong git chỉ là bản chụp
 WORK = os.path.join(FILM, "anh-video")
 VOICE_CACHE = os.path.join(WORK, "giong")
+HEARD = os.path.join(WORK, "nghe")                                                  # quãng nói câu của từng bản clip (theo md5), do loi.py nghe
 STATE, SKIPS = os.path.join(FILM, "build-anh.json"), os.path.join(FILM, "build-anh-skip.json")
 SHORTS_WORK = os.path.join(HOME, "idiom-shorts", "work")                            # tiếng đã đọc cho video dọc: dùng lại, khỏi đọc hai lần
 KIND, WORKER = "idiom-publish-anh", "limio-idiom-build-anh"
@@ -39,6 +40,7 @@ VERSION = "a1"                                                                  
 FRAMES = ("den", "F", "T", "P")
 FIRST_LESSON = 606                                                                  # Book 1 (601–605) đã có video nhà Rosie
 LEAD, TAIL, MIN_SCENE = 0.6, 1.0, 4.0                                               # nghỉ trước câu nói, sau câu nói, và cảnh ngắn nhất (giây)
+CUT, BEFORE, AFTER = "cat1", 1.0, 1.5                                               # cách cắt clip: chừa trước và sau câu thoại (giây)
 TARGET_DB = -22.0                                                                   # mức trung bình của tiếng đọc Vidgen; tiếng clip được đưa về gần mức này
 ZOOM = 0.07                                                                         # lia máy: phóng thêm tối đa 7% suốt cảnh
 SIZE, FPS = "1920:1024", 24                                                         # cùng khuôn với clip LTX (khung 1920×1080 cắt 28 điểm trên và dưới)
@@ -131,7 +133,7 @@ def scenes_of(code, film, verdicts, out):
 
 
 def fingerprint(film, scenes):
-    text = json.dumps([VERSION, film["idiom"], [[s["kind"], s["md5"], s["en"], s["voice"]] for s in scenes]], ensure_ascii=False)
+    text = json.dumps([VERSION, film["idiom"], [[s["kind"], s["md5"], s["en"], s["voice"], *([CUT] if s["kind"] == "clip" else [])] for s in scenes]], ensure_ascii=False)
     return hashlib.md5(text.encode()).hexdigest()[:10]
 
 
@@ -165,6 +167,15 @@ def may_build(entry, now):
     return entry.get("tries", 0) < 3 or now - entry.get("failed_at", 0) >= LATER
 
 
+def cut_of(heard, seconds):
+    """Quãng (từ, đến) lấy trong clip: sát câu thoại, bỏ lời vô nghĩa hay khoảng im dài ở hai đầu (28/12/2026: người học nghe «about two seconds…»).
+    Câu ngắn thì lấy thêm phía sau rồi phía trước cho đủ MIN_SCENE; nghe không ra câu thì dùng cả clip."""
+    if not heard.get("ok") or not heard.get("at"): return 0.0, seconds
+    start, end = max(0.0, heard["at"][0] - BEFORE), min(seconds, heard["at"][1] + AFTER)
+    end = min(seconds, max(end, start + MIN_SCENE))
+    return round(max(0.0, min(start, end - MIN_SCENE)), 3), round(end, 3)
+
+
 def render_command(scenes, wavs, durations, out):
     """Một lệnh ffmpeg dựng cả video: mỗi cảnh một nhánh hình và tiếng rồi nối bằng concat, mã hoá một lần.
     `wavs[i]`: tệp tiếng đọc của cảnh ảnh (None với cảnh clip); `durations[i]`: giây của cảnh."""
@@ -174,9 +185,11 @@ def render_command(scenes, wavs, durations, out):
         frames = int(round(seconds * FPS))
         if scene["kind"] == "clip":
             command += ["-i", scene["path"]]
-            graph.append(f"[{inputs}:v]scale={SIZE}:force_original_aspect_ratio=increase,crop={SIZE},fps={FPS},setsar=1,format=yuv420p[v{i}]")
+            start, end = scene.get("cut") or (0, seconds)
+            silent = "".join(f"volume=0:enable='between(t,{x},{y})'," for x, y in scene.get("mute") or [])      # lời thừa còn lọt trong quãng chừa
+            graph.append(f"[{inputs}:v]trim={start:.3f}:{end:.3f},setpts=PTS-STARTPTS,scale={SIZE}:force_original_aspect_ratio=increase,crop={SIZE},fps={FPS},setsar=1,format=yuv420p[v{i}]")
             gain = f"volume={scene.get('gain', 0):.1f}dB,alimiter=limit=0.9," if abs(scene.get("gain", 0)) >= 0.1 else ""
-            graph.append(f"[{inputs}:a]{gain}aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:{seconds:.3f}[a{i}]")
+            graph.append(f"[{inputs}:a]{silent}atrim={start:.3f}:{end:.3f},asetpts=PTS-STARTPTS,{gain}aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=0:{seconds:.3f}[a{i}]")
             inputs += 1
         else:
             command += ["-i", scene["path"], "-i", wav]
@@ -202,6 +215,20 @@ def run(*command, timeout=3600):
 
 def seconds_of(path):
     return float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).strip())
+
+
+def heard_in(key, path):
+    """Whisper nghe clip `path` của mục `key` (loi.py --check trong ảnh vidgen-lesson:2); mỗi bản clip chỉ nghe một lần."""
+    kept = os.path.join(HEARD, file_md5(path) + ".json")
+    if os.path.exists(kept): return read(kept)
+    real = os.path.realpath(path)
+    with cpu_slot("nghe"):
+        said = run("docker", "run", "--rm", "--network", "none", "--cpus", str(THREADS), "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-e", "HF_HUB_OFFLINE=1",
+                   "-e", "FILM_OUT=/nghe", "-v", f"{real}:/nghe/clips/{key}.mp4:ro", "-v", f"{FILM}:/film:ro",
+                   "-v", f"{HOME}/vidgen-render/voiceclone/hf:/hf:ro", "--entrypoint", "python3", "vidgen-lesson:2", "/film/code-b/film/loi.py", "--check", key, timeout=1800)
+    heard = json.loads(said.strip().splitlines()[-1])
+    os.makedirs(HEARD, exist_ok=True); write(kept, heard)
+    return heard
 
 
 def mean_volume(path):
@@ -280,10 +307,13 @@ def build_film(code, film, scenes, fp):
             wav = job.result() if job else None
             wavs.append(wav)
             durations.append(seconds_of(scene["path"]) if scene["kind"] == "clip" else scene_seconds(seconds_of(wav)))
-    for scene in scenes:
-        if scene["kind"] == "clip" and not has_audio(scene["path"]):
-            raise Skip(f"clip không có tiếng: {os.path.basename(scene['path'])}")
-        if scene["kind"] == "clip": scene["gain"] = gain_for(mean_volume(scene["path"]))
+    for i, scene in enumerate(scenes):
+        if scene["kind"] != "clip": continue
+        if not has_audio(scene["path"]): raise Skip(f"clip không có tiếng: {os.path.basename(scene['path'])}")
+        heard = heard_in(f"bai{code}-c{i + 1}", scene["path"])
+        scene["cut"], scene["mute"] = cut_of(heard, durations[i]), heard.get("mute")
+        durations[i] = round(scene["cut"][1] - scene["cut"][0], 3)
+        scene["gain"] = gain_for(mean_volume(scene["path"]))
     out, text = os.path.join(folder, f"{code}.mp4"), vtt([s["en"] for s in scenes], cue_times(durations))
     run(*render_command(scenes, wavs, durations, out), timeout=3600)
     sound(out, sum(durations))
