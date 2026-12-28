@@ -705,11 +705,11 @@
       "rosie_b8"
      ],
      "ref": null,
-     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes and the little curly girl in a turquoise jumper with charcoal details hold a salt shaker and a pillow together on the gym floor; exactly two people",
-     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks at the salt shaker in the little curly girl in a turquoise jumper with charcoal details's hand",
+     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes stands next to a fallen pile of soft toy blocks with a sad face, and the little curly girl in a turquoise jumper with charcoal details stands beside him holding a small pillow with both hands; exactly two people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks down at the fallen blocks.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You add insult to injury.",
-     "after": "the little curly girl in a turquoise jumper with charcoal details laughs while the tiny chubby boy in a lavender hoodie with tan stripes smiles at the pillow on the floor"
+     "after": "the little curly girl in a turquoise jumper with charcoal details holds out the pillow and the tiny chubby boy in a lavender hoodie with tan stripes smiles."
     },
     {
      "who": [
@@ -950,11 +950,11 @@
       "maya_b8"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the wiry girl in a brown jacket and cream floral top holds a watering can pouring water on the young Black woman in a red skirt and tan sweater and a toy bike on the floor; exactly two people",
-     "before": "water starts pouring from the can",
+     "img": "in a tidy garage with plain bare walls, the wiry girl in a brown jacket and cream floral top holds an empty green watering can and looks down at a small puddle on the floor, and the young Black woman in a red skirt and tan sweater stands beside her next to a toy bike lying on its side, both with surprised faces; exactly two people",
+     "before": "the wiry girl in a brown jacket and cream floral top and the young Black woman in a red skirt and tan sweater look at the puddle.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "See? When it rains, it pours.",
-     "after": "the young Black woman in a red skirt and tan sweater laughs while water splashes on the toy"
+     "after": "the young Black woman in a red skirt and tan sweater laughs and the wiry girl in a brown jacket and cream floral top shakes her head with a smile."
     },
     {
      "who": [
