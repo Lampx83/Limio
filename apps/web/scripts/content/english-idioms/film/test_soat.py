@@ -663,6 +663,15 @@ class SizeTest(unittest.TestCase):
         self.assertEqual(soat.sizes_off({"rosie": self.body(225, 900, "bending"), "joe": tall}), "")
         self.assertEqual(soat.sizes_off({"rosie": tall, "grace": self.body(200, 900, "bending")}), "")          # người lớn cúi xuống cho bằng trẻ em là tự nhiên
 
+    def test_a_walking_child_drawn_far_bigger_than_another_child_is_off(self):
+        """Xem bằng mắt 28/12: 763e-den Tilly đang bước 1,45 lần Rosie, 763e-F tư thế «other» 1,52 lần. Bước đi chỉ làm thấp xuống, nên to quá là sai thật."""
+        rosie = self.body(311, 956)
+        for posture in ("walking", "running", "other"):
+            self.assertIn("tilly", soat.sizes_off({"tilly": self.body(36, 974, posture), "rosie": rosie}), posture)
+            self.assertIn("tilly", soat.sizes_off({"rosie": rosie, "tilly": self.body(36, 974, posture)}), posture)
+        self.assertEqual(soat.sizes_off({"tilly": self.body(250, 956, "walking"), "rosie": rosie}), "")          # 1,09: đúng thiết kế
+        self.assertEqual(soat.sizes_off({"rosie": self.body(500, 956, "other"), "tilly": self.body(250, 956)}), "")          # người thấp đi vì tư thế thì không chê
+
     def test_someone_bent_by_running_is_never_called_too_small(self):
         self.assertEqual(soat.sizes_off({"rosie": self.body(500, 900, "running"), "grace": self.body(0, 900)}), "")
 
