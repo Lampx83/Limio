@@ -1305,6 +1305,21 @@ class DungSoNguoi(unittest.TestCase):
         self.assertNotIn("walks to the door", p)
         self.assertIn("The speaker is the policewoman in a red jacket from", self.prompt(voice="a firm woman"))
 
+    def test_the_speaker_is_placed_in_the_picture_and_the_others_keep_their_lips_closed(self):
+        """28/12/2026: chỉ tả áo quần thì 3 clip mới vẫn sai người nói (bai625b-c4, 634a-c4, 640e-c4)."""
+        exists = worker.os.path.exists
+        with mock.patch.object(worker.os.path, "exists", lambda p: "bai998a-T" in str(p) or exists(p)), mock.patch.object(worker.soat, "_jpeg", lambda p: p), \
+             mock.patch.object(worker.soat, "look", return_value={"side": "right"}):
+            p = self.prompt()
+        self.assertIn("The speaker is the tall woman in a blazer on the right side of the opening picture, and only that mouth moves. "
+                      "The other person listens with closed lips for the whole shot. ", p)
+
+    def test_an_unclear_place_is_left_out(self):
+        exists = worker.os.path.exists
+        with mock.patch.object(worker.os.path, "exists", lambda p: "bai998a-T" in str(p) or exists(p)), mock.patch.object(worker.soat, "_jpeg", lambda p: p), \
+             mock.patch.object(worker.soat, "look", return_value={"side": "unclear"}):
+            self.assertIn("The speaker is the tall woman in a blazer from the opening picture, and only", self.prompt())
+
     def test_an_unknown_speaker_keeps_the_opening_action(self):
         p = self.prompt(voice="somebody else")
         self.assertNotIn("The speaker is ", p); self.assertIn("walks to the door", p)
