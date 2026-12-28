@@ -509,6 +509,16 @@ EXTRA_NEAR = 0.07
 GROWN = "mọc thêm người hay con vật lúc quay"
 
 
+def animals_in_action(source):
+    """Số loài vật chỉ được nêu trong lời quay (before/after), chưa có trong ảnh: LTX vẽ thêm con đó là đúng kịch bản (bai631d-c3, 28/12/2026)."""
+    film, part = split(source)
+    shots = (LESSON_FILMS.get(film) or {}).get("shots") or []
+    if part not in FRAMES or FRAMES.index(part) >= len(shots): return 0
+    shot = shots[FRAMES.index(part)]
+    named = lambda *fields: {w for f in fields for w in ANIMALS.findall(TOY_ANIMAL.sub(" ", (shot.get(f) or "").lower()))}
+    return len(named("before", "after") - named("img"))
+
+
 def extra_in_clip(key, path, d=None):
     """Clip tự mọc thêm người hay con vật (27/12/2026: 19/149 clip, ảnh nguồn đều đúng số). Trả câu nói lỗi, None là đạt.
     Chỉ bắt khi NHIỀU hơn cả kịch bản lẫn khung nguồn, ở ít nhất hai mốc; ít hơn là bị che hay đi ra khỏi hình. Chỉ một mốc trong EXTRA_AT
@@ -521,7 +531,7 @@ def extra_in_clip(key, path, d=None):
     count = lambda f: look_counts(_jpeg(path, round(d * f, 2)))
     seen = {f: count(f) for f in EXTRA_AT}
     for field, name in (("people", "người"), ("animals", "con vật")):
-        top = max([limit[field][1]] + [n for n in [drawn.get(field)] if isinstance(n, int)])
+        top = max([limit[field][1]] + [n for n in [drawn.get(field)] if isinstance(n, int)]) + (animals_in_action(source) if field == "animals" else 0)
         too_many = lambda: {f: look[field] for f, look in seen.items() if isinstance(look.get(field), int) and look[field] > top}
         if len(too_many()) == 1:
             at = next(iter(too_many()))

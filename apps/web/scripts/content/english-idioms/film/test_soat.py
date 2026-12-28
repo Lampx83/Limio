@@ -285,6 +285,26 @@ class GrowsPeopleInClip(unittest.TestCase):
     def test_an_unreadable_answer_is_not_a_fault(self):
         self.assertFalse(self.problems([(None, None)] * 4))
 
+    def with_script(self, before, after, clip, img="two people in a living room"):
+        source = soat.source_of(self.KEY); film, part = soat.split(source)
+        shots = [{"img": "", "before": "", "after": ""} for _ in soat.FRAMES]
+        shots[soat.FRAMES.index(part)] = {"img": img, "before": before, "after": after}
+        kept = soat.LESSON_FILMS.get(film); soat.LESSON_FILMS[film] = {"shots": shots}
+        try: return self.problems(clip)
+        finally:
+            if kept is None: soat.LESSON_FILMS.pop(film)
+            else: soat.LESSON_FILMS[film] = kept
+
+    def test_an_animal_the_action_asks_for_is_allowed(self):
+        # bai631d-c3: lời quay có «points to a fluffy cat sleeping nearby», năm hạt đều bị loại vì «1 con vật, đúng ra 0»
+        self.assertFalse(self.with_script("she looks at the shelf.", "she points to a fluffy cat sleeping nearby.", [(2, 1)] * 4))
+
+    def test_more_animals_than_the_action_asks_for_still_fails(self):
+        self.assertTrue(self.with_script("she looks at the shelf.", "she points to a fluffy cat sleeping nearby.", [(2, 2)] * 4))
+
+    def test_an_animal_already_in_the_picture_is_not_counted_again(self):
+        self.assertTrue(self.with_script("the dog sits.", "the dog barks.", [(2, 1)] * 4, img="two people and a dog"))
+
     def test_the_problem_does_not_ask_for_a_new_picture(self):
         problem = self.problems([(3, 0)] * 4)
         self.assertFalse(soat.extra_people(problem))
