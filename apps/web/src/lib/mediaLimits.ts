@@ -20,6 +20,9 @@ export const VIDEO_LIMIT = {
   label: "MP4, WebM, MOV, MKV, OGV",
 };
 
+/** Gói SCORM (.zip): phản chiếu MAX_PACKAGE_SIZE_BYTES ở core-lms/scorm; test `uploadBodyLimit.test.ts` giữ hai bên khớp. */
+export const SCORM_MAX_BYTES = 200 * 1024 * 1024;
+
 export function formatBytes(n: number): string {
   if (n >= 1024 * 1024 * 1024) return `${(n / 1024 / 1024 / 1024).toFixed(1).replace(".0", "")} GB`;
   if (n >= 1024 * 1024) return `${(n / 1024 / 1024).toFixed(1).replace(".0", "")} MB`;

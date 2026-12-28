@@ -8,6 +8,7 @@ import { FileCheck2, FileUp } from "lucide-react";
 import { parseVideoUrl } from "@/lib/videoUrl";
 import { apiUrl } from "@/lib/apiUrl";
 import { AUDIO_MAX_BYTES, AUDIO_UPLOAD_ACCEPT } from "@/lib/lessonAudio";
+import { SCORM_MAX_BYTES } from "@/lib/mediaLimits";
 import { DialogueEditor, VocabListEditor } from "./LangBlockEditors";
 import LessonFileUploadPanel from "./LessonFileUploadPanel";
 import {
@@ -241,6 +242,11 @@ export default function AddContentItemForm({
   }, [type, open, lessonId]);
 
   async function uploadScormFile(file: File) {
+    // Kiểm trước khi gửi: đỡ chờ tải cả trăm MB rồi mới biết bị từ chối.
+    if (file.size > SCORM_MAX_BYTES) {
+      setError(lmsErrorMessage("package_too_large", 413));
+      return;
+    }
     setUploading(true);
     setError(null);
     const fd = new FormData();

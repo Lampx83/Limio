@@ -20,6 +20,11 @@ const nextConfig = {
     "@feedbackme/db",
     "@feedbackme/shared-types",
   ],
+  // Next 15.5 chỉ giữ 10 MB đầu của thân yêu cầu khi có middleware; phần sau bị cắt nên
+  // mọi tệp tải lên > 10 MB hỏng với "Failed to parse body as FormData". Mức này phải lớn
+  // hơn tệp lớn nhất mà các route cho phép (SCORM, H5P, bài nộp: 200 MB) cộng phần đóng
+  // gói multipart. Giới hạn thật của từng loại tệp vẫn do route tự kiểm.
+  experimental: { middlewareClientMaxBodySize: "210mb" },
   // Bản web trình chiếu giới thiệu hệ thống: file tĩnh ở public/gioi-thieu/.
   // Next không tự map thư mục → index.html nên rewrite tường minh.
   async rewrites() {
