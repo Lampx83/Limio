@@ -229,11 +229,11 @@
       "oscar_b27"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, The woman in a purple wrap dress and charcoal belt pretends to be a bear hugging a stuffed animal while The sturdy boy in a navy track jacket and charcoal shorts hugs a giant pillow, then The sturdy boy in a navy track jacket and charcoal shorts swaps the pillow for a plush bear and hugs it back.; exactly two people",
-     "before": "The woman in a purple wrap dress and charcoal belt lifts a large stuffed bear and squeezes it tight with a silly face.",
+     "img": "in a bright grocery store aisle, The woman in a purple wrap dress and charcoal belt hugs a small brown teddy bear toy to her chest with a silly smile, while The sturdy boy in a navy track jacket and charcoal shorts stands beside her and hugs a small white teddy bear toy to his chest; exactly two people",
+     "before": "The woman in a purple wrap dress and charcoal belt squeezes her small brown teddy bear toy with a silly face.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "Now two can play that game.",
-     "after": "The sturdy boy in a navy track jacket and charcoal shorts winks and hugs the plush bear back with a grin."
+     "after": "The sturdy boy in a navy track jacket and charcoal shorts squeezes his own small white teddy bear toy and grins."
     },
     {
      "who": [
@@ -241,20 +241,20 @@
       "oscar_b27"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, The woman in a purple wrap dress and charcoal belt in a purple wrap dress and The sturdy boy in a navy track jacket and charcoal shorts in a navy track jacket hold a foam baton and a light stick facing each other; exactly two people",
-     "before": "They stand silently at the bus stop holding their objects.",
+     "img": "at the bus stop on a sunny street, The woman in a purple wrap dress and charcoal belt leans forward and playfully sticks out her tongue, both hands empty, while The sturdy boy in a navy track jacket and charcoal shorts stands in front of her with his hands on his hips and frowns; exactly two people",
+     "before": "The woman in a purple wrap dress and charcoal belt playfully sticks out her tongue at The sturdy boy in a navy track jacket and charcoal shorts.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I will copy your rude move right back.",
-     "after": "They both lift their objects toward each other in a playful gesture."
+     "after": "The sturdy boy in a navy track jacket and charcoal shorts sticks out his tongue too."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The woman in a purple wrap dress and charcoal belt in a purple wrap dress and The sturdy boy in a navy track jacket and charcoal shorts in a navy track jacket hold a foam baton facing each other; exactly two people",
-     "before": "The sturdy boy in a navy track jacket and charcoal shorts aims the baton forward",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy track jacket and charcoal shorts playfully sticks out his tongue, both hands empty, while The woman in a purple wrap dress and charcoal belt stands in front of him with her hands on her hips and smiles; exactly two people",
+     "before": "The sturdy boy in a navy track jacket and charcoal shorts playfully sticks out his tongue.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "I can play that game too.",
-     "after": "The woman in a purple wrap dress and charcoal belt blocks the baton with her own"
+     "after": "The woman in a purple wrap dress and charcoal belt makes a silly face and The sturdy boy in a navy track jacket and charcoal shorts laughs."
     },
     {
      "who": [
