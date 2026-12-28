@@ -820,7 +820,7 @@
       "penny_b26"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the reporter in a mustard trench coat points to a magic trick setup where a rabbit is hidden behind a stack of hay bales that look like a solid wall, while the wiry girl in a white athletic track jacket stands nearby; exactly two people",
+     "img": "in a red barn with hay bales, a white rabbit peeks out of a gap between stacked hay bales, the reporter in a mustard trench coat points at the rabbit with one hand and holds only a small notebook in the other, while the wiry girl in a white athletic track jacket stands beside her and looks surprised, no microphone and no cable anywhere; exactly two people",
      "before": "the reporter in a mustard trench coat stands next to a stack of hay bales with the wiry girl in a white athletic track jacket looking confused.",
      "voice": "a rapid eager American woman reporter",
      "en": "Tricks hide what is really there.",
@@ -829,11 +829,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket pulls a colorful ribbon from a hat, but the hat is actually empty and the ribbon was hidden in the wiry girl in a white athletic track jacket's sleeve, while the reporter in a mustard trench coat stands nearby; exactly two people",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket holds an empty black top hat in one hand and a long colorful ribbon in the other, while the reporter in a mustard trench coat stands beside her and smiles, holding only a small notebook, no cable anywhere; exactly two people",
      "before": "the wiry girl in a white athletic track jacket holds an empty hat high while the reporter in a mustard trench coat watches with a smile.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "The whole show is just smoke and mirrors.",
-     "after": "the reporter in a mustard trench coat claps and the wiry girl in a white athletic track jacket winks at the camera."
+     "after": "the reporter in a mustard trench coat claps and the wiry girl in a white athletic track jacket grins at her."
     },
     {
      "who": [
@@ -1886,11 +1886,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the reporter in a mustard trench coat looks at the wiry girl in a white athletic track jacket who is wearing a crisp white shirt and a neat hat.; exactly two people",
-     "before": "the reporter in a mustard trench coat points at the neat clothes with a happy expression.",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket stands very straight in her clean white jacket and smiles, while the reporter in a mustard trench coat points at the jacket with one hand and holds only a small notebook in the other, no microphone and no cable anywhere; exactly two people",
+     "before": "the reporter in a mustard trench coat points at the clean white jacket with a happy expression.",
      "voice": "a rapid eager American woman reporter",
      "en": "You look clean as a new pin.",
-     "after": "the wiry girl in a white athletic track jacket smiles and spins around to show off the outfit."
+     "after": "the wiry girl in a white athletic track jacket smiles and spins around to show off the jacket."
     },
     {
      "who": [
