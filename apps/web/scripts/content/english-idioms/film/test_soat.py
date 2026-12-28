@@ -648,6 +648,14 @@ class SizeTest(unittest.TestCase):
         self.assertIn("tilly", soat.sizes_off({"tilly": self.body(0, 900, "walking"), "nina": self.body(90, 900, "running")}))
         self.assertEqual(soat.sizes_off({"tilly": self.body(108, 900, "running"), "pennington": pike}), "")
 
+    def test_a_bent_or_kneeling_child_still_as_tall_as_a_grown_up_is_off(self):
+        """Xem bằng mắt 28/12: 759f-F Oscar cúi 0,96 cô Nina và 623f-F Alfie quỳ 0,64 anh Ben là sai; 685e-P Rosie cúi 0,75 bác Joe là ổn."""
+        tall = self.body(0, 900)
+        self.assertIn("oscar", soat.sizes_off({"oscar": self.body(36, 900, "bending"), "nina": tall}))
+        self.assertIn("alfie", soat.sizes_off({"alfie": self.body(324, 900, "kneeling"), "ben": tall}))
+        self.assertEqual(soat.sizes_off({"rosie": self.body(225, 900, "bending"), "joe": tall}), "")
+        self.assertEqual(soat.sizes_off({"rosie": tall, "grace": self.body(200, 900, "bending")}), "")          # người lớn cúi xuống cho bằng trẻ em là tự nhiên
+
     def test_someone_bent_by_running_is_never_called_too_small(self):
         self.assertEqual(soat.sizes_off({"rosie": self.body(500, 900, "running"), "grace": self.body(0, 900)}), "")
 

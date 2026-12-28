@@ -843,6 +843,7 @@ SIZE_NEAR = 0.93                  # trẻ em thiết kế thấp hẳn hơn mà 
 SIZE_CLEARLY = 0.88               # «thấp hẳn hơn»: thiết kế dưới ngần này lần
 SIZE_SMALL_CHILD = 1.3            # trẻ em vẽ hơi nhỏ so với người lớn thì nhìn vẫn tự nhiên
 SIZE_MOVING = 1.23                # có người đang chạy, đi: thân nghiêng nên nới thêm một chút, và chỉ bắt trẻ em quá to
+SIZE_BENT = {"bend": 1.15, "kneel": 1.12, "crouch": 1.12, "squat": 1.12}      # trẻ em cúi, quỳ mà vẫn cao ngang người lớn đứng cạnh: đứng dậy là to hơn hẳn
 SIZE_ADULTS = 1.35                # hai người lớn chênh nhau tự nhiên hơn
 SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
 
@@ -867,15 +868,16 @@ def people_of(key):
 
 
 def sizes_off(found):
-    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, đi, chạy, thấy chân, cùng tầm xa gần."""
+    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, đi, chạy (trẻ em cúi, quỳ thì so với người đứng), thấy chân, cùng tầm xa gần."""
     from faces import HEIGHT
-    people, moving = [], set()
+    people, moving, bent = [], set(), {}
     for who, p in found.items():
         try: top, feet = float(p["body"][1]), float(p["body"][3])
         except (TypeError, ValueError, KeyError, IndexError): continue
         posture = str(p.get("posture", "")).lower()
-        if feet > top and p.get("feet_visible") is True and posture.startswith(("stand", "walk", "run")): people.append((who, feet - top, feet))
+        if feet > top and p.get("feet_visible") is True and posture.startswith(("stand", "walk", "run", *SIZE_BENT)): people.append((who, feet - top, feet))
         if posture.startswith(("walk", "run")): moving.add(who)
+        bent.update({who: limit for start, limit in SIZE_BENT.items() if posture.startswith(start)})
     worst, said = 1.0, ""
     for n, (a, high, feet) in enumerate(people):
         for b, other, ground in people[n + 1:]:
@@ -885,7 +887,11 @@ def sizes_off(found):
             too_big = seen / real if HEIGHT[a] < HEIGHT[b] else real / seen                      # > 1: người thấp hơn bị vẽ to
             limit = SIZE_ADULTS if all(grown) else SIZE_SMALL_CHILD if any(grown) and too_big < 1 else SIZE_CHILD
             gap = min(real, 1 / real)
-            if moving & {a, b}:
+            short, tall = (a, b) if HEIGHT[a] < HEIGHT[b] else (b, a)
+            if bent.keys() & {a, b}:
+                if tall in bent or too_big < 1 or all(grown): continue
+                limit = bent[short]
+            elif moving & {a, b}:
                 if too_big < 1 or all(grown): continue
                 limit = SIZE_MOVING
             if too_big > 1 and not all(grown) and gap <= SIZE_CLEARLY: limit = min(limit, SIZE_NEAR / gap)
