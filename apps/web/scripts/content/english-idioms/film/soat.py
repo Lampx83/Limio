@@ -974,10 +974,11 @@ def zoom_of(path):
 
 
 def head_cut_in_clip(path, d=None):
-    zoom = zoom_of(path)
-    if zoom is not None and zoom < ZOOMED: return False
-    d = d or duration(path)
+    """Nửa sau clip có người chính mất mặt vì mép khung. Máy quay tiến sát: một thời điểm là đủ. Máy quay đứng yên: người vẫn có thể tự trôi sát ống kính
+    (bai634a-c3, phông đo 0,91), nhưng máy đọc ảnh hay chê nhầm một khung, nên phải thấy ở cả hai thời điểm cuối."""
+    zoom, d = zoom_of(path), d or duration(path)
     out = lambda f: head_out(look(_jpeg(path, round(d * f, 2)), ASK_HEAD))
+    if zoom is not None and zoom < ZOOMED: return all(out(f) for f in HEAD_AT[:0:-1]) and not out(0.02)
     return not out(0.02) and any(out(f) for f in HEAD_AT)
 
 
