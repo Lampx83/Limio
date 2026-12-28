@@ -1215,9 +1215,15 @@ class CutHead(unittest.TestCase):
         self.assertTrue(self.cut(1.45, self.FINE, self.FINE, self.FINE, self.CUT)[0])
         self.assertFalse(self.cut(1.45, self.FINE, self.FINE, self.AWAY, self.AWAY)[0])
 
-    def test_a_still_camera_cuts_nobody_and_costs_no_question(self):
-        """bai606a-c1, bai615b-c4, bai631c-c1: máy quay đứng yên mà máy đọc ảnh vẫn chê (người qua đường, nhắm mắt)."""
-        self.assertEqual(self.cut(1.0, self.CUT), (False, 0))
+    def test_a_still_camera_needs_two_late_moments(self):
+        """bai606a-c1, bai615b-c4, bai631c-c1: máy quay đứng yên mà máy đọc ảnh vẫn chê một khung (người qua đường, nhắm mắt)."""
+        self.assertEqual(self.cut(1.0, self.FINE), (False, 1))
+        self.assertEqual(self.cut(1.0, self.CUT, self.FINE), (False, 2))
+
+    def test_people_drifting_to_the_lens_lose_heads_under_a_still_camera(self):
+        """bai634a-c3 (29/12/2026): phông đứng yên (đo 0,91) nhưng cô gái trôi sát ống kính, nửa sau mất đầu; bản cũ bỏ qua vì chỉ nhìn độ phóng."""
+        self.assertTrue(self.cut(0.91, self.CUT, self.CUT, self.FINE)[0])
+        self.assertFalse(self.cut(0.91, self.CUT, self.CUT, self.CUT)[0])      # ngay khung đầu đã vậy là do ảnh nguồn
 
     def test_a_head_already_out_at_the_start_is_not_the_cameras_doing(self):
         self.assertFalse(self.cut(1.5, self.CUT, self.CUT, self.CUT, self.CUT)[0])
