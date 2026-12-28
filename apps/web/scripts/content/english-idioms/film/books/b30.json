@@ -1090,16 +1090,16 @@
     },
     {
      "who": [
+      "rosie_b30",
       "alfie_b30",
-      "marmalade_b30",
-      "rosie_b30"
+      "marmalade_b30"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress joins the chubby boy in a red hooded tunic and the ginger cat with a yellow bandana to hang a blanket on a line while a toy plane flies overhead.; exactly two people and one cat",
-     "before": "the curly-haired girl in a white corduroy pinafore dress arrives holding a blanket while the ginger cat with a yellow bandana watches a toy plane.",
+     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress stands and hangs a blanket on a clothesline, while the chubby boy in a red hooded tunic sits on the grass beside her feet next to a laundry basket, with the ginger cat with a yellow bandana lying beside him; exactly two people and one cat",
+     "before": "the curly-haired girl in a white corduroy pinafore dress hangs the blanket on the clothesline.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Let us keep the home fires burning.",
-     "after": "the curly-haired girl in a white corduroy pinafore dress and the chubby boy in a red hooded tunic smile at the flying toy plane."
+     "after": "the chubby boy in a red hooded tunic looks up at her and smiles."
     }
    ],
    "heads": [
