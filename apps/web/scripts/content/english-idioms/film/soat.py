@@ -22,6 +22,7 @@ import base64, collections, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
+import loi
 from lessons import FRAMES, LESSON_FILMS, split
 from series_cast import BY_KEY
 
@@ -572,6 +573,7 @@ def side_of(frame, person):
 # 28/12/2026: 53 clip đã đạt mà người khác mấp máy câu thoại (thầy: «Quay lại»). Một mình câu hỏi «ai đang nói» báo nhầm 35/284 clip, nên phải
 # khớp thêm miệng trên từng ảnh rời. Đo trên 284 clip: bắt 68, xem mắt 50 sai thật, 18 chưa rõ, không bắt nhầm clip đúng. Còn sót clip mặt nhỏ.
 WRONG_SPEAKER = "sai người nói"
+BABBLE = "nói lời vô nghĩa trước câu thoại"
 TALKING = {"open", "rounded"}
 ASK_TALKER = ("These six pictures are moments, in order, from one short shot while one line is being spoken. People: %s. Compare the mouths across the six pictures: "
               "a talking mouth keeps changing shape between open, rounded and closed; a steady smile is not talking. Answer with JSON only: "
@@ -588,15 +590,17 @@ def speech_span(path):
     return a, min(next((x for x in starts if x > a + 0.6), a + 3), a + 3.5)
 
 
-def wrong_speaker(key, path):
-    """Câu thoại do người khác mấp máy: trả câu nói lỗi, None là đạt hoặc không đủ căn cứ (không rõ ai nói, cảnh chỉ có một người)."""
+def wrong_speaker(key, path, span=None):
+    """Câu thoại do người khác mấp máy: trả câu nói lỗi, None là đạt hoặc không đủ căn cứ (không rõ ai nói, cảnh chỉ có một người).
+
+    `span`: giây bắt đầu và kết thúc câu do máy nghe báo; đoán bằng khoảng lặng thì hay soi nhầm lúc nhạc nền hay lời thừa."""
     film, part = split(key)
     i = int(part[1:]) - 1
     right, people = (speaker_of(film, i) or "").lower(), people_in(film, i)
     letters = {chr(65 + n): p for n, p in enumerate(people)}
     letter = next((l for l, p in letters.items() if p.lower() == right), None)
     if len(people) < 2 or not letter: return None
-    a, b = speech_span(path)
+    a, b = span or speech_span(path)
     stills = [_image(_jpeg(path, round(a + (b - a) * (n + .5) / 6, 2), width=896)) for n in range(6)]
     names = "; ".join(f"{l} = {p}" for l, p in letters.items())
     talking = ask(stills + [{"type": "text", "text": ASK_TALKER % names}]).get("talking")
@@ -852,5 +856,6 @@ def inspect(key, path):
     if grown := extra_in_clip(key, path): problems.append(grown)
     if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
-    if swapped := wrong_speaker(key, path): problems.append(swapped)
+    if heard.get("lead", 0) >= loi.STRAY: problems.append(f"{BABBLE}: «{heard.get('heard', '')[:120]}»")
+    if swapped := wrong_speaker(key, path, heard.get("at") if heard["ok"] else None): problems.append(swapped)
     return problems

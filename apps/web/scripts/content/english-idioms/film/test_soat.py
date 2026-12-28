@@ -1004,14 +1004,14 @@ class SaiNguoiNoi(unittest.TestCase):
     CAST = {"nv_grace_b3": {"voice": "a firm woman", "look": "The policewoman in a red jacket"}, "nv_penny_b3": {"voice": "a shrill woman", "look": "the tall woman in a blazer"},
             "nv_rex_b3": {"voice": "", "look": "the small brown dog"}}
 
-    def run_on(self, talking, stills, who=("grace_b3", "penny_b3", "rex_b3"), voice="a shrill woman"):
+    def run_on(self, talking, stills, who=("grace_b3", "penny_b3", "rex_b3"), voice="a shrill woman", span=None):
         """`stills`: miệng từng người trên từng ảnh rời, A là cảnh sát, B là người mặc áo vest (người nói đúng)."""
         shot = dict(who=list(who), img="x", before="b", after="a", voice=voice, en="Hi.", sec=10)
         answers = [{"talking": talking}] + [dict(zip("AB", x)) for x in stills]
         with mock.patch.dict(soat.LESSON_FILMS, {"bai998a": dict(shots=[shot, dict(shot, who=[])])}), mock.patch.dict(soat.BY_KEY, self.CAST), \
              mock.patch.object(soat, "speech_span", lambda p: (0.0, 3.0)), mock.patch.object(soat, "_jpeg", lambda *a, **k: b""), \
              mock.patch.object(soat, "ask", side_effect=answers) as asked:
-            return soat.wrong_speaker("bai998a-c2", "x.mp4"), asked
+            return soat.wrong_speaker("bai998a-c2", "x.mp4", span), asked
 
     def test_another_mouth_moving_fails(self):
         self.assertTrue(self.run_on("A", [("open", "smile")] * 4 + [("closed", "closed")] * 2)[0].startswith(soat.WRONG_SPEAKER))
@@ -1031,6 +1031,27 @@ class SaiNguoiNoi(unittest.TestCase):
     def test_the_people_are_named_by_letter_and_animals_left_out(self):
         text = self.run_on("B", [("smile", "open")] * 6)[1].call_args_list[0].args[0][-1]["text"]
         self.assertIn("A = The policewoman in a red jacket; B = the tall woman in a blazer", text); self.assertNotIn("dog", text)
+
+    def test_the_mouths_are_read_while_the_line_is_heard(self):
+        """607b-c4 nói ở giây 8,1 mà khoảng lặng chỉ ra giây 3,4: soi nhầm lúc chưa ai nói, 19/53 clip bị chê sai lý do."""
+        times = []
+        shot = dict(who=["grace_b3", "penny_b3"], img="x", before="b", after="a", voice="a shrill woman", en="Hi.", sec=10)
+        with mock.patch.dict(soat.LESSON_FILMS, {"bai998a": dict(shots=[shot, shot])}), mock.patch.dict(soat.BY_KEY, self.CAST), \
+             mock.patch.object(soat, "speech_span", side_effect=AssertionError("đã có giờ nói từ máy nghe")), \
+             mock.patch.object(soat, "_jpeg", lambda p, at=None, **k: times.append(at) or b""), mock.patch.object(soat, "ask", return_value={"talking": "B"}):
+            soat.wrong_speaker("bai998a-c2", "x.mp4", [8.1, 9.6])
+        self.assertTrue(times and all(8.1 <= t <= 9.6 for t in times), times)
+
+    def inspect_heard(self, **heard):
+        with mock.patch.object(soat, "listen", return_value={"ok": True, "heard": "Orm's about two seconds. Hi.", **heard}), mock.patch.object(soat, "clip_faults", return_value=[]), \
+             mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=""), \
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None) as asked:
+            return soat.inspect("bai002a-c1", "x.mp4"), asked
+
+    def test_babble_before_the_line_fails_and_the_heard_time_is_passed_on(self):
+        problems, asked = self.inspect_heard(lead=4, at=[6.8, 9.4])
+        self.assertTrue(problems[0].startswith(soat.BABBLE)); self.assertEqual(asked.call_args.args[2], [6.8, 9.4])
+        self.assertEqual(self.inspect_heard(lead=1)[0], [])
 
     def test_the_clip_inspection_reports_it(self):
         with mock.patch.object(soat, "listen", return_value={"ok": True}), mock.patch.object(soat, "clip_faults", return_value=[]), \
