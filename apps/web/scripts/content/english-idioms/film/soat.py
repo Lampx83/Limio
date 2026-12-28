@@ -835,6 +835,71 @@ def scale_faults(key, path):
     return [f"{SCALE}: {found[0]}"] if all(found) else []
 
 
+# Thầy 28/12/2026 (bai609d-F): bé trai 9 tuổi cao hơn chị 11 tuổi. scale_off chỉ bắt người lớn cao quá so với trẻ em và để Qwen ước chiều cao.
+# Ở đây Qwen chỉ khoanh khung từng nhân vật có tên (hai lượt đo gần như trùng nhau), rồi so mọi cặp, cả hai chiều.
+# Tỉ lệ đo được lệch quá ngần này lần so với chiều cao thiết kế (faces.HEIGHT) là sai. Ngưỡng chọn bằng mắt trên 33 ảnh bị bắt đầu tiên (28/12/2026):
+SIZE_CHILD = 1.2                  # có trẻ em, trẻ em vẽ quá to; hoặc hai trẻ em lệch nhau theo chiều nào cũng vậy
+SIZE_SMALL_CHILD = 1.3            # trẻ em vẽ hơi nhỏ so với người lớn thì nhìn vẫn tự nhiên
+SIZE_ADULTS = 1.35                # hai người lớn chênh nhau tự nhiên hơn
+SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
+
+
+def ask_bodies(names):
+    who = "; ".join(f'"{n}": {t}' for n, t in enumerate(names, 1))
+    return (f"These named characters should be in the picture: {who}. For each one you can find, give the bounding box of the whole body, from the very top of the head "
+            "(hair included, raised arms, held objects and hats excluded) down to the soles of the shoes. Coordinates are 0-1000 relative to the picture. "
+            'Answer with JSON only: {"people": [{"id": <number>, "body": [x1, y1, x2, y2], '
+            '"posture": "<standing straight, sitting, kneeling, bending, lying, jumping, other>", "feet_visible": <true or false>}]}')
+
+
+def people_of(key):
+    """Id gốc các nhân vật người của một khung phim Book 2–36; rỗng nếu không biết dàn nhân vật."""
+    try: import doi_canh, faces
+    except ImportError: return []
+    try:
+        code, i = doi_canh.split(key)
+        found = doi_canh.find(code) if i is not None else None
+        return [w for w in doi_canh.cast_of(found[2], i).values() if w in faces.FACES] if found else []
+    except (OSError, ValueError, KeyError, IndexError): return []            # không đọc được dàn nhân vật: không soát, không chặn quay
+
+
+def sizes_off(found):
+    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, thấy chân, cùng tầm xa gần."""
+    from faces import HEIGHT
+    people = []
+    for who, p in found.items():
+        try: top, feet = float(p["body"][1]), float(p["body"][3])
+        except (TypeError, ValueError, KeyError, IndexError): continue
+        if feet > top and p.get("feet_visible") is True and str(p.get("posture", "")).lower().startswith("stand"): people.append((who, feet - top, feet))
+    worst, said = 1.0, ""
+    for n, (a, high, feet) in enumerate(people):
+        for b, other, ground in people[n + 1:]:
+            if abs(feet - ground) > SIZE_SAME_DEPTH: continue
+            real, seen = HEIGHT[a] / HEIGHT[b], high / other
+            grown = [HEIGHT[w] >= HEIGHT["june"] for w in (a, b)]
+            too_big = seen / real if HEIGHT[a] < HEIGHT[b] else real / seen                      # > 1: người thấp hơn bị vẽ to
+            limit = SIZE_ADULTS if all(grown) else SIZE_SMALL_CHILD if any(grown) and too_big < 1 else SIZE_CHILD
+            off = max(too_big, 1 / too_big) / limit
+            if off > worst: worst = off; said = f"{a} cao bằng {seen:.2f} lần {b} (đúng thiết kế là {real:.2f})"
+    return said
+
+
+def size_faults(key, path):
+    """Lỗi chiều cao giữa các nhân vật có tên; hai lượt đo cùng báo mới tính."""
+    who = people_of(key)
+    if len(who) < 2: return []
+    import faces
+    jpeg, said = _jpeg(path, width=1280), ""
+    for _ in range(SCALE_READS):
+        found = {}
+        for p in look(jpeg, ask_bodies([faces.FACES[w].replace("{hat}", "a hat") for w in who])).get("people") or []:
+            n = str(p.get("id")) if isinstance(p, dict) else ""
+            if n.isdigit() and 1 <= int(n) <= len(who): found[who[int(n) - 1]] = p
+        said = sizes_off(found)
+        if not said: return []
+    return [f"{SCALE}: {said}"]
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
