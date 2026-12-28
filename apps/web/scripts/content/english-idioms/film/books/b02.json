@@ -640,8 +640,8 @@
       "rosie_b2"
      ],
      "ref": null,
-     "img": "at the county fair, the short sturdy boy in a yellow hooded track jacket holds a large plush monkey while the little curly girl in a royal blue corduroy pinafore pulls its arm with a string, making it look like the monkey is pulling the short sturdy boy in a yellow hooded track jacket's arm.; exactly two people",
-     "before": "the short sturdy boy in a yellow hooded track jacket and the little curly girl in a royal blue corduroy pinafore stand near a game booth looking at the plush monkey.",
+     "img": "at the county fair, the short sturdy boy in a yellow hooded track jacket and the little curly girl in a royal blue corduroy pinafore stand side by side on the ground in front of a game booth, the boy hugs a small plush monkey and the little curly girl in a royal blue corduroy pinafore looks at him with a playful laugh; exactly two people",
+     "before": "the short sturdy boy in a yellow hooded track jacket and the little curly girl in a royal blue corduroy pinafore look at the plush monkey.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I'm just pulling your leg",
      "after": "the little curly girl in a royal blue corduroy pinafore giggles as the short sturdy boy in a yellow hooded track jacket realizes the joke."
@@ -674,11 +674,11 @@
       "june_b2"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the small round grandmother in a sky blue denim overall dress holds a large yellow banana while the short sturdy boy in a yellow hooded track jacket pretends to peel it with soft hands and makes a surprised face, and the little curly girl in a royal blue corduroy pinafore stands close by and smiles; exactly three people",
-     "before": "the small round grandmother in a sky blue denim overall dress hands the banana to the short sturdy boy in a yellow hooded track jacket and watches closely.",
+     "img": "at the outdoor fruit market, the small round grandmother in a sky blue denim overall dress stands in the middle and holds up one large yellow toy banana, the short sturdy boy in a yellow hooded track jacket stands on her left and looks up at the banana with a surprised face, and the little curly girl in a royal blue corduroy pinafore stands on her right and smiles; exactly three people",
+     "before": "the small round grandmother in a sky blue denim overall dress shows the toy banana to the short sturdy boy in a yellow hooded track jacket.",
      "voice": "a soft cheerful elderly American woman",
      "en": "I am pulling your leg.",
-     "after": "the short sturdy boy in a yellow hooded track jacket looks at the real banana and laughs."
+     "after": "the short sturdy boy in a yellow hooded track jacket looks at the toy banana and laughs."
     }
    ],
    "heads": [
