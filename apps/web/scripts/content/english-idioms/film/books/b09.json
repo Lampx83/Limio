@@ -1688,11 +1688,10 @@
     {
      "who": [
       "grace_b9",
-      "oscar_b9",
-      "clover_b9"
+      "oscar_b9"
      ],
      "ref": null,
-     "img": "on the green soccer field, a full-length view from head to shoes: The policewoman in an orange high-visibility jacket stands upright on the grass with a soccer ball in front of her feet, The sturdy boy in a navy corduroy jumpsuit, only as tall as her waist, stands beside her and points down at the ball, and The chestnut pony in a sky blue wool saddle blanket stands behind them; exactly two people and one pony",
+     "img": "on the green soccer field, a full-length view from head to shoes: The policewoman in an orange high-visibility jacket stands upright on the grass with a soccer ball at her feet, and The sturdy boy in a navy corduroy jumpsuit, only as tall as her waist, stands upright close beside her and points down at the ball; exactly two people",
      "before": "The sturdy boy in a navy corduroy jumpsuit points at the ball.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court to score.",
@@ -1714,7 +1713,7 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [

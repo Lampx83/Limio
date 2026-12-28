@@ -165,6 +165,7 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(keys - set(soat.EXPECT), set())
 
 
+@mock.patch.object(soat, "zoom_of", lambda path: 1.0)      # máy đo chạy trong docker của máy chủ
 class ClipTest(unittest.TestCase):
     """05/12 khuôn video cắt dải đáy nên phụ đề ở đó từng được bỏ qua. 07/12 thầy chốt: clip gốc không được có chữ ở đâu cả
     (bai601a-c4 có «Pracci makes peferect!» mà vẫn đạt), nên soát cả khung hình, ở nhiều thời điểm trải đều clip."""
@@ -375,6 +376,7 @@ class VerdictTest(unittest.TestCase):
         self.assertFalse(soat.ready(2, state, lambda k: "m"))
 
 
+@mock.patch.object(soat, "zoom_of", lambda path: 1.0)      # máy đo chạy trong docker của máy chủ
 class SubtitleVsSceneTextTest(unittest.TestCase):
     """07/12: soát báo «có chữ vẽ vào hình» cho biển số xe buýt và áp phích trong cảnh (601f-c3, 603f-c3, 605d-c3): không phải phụ đề, vẽ lại chỉ tốn GPU."""
 
@@ -1190,19 +1192,34 @@ class CutHead(unittest.TestCase):
     """Máy quay tiến sát làm người lớn mất đầu ở nửa sau (bai623f-c2, bai644e-c1, bai648f-c4, 28/12/2026): khung nguồn đúng nên phải soát trong clip."""
     CUT = {"people": [{"who": "man in brown jacket", "eyes_visible": False, "why_not": "head is above the top edge"}, {"who": "boy", "eyes_visible": True, "why_not": None}]}
     FINE = {"people": [{"who": "man in brown jacket", "eyes_visible": True, "why_not": None}]}
-    AWAY = {"people": [{"who": "woman", "eyes_visible": False, "why_not": "turned away"}, {"who": "boy", "eyes_visible": False, "why_not": "hidden behind something"}]}
+    AWAY = {"people": [{"who": "woman", "eyes_visible": False, "why_not": "eyes closed"}, {"who": "boy", "eyes_visible": False, "why_not": "shaded by a hat"}]}
 
     def test_only_a_head_above_the_edge_counts(self):
         self.assertTrue(soat.head_out(self.CUT))
         for seen in (self.FINE, self.AWAY, {}, {"people": None}, {"people": ["x"]}): self.assertFalse(soat.head_out(seen))
 
-    def cut(self, *answers):
-        with mock.patch.object(soat, "_jpeg", return_value=b""), mock.patch.object(soat, "duration", return_value=10.0), mock.patch.object(soat, "look", side_effect=answers):
-            return soat.head_cut_in_clip("out/clips/x.mp4")
+    def cut(self, zoom, start, *later):
+        with mock.patch.object(soat, "_jpeg", return_value=b""), mock.patch.object(soat, "duration", return_value=10.0), \
+             mock.patch.object(soat, "zoom_of", return_value=zoom), mock.patch.object(soat, "look", side_effect=[start, *later]) as asked:
+            return soat.head_cut_in_clip("out/clips/x.mp4"), asked.call_count
 
-    def test_the_end_of_the_clip_alone_is_enough(self):
-        self.assertTrue(self.cut(self.FINE, self.CUT))
-        self.assertFalse(self.cut(self.FINE, self.AWAY))
+    def test_one_late_moment_is_enough_when_the_camera_moved_in(self):
+        self.assertTrue(self.cut(1.45, self.FINE, self.FINE, self.FINE, self.CUT)[0])
+        self.assertFalse(self.cut(1.45, self.FINE, self.FINE, self.AWAY, self.AWAY)[0])
+
+    def test_a_still_camera_cuts_nobody_and_costs_no_question(self):
+        """bai606a-c1, bai615b-c4, bai631c-c1: máy quay đứng yên mà máy đọc ảnh vẫn chê (người qua đường, nhắm mắt)."""
+        self.assertEqual(self.cut(1.0, self.CUT), (False, 0))
+
+    def test_a_head_already_out_at_the_start_is_not_the_cameras_doing(self):
+        self.assertFalse(self.cut(1.5, self.CUT, self.CUT, self.CUT, self.CUT)[0])
+
+    def test_an_unmeasurable_zoom_still_gets_looked_at(self):
+        self.assertTrue(self.cut(None, self.FINE, self.CUT)[0])
+
+    def test_the_zoom_is_read_from_the_meter(self):
+        for line, want in (("x.mp4 1.45", 1.45), ("x.mp4 ?", None)):
+            with mock.patch.object(soat.subprocess, "run", return_value=mock.Mock(stdout=line + "\n")): self.assertEqual(soat.zoom_of("out/clips/x.mp4"), want)
 
     def test_inspect_reports_it(self):
         with mock.patch.object(soat, "listen", return_value={"ok": True}), mock.patch.object(soat, "clip_faults", return_value=[]), \

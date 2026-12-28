@@ -926,24 +926,38 @@ def size_faults(key, path):
     return [f"{SCALE}: {said}"]
 
 
-# LTX tự tiến máy quay dù lời quay dặn đứng yên: nửa sau người lớn mất đầu (3/39 clip xem bằng mắt 29/12/2026, ảnh nguồn đều đủ đầu).
-# Đã thử trên 38 clip đó: bắt đủ 3, không báo nhầm clip nào.
+# LTX tự tiến máy quay dù lời quay dặn đứng yên: nửa sau người lớn mất đầu, ảnh nguồn vẫn đủ đầu (29/12/2026: 9 clip hỏng thật, xem bằng mắt).
+# Phép này bắt 8/9, sót bai608f-c2 (chỉ mất mắt, còn mũi miệng). Chỉ hỏi máy đọc ảnh thì 9 clip tốt khác cũng bị chê (người qua đường, nhắm mắt, đội mũ); 9 clip đó máy quay đều đứng yên, nên đo độ phóng trước.
 HEADLESS = "máy quay tiến sát, người trong cảnh mất đầu"
-HEAD_AT = (0.75, 0.95)
+ZOOMED = 1.06                                                                   # clip hỏng đo được từ 1,10; clip báo nhầm cao nhất 1,03
+HEAD_AT = (0.7, 0.82, 0.95)
 ASK_HEAD = ("Look only at the top edge of this picture and at the people standing or sitting near the viewer. For every main person (not tiny background passers-by), "
             "say how much of the head is inside the picture. Return JSON only: "
             '{"people":[{"who":"short description of clothes","eyes_visible":true or false,'
-            '"why_not":"null, or: head is above the top edge / turned away / hidden behind something"}]}')
+            '"why_not":"null, or: head is above the top edge / eyes closed / shaded by a hat / looking down / turned away / hidden behind something"}]}')
 
 
 def head_out(seen):
-    """Có người chính nào không thấy mắt vì đầu nằm trên mép khung không; quay mặt đi hay bị che thì không tính."""
+    """Có người chính nào không thấy mắt vì đầu nằm trên mép khung không; nhắm mắt, quay mặt đi hay bị che thì không tính."""
     return any(isinstance(p, dict) and p.get("eyes_visible") is False and "above" in str(p.get("why_not")) for p in (seen or {}).get("people") or [])
 
 
+def zoom_of(path):
+    """Máy quay tiến sát mấy lần từ đầu tới cuối clip (phong.py, đo bằng điểm ảnh); None là không đo được."""
+    real, here = os.path.realpath(path), os.path.realpath(HERE)
+    run = subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-v", f"{os.path.dirname(real)}:/clips:ro",
+                          "-v", f"{here}:/code:ro", "--entrypoint", "python3", "vidgen-avatar:1", "/code/phong.py", f"/clips/{os.path.basename(real)}"],
+                         capture_output=True, text=True, check=True, timeout=600)
+    value = run.stdout.split()[-1]
+    return None if value == "?" else float(value)
+
+
 def head_cut_in_clip(path, d=None):
+    zoom = zoom_of(path)
+    if zoom is not None and zoom < ZOOMED: return False
     d = d or duration(path)
-    return any(head_out(look(_jpeg(path, round(d * f, 2)), ASK_HEAD)) for f in HEAD_AT)
+    out = lambda f: head_out(look(_jpeg(path, round(d * f, 2)), ASK_HEAD))
+    return not out(0.02) and any(out(f) for f in HEAD_AT)
 
 
 def inspect(key, path):
