@@ -540,7 +540,26 @@ def extra_in_clip(key, path, d=None):
             seen.update({f: count(f) for f in (round(at - EXTRA_NEAR, 2), round(at + EXTRA_NEAR, 2))})
         over = list(too_many().values())
         if len(over) >= 2: return f"{GROWN}: {max(over)} {name}, đúng ra {top}"
+    script, crowd = limit["people"][1], drawn.get("people")
+    if isinstance(crowd, int) and crowd > script and (n := strangers(path, d, script)): return f"{GROWN}: {n} người đứng phía trước, đúng ra {script}"
     return None
+
+
+ASK_NEW = ('Picture 1 is the first moment of a short cartoon clip. Picture 2 is a later moment of the same clip. Compare the big characters in front, people only; ignore small blurred people far in the background. '
+           'Answer with JSON only: {"front_1": ["<short description of each front person in picture 1>"], "front_2": ["<short description of each front person in picture 2>"], '
+           '"newcomers": ["<each front person in picture 2 who was not a front person in picture 1>"]}')
+
+
+def strangers(path, d, script):
+    """Người lạ bước vào tiền cảnh khi ảnh nguồn có đám đông mờ phía sau (đếm tổng thì vẫn đủ số, bai610b-c4 29/12/2026). Trả số người phía trước, 0 là đạt.
+    Phải thấy ở cả hai mốc và đông hơn kịch bản: người đứng xa bước lại gần đúng kịch bản thì không tính (bai634f-c4). Quét 502 clip đã duyệt: báo nhầm 0."""
+    first, most = _image(_jpeg(path, 0.05)), 0
+    for f in (0.45, 0.9):
+        seen = ask([{"type": "text", "text": "Picture 1:"}, first, {"type": "text", "text": "Picture 2:"}, _image(_jpeg(path, round(d * f, 2))), {"type": "text", "text": ASK_NEW}])
+        before, now = len(seen.get("front_1") or []), len(seen.get("front_2") or [])
+        if now <= script or now <= before or not seen.get("newcomers"): return 0
+        most = max(most, now)
+    return most
 
 
 def speaker_of(film, i):

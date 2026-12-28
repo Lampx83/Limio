@@ -259,7 +259,8 @@ class GrowsPeopleInClip(unittest.TestCase):
         soat.look_counts = lambda at, tries=3: dict(frame) if at is None else dict(zip(("people", "animals"), next(clip)))
         soat.duration, soat.expected, soat.os.path.exists = lambda path: 8.0, lambda key: limit, lambda path: True
         soat.EXPECT = {soat.source_of(self.KEY): limit}
-        try: return soat.extra_in_clip(self.KEY, "out/clips/x.mp4")
+        try:
+            with mock.patch.object(soat, "strangers", return_value=0): return soat.extra_in_clip(self.KEY, "out/clips/x.mp4")
         finally: soat._jpeg, soat.look_counts, soat.duration, soat.expected, soat.os.path.exists, soat.EXPECT = kept
 
     def test_a_person_who_grows_in_fails_the_clip(self):
@@ -1234,6 +1235,32 @@ class CutHead(unittest.TestCase):
              mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None), \
              mock.patch.object(soat, "head_cut_in_clip", return_value=True):
             self.assertEqual(soat.inspect("bai623f-c2", "out/clips/bai623f-c2.mp4"), [soat.HEADLESS])
+
+
+class StrangersInFront(unittest.TestCase):
+    """bai610b-c4 (29/12/2026): khung nguồn có hai bạn ngồi mờ phía sau nên trần thành 3 người; hai người lạ bước vào tiền cảnh mà vẫn «đủ số»."""
+    ALONE, CROWD = {"front_1": ["girl"], "front_2": ["girl"], "newcomers": []}, {"front_1": ["girl"], "front_2": ["girl", "twin", "boy"], "newcomers": ["twin", "boy"]}
+
+    def verdict(self, answers, drawn=3, limit=1):
+        answers = iter(answers)
+        with mock.patch.object(soat, "_jpeg", side_effect=lambda path, at=None, crop=False: b"x"), mock.patch.object(soat, "duration", return_value=8.0), \
+             mock.patch.object(soat, "look_counts", return_value={"people": drawn, "animals": 0}), mock.patch.object(soat, "expected", return_value=soat._e(limit)), \
+             mock.patch.object(soat.os.path, "exists", return_value=True), mock.patch.dict(soat.EXPECT, {soat.source_of("bai502a-c1"): soat._e(limit)}), \
+             mock.patch.object(soat, "ask", side_effect=lambda content: next(answers)) as asked:
+            return soat.extra_in_clip("bai502a-c1", "out/clips/x.mp4"), asked.call_count
+
+    def test_strangers_stepping_in_front_fail_even_when_the_total_fits(self):
+        self.assertTrue(self.verdict([self.CROWD, self.CROWD])[0].startswith(soat.GROWN))
+
+    def test_nobody_new_or_seen_only_once_is_fine(self):
+        self.assertIsNone(self.verdict([self.ALONE, self.ALONE])[0]); self.assertIsNone(self.verdict([self.CROWD, self.ALONE])[0]); self.assertIsNone(self.verdict([{}, {}])[0])
+
+    def test_a_scripted_person_who_walks_up_is_fine(self):
+        # bai634f-c4: cô cảnh sát đứng xa rồi bước lại đập tay, kịch bản có 3 người
+        self.assertIsNone(self.verdict([self.CROWD, self.CROWD], drawn=4, limit=3)[0])
+
+    def test_it_only_asks_when_a_background_crowd_raised_the_limit(self):
+        self.assertEqual(self.verdict([], drawn=1), (None, 0))
 
 
 if __name__ == "__main__":
