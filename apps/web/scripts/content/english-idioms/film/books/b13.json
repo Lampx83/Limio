@@ -705,11 +705,11 @@
       "joe_b13"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the curly-haired girl in a navy pinafore dress and the sunburnt farmer in an olive shirt wrestle playfully with a big plush cat and a plush dog.; exactly two people",
-     "before": "the curly-haired girl in a navy pinafore dress and the sunburnt farmer in an olive shirt hold the plush toys up and pull them apart gently.",
+     "img": "at the bus stop on a sunny street, the curly-haired girl in a navy pinafore dress holds up a small stuffed toy cat and the sunburnt farmer in an olive shirt holds up a small stuffed toy dog, so the two toys face each other between them.; exactly two people",
+     "before": "the curly-haired girl in a navy pinafore dress and the sunburnt farmer in an olive shirt make the two stuffed toys bump into each other playfully.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "They fight like cat and dog!",
-     "after": "They laugh and hug the stuffed animals."
+     "after": "They laugh and lower the stuffed toys."
     },
     {
      "who": [
@@ -1665,8 +1665,8 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the upright woman in a sky blue blazer continues to stack boxes on a shelf despite leaning heavily on the counter, while the wiry girl in an orange track jacket stands nearby; exactly two people",
-     "before": "the upright woman in a sky blue blazer wipes sweat from the forehead and keeps lifting the heavy boxes.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same two people and nobody else: the upright woman in a sky blue blazer leans on the wooden counter with one hand and looks very tired, with three small white cake boxes standing apart in a row on the counter, while the wiry girl in an orange track jacket stands nearby; exactly two people",
+     "before": "the upright woman in a sky blue blazer wipes her forehead with the back of her hand and lets out a tired breath.",
      "voice": "a calm authoritative older American woman",
      "en": "I am running on empty today.",
      "after": "the wiry girl in an orange track jacket quietly hands the upright woman in a sky blue blazer a glass of water."
