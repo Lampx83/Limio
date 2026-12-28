@@ -605,6 +605,76 @@ class ScaleFaultsTest(unittest.TestCase):
         self.assertIsNone(soat.scale_limit("bai999z-F"))
 
 
+class SizeTest(unittest.TestCase):
+    """Thầy 28/12/2026 (bai609d-F): «đứa bé thì to, người lớn thì hơi nhỏ». Bộ soát cũ chỉ bắt người lớn cao quá so với trẻ em."""
+    def body(self, top, feet, posture="standing straight", seen=True): return {"body": [0, top, 100, feet], "posture": posture, "feet_visible": seen}
+
+    def test_a_younger_boy_taller_than_an_older_girl_is_off(self):
+        self.assertIn("oscar cao bằng 1.10 lần ivy", soat.sizes_off({"oscar": self.body(110, 928), "ivy": self.body(178, 922)}))
+
+    def test_a_child_as_tall_as_a_grown_up_is_off(self):
+        self.assertIn("tilly", soat.sizes_off({"tilly": self.body(100, 900), "amara": self.body(80, 900)}))
+
+    def test_the_small_grandmother_next_to_the_lanky_young_man_is_natural(self):
+        self.assertEqual(soat.sizes_off({"june": self.body(300, 900), "leo": self.body(150, 900)}), "")
+
+    def test_two_grown_ups_get_more_room_than_a_child(self):
+        self.assertEqual(soat.sizes_off({"dani": self.body(200, 900), "grace": self.body(75, 900)}), "")
+        self.assertIn("dani", soat.sizes_off({"dani": self.body(280, 900), "grace": self.body(75, 900)}))
+
+    def test_natural_sizes_pass(self):
+        self.assertEqual(soat.sizes_off({"oscar": self.body(228, 943), "dani": self.body(35, 921)}), "")
+
+    def test_only_people_standing_in_full_view_at_the_same_depth_are_compared(self):
+        ivy = self.body(178, 922)
+        for other in (self.body(110, 928, "sitting"), self.body(110, 928, seen=False), self.body(10, 820)):
+            self.assertEqual(soat.sizes_off({"oscar": other, "ivy": ivy}), "")
+
+    def test_garbage_is_ignored(self):
+        self.assertEqual(soat.sizes_off({"oscar": {"body": "x"}, "ivy": None}), "")
+
+    def test_a_fault_needs_two_reads(self):
+        old = soat.look, soat._jpeg, soat.people_of
+        try:
+            soat._jpeg, soat.people_of = (lambda path, width=0: b""), (lambda key: ["oscar", "ivy"])
+            bad = {"people": [{"id": 1, **self.body(110, 928)}, {"id": 2, **self.body(178, 922)}]}
+            good = {"people": [{"id": 1, **self.body(190, 928)}, {"id": 2, **self.body(120, 922)}]}
+            soat.look = lambda jpeg, question: bad
+            self.assertTrue(soat.size_faults("k", "p")[0].startswith(soat.SCALE))
+            text = {"people": [{**p, "id": str(p["id"])} for p in bad["people"]] + [{"id": "x"}, None]}      # Qwen có lúc trả số thứ tự là chữ
+            soat.look = lambda jpeg, question: text
+            self.assertTrue(soat.size_faults("k", "p"))
+            reads = iter([bad, good]); soat.look = lambda jpeg, question: next(reads)
+            self.assertEqual(soat.size_faults("k", "p"), [])
+            soat.people_of = lambda key: ["oscar"]; soat.look = lambda *a: self.fail("một người thì không hỏi")
+            self.assertEqual(soat.size_faults("k", "p"), [])
+        finally: soat.look, soat._jpeg, soat.people_of = old
+
+
+class HeightsTest(unittest.TestCase):
+    """Lời đề vẽ phải nói ai cao hơn ai: trước 28/12/2026 không nói, máy vẽ tự đoán."""
+    def test_names_the_taller_child(self):
+        import faces
+        self.assertEqual(faces.heights(["oscar_b2", "ivy_b2"]), "True heights on level ground: the eleven-year-old girl is half a head taller than the nine-year-old boy.")
+
+    def test_a_child_reaches_a_part_of_the_grown_up(self):
+        import faces
+        self.assertEqual(faces.heights(["tilly", "amara"]), "True heights on level ground: the top of the eight-year-old girl's head reaches the chest of the Black woman of forty-four.")
+
+    def test_every_person_has_a_height_that_follows_the_design(self):
+        import faces
+        self.assertEqual(set(faces.HEIGHT), set(faces.FACES))
+        self.assertTrue(faces.HEIGHT["alfie"] < faces.HEIGHT["rosie"] < faces.HEIGHT["oscar"] < faces.HEIGHT["ivy"] < faces.HEIGHT["june"] < faces.HEIGHT["leo"])
+
+    def test_grown_ups_are_about_the_same(self):
+        import faces
+        self.assertEqual(faces.heights(["dani_b3", "marmalade_b3", "grace_b3"]), "True heights on level ground: the woman of thirty-one and the woman of thirty-five are about the same height.")
+
+    def test_one_person_needs_no_sentence(self):
+        import faces
+        self.assertEqual(faces.heights(["oscar", "biscuit"]), "")
+
+
 class LateSpeechTest(unittest.TestCase):
     """Thầy 17/12/2026: clip bai618f-c3 im 7 giây rồi mới nói; im chỉ khoảng 2 giây đầu là được."""
     SILENT_UNTIL_7 = "[silencedetect @ 0x1] silence_start: 0\n[silencedetect @ 0x1] silence_end: 7.00188 | silence_duration: 7.00188\n"

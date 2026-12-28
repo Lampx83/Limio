@@ -787,10 +787,8 @@ SCALE = "kích thước nhân vật lệch (người quá to hay quá bé so v�
 
 
 def stature(age):
-    """Chiều cao ước lượng (cm) theo tuổi; người già thấp hơn người trưởng thành."""
-    table = {3: 96, 4: 103, 5: 110, 6: 116, 7: 122, 8: 128, 9: 133, 10: 138, 11: 144, 12: 150, 13: 156, 14: 162, 15: 166, 16: 168, 17: 170}
-    if age >= 65: return 158
-    return table.get(age, 168 if age >= 18 else 100)
+    import faces
+    return faces.stature(age)
 
 
 def scale_limit(key):
@@ -833,6 +831,66 @@ def scale_faults(key, path):
     for _ in range(SCALE_READS):
         found.append(scale_off(look(jpeg, ASK_SCALE), limit))
     return [f"{SCALE}: {found[0]}"] if all(found) else []
+
+
+# Thầy 28/12/2026 (bai609d-F): bé trai 9 tuổi cao hơn chị 11 tuổi. scale_off chỉ bắt người lớn cao quá so với trẻ em và để Qwen ước chiều cao.
+# Ở đây Qwen chỉ khoanh khung từng nhân vật có tên (hai lượt đo gần như trùng nhau), rồi so mọi cặp, cả hai chiều.
+SIZE_TOLERANCE = 1.15             # tỉ lệ đo được lệch quá ngần này lần so với chiều cao thiết kế (faces.HEIGHT) là sai
+SIZE_ADULTS = 1.25                # hai người lớn thì chênh nhau tự nhiên hơn
+SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
+
+
+def ask_bodies(names):
+    who = "; ".join(f'"{n}": {t}' for n, t in enumerate(names, 1))
+    return (f"These named characters should be in the picture: {who}. For each one you can find, give the bounding box of the whole body, from the very top of the head "
+            "(hair included, raised arms, held objects and hats excluded) down to the soles of the shoes. Coordinates are 0-1000 relative to the picture. "
+            'Answer with JSON only: {"people": [{"id": <number>, "body": [x1, y1, x2, y2], '
+            '"posture": "<standing straight, sitting, kneeling, bending, lying, jumping, other>", "feet_visible": <true or false>}]}')
+
+
+def people_of(key):
+    """Id gốc các nhân vật người của một khung phim Book 2–36; rỗng nếu không biết dàn nhân vật."""
+    try: import doi_canh, faces
+    except ImportError: return []
+    try:
+        code, i = doi_canh.split(key)
+        found = doi_canh.find(code) if i is not None else None
+        return [w for w in doi_canh.cast_of(found[2], i).values() if w in faces.FACES] if found else []
+    except (OSError, ValueError, KeyError, IndexError): return []            # không đọc được dàn nhân vật: không soát, không chặn quay
+
+
+def sizes_off(found):
+    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, thấy chân, cùng tầm xa gần."""
+    from faces import HEIGHT
+    people = []
+    for who, p in found.items():
+        try: top, feet = float(p["body"][1]), float(p["body"][3])
+        except (TypeError, ValueError, KeyError, IndexError): continue
+        if feet > top and p.get("feet_visible") is True and str(p.get("posture", "")).lower().startswith("stand"): people.append((who, feet - top, feet))
+    worst, said = 1.0, ""
+    for n, (a, high, feet) in enumerate(people):
+        for b, other, ground in people[n + 1:]:
+            if abs(feet - ground) > SIZE_SAME_DEPTH: continue
+            real, seen = HEIGHT[a] / HEIGHT[b], high / other
+            off = max(seen / real, real / seen) / (SIZE_ADULTS if min(HEIGHT[a], HEIGHT[b]) >= HEIGHT["june"] else SIZE_TOLERANCE)
+            if off > worst: worst = off; said = f"{a} cao bằng {seen:.2f} lần {b} (đúng thiết kế là {real:.2f})"
+    return said
+
+
+def size_faults(key, path):
+    """Lỗi chiều cao giữa các nhân vật có tên; hai lượt đo cùng báo mới tính."""
+    who = people_of(key)
+    if len(who) < 2: return []
+    import faces
+    jpeg, said = _jpeg(path, width=1280), ""
+    for _ in range(SCALE_READS):
+        found = {}
+        for p in look(jpeg, ask_bodies([faces.FACES[w].replace("{hat}", "a hat") for w in who])).get("people") or []:
+            n = str(p.get("id")) if isinstance(p, dict) else ""
+            if n.isdigit() and 1 <= int(n) <= len(who): found[who[int(n) - 1]] = p
+        said = sizes_off(found)
+        if not said: return []
+    return [f"{SCALE}: {said}"]
 
 
 def inspect(key, path):

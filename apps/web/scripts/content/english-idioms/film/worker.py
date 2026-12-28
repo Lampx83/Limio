@@ -380,7 +380,8 @@ def frame_parts(key):
     if not ref and entry.get("thua", 0) % 2:
         who = adults_first(who)
     refs = ([path_of(f"{film}-{ref}")] if ref else []) + [path_of("nv_" + w) for w in who]
-    img = faces.tie(img, who or (shots[1]["who"] if len(shots) > 1 else []), not ref)
+    present = who or (shots[1]["who"] if len(shots) > 1 else [])
+    img = faces.tie(img, present, not ref)
     # thầy 09/12/2026: không được vừa tóc xù vừa đội mũ; tóc ông luôn ngắn gọn, chỉ lộ chút tóc bạc ngắn ở hai bên dưới mũ
     # Chỉ tả điều muốn thấy: câu phủ định («never bushy, curly or frizzy») làm mô hình vẽ ngược (râu xoăn dài, tóc bung, 08/12)
     cap = (", and the old grandfather looks exactly like his character sheet: his flat cap sits snugly on his head, "
@@ -392,7 +393,8 @@ def frame_parts(key):
     blank = f" {BLANK_PAPER}" if kiem_de.has_paper(img) else ""
     if kiem_de.public_place(img): blank += f" {PLAIN_SIGNS}"
     blank += reviewer_hint(key)
-    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {img}.{blank}",
+    tall = " " + faces.heights(present) if faces.heights(present) else ""
+    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {img}.{tall}{blank}",
             refs[:3])
 
 
@@ -816,7 +818,7 @@ def dang_quay_phim(kind, hold):
     return kind == "idiom-film-b" and not os.path.exists(hold)
 
 
-SOAT_KY = "soat_ky2"                 # md5 của ảnh đã qua cả câu soát chặt (+ soát kích thước người, 17/12/2026); đổi tên khi câu soát chặt hơn để soát lại từ đầu
+SOAT_KY = "soat_ky3"                 # md5 của ảnh đã qua cả câu soát chặt (+ soát kích thước người, 17/12/2026; + đo từng cặp, 28/12/2026); đổi tên khi câu soát chặt hơn để soát lại từ đầu
 
 
 def kiem_truoc_quay(key):
@@ -826,7 +828,7 @@ def kiem_truoc_quay(key):
     if not soat.passed(frame, verdicts, md5) or entry.get("human") or entry.get("md5") in (entry.get(SOAT_KY), entry.get("nghi_md5")): return True
     try:
         problems = soat_anh(frame)[0]
-        doubts = [] if problems else soat.strict_faults(path_of(frame)) + soat.scale_faults(frame, path_of(frame))
+        doubts = [] if problems else soat.strict_faults(path_of(frame)) + soat.scale_faults(frame, path_of(frame)) + soat.size_faults(frame, path_of(frame))
     except Exception as e:
         print("không kiểm được ảnh", frame, f"{type(e).__name__}: {e}"[:300], flush=True); return False
     if problems: entry.update(ok=False, problems=problems, bo_qua=problems)
