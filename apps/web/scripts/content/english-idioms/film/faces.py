@@ -60,13 +60,6 @@ def tie(img, who, numbered):
     return img
 
 
-def stature(age):
-    """Chiều cao ước lượng (cm) theo tuổi; người già thấp hơn người trưởng thành."""
-    table = {3: 96, 4: 103, 5: 110, 6: 116, 7: 122, 8: 128, 9: 133, 10: 138, 11: 144, 12: 150, 13: 156, 14: 162, 15: 166, 16: 168, 17: 170}
-    if age >= 65: return 158
-    return table.get(age, 168 if age >= 18 else 100)
-
-
 def heights(who):
     """Một câu nói ai cao hơn ai (thầy 28/12/2026: trẻ em vẽ to hơn anh chị, cao ngang người lớn). Gọi ngắn bằng tuổi, không lặp cả cụm tả:
     lặp thì máy vẽ người đó thành hai."""

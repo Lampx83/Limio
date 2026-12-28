@@ -787,8 +787,10 @@ SCALE = "kích thước nhân vật lệch (người quá to hay quá bé so v�
 
 
 def stature(age):
-    import faces
-    return faces.stature(age)
+    """Chiều cao ước lượng (cm) theo tuổi; người già thấp hơn người trưởng thành."""
+    table = {3: 96, 4: 103, 5: 110, 6: 116, 7: 122, 8: 128, 9: 133, 10: 138, 11: 144, 12: 150, 13: 156, 14: 162, 15: 166, 16: 168, 17: 170}
+    if age >= 65: return 158
+    return table.get(age, 168 if age >= 18 else 100)
 
 
 def scale_limit(key):
