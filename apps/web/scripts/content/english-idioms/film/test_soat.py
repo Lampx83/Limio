@@ -671,6 +671,11 @@ class HeightsTest(unittest.TestCase):
         self.assertEqual(faces.heights(["tilly", "amara"]), "True heights on level ground: the eight-year-old girl is much smaller than the Black woman of forty-four, the top of the eight-year-old girl's head only reaches her chest.")
         self.assertIn("the tiny four-year-old boy is much smaller than the seven-year-old girl, the top of the tiny four-year-old boy's head only reaches her shoulder and his head is no bigger than hers", faces.heights(["alfie", "rosie"]))
 
+    def test_two_children_of_nearly_the_same_height_are_not_pushed_apart(self):
+        """607c-den 28/12: «half a head taller» làm Oscar cao gấp 1,6 lần Rosie."""
+        import faces
+        self.assertEqual(faces.heights(["oscar", "rosie"]), "True heights on level ground: the nine-year-old boy is only a little taller than the seven-year-old girl.")
+
     def test_every_person_has_a_height_that_follows_the_design(self):
         import faces
         self.assertEqual(set(faces.HEIGHT), set(faces.FACES))

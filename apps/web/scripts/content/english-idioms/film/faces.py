@@ -69,6 +69,7 @@ def heights(who):
     for a, b in zip(people, people[1:]):
         part = HEIGHT[b] / HEIGHT[a]
         if part > 0.96: said.append(f"{name(a)} and {name(b)} are about the same height")
+        elif part > 0.915: said.append(f"{name(a)} is only a little taller than {name(b)}")
         elif part > 0.88: said.append(f"{name(a)} is half a head taller than {name(b)}")
         else:
             reach = "shoulder" if part > 0.8 else "chest" if part > 0.7 else "waist"
