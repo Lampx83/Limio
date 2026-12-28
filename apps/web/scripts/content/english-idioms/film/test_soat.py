@@ -1171,7 +1171,7 @@ class SaiNguoiNoi(unittest.TestCase):
     def inspect_heard(self, **heard):
         with mock.patch.object(soat, "listen", return_value={"ok": True, "heard": "Orm's about two seconds. Hi.", **heard}), mock.patch.object(soat, "clip_faults", return_value=[]), \
              mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=""), \
-             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None) as asked:
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "head_cut_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None) as asked:
             return soat.inspect("bai002a-c1", "x.mp4"), asked
 
     def test_babble_before_the_line_fails_and_the_heard_time_is_passed_on(self):
@@ -1182,8 +1182,34 @@ class SaiNguoiNoi(unittest.TestCase):
     def test_the_clip_inspection_reports_it(self):
         with mock.patch.object(soat, "listen", return_value={"ok": True}), mock.patch.object(soat, "clip_faults", return_value=[]), \
              mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=None), \
-             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value="sai người nói: x"):
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "head_cut_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value="sai người nói: x"):
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), ["sai người nói: x"])
+
+
+class CutHead(unittest.TestCase):
+    """Máy quay tiến sát làm người lớn mất đầu ở nửa sau (bai623f-c2, bai644e-c1, bai648f-c4, 28/12/2026): khung nguồn đúng nên phải soát trong clip."""
+    CUT = {"people": [{"who": "man in brown jacket", "eyes_visible": False, "why_not": "head is above the top edge"}, {"who": "boy", "eyes_visible": True, "why_not": None}]}
+    FINE = {"people": [{"who": "man in brown jacket", "eyes_visible": True, "why_not": None}]}
+    AWAY = {"people": [{"who": "woman", "eyes_visible": False, "why_not": "turned away"}, {"who": "boy", "eyes_visible": False, "why_not": "hidden behind something"}]}
+
+    def test_only_a_head_above_the_edge_counts(self):
+        self.assertTrue(soat.head_out(self.CUT))
+        for seen in (self.FINE, self.AWAY, {}, {"people": None}, {"people": ["x"]}): self.assertFalse(soat.head_out(seen))
+
+    def cut(self, *answers):
+        with mock.patch.object(soat, "_jpeg", return_value=b""), mock.patch.object(soat, "duration", return_value=10.0), mock.patch.object(soat, "look", side_effect=answers):
+            return soat.head_cut_in_clip("out/clips/x.mp4")
+
+    def test_the_end_of_the_clip_alone_is_enough(self):
+        self.assertTrue(self.cut(self.FINE, self.CUT))
+        self.assertFalse(self.cut(self.FINE, self.AWAY))
+
+    def test_inspect_reports_it(self):
+        with mock.patch.object(soat, "listen", return_value={"ok": True}), mock.patch.object(soat, "clip_faults", return_value=[]), \
+             mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=None), \
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None), \
+             mock.patch.object(soat, "head_cut_in_clip", return_value=True):
+            self.assertEqual(soat.inspect("bai623f-c2", "out/clips/bai623f-c2.mp4"), [soat.HEADLESS])
 
 
 if __name__ == "__main__":

@@ -926,6 +926,26 @@ def size_faults(key, path):
     return [f"{SCALE}: {said}"]
 
 
+# LTX tự tiến máy quay dù lời quay dặn đứng yên: nửa sau người lớn mất đầu (3/39 clip xem bằng mắt 29/12/2026, ảnh nguồn đều đủ đầu).
+# Đã thử trên 38 clip đó: bắt đủ 3, không báo nhầm clip nào.
+HEADLESS = "máy quay tiến sát, người trong cảnh mất đầu"
+HEAD_AT = (0.75, 0.95)
+ASK_HEAD = ("Look only at the top edge of this picture and at the people standing or sitting near the viewer. For every main person (not tiny background passers-by), "
+            "say how much of the head is inside the picture. Return JSON only: "
+            '{"people":[{"who":"short description of clothes","eyes_visible":true or false,'
+            '"why_not":"null, or: head is above the top edge / turned away / hidden behind something"}]}')
+
+
+def head_out(seen):
+    """Có người chính nào không thấy mắt vì đầu nằm trên mép khung không; quay mặt đi hay bị che thì không tính."""
+    return any(isinstance(p, dict) and p.get("eyes_visible") is False and "above" in str(p.get("why_not")) for p in (seen or {}).get("people") or [])
+
+
+def head_cut_in_clip(path, d=None):
+    d = d or duration(path)
+    return any(head_out(look(_jpeg(path, round(d * f, 2)), ASK_HEAD)) for f in HEAD_AT)
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
@@ -945,6 +965,7 @@ def inspect(key, path):
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     problems += clip_faults(path)
     if grown := extra_in_clip(key, path): problems.append(grown)
+    if head_cut_in_clip(path): problems.append(HEADLESS)
     if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
     if heard.get("lead", 0) >= loi.STRAY: problems.append(f"{BABBLE}: «{heard.get('heard', '')[:120]}»")
