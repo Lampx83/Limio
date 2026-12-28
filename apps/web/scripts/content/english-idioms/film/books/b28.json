@@ -1226,48 +1226,49 @@
    "shots": [
     {
      "who": [
-      "rosie_b28",
-      "alfie_b28"
+      "arthur_b28",
+      "rosie_b28"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore points at the tiny chubby boy in a purple corduroy jumpsuit with tan stripes who is wearing a tiny oversized suit and a large cap, jumping high in the air.; exactly two people",
-     "before": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes struggles to walk in the big shoes and hat while the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore watches.",
+     "img": "on a quiet city sidewalk, the tall bearded grandfather in a white flat tweed cap and blue denim vest hops on one foot over a chalk hopscotch drawn on the ground and laughs, while the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore stands beside him and claps her hands; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest hops on one foot.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "He is young at heart.",
-     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes trips over his own feet and laughs."
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore laughs and claps."
     },
     {
      "who": [
-      "rosie_b28",
-      "alfie_b28"
+      "arthur_b28",
+      "rosie_b28"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the tiny chubby boy in a purple corduroy jumpsuit with tan stripes bounces a large watermelon with the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore while both laugh.; exactly two people",
-     "before": "They watch a grandfather try to carry a huge bag of apples.",
-     "voice": "a very small American boy, high sweet voice, simple words",
+     "img": "at the outdoor fruit market, the tall bearded grandfather in a white flat tweed cap and blue denim vest stands with both arms stretched out wide and balances a red apple on top of his cap, while the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore stands beside him with her hands on her cheeks and laughs; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest balances the apple and wobbles a little.",
+     "voice": "a cheerful little American girl, bright clear voice",
      "en": "Grandpa acts like a little kid.",
-     "after": "The grandfather drops the bag and giggles with them."
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore laughs out loud."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore hands a big apple to the grandfather who playfully chases the tiny chubby boy in a purple corduroy jumpsuit with tan stripes around the stall.; exactly two people",
-     "before": "The grandfather puts on his cap and smiles at the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a white flat tweed cap and blue denim vest stands and holds out a big red apple in one hand to the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore, who stands beside him with both hands open and smiles up at him; exactly two people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest holds out the apple.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Grandpa is young at heart.",
-     "after": "the tiny chubby boy in a purple corduroy jumpsuit with tan stripes runs away laughing as the grandfather jogs after him."
+     "after": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore takes the apple and smiles."
     },
     {
      "who": [
+      "arthur_b28",
       "rosie_b28",
       "alfie_b28"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, The grandfather rides a pony with the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes while bouncing happily.; exactly two people",
-     "before": "the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes look at the grandfather on the pony.",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a white flat tweed cap and blue denim vest does a silly dance with both arms in the air, while the little curly-haired girl in a green ribbed turtleneck and charcoal pinafore stands on his left and the tiny chubby boy in a purple corduroy jumpsuit with tan stripes stands on his right, both laughing with their hands down; exactly three people",
+     "before": "the tall bearded grandfather in a white flat tweed cap and blue denim vest dances and wiggles his hips.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "He is so young at heart.",
-     "after": "The grandfather waves to the camera and pats the pony."
+     "after": "the tall bearded grandfather in a white flat tweed cap and blue denim vest waves his cap and laughs."
     }
    ],
    "heads": [

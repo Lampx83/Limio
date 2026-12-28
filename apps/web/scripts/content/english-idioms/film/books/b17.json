@@ -258,16 +258,16 @@
     },
     {
      "who": [
-      "rosie_b17",
       "pike_b17",
+      "rosie_b17",
       "biscuit_b17"
      ],
      "ref": null,
-     "img": "in a flower garden, the little curly-haired girl in a gray hooded windbreaker tries to pick a high flower but cannot reach, while the scruffy mongrel dog with a red bandana jumps up and gently pushes a low flower toward the little curly-haired girl in a gray hooded windbreaker, and the thin man with a pencil mustache in a yellow blazer stands close by and smiles; exactly two people and one dog",
-     "before": "the little curly-haired girl in a gray hooded windbreaker stretches her arm toward a tall red flower.",
+     "img": "in a flower garden, the thin man with a pencil mustache in a yellow blazer stands and smiles, while the little curly-haired girl in a gray hooded windbreaker stands beside him and reaches one arm toward a tall red sunflower that is taller than she is, and the scruffy mongrel dog with a red bandana sits on the grass next to her; exactly two people and one dog",
+     "before": "the little curly-haired girl in a gray hooded windbreaker stretches her arm toward the tall flower.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I came up short on that flower.",
-     "after": "the scruffy mongrel dog with a red bandana wags tail as the little curly-haired girl in a gray hooded windbreaker smiles."
+     "after": "the little curly-haired girl in a gray hooded windbreaker smiles and shrugs."
     }
    ],
    "heads": [

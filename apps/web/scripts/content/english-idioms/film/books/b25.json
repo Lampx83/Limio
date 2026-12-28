@@ -1498,15 +1498,15 @@
    "shots": [
     {
      "who": [
-      "alfie_b25",
-      "amara_b25"
+      "amara_b25",
+      "alfie_b25"
      ],
      "ref": null,
-     "img": "on the green soccer field, the chubby boy in a soft pink hooded sweatshirt chases a giant, glowing red soccer ball that looks like a fireball while the elegant woman in a purple velvet blazer laughs and points.; exactly two people",
-     "before": "the chubby boy in a soft pink hooded sweatshirt runs in circles trying to catch the glowing ball.",
+     "img": "on the green soccer field, the elegant woman in a purple velvet blazer stands and points ahead with a laugh, while the chubby boy in a soft pink hooded sweatshirt runs on the grass beside her after a bright red soccer ball; exactly two people",
+     "before": "the chubby boy in a soft pink hooded sweatshirt runs after the red ball.",
      "voice": "a calm kind American woman doctor",
      "en": "You look hot on the trail.",
-     "after": "the chubby boy in a soft pink hooded sweatshirt trips over the ball and rolls safely to a stop."
+     "after": "the chubby boy in a soft pink hooded sweatshirt catches the red ball and hugs it."
     },
     {
      "who": [
@@ -2673,16 +2673,16 @@
     },
     {
      "who": [
+      "nina_b25",
       "rosie_b25",
-      "alfie_b25",
-      "nina_b25"
+      "alfie_b25"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the petite woman in a turquoise tunic dress watches the curly girl in a brown corduroy pinafore and the chubby boy in a soft pink hooded sweatshirt roll a tiny toy into a massive soft mountain.; exactly three people",
-     "before": "the petite woman in a turquoise tunic dress leans forward with a wide smile.",
+     "img": "on a grassy field beside plain striped tents and balloons, the petite woman in a turquoise tunic dress stands and claps her hands, while the curly girl in a brown corduroy pinafore and the chubby boy in a soft pink hooded sweatshirt stand beside her and push a big round ball of white wool together on the grass; exactly three people",
+     "before": "the curly girl in a brown corduroy pinafore and the chubby boy in a soft pink hooded sweatshirt roll the big ball of wool.",
      "voice": "a careful slightly anxious American woman",
      "en": "That is a perfect snowball effect.",
-     "after": "the curly girl in a brown corduroy pinafore and the chubby boy in a soft pink hooded sweatshirt high-five the soft mountain."
+     "after": "the petite woman in a turquoise tunic dress laughs and claps."
     }
    ],
    "heads": [

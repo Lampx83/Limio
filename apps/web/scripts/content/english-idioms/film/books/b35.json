@@ -1829,15 +1829,15 @@
     {
      "who": [
       "ivy_b35",
-      "alfie_b35",
-      "rosie_b35"
+      "rosie_b35",
+      "alfie_b35"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the little curly-haired girl in a white pinafore dress takes off a scary mask to reveal a happy smile while the slim eleven-year-old girl in an olive tunic dress and the tiny chubby boy in purple corduroy overalls cheer.; exactly three people",
-     "before": "the little curly-haired girl in a white pinafore dress wears a scary mask and walks slowly toward the slim eleven-year-old girl in an olive tunic dress and the tiny chubby boy in purple corduroy overalls.",
+     "img": "in the sunny backyard, the slim eleven-year-old girl in an olive tunic dress stands on the left and claps her hands, the little curly-haired girl in a white pinafore dress stands in the middle and holds a funny green paper mask down at her side with a happy smile, and the tiny chubby boy in purple corduroy overalls stands on the right and points at the mask; exactly three people",
+     "before": "the little curly-haired girl in a white pinafore dress lowers the green paper mask and smiles.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You show your true colors now.",
-     "after": "the slim eleven-year-old girl in an olive tunic dress and the tiny chubby boy in purple corduroy overalls clap softly for the reveal."
+     "after": "the slim eleven-year-old girl in an olive tunic dress and the tiny chubby boy in purple corduroy overalls laugh and clap."
     }
    ],
    "heads": [

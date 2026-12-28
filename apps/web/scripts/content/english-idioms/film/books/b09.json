@@ -1687,16 +1687,16 @@
     },
     {
      "who": [
-      "oscar_b9",
       "grace_b9",
+      "oscar_b9",
       "clover_b9"
      ],
      "ref": null,
-     "img": "on the green soccer field, The policewoman in an orange high-visibility jacket stands ready to kick while The sturdy boy in a navy corduroy jumpsuit holds the ball and The chestnut pony in a sky blue wool saddle blanket bounces happily nearby.; exactly two people and one pony",
-     "before": "The sturdy boy in a navy corduroy jumpsuit gently rolls the ball toward The policewoman in an orange high-visibility jacket.",
+     "img": "on the green soccer field, The policewoman in an orange high-visibility jacket stands with a soccer ball on the grass in front of her feet, while The sturdy boy in a navy corduroy jumpsuit stands beside her and points at the ball, and The chestnut pony in a sky blue wool saddle blanket stands behind them; exactly two people and one pony",
+     "before": "The sturdy boy in a navy corduroy jumpsuit points at the ball.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court to score.",
-     "after": "The policewoman in an orange high-visibility jacket kicks the ball into the goal while The chestnut pony in a sky blue wool saddle blanket jumps."
+     "after": "The policewoman in an orange high-visibility jacket smiles and gives the ball a gentle kick."
     }
    ],
    "heads": [

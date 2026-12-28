@@ -426,16 +426,16 @@
     },
     {
      "who": [
-      "tilly_b16",
       "jasper_b16",
+      "tilly_b16",
       "marmalade_b16"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the wiry girl in a mustard tunic and khaki cargo shorts walks up a leafy path while the lanky boy in a charcoal flannel shirt and gray jeans follows behind, and the fluffy cat wearing a brown collar runs ahead to chase a floating red leaf.; exactly two people and one cat",
-     "before": "the wiry girl in a mustard tunic and khaki cargo shorts stops walking and looks back at the lanky boy in a charcoal flannel shirt and gray jeans who is lagging.",
+     "img": "on a trail in the autumn woods, the lanky boy in a charcoal flannel shirt and gray jeans stands on the leafy path and looks tired, while the wiry girl in a mustard tunic and khaki cargo shorts stands beside him, turns toward him and holds out one open hand to him, and the fluffy cat wearing a brown collar sits on the path next to them; exactly two people and one cat",
+     "before": "the wiry girl in a mustard tunic and khaki cargo shorts turns toward the lanky boy in a charcoal flannel shirt and gray jeans and holds out her hand.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I won't turn my back on my friend.",
-     "after": "the fluffy cat wearing a brown collar catches the leaf and the wiry girl in a mustard tunic and khaki cargo shorts continues walking."
+     "after": "the lanky boy in a charcoal flannel shirt and gray jeans smiles and they walk on together."
     }
    ],
    "heads": [
@@ -1512,11 +1512,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a mustard tunic and khaki cargo shorts points to a stack of soft blankets while the round grandmother in a pink cardigan and cream floral skirt shakes her head with a kind, very sleepy face and half-closed eyes.; exactly two people",
-     "before": "the wiry girl in a mustard tunic and khaki cargo shorts looks at the blankets and then at the round grandmother in a pink cardigan and cream floral skirt's tired face.",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the round grandmother in a pink cardigan and cream floral skirt stands with half-closed sleepy eyes and yawns with one hand over her mouth, while the wiry girl in a mustard tunic and khaki cargo shorts stands beside her and holds a soft folded blanket in both arms; exactly two people",
+     "before": "the round grandmother in a pink cardigan and cream floral skirt yawns.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You didn't get a wink of sleep.",
-     "after": "the round grandmother in a pink cardigan and cream floral skirt nods slowly and pats the stack of blankets."
+     "after": "the round grandmother in a pink cardigan and cream floral skirt nods slowly with sleepy eyes."
     },
     {
      "who": [

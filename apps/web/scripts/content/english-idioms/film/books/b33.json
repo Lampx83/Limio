@@ -1439,36 +1439,36 @@
    "shots": [
     {
      "who": [
-      "tilly_b33",
-      "maya_b33"
+      "maya_b33",
+      "tilly_b33"
      ],
      "ref": null,
-     "img": "in the garage workshop, the wiry eight-year-old in a navy blue track jacket pushes a rusted bike that suddenly sprouts green shoots and turns into a bush of dandelions while the young Black woman in a yellow knit vest watches in shock.; exactly two people",
-     "before": "the wiry eight-year-old in a navy blue track jacket pushes the rusty bike handlebars while the young Black woman in a yellow knit vest looks on curiously.",
+     "img": "in the garage workshop, the young Black woman in a yellow knit vest stands and points at an old rusty bicycle that leans against the wall with green weeds and yellow dandelions growing through its wheels, while the wiry eight-year-old in a navy blue track jacket stands beside her and looks at the bicycle with her mouth open; exactly two people",
+     "before": "the young Black woman in a yellow knit vest points at the rusty bicycle.",
      "voice": "a confident young American woman, lively voice",
      "en": "That bike did go to seed.",
-     "after": "the young Black woman in a yellow knit vest laughs and points at the dandelion bike."
+     "after": "the wiry eight-year-old in a navy blue track jacket bends down and touches a yellow dandelion."
     },
     {
      "who": [
-      "tilly_b33",
-      "maya_b33"
+      "maya_b33",
+      "tilly_b33"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the wiry eight-year-old in a navy blue track jacket holds a clean, shiny new bicycle while the young Black woman in a yellow knit vest gestures to a dusty, wobbly bike leaning against the wall.; exactly two people",
-     "before": "the young Black woman in a yellow knit vest wipes dust off the wobbly bike while the wiry eight-year-old in a navy blue track jacket holds the clean one.",
+     "img": "in a bicycle repair shop, the young Black woman in a yellow knit vest stands and points at a dusty old bicycle that leans against the wall, while the wiry eight-year-old in a navy blue track jacket stands beside her with her hands on her hips and looks at the bicycle; exactly two people",
+     "before": "the young Black woman in a yellow knit vest wipes dust off the old bicycle.",
      "voice": "a confident young American woman, lively voice",
      "en": "Look how messy that old one got.",
-     "after": "the wiry eight-year-old in a navy blue track jacket nods and smiles at the messy bike."
+     "after": "the wiry eight-year-old in a navy blue track jacket nods and smiles at the old bicycle."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a yellow knit vest points at their own messy, unwashed hair and wrinkled clothes while the wiry eight-year-old in a navy blue track jacket looks surprised.; exactly two people",
-     "before": "the young Black woman in a yellow knit vest smooths their hair back while the wiry eight-year-old in a navy blue track jacket watches closely.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a yellow knit vest stands with messy hair and looks down at the wrinkles in her clothes, while the wiry eight-year-old in a navy blue track jacket stands beside her and covers her smile with one hand; exactly two people",
+     "before": "the young Black woman in a yellow knit vest smooths the wrinkles with one hand.",
      "voice": "a confident young American woman, lively voice",
      "en": "My clothes really went to seed.",
-     "after": "the wiry eight-year-old in a navy blue track jacket giggles and mimics the messy hair."
+     "after": "the wiry eight-year-old in a navy blue track jacket giggles."
     },
     {
      "who": [
@@ -1743,11 +1743,11 @@
       "rosie_b33"
      ],
      "ref": null,
-     "img": "in the cozy public library, the wiry eight-year-old in a navy blue track jacket swings a giant cardboard ribbon around the little curly-haired girl in an orange corduroy pinafore while a librarian looks surprised.; exactly two people",
-     "before": "the wiry eight-year-old in a navy blue track jacket grabs the ribbon and spins fast.",
+     "img": "in the cozy public library, the wiry eight-year-old in a navy blue track jacket walks forward proudly with both arms stretched out wide and wears a long red cape, while the little curly-haired girl in an orange corduroy pinafore stands beside a bookshelf with her hands behind her back and looks at her with big eyes; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket walks forward and the red cape swings.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I cut a wide swath in here.",
-     "after": "the little curly-haired girl in an orange corduroy pinafore giggles and covers her eyes."
+     "after": "the little curly-haired girl in an orange corduroy pinafore giggles and covers her mouth."
     },
     {
      "who": [

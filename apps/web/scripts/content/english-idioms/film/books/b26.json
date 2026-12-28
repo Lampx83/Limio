@@ -1390,16 +1390,16 @@
       "tilly_b26"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the wiry girl in a white athletic track jacket runs fast past a fallen log while the petite woman in a turquoise blazer watches.; exactly two people",
-     "before": "the petite woman in a turquoise blazer gestures to hurry while the wiry girl in a white athletic track jacket takes a deep breath.",
+     "img": "on a trail in the autumn woods, the petite woman in a turquoise blazer stands and points ahead along the path, while the wiry girl in a white athletic track jacket stands beside her and bends her arms, ready to run; exactly two people",
+     "before": "the petite woman in a turquoise blazer points ahead and the wiry girl in a white athletic track jacket takes a deep breath.",
      "voice": "a careful slightly anxious American woman",
      "en": "You need to run now.",
-     "after": "the wiry girl in a white athletic track jacket sprints away leaving a cloud of leaves."
+     "after": "the wiry girl in a white athletic track jacket starts to run."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a white athletic track jacket runs on the ground holding a toy bicycle; the petite woman in a turquoise blazer runs beside her; exactly two people",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the petite woman in a turquoise blazer and the wiry girl in a white athletic track jacket run side by side along the leafy path and smile; exactly two people",
      "before": "they start running.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Let us go on the double.",

@@ -1286,11 +1286,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit mimics pulling a cord while The tiny boy with ginger curls in a red hooded jacket pretends to be a robot turning off.; exactly two people",
-     "before": "The round-faced man with ginger beard in a brown corduroy suit pulls an imaginary cord with a funny face while The tiny boy with ginger curls in a red hooded jacket freezes.",
+     "img": "in a cozy living room, the same scene as the reference picture with the same two people and nobody else: The round-faced man with ginger beard in a brown corduroy suit stands and pulls an imaginary cord down with one hand, while The tiny boy with ginger curls in a red hooded jacket stands still beside him like a toy robot with his arms bent stiffly; exactly two people",
+     "before": "The round-faced man with ginger beard in a brown corduroy suit pulls the imaginary cord with a funny face.",
      "voice": "a hearty good-natured American man around forty",
      "en": "We should pull the plug on this game.",
-     "after": "The tiny boy with ginger curls in a red hooded jacket bows down and sits still like a toy."
+     "after": "The tiny boy with ginger curls in a red hooded jacket drops his head and arms like a robot that is switched off."
     },
     {
      "who": [
