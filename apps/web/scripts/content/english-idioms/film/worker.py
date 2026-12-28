@@ -300,14 +300,7 @@ def same_people(key):
             "the place on both sides of them stays open and fully visible.")
 
 
-def speaker_of(film, i):
-    """Cụm tả người nói cảnh `i` (theo giọng), chỉ với nhân vật có trang phục riêng của Book; không tra ra thì None."""
-    shots = LESSON_FILMS[film]["shots"]
-    for who in dict.fromkeys(w for s in shots for w in s["who"] or []):
-        c = BY_KEY.get("nv_" + who) or {}
-        if books.VARIANT.match(who) and c.get("voice") == shots[i]["voice"] and c.get("look"):
-            return c["look"][0].lower() + c["look"][1:]
-    return None
+speaker_of = soat.speaker_of
 
 
 def lesson_body(key, seed):
@@ -321,7 +314,12 @@ def lesson_body(key, seed):
         head = f"Animated feature film shot, {o['style_en']}, smooth expressive animation.{same_people(key)} {CLEAN} {KEEP_STILL}{quiet}{cap}{reviewer_hint(key)} "
         # Lời tả đầu cảnh tả lại nhân vật đang làm gì, LTX hiểu là một người mới và cho đi vào hình: đã biết ai nói thì gọi đúng người đó
         # rồi bỏ lời tả. Bỏ mà không gọi người nói thì người khác mấp máy câu thoại (thử 27/12/2026 trên bai606e, 614f, 620e).
-        if speaker: head += f"The speaker is {speaker} from the opening picture, and only that mouth moves. "
+        # Chỉ tả áo quần thì người đứng gần hay quay mặt ra trước vẫn nói thay (28/12/2026: bai625b-c4, 634a-c4, 640e-c4): nói rõ bên nào, người kia ngậm miệng.
+        if speaker:
+            side = soat.side_of(path_of(f"{film}-{FRAMES[i]}"), speaker); others = len(soat.people_in(film, i)) - 1
+            where = "on the right side of" if side == "right" else "on the left side of" if side == "left" else "in the middle of" if side == "middle" else "from"
+            head += f"The speaker is {speaker} {where} the opening picture, and only that mouth moves. "
+            if others > 0: head += ("The other person listens" if others == 1 else "The other people listen") + " with closed lips for the whole shot. "
         # Nói muộn hai lần rồi thì đổi hạt không giúp nữa (26/12/2026: 4 clip trượt 3–4 lần liền, lời tả bối cảnh đều trên 24 từ):
         # bỏ hẳn lời tả bối cảnh, khung đầu clip đã cho thấy cảnh đó.
         late = (verdicts.get(key) or {}).get("muon", 0) >= 2

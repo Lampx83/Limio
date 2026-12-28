@@ -44,6 +44,28 @@ class WindowTest(unittest.TestCase):
         self.assertFalse(w.ok)
 
 
+class NoiThuaTruocCau(unittest.TestCase):
+    """28/12/2026: máy quay đọc luôn lời dặn («about two seconds…») bằng miệng nhân vật khác trước câu thoại; bước soát cũ chỉ kiểm có đủ câu."""
+    BABBLE = words(("Orm's", 0.3, 0.8), ("about", 0.8, 1.2), ("two", 1.2, 1.5), ("seconds.", 1.5, 2.1),
+                   ("You", 6.86, 7.1), ("know,", 7.1, 7.6), ("love", 8.0, 8.4), ("is", 8.4, 8.6), ("blind.", 8.6, 9.44))
+
+    def test_words_before_the_line_are_counted_and_muted(self):
+        w = window(self.BABBLE, "You know, love is blind.")
+        self.assertEqual((w.ok, w.lead, w.start, w.end, w.mute), (True, 4, 6.86, 9.44, [(0.2, 2.2)]))
+
+    def test_a_script_word_inside_the_babble_does_not_start_the_line(self):
+        w = window(words(("You", 0.3, 0.5)) + self.BABBLE, "You know, love is blind.")
+        self.assertEqual((w.lead, w.start), (5, 6.86))
+
+    def test_the_mute_never_touches_the_line(self):
+        close = [(x, a, b) if a < 6 else (x, a - 4.7, b - 4.7) for x, a, b in self.BABBLE]
+        self.assertEqual(window(close, "You know, love is blind.").mute, [(0.2, 2.13)])
+
+    def test_a_word_or_two_is_left_alone(self):
+        w = window(words(("Oh", 0.3, 0.6)) + self.BABBLE[4:], "You know, love is blind.")
+        self.assertEqual((w.lead, w.mute), (1, []))
+
+
 class ChuZs(unittest.TestCase):
     """bai620a «catch some Zs»: máy nghe ghi «Z's», bộ so chữ coi là khác nên 11 clip tốt bị loại (25/12/2026)."""
 

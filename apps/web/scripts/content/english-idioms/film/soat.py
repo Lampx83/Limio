@@ -22,7 +22,9 @@ import base64, collections, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
+import loi
 from lessons import FRAMES, LESSON_FILMS, split
+from series_cast import BY_KEY
 
 SEED, STEP, TRIES = 11, 10, 3
 LATE_SEEDS = {21}     # hạt giống hay ra clip mở miệng muộn: 19/33 lượt nói sau 3,5 giây, hạt 11, 31, 61 chỉ 2–4 lượt mỗi hạt (books-film.log, 25/12/2026)
@@ -541,6 +543,73 @@ def extra_in_clip(key, path, d=None):
     return None
 
 
+def speaker_of(film, i):
+    """Cụm tả người nói cảnh `i` (theo giọng), chỉ với nhân vật có trang phục riêng của Book; không tra ra thì None."""
+    shots = LESSON_FILMS[film]["shots"]
+    for who in dict.fromkeys(w for s in shots for w in s["who"] or []):
+        c = BY_KEY.get("nv_" + who) or {}
+        if books.VARIANT.match(who) and c.get("voice") == shots[i]["voice"] and c.get("look"):
+            return c["look"][0].lower() + c["look"][1:]
+    return None
+
+
+def people_in(film, i):
+    """Lời tả từng NGƯỜI trong cảnh `i`, bỏ con vật; cảnh không ghi `who` thì theo cảnh đầu phim."""
+    shots = LESSON_FILMS[film]["shots"]
+    looks = [(BY_KEY.get("nv_" + who) or {}).get("look") or "" for who in dict.fromkeys(shots[i].get("who") or shots[0].get("who") or [])]
+    return [look for look in looks if PEOPLE.search(look)]
+
+
+ASK_SIDE = 'Find %s in this picture. On which side of the picture is this person? Answer with JSON only: {"side": "<left, middle, right or unclear>"}'
+
+
+def side_of(frame, person):
+    """Người đó đứng bên nào trong khung: left, middle, right; không chắc hay chưa có khung thì None."""
+    if not os.path.exists(frame): return None
+    side = look(_jpeg(frame), ASK_SIDE % person).get("side")
+    return side if side in ("left", "middle", "right") else None
+
+
+# 28/12/2026: 53 clip đã đạt mà người khác mấp máy câu thoại (thầy: «Quay lại»). Một mình câu hỏi «ai đang nói» báo nhầm 35/284 clip, nên phải
+# khớp thêm miệng trên từng ảnh rời. Đo trên 284 clip: bắt 68, xem mắt 50 sai thật, 18 chưa rõ, không bắt nhầm clip đúng. Còn sót clip mặt nhỏ.
+WRONG_SPEAKER = "sai người nói"
+BABBLE = "nói lời vô nghĩa trước câu thoại"
+TALKING = {"open", "rounded"}
+ASK_TALKER = ("These six pictures are moments, in order, from one short shot while one line is being spoken. People: %s. Compare the mouths across the six pictures: "
+              "a talking mouth keeps changing shape between open, rounded and closed; a steady smile is not talking. Answer with JSON only: "
+              '{"mouths": {<letter>: [<six words, one per picture: open, rounded, closed, smile or hidden>]}, "talking": "<the letter of the one who is talking, or none>"}')
+ASK_MOUTHS = ('People in this picture: %s. Look at each mouth. Answer with JSON only: {<letter>: "<open, rounded, closed, smile or hidden>"} for each letter.')
+
+
+def speech_span(path):
+    """Khoảng (giây) có câu thoại, dài nhất 3,5 giây từ lúc bắt đầu nói."""
+    log = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", path, "-af", "silencedetect=n=-32dB:d=0.25", "-vn", "-f", "null", "-"],
+                         capture_output=True, text=True, timeout=120).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.-]+)", log)]; ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
+    a = ends[0] if starts and starts[0] < 0.1 and ends else 0.0
+    return a, min(next((x for x in starts if x > a + 0.6), a + 3), a + 3.5)
+
+
+def wrong_speaker(key, path, span=None):
+    """Câu thoại do người khác mấp máy: trả câu nói lỗi, None là đạt hoặc không đủ căn cứ (không rõ ai nói, cảnh chỉ có một người).
+
+    `span`: giây bắt đầu và kết thúc câu do máy nghe báo; đoán bằng khoảng lặng thì hay soi nhầm lúc nhạc nền hay lời thừa."""
+    film, part = split(key)
+    i = int(part[1:]) - 1
+    right, people = (speaker_of(film, i) or "").lower(), people_in(film, i)
+    letters = {chr(65 + n): p for n, p in enumerate(people)}
+    letter = next((l for l, p in letters.items() if p.lower() == right), None)
+    if len(people) < 2 or not letter: return None
+    a, b = span or speech_span(path)
+    stills = [_image(_jpeg(path, round(a + (b - a) * (n + .5) / 6, 2), width=896)) for n in range(6)]
+    names = "; ".join(f"{l} = {p}" for l, p in letters.items())
+    talking = ask(stills + [{"type": "text", "text": ASK_TALKER % names}]).get("talking")
+    if talking == letter or talking not in letters: return None
+    moving = collections.Counter(l for s in stills for l, m in ask([s, {"type": "text", "text": ASK_MOUTHS % names}]).items() if str(m).lower() in TALKING)
+    if max(moving[l] for l in letters if l != letter) <= moving[letter]: return None
+    return f"{WRONG_SPEAKER}: {letters[talking]} mấp máy thay cho {letters[letter]}"
+
+
 def listen_cmd(key, path, here, home):
     """Lệnh docker nghe lại clip `path`: mã lấy ở `here` (code/film của Book 1 hay code-b/film), clip ở đúng thư mục đã quay ra nó."""
     root = os.path.join(home, "idiom-film")
@@ -787,4 +856,6 @@ def inspect(key, path):
     if grown := extra_in_clip(key, path): problems.append(grown)
     if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
+    if heard.get("lead", 0) >= loi.STRAY: problems.append(f"{BABBLE}: «{heard.get('heard', '')[:120]}»")
+    if swapped := wrong_speaker(key, path, heard.get("at") if heard["ok"] else None): problems.append(swapped)
     return problems

@@ -10,7 +10,8 @@ rồi dựng: cd ~/idiom-templates && sh run.sh rosie assets/rosie/l001 out-rosi
 """
 import argparse, collections, difflib, json, os, re, shutil, subprocess, sys
 
-Window = collections.namedtuple("Window", "start end mute ok heard")
+Window = collections.namedtuple("Window", "start end mute ok heard lead", defaults=(0,))   # lead: số chữ máy nói thừa TRƯỚC câu thoại
+STRAY = 3        # từ ngần này chữ thừa trước câu là lời vô nghĩa (máy quay đọc lời dặn, 28/12/2026); một hai chữ có thể là nghe nhầm tiếng thở
 SAME = {"ms": "miss", "mrs": "missus", "mr": "mister", "um": "um", "uh": "um", "okay": "ok", "z's": "zs",
         **{str(n): w for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}}
 
@@ -30,12 +31,17 @@ def window(words, line):
     tail = next((h for s, h in hits if s == len(script) - 1), None)
     if tail is None: return Window(words[0][1], words[-1][2], [], False, text)
     end = words[tail][2]
-    mute = []
+    # Câu bắt đầu ở chữ khớp đầu tiên trong đoạn sát chữ cuối câu: lời thừa phía trước có thể trùng vài chữ với kịch bản.
+    low = max(0, tail - len(script) - 1)
+    head = low + next((b.b for b in difflib.SequenceMatcher(a=script, b=heard[low:tail + 1], autojunk=False).get_matching_blocks() if b.size), 0)
+    ok, mute = len(hits) >= 0.8 * len(script), []
+    if ok and head >= STRAY:
+        mute = [(round(max(0.0, words[0][1] - 0.1), 2), round(min(words[head - 1][2] + 0.1, words[head][1] - 0.03), 2))]
     if words[tail + 1:]:
         first, last = words[tail + 1], words[-1]
         start = first[1] - 0.12 if first[1] - end >= 0.15 else min(end + 0.03, first[1])   # chừa đuôi chữ cuối câu
-        mute = [(round(start, 2), round(last[2] + 0.25, 2))]
-    return Window(words[0][1], end, mute, len(hits) >= 0.8 * len(script), text)
+        mute.append((round(start, 2), round(last[2] + 0.25, 2)))
+    return Window(words[head][1] if ok else words[0][1], end, mute, ok, text, head)
 
 
 def shot_line(key):
@@ -64,7 +70,7 @@ def main():
     load = lambda: WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=8, download_root="/hf/whisper", local_files_only=True)
     if o.check:
         w = hear(load(), os.path.join(clips, o.check + ".mp4"), shot_line(o.check))
-        print(json.dumps({"ok": w.ok, "heard": w.heard}, ensure_ascii=False))
+        print(json.dumps({"ok": w.ok, "heard": w.heard, "lead": w.lead, "at": [round(w.start, 2), round(w.end, 2)], "mute": w.mute}, ensure_ascii=False))
         return
     import rosie
     rel = os.path.join("assets", o.folder)
