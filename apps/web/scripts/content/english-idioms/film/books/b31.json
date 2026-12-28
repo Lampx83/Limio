@@ -1756,16 +1756,16 @@
     },
     {
      "who": [
+      "dani_b31",
       "tilly_b31",
-      "jasper_b31",
-      "dani_b31"
+      "jasper_b31"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the athletic woman in a coral windbreaker waves to the wiry girl in a mustard track jacket and the lanky boy in an olive green tee standing nearby holding a pump, ready to act on a deflated balloon.; exactly three people",
-     "before": "the athletic woman in a coral windbreaker points at the balloon while the wiry girl in a mustard track jacket holds the pump.",
+     "img": "at the bus stop on a sunny street, the athletic woman in a coral windbreaker holds out a small limp red balloon in one hand, while the wiry girl in a mustard track jacket stands in front of her and holds a small blue hand pump in both hands, and the lanky boy in an olive green tee stands beside them with empty hands and watches; exactly three people",
+     "before": "the athletic woman in a coral windbreaker holds out the limp red balloon.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "Fish or cut bait, inflate this.",
-     "after": "the wiry girl in a mustard track jacket quickly pumps the balloon while the athletic woman in a coral windbreaker smiles."
+     "after": "the wiry girl in a mustard track jacket nods and gets the small hand pump ready."
     }
    ],
    "heads": [
