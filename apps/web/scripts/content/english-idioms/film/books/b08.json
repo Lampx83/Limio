@@ -59,7 +59,7 @@
   },
   "biscuit": {
    "outfit": "a navy bandana with charcoal stripes worn around the neck.",
-   "tag": "the scruffy mongrel wearing a navy and charcoal bandana"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana"
   },
   "pepper": {
    "outfit": "a white collar with tan polka dots worn around the neck.",
@@ -76,67 +76,63 @@
    "shots": [
     {
      "who": [
-      "june_b8",
-      "biscuit_b8"
+      "june_b8"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the small round grandmother in a green pinafore with khaki accents holds a giant plastic speech bubble over the scruffy mongrel wearing a navy and charcoal bandana's head while the scruffy mongrel wearing a navy and charcoal bandana tries to eat it.; exactly one person and one dog",
-     "before": "the small round grandmother in a green pinafore with khaki accents lifts the bubble and the scruffy mongrel wearing a navy and charcoal bandana jumps up to bite it.",
+     "img": "at the town park by the duck pond, the small round grandmother in a green pinafore with khaki accents holds a giant transparent plastic speech bubble with both hands directly in front of her own mouth while she speaks; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents stands still holding the empty bubble near her chest",
      "voice": "a soft cheerful elderly American woman",
      "en": "You must keep your word.",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana lets go and the small round grandmother in a green pinafore with khaki accents pats the bubble gently."
+     "after": "the small round grandmother in a green pinafore with khaki accents keeps the bubble at her mouth with a smile while the duck in the background turns its head"
     },
     {
      "who": [
-      "june_b8",
-      "biscuit_b8"
+      "june_b8"
      ],
      "ref": null,
-     "img": "on a sandy beach, the small round grandmother in a green pinafore with khaki accents shows the scruffy mongrel wearing a navy and charcoal bandana a drawing of a dog holding a promise on the sand, then points to a real promise.; exactly one person and one dog",
-     "before": "the small round grandmother in a green pinafore with khaki accents draws a line in the sand while the scruffy mongrel wearing a navy and charcoal bandana watches with a paw.",
+     "img": "on a sandy beach, the small round grandmother in a green pinafore with khaki accents kneels on sand and presses a large flat stone firmly into the ground to show a promise kept; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents holds the stone slightly above the sand with both hands.",
      "voice": "a soft cheerful elderly American woman",
      "en": "Do what you say you will do.",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana barks happily and wags its tail."
+     "after": "the small round grandmother in a green pinafore with khaki accents pats the stone with a smile."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents holds a ball and the scruffy mongrel wearing a navy and charcoal bandana sits beside it on the sand; exactly one person and one dog",
-     "before": "the small round grandmother in a green pinafore with khaki accents extends the ball toward the scruffy mongrel wearing a navy and charcoal bandana",
+     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents kneels on sand and presses a large flat stone firmly into the ground; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents holds the stone above the sand",
      "voice": "a soft cheerful elderly American woman",
      "en": "I keep my word when I play.",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana nudges the ball back with a paw"
+     "after": "the small round grandmother in a green pinafore with khaki accents keeps hands on the stone in the sand"
     },
     {
      "who": [
-      "june_b8",
-      "biscuit_b8",
-      "leo_b8"
+      "june_b8"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the tall lanky man in a gray vest and charcoal shirt hands a clean plate to the small round grandmother in a green pinafore with khaki accents, while the scruffy mongrel wearing a navy and charcoal bandana watches from a chair.; exactly two people and one dog",
-     "before": "the tall lanky man in a gray vest and charcoal shirt looks serious and the small round grandmother in a green pinafore with khaki accents smiles.",
+     "img": "in the farmhouse kitchen, the small round grandmother in a green pinafore with khaki accents shows the clean plate; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents holds the plate still",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "I kept my word to clean up.",
-     "after": "the small round grandmother in a green pinafore with khaki accents and the scruffy mongrel wearing a navy and charcoal bandana cheer together."
+     "after": "the small round grandmother in a green pinafore with khaki accents smiles"
     }
    ],
    "heads": [
     [
      1,
-     3
-    ],
-    [
-     1,
      1
     ],
     [
      1,
-     1
+     0
     ],
     [
-     2,
-     1
+     1,
+     0
+    ],
+    [
+     1,
+     0
     ]
    ],
    "review": [
@@ -160,6 +156,81 @@
      "voice": "a soft cheerful elderly American woman",
      "en": "I keep my word when I play.",
      "after": "the small round grandmother in a green pinafore with khaki accents laughs and the scruffy mongrel wearing a navy and charcoal bandana brings the ball closer."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the small round grandmother in a green pinafore with khaki accents holds a giant plastic speech bubble over the scruffy mongrel wearing a navy and charcoal bandana's head while the scruffy mongrel wearing a navy and charcoal bandana tries to eat it.; exactly one person and one dog",
+     "before": "the small round grandmother in a green pinafore with khaki accents lifts the bubble and the scruffy mongrel wearing a navy and charcoal bandana jumps up to bite it.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You must keep your word.",
+     "after": "the scruffy mongrel wearing a navy and charcoal bandana lets go and the small round grandmother in a green pinafore with khaki accents pats the bubble gently."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the small round grandmother in a green pinafore with khaki accents shows the scruffy mongrel wearing a navy and charcoal bandana a drawing of a dog holding a promise on the sand, then points to a real promise.; exactly one person and one dog",
+     "before": "the small round grandmother in a green pinafore with khaki accents draws a line in the sand while the scruffy mongrel wearing a navy and charcoal bandana watches with a paw.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Do what you say you will do.",
+     "after": "the scruffy mongrel wearing a navy and charcoal bandana barks happily and wags its tail."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents holds a ball and the scruffy mongrel wearing a navy and charcoal bandana sits beside it on the sand; exactly one person and one dog",
+     "before": "the small round grandmother in a green pinafore with khaki accents extends the ball toward the scruffy mongrel wearing a navy and charcoal bandana",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I keep my word when I play.",
+     "after": "the scruffy mongrel wearing a navy and charcoal bandana nudges the ball back with a paw"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the tall lanky man in a gray vest and charcoal shirt hands a clean plate to the small round grandmother in a green pinafore with khaki accents, while the scruffy mongrel wearing a navy and charcoal bandana watches from a chair.; exactly two people and one dog",
+     "before": "the tall lanky man in a gray vest and charcoal shirt looks serious and the small round grandmother in a green pinafore with khaki accents smiles.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I kept my word to clean up.",
+     "after": "the small round grandmother in a green pinafore with khaki accents and the scruffy mongrel wearing a navy and charcoal bandana cheer together."
     }
    ]
   },
@@ -188,11 +259,11 @@
       "pike_b8"
      ],
      "ref": null,
-     "img": "in a flower garden, the thin man in a coral blazer with denim details holds a wilted flower while the tall bearded grandfather in a yellow shirt and blue overalls holds a fresh one and smiles.; exactly two people",
-     "before": "the thin man in a coral blazer with denim details looks at the wilted flower sadly and the tall bearded grandfather in a yellow shirt and blue overalls looks at the fresh one.",
+     "img": "in a flower garden, the tall bearded grandfather in a yellow shirt and blue overalls with white beard and yellow hat stands in garden holding a fresh flower, the thin man in a coral blazer with denim details with salt-and-pepper hair and coral blazer holds a wilted flower and speaks; exactly two people",
+     "before": "the thin man in a coral blazer with denim details holds the wilted flower still.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I will say the honest thing now.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls nods and pats the thin man in a coral blazer with denim details on the shoulder."
+     "after": "the thin man in a coral blazer with denim details gestures the flower forward while the tall bearded grandfather in a yellow shirt and blue overalls smiles."
     },
     {
      "who": [],
@@ -209,11 +280,11 @@
       "pike_b8"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the thin man in a coral blazer with denim details holds a broken toy car while the tall bearded grandfather in a yellow shirt and blue overalls looks at it with a knowing grin.; exactly two people",
-     "before": "the thin man in a coral blazer with denim details hides the broken toy behind their back and the tall bearded grandfather in a yellow shirt and blue overalls points gently.",
+     "img": "in the sunny backyard, the tall bearded grandfather in a yellow shirt and blue overalls with white beard and yellow cap leans close to the thin man in a coral blazer with denim details in coral blazer who holds a toy car; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls stands upright with hands at sides while the thin man in a coral blazer with denim details holds the car at chest level.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "Truth be told, I dropped the toy car.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls laughs and hands the thin man in a coral blazer with denim details a soft toy to play with."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls points to the car with a knowing grin while the thin man in a coral blazer with denim details looks down at the broken toy."
     }
    ],
    "heads": [
@@ -233,6 +304,48 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Hai người bị lẫn vào nhau. Ông Arthur phải có râu trắng và đội mũ vải vàng. Ông Pike phải là người đàn ông ngoài năm mươi, tóc muối tiêu chải ngược, có ria mép, mặc áo vest đỏ san hô, như ảnh mẫu."
+     ],
+     "who": [
+      "arthur_b8",
+      "pike_b8"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the thin man in a coral blazer with denim details holds a wilted flower while the tall bearded grandfather in a yellow shirt and blue overalls holds a fresh one and smiles.; exactly two people",
+     "before": "the thin man in a coral blazer with denim details looks at the wilted flower sadly and the tall bearded grandfather in a yellow shirt and blue overalls looks at the fresh one.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I will say the honest thing now.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls nods and pats the thin man in a coral blazer with denim details on the shoulder."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Hai người bị lẫn vào nhau. Ông Arthur phải có râu trắng và đội mũ vải vàng. Ông Pike phải là người đàn ông ngoài năm mươi, tóc muối tiêu chải ngược, có ria mép, mặc áo vest đỏ san hô, như ảnh mẫu."
+     ],
+     "who": [
+      "arthur_b8",
+      "pike_b8"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the thin man in a coral blazer with denim details holds a broken toy car while the tall bearded grandfather in a yellow shirt and blue overalls looks at it with a knowing grin.; exactly two people",
+     "before": "the thin man in a coral blazer with denim details hides the broken toy behind their back and the tall bearded grandfather in a yellow shirt and blue overalls points gently.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Truth be told, I dropped the toy car.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls laughs and hands the thin man in a coral blazer with denim details a soft toy to play with."
+    }
    ]
   },
   "bai636c": {
@@ -269,11 +382,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a red skirt and tan sweater sits at the desk scrubbing the floor with a small sponge while the soft-shouldered man in a sky blue flannel with khaki suspenders watches with a smile.; exactly two people",
-     "before": "the young Black woman in a red skirt and tan sweater looks down at the wet spot and starts scrubbing.",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a red skirt and tan sweater sweeps glass shards with the soft-shouldered man in a sky blue flannel with khaki suspenders holding the broken mug; exactly two people",
+     "before": "the young Black woman in a red skirt and tan sweater looks at the mess",
      "voice": "a confident young American woman, lively voice",
      "en": "I must pay the price now.",
-     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders nods and gives the young Black woman in a red skirt and tan sweater a thumbs up."
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders points to the floor"
     },
     {
      "who": [
@@ -309,6 +422,25 @@
    ],
    "review": [
     "line 4: The idiom 'pay the price' implies suffering a negative consequence or punishment. A parrot fluffing a napkin like a hat is a silly, harmless action that does not result in any punishment or ne"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a red skirt and tan sweater sits at the desk scrubbing the floor with a small sponge while the soft-shouldered man in a sky blue flannel with khaki suspenders watches with a smile.; exactly two people",
+     "before": "the young Black woman in a red skirt and tan sweater looks down at the wet spot and starts scrubbing.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I must pay the price now.",
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders nods and gives the young Black woman in a red skirt and tan sweater a thumbs up."
+    }
    ]
   },
   "bai636d": {
@@ -470,11 +602,11 @@
       "pepper_b8"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the wiry girl in a brown jacket and cream floral top points to the lively parrot wearing a white and tan collar sitting at a desk wearing a tiny hat, a backpack, and a pair of sunglasses on its beak.; exactly one person and one parrot",
-     "before": "the lively parrot wearing a white and tan collar poses proudly while other birds fly in the background.",
+     "img": "in a sunny school classroom, the wiry girl in a brown jacket and cream floral top, with a high white-blonde ponytail and white-blonde fringe, points at the lively parrot wearing a white and tan collar, who sits on a school desk in a tiny hat and sunglasses; exactly one person and one parrot",
+     "before": "the lively parrot wearing a white and tan collar poses proudly on the desk.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "That outfit totally takes the cake.",
-     "after": "the wiry girl in a brown jacket and cream floral top giggles and the lively parrot wearing a white and tan collar tilts its head trying to see through the glasses."
+     "after": "the wiry girl in a brown jacket and cream floral top giggles and the lively parrot wearing a white and tan collar tilts its head."
     }
    ],
    "heads": [
@@ -497,6 +629,28 @@
    ],
    "review": [
     "line 2: The sentence 'That hat is the weirdest thing' fails to explain the idiom 'take the cake' (meaning the most surprising or outrageous example), as it only describes the hat as weird without esta"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "tóc nhân vật bị vẽ nửa nâu nửa bạch kim"
+     ],
+     "who": [
+      "tilly_b8",
+      "pepper_b8"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the wiry girl in a brown jacket and cream floral top points to the lively parrot wearing a white and tan collar sitting at a desk wearing a tiny hat, a backpack, and a pair of sunglasses on its beak.; exactly one person and one parrot",
+     "before": "the lively parrot wearing a white and tan collar poses proudly while other birds fly in the background.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "That outfit totally takes the cake.",
+     "after": "the wiry girl in a brown jacket and cream floral top giggles and the lively parrot wearing a white and tan collar tilts its head trying to see through the glasses."
+    }
    ]
   },
   "bai636f": {
@@ -508,38 +662,78 @@
    "shots": [
     {
      "who": [
-      "harper_b8",
-      "biscuit_b8"
+      "harper_b8"
      ],
      "ref": null,
-     "img": "in the garage workshop, the upright woman in a royal blue blouse and cream skirt stands on a tall stool holding a heavy wrench high above a small toy truck while the scruffy mongrel wearing a navy and charcoal bandana lies on the floor looking up nervously.; exactly one person and one dog",
-     "before": "the scruffy mongrel wearing a navy and charcoal bandana barks at the toy truck and tries to push it, but the truck does not move.",
+     "img": "in the garage workshop, the upright woman in a royal blue blouse and cream skirt stands on a tall stool holding a heavy wrench high above a small toy truck; exactly one person",
+     "before": "the upright woman in a royal blue blouse and cream skirt lifts the wrench slowly",
      "voice": "a calm authoritative older American woman",
      "en": "I have the upper hand on this toy.",
-     "after": "the upright woman in a royal blue blouse and cream skirt gently lowers the wrench and smiles at the scruffy mongrel wearing a navy and charcoal bandana."
+     "after": "the upright woman in a royal blue blouse and cream skirt holds the wrench steady high"
     },
     {
      "who": [
-      "harper_b8",
-      "biscuit_b8"
+      "harper_b8"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the upright woman in a royal blue blouse and cream skirt calmly holds a bicycle handlebar steady while the scruffy mongrel wearing a navy and charcoal bandana struggles to bite the chain, showing the upright woman in a royal blue blouse and cream skirt is in control of the bike.; exactly one person and one dog",
-     "before": "the upright woman in a royal blue blouse and cream skirt leans forward to inspect a loose part and the scruffy mongrel wearing a navy and charcoal bandana tries to grab the chain with its paws.",
+     "img": "in a tidy garage with plain bare walls, the upright woman in a royal blue blouse and cream skirt holds the bike handlebar firmly; exactly one person",
+     "before": "the upright woman in a royal blue blouse and cream skirt grips the handlebar",
      "voice": "a calm authoritative older American woman",
      "en": "I am in charge of fixing this bike.",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana gives up biting and sits politely next to the upright woman in a royal blue blouse and cream skirt."
+     "after": "the upright woman in a royal blue blouse and cream skirt smiles while holding the handlebar"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same person and nobody else: the upright woman in a royal blue blouse and cream skirt holds the bicycle seat firmly while the scruffy mongrel wearing a navy and charcoal bandana tries to pull the seat up, but the upright woman in a royal blue blouse and cream skirt keeps it still.; exactly one person and one dog",
-     "before": "the scruffy mongrel wearing a navy and charcoal bandana tugs at the seat with its mouth and the upright woman in a royal blue blouse and cream skirt holds the bike base with both hands.",
+     "img": "in a tidy garage with plain bare walls, the same scene as the reference picture with the same person and nobody else: the upright woman in a royal blue blouse and cream skirt holds the bicycle handlebar firmly; exactly one person",
+     "before": "the upright woman in a royal blue blouse and cream skirt grips the handlebar",
      "voice": "a calm authoritative older American woman",
      "en": "I have the upper hand here.",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana lets go and wags its tail happily."
+     "after": "the upright woman in a royal blue blouse and cream skirt keeps the handlebar still"
     },
     {
+     "who": [
+      "harper_b8"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the upright woman in a royal blue blouse and cream skirt holds the soccer ball high above the ground; exactly one person",
+     "before": "the upright woman in a royal blue blouse and cream skirt stands ready with the ball",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have the upper hand with the ball.",
+     "after": "the upright woman in a royal blue blouse and cream skirt holds the ball steady"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 4: The idiom 'have the upper hand' implies a position of advantage or authority in a contest or struggle, but Pike is simply holding a ball high above Harper's head, which is a physical action ra"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "quả bóng nằm trên tay người đang nhảy chứ không phải người giơ"
+     ],
      "who": [
       "harper_b8",
       "biscuit_b8",
@@ -551,28 +745,82 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "I have the upper hand with the ball.",
      "after": "the thin man in a coral blazer with denim details laughs and gently tosses the ball to the upright woman in a royal blue blouse and cream skirt."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b8"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the upright woman in a royal blue blouse and cream skirt stands on a tall stool holding a heavy wrench high above a small toy truck while the scruffy mongrel wearing a navy and charcoal bandana lies on the floor looking up nervously.; exactly one person and one dog",
+     "before": "the scruffy mongrel wearing a navy and charcoal bandana barks at the toy truck and tries to push it, but the truck does not move.",
+     "voice": "a calm authoritative older American woman",
+     "en": "I have the upper hand on this toy.",
+     "after": "the upright woman in a royal blue blouse and cream skirt gently lowers the wrench and smiles at the scruffy mongrel wearing a navy and charcoal bandana."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b8"
+     ],
+     "ref": null,
+     "img": "in a tidy garage with plain bare walls, the upright woman in a royal blue blouse and cream skirt calmly holds a bicycle handlebar steady while the scruffy mongrel wearing a navy and charcoal bandana struggles to bite the chain, showing the upright woman in a royal blue blouse and cream skirt is in control of the bike.; exactly one person and one dog",
+     "before": "the upright woman in a royal blue blouse and cream skirt leans forward to inspect a loose part and the scruffy mongrel wearing a navy and charcoal bandana tries to grab the chain with its paws.",
+     "voice": "a calm authoritative older American woman",
+     "en": "I am in charge of fixing this bike.",
+     "after": "the scruffy mongrel wearing a navy and charcoal bandana gives up biting and sits politely next to the upright woman in a royal blue blouse and cream skirt."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a tidy garage with plain bare walls, the same scene as the reference picture with the same person and nobody else: the upright woman in a royal blue blouse and cream skirt holds the bicycle seat firmly while the scruffy mongrel wearing a navy and charcoal bandana tries to pull the seat up, but the upright woman in a royal blue blouse and cream skirt keeps it still.; exactly one person and one dog",
+     "before": "the scruffy mongrel wearing a navy and charcoal bandana tugs at the seat with its mouth and the upright woman in a royal blue blouse and cream skirt holds the bike base with both hands.",
+     "voice": "a calm authoritative older American woman",
+     "en": "I have the upper hand here.",
+     "after": "the scruffy mongrel wearing a navy and charcoal bandana lets go and wags its tail happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "harper_b8",
+      "pike_b8"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the thin man in a coral blazer with denim details, the tallest, lifts a soccer ball in one hand far above the upright woman in a royal blue blouse and cream skirt, who hops with both empty hands well below the ball, and the scruffy mongrel wearing a navy and charcoal bandana watches; exactly two people and one dog",
+     "before": "the thin man in a coral blazer with denim details smiles and spins the soccer ball.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I have the upper hand with the ball.",
+     "after": "the thin man in a coral blazer with denim details laughs and hands the soccer ball to the upright woman in a royal blue blouse and cream skirt."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 4: The idiom 'have the upper hand' implies a position of advantage or authority in a contest or struggle, but Pike is simply holding a ball high above Harper's head, which is a physical action ra"
    ]
   },
   "bai637a": {
@@ -588,7 +836,7 @@
       "leo_b8"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the tall bearded grandfather in a yellow shirt and blue overalls holds a deflated toy balloon while the tall lanky man in a gray vest and charcoal shirt points at a stack of oranges that look like a stack of balloons.; exactly two people",
+     "img": "on a grassy yard beside a wooden table piled with fresh fruit, the tall bearded grandfather in a yellow shirt and blue overalls holds a deflated toy balloon while the tall lanky man in a gray vest and charcoal shirt points at a stack of oranges that look like a stack of balloons.; exactly two people",
      "before": "the tall bearded grandfather in a yellow shirt and blue overalls looks confused at the oranges while the tall lanky man in a gray vest and charcoal shirt gestures at the deflated balloon.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Do you ever blow your top?",
@@ -600,11 +848,11 @@
       "leo_b8"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls drop three soft foam rings and turn red; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls holds the rings and takes a deep breath",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a yellow shirt and blue overalls stands with a bright red face and clenched fists over a soft ball at his feet, facing the tall lanky man in a gray vest and charcoal shirt who stands upright; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls drops the soft ball.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "He gets mad very fast.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls drops the rings and turns red while the tall lanky man in a gray vest and charcoal shirt looks on"
+     "after": "the tall lanky man in a gray vest and charcoal shirt raises both hands to calm him."
     },
     {
      "who": [],
@@ -621,11 +869,11 @@
       "leo_b8"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls steps on a soft toy car and shakes a soft hammer near the tall lanky man in a gray vest and charcoal shirt while shouting; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls steps on the soft toy car.",
+     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls slams one boot down on a squashed soft toy car and throws both empty fists up, face bright red, shouting at the tall lanky man in a gray vest and charcoal shirt; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls frowns at the soft toy car on the ground.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "I am going to blow my top!",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls shouts while shaking the soft hammer near the tall lanky man in a gray vest and charcoal shirt."
+     "after": "the tall lanky man in a gray vest and charcoal shirt covers his ears and steps back."
     }
    ],
    "heads": [
@@ -689,6 +937,66 @@
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "I am going to blow my top!",
      "after": "the tall lanky man in a gray vest and charcoal shirt smiles and offers a soft towel."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "arthur_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls drop three soft foam rings and turn red; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls holds the rings and takes a deep breath",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "He gets mad very fast.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls drops the rings and turns red while the tall lanky man in a gray vest and charcoal shirt looks on"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "máy vẽ thêm một người đàn ông quỳ (lần thứ năm)"
+     ],
+     "who": [
+      "arthur_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall lanky man in a gray vest and charcoal shirt watches the tall bearded grandfather in a yellow shirt and blue overalls drop the soft ball and turn red; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls holds the ball calmly beside the tall lanky man in a gray vest and charcoal shirt",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "He gets mad very fast.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls is red with arms raised while the tall lanky man in a gray vest and charcoal shirt watches"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "đề gộp hai việc nên ông thành ra nện búa vào xe"
+     ],
+     "who": [
+      "arthur_b8",
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls steps on a soft toy car and shakes a soft hammer near the tall lanky man in a gray vest and charcoal shirt while shouting; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls steps on the soft toy car.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I am going to blow my top!",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls shouts while shaking the soft hammer near the tall lanky man in a gray vest and charcoal shirt."
     }
    ]
   },
@@ -705,11 +1013,11 @@
       "rosie_b8"
      ],
      "ref": null,
-     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes and the little curly girl in a turquoise jumper with charcoal details hold a salt shaker and a pillow together on the gym floor; exactly two people",
-     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks at the salt shaker in the little curly girl in a turquoise jumper with charcoal details's hand",
+     "img": "in the school gym, the tiny chubby boy in a lavender hoodie with tan stripes stands next to a fallen pile of soft toy blocks with a sad face, and the little curly girl in a turquoise jumper with charcoal details stands beside him holding a small pillow with both hands; exactly two people",
+     "before": "the tiny chubby boy in a lavender hoodie with tan stripes looks down at the fallen blocks.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You add insult to injury.",
-     "after": "the little curly girl in a turquoise jumper with charcoal details laughs while the tiny chubby boy in a lavender hoodie with tan stripes smiles at the pillow on the floor"
+     "after": "the little curly girl in a turquoise jumper with charcoal details holds out the pillow and the tiny chubby boy in a lavender hoodie with tan stripes smiles."
     },
     {
      "who": [
@@ -816,16 +1124,16 @@
       "tilly_b8"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the wiry girl in a brown jacket and cream floral top sees a spilled milk carton and waves hands while the young Black woman in a red skirt and tan sweater calmly picks up a cloth.; exactly two people",
-     "before": "A bowl of milk tips over on the counter.",
+     "img": "in a bright modern dining room with large windows, the wiry girl in a brown jacket and cream floral top sits on the floor with hands on head and the young Black woman in a red skirt and tan sweater sits beside her with hands on knees; exactly two people",
+     "before": "the wiry girl in a brown jacket and cream floral top stands with arms waving near a spilled milk carton while the young Black woman in a red skirt and tan sweater stands holding a cloth",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Just take a deep breath and fix it.",
-     "after": "the young Black woman in a red skirt and tan sweater wipes the spill while the wiry girl in a brown jacket and cream floral top nods."
+     "after": "the wiry girl in a brown jacket and cream floral top lowers hands to head and the young Black woman in a red skirt and tan sweater kneels to wipe the floor"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a red skirt and tan sweater sees a buzzing bee and the wiry girl in a brown jacket and cream floral top grabs a soft pillow to shield the table.; exactly two people",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a brown jacket and cream floral top sits on the floor hugging a soft pillow with both arms and the young Black woman in a red skirt and tan sweater sits beside her, both looking up at one small bee above the table; exactly two people",
      "before": "A bee buzzes loudly near a jar of jam.",
      "voice": "a confident young American woman, lively voice",
      "en": "Let us not press the panic button now.",
@@ -862,6 +1170,45 @@
      3,
      2
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Bé gái Tilly bị vẽ sai người. Tilly phải là bé gái tóc trắng bạch kim buộc đuôi ngựa cao, như ảnh mẫu."
+     ],
+     "who": [
+      "maya_b8",
+      "tilly_b8"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the wiry girl in a brown jacket and cream floral top sees a spilled milk carton and waves hands while the young Black woman in a red skirt and tan sweater calmly picks up a cloth.; exactly two people",
+     "before": "A bowl of milk tips over on the counter.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Just take a deep breath and fix it.",
+     "after": "the young Black woman in a red skirt and tan sweater wipes the spill while the wiry girl in a brown jacket and cream floral top nods."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a red skirt and tan sweater sees a buzzing bee and the wiry girl in a brown jacket and cream floral top grabs a soft pillow to shield the table.; exactly two people",
+     "before": "A bee buzzes loudly near a jar of jam.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Let us not press the panic button now.",
+     "after": "the wiry girl in a brown jacket and cream floral top hugs the pillow as the bee flies away."
+    }
    ]
   },
   "bai638a": {
@@ -911,11 +1258,11 @@
       "biscuit_b8"
      ],
      "ref": null,
-     "img": "in a cozy living room, the scruffy mongrel wearing a navy and charcoal bandana chews a toy boat while the upright woman in a royal blue blouse and cream skirt hands the thin man in a coral blazer with denim details a fresh piece of paper.; exactly two people and one dog",
-     "before": "the scruffy mongrel wearing a navy and charcoal bandana shakes the toy boat causing crumbs to fall everywhere.",
+     "img": "in a cozy living room, the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana chews a toy boat while the upright woman in a royal blue blouse and cream skirt hands the thin man in a coral blazer with denim details a fresh piece of paper.; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana shakes the toy boat causing crumbs to fall everywhere.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "We need to go back to the drawing board.",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana drops the toy boat and looks up happily."
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana drops the toy boat and looks up happily."
     }
    ],
    "heads": [
@@ -950,11 +1297,11 @@
       "maya_b8"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the wiry girl in a brown jacket and cream floral top holds a watering can pouring water on the young Black woman in a red skirt and tan sweater and a toy bike on the floor; exactly two people",
-     "before": "water starts pouring from the can",
+     "img": "in a tidy garage with plain bare walls, the wiry girl in a brown jacket and cream floral top holds an empty green watering can and looks down at a small puddle on the floor, and the young Black woman in a red skirt and tan sweater stands beside her next to a cardboard box of toy balls that has tipped over, both with surprised faces; exactly two people",
+     "before": "the wiry girl in a brown jacket and cream floral top and the young Black woman in a red skirt and tan sweater look at the puddle.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "See? When it rains, it pours.",
-     "after": "the young Black woman in a red skirt and tan sweater laughs while water splashes on the toy"
+     "after": "the young Black woman in a red skirt and tan sweater laughs and the wiry girl in a brown jacket and cream floral top shakes her head with a smile."
     },
     {
      "who": [
@@ -1044,8 +1391,77 @@
    "shots": [
     {
      "who": [
-      "june_b8",
-      "biscuit_b8"
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the small round grandmother in a green pinafore with khaki accents stands on a giant blue ice block with shivering knees; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents steps onto the ice block",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Don't get cold feet now!",
+     "after": "the small round grandmother in a green pinafore with khaki accents shivers visibly on the block"
+    },
+    {
+     "who": [
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the small round grandmother in a green pinafore with khaki accents stands before the large slide with hands covering her ears and knees bent in fear; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents stands still looking at the slide",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I feel scared to go down.",
+     "after": "the small round grandmother in a green pinafore with khaki accents shivers slightly and hugs herself tighter"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents stands before the large slide with hands covering ears and knees bent in fear; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents stands before the large slide with hands covering ears and knees bent in fear",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I did not get cold feet.",
+     "after": "the small round grandmother in a green pinafore with khaki accents stands before the large slide with hands covering ears and knees bent in fear"
+    },
+    {
+     "who": [
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the small round grandmother in a green pinafore with khaki accents holds a cinnamon roll and speaks; exactly one person",
+     "before": "the small round grandmother in a green pinafore with khaki accents stands still with the roll",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Let us not get cold feet.",
+     "after": "the small round grandmother in a green pinafore with khaki accents keeps holding the roll and smiles"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b8"
      ],
      "ref": null,
      "img": "in a flower garden, the small round grandmother in a green pinafore with khaki accents steps onto a giant blue ice block while the scruffy mongrel wearing a navy and charcoal bandana licks it happily.; exactly one person and one dog",
@@ -1055,9 +1471,16 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana barks as the small round grandmother in a green pinafore with khaki accents shivers dramatically on the ice."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "june_b8",
-      "biscuit_b8"
+      "june_b8"
      ],
      "ref": null,
      "img": "in the sunny backyard, the small round grandmother in a green pinafore with khaki accents stands before a large slide, the scruffy mongrel wearing a navy and charcoal bandana tugs at her pinafore.; exactly one person and one dog",
@@ -1067,6 +1490,14 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana jumps up and down encouragingly."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the sunny backyard, the same scene as the reference picture with the same person and nobody else: the small round grandmother in a green pinafore with khaki accents slides down the blue slide while the scruffy mongrel wearing a navy and charcoal bandana barks with joy.; exactly one person and one dog",
@@ -1076,9 +1507,16 @@
      "after": "the small round grandmother in a green pinafore with khaki accents laughs and pets the scruffy mongrel wearing a navy and charcoal bandana at the bottom."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "june_b8",
-      "biscuit_b8"
+      "june_b8"
      ],
      "ref": null,
      "img": "in a small warm bakery, the small round grandmother in a green pinafore with khaki accents picks up a cinnamon roll while the scruffy mongrel wearing a navy and charcoal bandana watches with wide eyes.; exactly one person and one dog",
@@ -1087,24 +1525,6 @@
      "en": "Let us not get cold feet.",
      "after": "the small round grandmother in a green pinafore with khaki accents takes a big bite and smiles at the scruffy mongrel wearing a navy and charcoal bandana."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai637e": {
@@ -1290,8 +1710,77 @@
    "shots": [
     {
      "who": [
-      "maya_b8",
-      "biscuit_b8"
+      "maya_b8"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the young Black woman in a red skirt and tan sweater holds a small plastic iceberg on the wooden porch while a giant snowball rests behind; exactly one person",
+     "before": "the young Black woman in a red skirt and tan sweater stands still holding the iceberg near her red skirt.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "That is just the tip of the iceberg.",
+     "after": "the young Black woman in a red skirt and tan sweater tilts her head slightly while looking at the giant snowball."
+    },
+    {
+     "who": [
+      "maya_b8"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the young Black woman in a red skirt and tan sweater lifts a huge pile of blankets and stuffed animals from under a chair; exactly one person",
+     "before": "the young Black woman in a red skirt and tan sweater stands near the chair looking at the floor",
+     "voice": "a confident young American woman, lively voice",
+     "en": "One mess means a big hidden mess.",
+     "after": "the young Black woman in a red skirt and tan sweater holds the pile up while looking surprised"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the young Black woman in a red skirt and tan sweater lifts a huge pile of soft blocks from under a chair; exactly one person",
+     "before": "hands resting near the pile",
+     "voice": "a confident young American woman, lively voice",
+     "en": "Look at the tip of the iceberg.",
+     "after": "the young Black woman in a red skirt and tan sweater points to the pile with a shocked face"
+    },
+    {
+     "who": [
+      "maya_b8"
+     ],
+     "ref": null,
+     "img": "in the school gym, the young Black woman in a red skirt and tan sweater points to a tiny red ball while a huge pile of soft balls spills from under the bleachers; exactly one person",
+     "before": "the young Black woman in a red skirt and tan sweater holds one red ball, the pile is hidden",
+     "voice": "a confident young American woman, lively voice",
+     "en": "That is only the tip of the iceberg.",
+     "after": "the young Black woman in a red skirt and tan sweater gestures broadly to the revealed pile"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "maya_b8"
      ],
      "ref": null,
      "img": "on the wooden front porch, the young Black woman in a red skirt and tan sweater pulls a tiny plastic iceberg from a bucket, and the scruffy mongrel wearing a navy and charcoal bandana digs frantically in the dirt beside it while a giant snowball rolls behind them.; exactly one person and one dog",
@@ -1301,9 +1790,16 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana stops digging to look at the giant snowball behind them."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "maya_b8",
-      "biscuit_b8"
+      "maya_b8"
      ],
      "ref": null,
      "img": "in the cozy public library, the young Black woman in a red skirt and tan sweater points to a single toy car on a messy floor while the scruffy mongrel wearing a navy and charcoal bandana pulls a huge tangled pile of blankets and stuffed animals from under a chair.; exactly one person and one dog",
@@ -1313,6 +1809,14 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana lets go of the pile and wags its tail happily."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the young Black woman in a red skirt and tan sweater holds up one small block from a tower while the scruffy mongrel wearing a navy and charcoal bandana pulls a massive hidden pile of soft blocks from behind a bookshelf.; exactly one person and one dog",
@@ -1322,9 +1826,16 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana gives a happy bark as the blocks stay standing."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "maya_b8",
-      "biscuit_b8",
       "alfie_b8"
      ],
      "ref": null,
@@ -1334,24 +1845,6 @@
      "en": "That is only the tip of the iceberg.",
      "after": "the tiny chubby boy in a lavender hoodie with tan stripes drops the ball and laughs as the scruffy mongrel wearing a navy and charcoal bandana chases it."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
    ]
   },
   "bai638e": {
@@ -1400,7 +1893,7 @@
       "dalton_b8"
      ],
      "ref": null,
-     "img": "on a sandy beach, the little curly girl in a turquoise jumper with charcoal details and the soft-shouldered man in a sky blue flannel with khaki suspenders stand on dry sand as a large, soft blue wave crashes harmlessly against a sandcastle far behind them.; exactly two people",
+     "img": "on a sandy beach, the little curly girl in a turquoise jumper with charcoal details and the soft-shouldered man in a sky blue flannel with khaki suspenders stand on dry sand while a small gentle wave with white foam rolls onto the flat beach far behind them and stops before a sandcastle.; exactly two people",
      "before": "the little curly girl in a turquoise jumper with charcoal details points to the sandcastle as the water splashes near it but stops short.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "The castle is out of the woods.",
@@ -1576,8 +2069,77 @@
    "shots": [
     {
      "who": [
-      "leo_b8",
-      "biscuit_b8"
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the tall lanky man in a gray vest and charcoal shirt holds a giant transparent chest over his heart; exactly one person",
+     "before": "the tall lanky man in a gray vest and charcoal shirt stands still holding the chest",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You have to put your heart and soul into something.",
+     "after": "the tall lanky man in a gray vest and charcoal shirt smiles at the visible chest"
+    },
+    {
+     "who": [
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt sits at the bus stop and presses both palms firmly against a large empty notebook on his lap to show total focus; exactly one person",
+     "before": "the tall lanky man in a gray vest and charcoal shirt sits still looking at the notebook",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You need to give it all your energy and love.",
+     "after": "the tall lanky man in a gray vest and charcoal shirt keeps palms pressed tight on the notebook"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the tall lanky man in a gray vest and charcoal shirt presses both palms firmly on a large soft block tower to show total focus; exactly one person",
+     "before": "hands hover gently over the soft blocks",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "I put my heart and soul into this tower.",
+     "after": "palms rest flat on the completed tower"
+    },
+    {
+     "who": [
+      "leo_b8"
+     ],
+     "ref": null,
+     "img": "at the playground, the tall lanky man in a gray vest and charcoal shirt kneels on the playground ground holding a large paintbrush, pressing it firmly against a wooden bench to create a colorful mark while showing a broad, happy smile; exactly one person",
+     "before": "the tall lanky man in a gray vest and charcoal shirt stands ready with the brush raised high above the bench, body tense with anticipation.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We put our heart and soul into this painting.",
+     "after": "the tall lanky man in a gray vest and charcoal shirt leans forward with arms wide open, beaming proudly at the colorful paint on the bench."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "leo_b8"
      ],
      "ref": null,
      "img": "in a bright grocery store aisle, the tall lanky man in a gray vest and charcoal shirt lifts a giant transparent chest to his mouth while the scruffy mongrel wearing a navy and charcoal bandana tries to swallow a glowing red heart that is stuck in the scruffy mongrel wearing a navy and charcoal bandana's mouth.; exactly one person and one dog",
@@ -1587,9 +2149,16 @@
      "after": "the tall lanky man in a gray vest and charcoal shirt laughs and hands the scruffy mongrel wearing a navy and charcoal bandana a real cookie as the scruffy mongrel wearing a navy and charcoal bandana drops the plush toy."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "leo_b8",
-      "biscuit_b8"
+      "leo_b8"
      ],
      "ref": null,
      "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt sketches a picture in a notebook with intense focus while the scruffy mongrel wearing a navy and charcoal bandana sits on the tall lanky man in a gray vest and charcoal shirt's feet to stay warm and watch.; exactly one person and one dog",
@@ -1599,6 +2168,14 @@
      "after": "the tall lanky man in a gray vest and charcoal shirt shows the finished drawing to the scruffy mongrel wearing a navy and charcoal bandana who wags its tail happily."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the tall lanky man in a gray vest and charcoal shirt builds a tall tower of soft blocks while the scruffy mongrel wearing a navy and charcoal bandana helps place the final piece gently.; exactly one person and one dog",
@@ -1608,9 +2185,16 @@
      "after": "the tall lanky man in a gray vest and charcoal shirt pats the tower proudly while the scruffy mongrel wearing a navy and charcoal bandana bumps it gently with its nose."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "leo_b8",
-      "biscuit_b8"
+      "leo_b8"
      ],
      "ref": null,
      "img": "at the playground, the tall lanky man in a gray vest and charcoal shirt paints a colorful mural on a bench while the scruffy mongrel wearing a navy and charcoal bandana holds a paintbrush in its paws and dips it in a bucket.; exactly one person and one dog",
@@ -1619,24 +2203,6 @@
      "en": "We put our heart and soul into this painting.",
      "after": "the tall lanky man in a gray vest and charcoal shirt smiles at the colorful work while the scruffy mongrel wearing a navy and charcoal bandana shakes paint off its fur."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai639c": {
@@ -1648,8 +2214,77 @@
    "shots": [
     {
      "who": [
-      "pike_b8",
-      "biscuit_b8"
+      "pike_b8"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the thin man in a coral blazer with denim details stands on tiptoes with arms fully extended forward holding a soft foam ball aimed at a target ten feet away; exactly one person",
+     "before": "the thin man in a coral blazer with denim details bends knees and lifts heels slightly",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "This throw is a long shot.",
+     "after": "the thin man in a coral blazer with denim details holds the extended pose still"
+    },
+    {
+     "who": [
+      "pike_b8"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the thin man in a coral blazer with denim details stands in the living room holding a fishing rod with a tiny lure, shrugging with arms wide to show the small chance; exactly one person",
+     "before": "the thin man in a coral blazer with denim details holds the rod still and looks at it.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "The chance is very small.",
+     "after": "the thin man in a coral blazer with denim details shrugs shoulders higher and shakes head slightly."
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the thin man in a coral blazer with denim details stands in the living room holding a tiny paper airplane near a toy castle and shrugs with arms wide; exactly one person",
+     "before": "the thin man in a coral blazer with denim details holds the paper airplane steady near the toy castle",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Hitting that tower is a long shot.",
+     "after": "the thin man in a coral blazer with denim details keeps the airplane near the castle while shrugging with arms wide"
+    },
+    {
+     "who": [
+      "pike_b8"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the thin man in a coral blazer with denim details stands on the trail looking up at a frisbee stuck high in a tree; exactly one person",
+     "before": "the thin man in a coral blazer with denim details holds the frisbee up high",
+     "voice": "a calm authoritative older American woman",
+     "en": "Getting that frisbee back is a long shot.",
+     "after": "the thin man in a coral blazer with denim details shakes head with hands open wide"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pike_b8"
      ],
      "ref": null,
      "img": "in a sunny school classroom, the thin man in a coral blazer with denim details stands on tiptoes to throw a soft foam ball at a target ten feet away while the scruffy mongrel wearing a navy and charcoal bandana watches.; exactly one person and one dog",
@@ -1659,9 +2294,16 @@
      "after": "the thin man in a coral blazer with denim details falls over backward as the scruffy mongrel wearing a navy and charcoal bandana barks happily."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "pike_b8",
-      "biscuit_b8"
+      "pike_b8"
      ],
      "ref": null,
      "img": "in a cozy living room, the thin man in a coral blazer with denim details holds a fishing rod with a tiny lure while the scruffy mongrel wearing a navy and charcoal bandana wears a life vest.; exactly one person and one dog",
@@ -1671,6 +2313,14 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana sneezes and splashes water on the thin man in a coral blazer with denim details."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a cozy living room, the same scene as the reference picture with the same person and nobody else: the thin man in a coral blazer with denim details throws a tiny paper airplane at a toy castle while the scruffy mongrel wearing a navy and charcoal bandana tries to catch it.; exactly one person and one dog",
@@ -1680,9 +2330,16 @@
      "after": "the scruffy mongrel wearing a navy and charcoal bandana jumps and knocks the castle down."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "pike_b8",
-      "biscuit_b8",
       "harper_b8"
      ],
      "ref": null,
@@ -1692,24 +2349,6 @@
      "en": "Getting that frisbee back is a long shot.",
      "after": "the thin man in a coral blazer with denim details and the scruffy mongrel wearing a navy and charcoal bandana laugh as a squirrel grabs the frisbee."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
    ]
   },
   "bai639d": {
@@ -1902,11 +2541,11 @@
       "arthur_b8"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the thin man in a coral blazer with denim details slides a free cookie across the counter to the tall bearded grandfather in a yellow shirt and blue overalls who has no money in his pockets.; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls looks at the cookie with big eyes while the thin man in a coral blazer with denim details pushes it toward him with a wink.",
+     "img": "at the neighborhood diner, the thin man in a coral blazer with denim details, with a bare head of neat slicked-back grey hair, slides a free cookie across the diner counter to the tall bearded grandfather in a yellow shirt and blue overalls, who shows his empty pockets; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls looks at the cookie with big eyes.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I know you have a heart of gold.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls takes the cookie, bows his head in thanks, and the thin man in a coral blazer with denim details waves happily."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls takes the cookie and nods, and the thin man in a coral blazer with denim details waves."
     }
    ],
    "heads": [
@@ -1926,6 +2565,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người mời bánh bị vẽ đội mũ và râu giống ông"
+     ],
+     "who": [
+      "pike_b8",
+      "arthur_b8"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the thin man in a coral blazer with denim details slides a free cookie across the counter to the tall bearded grandfather in a yellow shirt and blue overalls who has no money in his pockets.; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls looks at the cookie with big eyes while the thin man in a coral blazer with denim details pushes it toward him with a wink.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I know you have a heart of gold.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls takes the cookie, bows his head in thanks, and the thin man in a coral blazer with denim details waves happily."
+    }
    ]
   },
   "bai640e": {
@@ -2126,67 +2787,64 @@
    "shots": [
     {
      "who": [
-      "dalton_b8",
-      "biscuit_b8"
+      "dalton_b8"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the soft-shouldered man in a sky blue flannel with khaki suspenders jumps with a rolling pin and the scruffy mongrel wearing a navy and charcoal bandana barks at dough; exactly one person and one dog",
-     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders bends knees and the scruffy mongrel wearing a navy and charcoal bandana tilts head",
+     "img": "in a small warm bakery, the soft-shouldered man in a sky blue flannel with khaki suspenders stands on a soft rolling pin and jumps high in the air with arms wide; exactly one person",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders bends knees slightly on the rolling pin",
      "voice": "a gentle deep-voiced American teacher",
      "en": "I feel like I could jump for joy!",
-     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders lands smiling and the scruffy mongrel wearing a navy and charcoal bandana wags tail"
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders lands softly back on the pin with a big smile"
     },
     {
      "who": [
-      "dalton_b8",
-      "biscuit_b8"
+      "dalton_b8"
      ],
      "ref": null,
-     "img": "in a flower garden, the soft-shouldered man in a sky blue flannel with khaki suspenders kneels to smell a rose while the scruffy mongrel wearing a navy and charcoal bandana chases a butterfly nearby.; exactly one person and one dog",
-     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders smells the flower and the scruffy mongrel wearing a navy and charcoal bandana spots a butterfly.",
+     "img": "in a flower garden, the soft-shouldered man in a sky blue flannel with khaki suspenders jumps high in the flower garden with arms wide open; exactly one person",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders stands still smiling",
      "voice": "a gentle deep-voiced American teacher",
      "en": "When things go great, we feel so happy.",
-     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders smiles and the scruffy mongrel wearing a navy and charcoal bandana catches the butterfly gently."
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders lands with a big happy smile"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in a sky blue flannel with khaki suspenders holds a large sunflower while the scruffy mongrel wearing a navy and charcoal bandana runs in a circle and jumps up high with excitement.; exactly one person and one dog",
-     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders picks the flower and the scruffy mongrel wearing a navy and charcoal bandana starts running excitedly.",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in a sky blue flannel with khaki suspenders holds a large sunflower and jumps high with arms wide open; exactly one person",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders stands holding the sunflower with a big smile",
      "voice": "a gentle deep-voiced American teacher",
      "en": "You can jump for joy like this!",
-     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders laughs as the scruffy mongrel wearing a navy and charcoal bandana lands softly on all paws."
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders lands back on the ground still holding the sunflower"
     },
     {
      "who": [
       "dalton_b8",
-      "biscuit_b8",
       "tilly_b8"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the soft-shouldered man in a sky blue flannel with khaki suspenders holds a kite while the wiry girl in a brown jacket and cream floral top and the scruffy mongrel wearing a navy and charcoal bandana stand smiling on the grass; exactly two people and one dog",
-     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders stands smiling with the kite",
+     "img": "in the sunny backyard, a full-length view from head to shoes: the soft-shouldered man in a sky blue flannel with khaki suspenders stands upright on the grass and holds a red kite in one hand, and the wiry girl in a brown jacket and cream floral top, much shorter, stands beside him on the grass and looks up at the kite with a big smile; exactly two people",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders smiles and lifts the kite.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "The wind is perfect, let's jump for joy!",
-     "after": "the wiry girl in a brown jacket and cream floral top and the scruffy mongrel wearing a navy and charcoal bandana clap happily on the ground"
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders and the wiry girl in a brown jacket and cream floral top hop once and land on the grass again."
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -2230,6 +2888,101 @@
      "voice": "a gentle deep-voiced American teacher",
      "en": "I feel like I could jump for joy!",
      "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders wobbles and sits down while the scruffy mongrel wearing a navy and charcoal bandana wags its tail."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dalton_b8"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the soft-shouldered man in a sky blue flannel with khaki suspenders jumps with a rolling pin and the scruffy mongrel wearing a navy and charcoal bandana barks at dough; exactly one person and one dog",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders bends knees and the scruffy mongrel wearing a navy and charcoal bandana tilts head",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I feel like I could jump for joy!",
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders lands smiling and the scruffy mongrel wearing a navy and charcoal bandana wags tail"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dalton_b8"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the soft-shouldered man in a sky blue flannel with khaki suspenders kneels to smell a rose while the scruffy mongrel wearing a navy and charcoal bandana chases a butterfly nearby.; exactly one person and one dog",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders smells the flower and the scruffy mongrel wearing a navy and charcoal bandana spots a butterfly.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "When things go great, we feel so happy.",
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders smiles and the scruffy mongrel wearing a navy and charcoal bandana catches the butterfly gently."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in a sky blue flannel with khaki suspenders holds a large sunflower while the scruffy mongrel wearing a navy and charcoal bandana runs in a circle and jumps up high with excitement.; exactly one person and one dog",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders picks the flower and the scruffy mongrel wearing a navy and charcoal bandana starts running excitedly.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You can jump for joy like this!",
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders laughs as the scruffy mongrel wearing a navy and charcoal bandana lands softly on all paws."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dalton_b8",
+      "tilly_b8"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the soft-shouldered man in a sky blue flannel with khaki suspenders holds a kite while the wiry girl in a brown jacket and cream floral top and the scruffy mongrel wearing a navy and charcoal bandana stand smiling on the grass; exactly two people and one dog",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders stands smiling with the kite",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "The wind is perfect, let's jump for joy!",
+     "after": "the wiry girl in a brown jacket and cream floral top and the scruffy mongrel wearing a navy and charcoal bandana clap happily on the ground"
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "dalton_b8",
+      "tilly_b8"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the soft-shouldered man in a sky blue flannel with khaki suspenders jumps with arms raised in a sunny backyard; exactly one person",
+     "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders stands still on the grass",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "The wind is perfect, let's jump for joy!",
+     "after": "the soft-shouldered man in a sky blue flannel with khaki suspenders jumps up with arms raised in excitement"
     }
    ]
   },
@@ -2246,7 +2999,7 @@
       "arthur_b8"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the tall bearded grandfather in a yellow shirt and blue overalls wears a giant clear plastic ice block over his head while the small round grandmother in a green pinafore with khaki accents holds a feather to his ear.; exactly two people",
+     "img": "in a cozy home dining nook with a checkered tablecloth, the tall bearded grandfather in a yellow shirt and blue overalls wears a giant clear plastic ice block over his head while the small round grandmother in a green pinafore with khaki accents holds a feather to his ear.; exactly two people",
      "before": "the tall bearded grandfather in a yellow shirt and blue overalls slips on a wet floor mat and slides into a stack of soft pillows.",
      "voice": "a soft cheerful elderly American woman",
      "en": "You are skating on thin ice.",
@@ -2258,20 +3011,20 @@
       "arthur_b8"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the small round grandmother in a green pinafore with khaki accents tries to step on a small soft rug placed over a deep pit filled with colorful balloons, while the tall bearded grandfather in a yellow shirt and blue overalls stands nearby; exactly two people",
-     "before": "the small round grandmother in a green pinafore with khaki accents looks worried and stops just before stepping down onto the soft balloons.",
+     "img": "in a red barn with hay bales, the small round grandmother in a green pinafore with khaki accents tiptoes very carefully across a flat pale blue mat painted with thin white cracks, and the tall bearded grandfather in a yellow shirt and blue overalls holds up both palms in warning; exactly two people",
+     "before": "the small round grandmother in a green pinafore with khaki accents looks down at the blue mat.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "That spot is very dangerous to touch.",
-     "after": "the small round grandmother in a green pinafore with khaki accents nods and steps carefully back onto the solid wooden floor."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls sighs with relief."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a yellow shirt and blue overalls leans forward to whisper a secret while standing on a wobbly stack of soft hay bales, while the small round grandmother in a green pinafore with khaki accents stands nearby; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls loses balance and almost tips over into a pile of hay.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a yellow shirt and blue overalls leans close and whispers a secret into the ear of the small round grandmother in a green pinafore with khaki accents; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls looks left and right.",
      "voice": "a soft cheerful elderly American woman",
      "en": "You are skating on thin ice there.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls stands up straight and smiles while patting the hay."
+     "after": "the small round grandmother in a green pinafore with khaki accents puts a finger to her lips."
     },
     {
      "who": [
@@ -2304,6 +3057,45 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "khung nguy hiểm: bà cụ bước qua miệng hố sâu (phiên Vidgen nêu, 14/12)"
+     ],
+     "who": [
+      "june_b8",
+      "arthur_b8"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the small round grandmother in a green pinafore with khaki accents tries to step on a small soft rug placed over a deep pit filled with colorful balloons, while the tall bearded grandfather in a yellow shirt and blue overalls stands nearby; exactly two people",
+     "before": "the small round grandmother in a green pinafore with khaki accents looks worried and stops just before stepping down onto the soft balloons.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "That spot is very dangerous to touch.",
+     "after": "the small round grandmother in a green pinafore with khaki accents nods and steps carefully back onto the solid wooden floor."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "khung nguy hiểm: ông đứng trên chồng rơm chông chênh"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a yellow shirt and blue overalls leans forward to whisper a secret while standing on a wobbly stack of soft hay bales, while the small round grandmother in a green pinafore with khaki accents stands nearby; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls loses balance and almost tips over into a pile of hay.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "You are skating on thin ice there.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls stands up straight and smiles while patting the hay."
+    }
    ]
   },
   "bai639f": {
@@ -2392,11 +3184,11 @@
       "rosie_b8"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls balances a huge wicker basket on his head while the little curly girl in a turquoise jumper with charcoal details gently places three large white toy eggs inside, and a dog walks by.; exactly two people",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls wobbles precariously holding the basket high above his head as the little curly girl in a turquoise jumper with charcoal details carefully places a toy egg inside.",
+     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls and the little curly girl in a turquoise jumper with charcoal details hold a large wicker basket with three white toy eggs inside it; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls and the little curly girl in a turquoise jumper with charcoal details stand on the sidewalk with the basket between them",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "We cannot put all our eggs in one basket.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls tips the basket to show the eggs roll out safely onto a soft pillow."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls and the little curly girl in a turquoise jumper with charcoal details look at the basket with serious faces"
     },
     {
      "who": [
@@ -2426,17 +3218,17 @@
       "pepper_b8"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the lively parrot wearing a white and tan collar balances on the little curly girl in a turquoise jumper with charcoal details's shoulder while the tall bearded grandfather in a yellow shirt and blue overalls and the little curly girl in a turquoise jumper with charcoal details watch a colorful toy hoop roll on the ground.; exactly two people and one parrot",
-     "before": "the lively parrot wearing a white and tan collar pecks at the little curly girl in a turquoise jumper with charcoal details's hair while the tall bearded grandfather in a yellow shirt and blue overalls points to the rolling toy hoop.",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a yellow shirt and blue overalls, the little curly girl in a turquoise jumper with charcoal details, and the lively parrot wearing a white and tan collar stand together with one basket of eggs between them; exactly two people and one parrot",
+     "before": "The three characters stand still with the single basket.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We will not put all our eggs in one basket.",
-     "after": "the lively parrot wearing a white and tan collar flaps its wings and the tall bearded grandfather in a yellow shirt and blue overalls laughs while the little curly girl in a turquoise jumper with charcoal details pets the bird."
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls and the little curly girl in a turquoise jumper with charcoal details shake their heads as the lively parrot wearing a white and tan collar flaps its wings."
     }
    ],
    "heads": [
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -2454,6 +3246,49 @@
    "review": [
     "line 2: The explanation 'If we lose this one sack, we have no fruit' uses 'sack' and 'fruit' which do not match the idiom's imagery of 'eggs' and 'basket', making the connection confusing for a child ",
     "line 3: The characters are holding separate bags of fruit, which contradicts the idiom's meaning of 'eggs in a basket'. The visual of fruit in bags does not illustrate the risk of putting 'eggs in one"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "arthur_b8",
+      "rosie_b8",
+      "pepper_b8"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the lively parrot wearing a white and tan collar balances on the little curly girl in a turquoise jumper with charcoal details's shoulder while the tall bearded grandfather in a yellow shirt and blue overalls and the little curly girl in a turquoise jumper with charcoal details watch a colorful toy hoop roll on the ground.; exactly two people and one parrot",
+     "before": "the lively parrot wearing a white and tan collar pecks at the little curly girl in a turquoise jumper with charcoal details's hair while the tall bearded grandfather in a yellow shirt and blue overalls points to the rolling toy hoop.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We will not put all our eggs in one basket.",
+     "after": "the lively parrot wearing a white and tan collar flaps its wings and the tall bearded grandfather in a yellow shirt and blue overalls laughs while the little curly girl in a turquoise jumper with charcoal details pets the bird."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "arthur_b8",
+      "rosie_b8"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall bearded grandfather in a yellow shirt and blue overalls balances a huge wicker basket on his head while the little curly girl in a turquoise jumper with charcoal details gently places three large white toy eggs inside, and a dog walks by.; exactly two people",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls wobbles precariously holding the basket high above his head as the little curly girl in a turquoise jumper with charcoal details carefully places a toy egg inside.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We cannot put all our eggs in one basket.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls tips the basket to show the eggs roll out safely onto a soft pillow."
+    }
    ]
   },
   "bai638c": {
@@ -2502,11 +3337,11 @@
       "pepper_b8"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, The fruit cart gets hit by a gust of wind and all the oranges roll away uncontrollably as the lively parrot wearing a white and tan collar chases them, and the tall bearded grandfather in a yellow shirt and blue overalls stands close by and smiles; exactly one person and one parrot",
-     "before": "the tall bearded grandfather in a yellow shirt and blue overalls stands near the cart watching a small gust of wind pick up.",
+     "img": "at the outdoor fruit market, the tall bearded grandfather in a yellow shirt and blue overalls and the lively parrot wearing a white and tan collar stare at many oranges rolling across the ground away from one fruit cart; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls stands beside the full fruit cart.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "This fruit has got out of hand.",
-     "after": "the tall bearded grandfather in a yellow shirt and blue overalls watches in shock as the lively parrot wearing a white and tan collar slips on an orange while the fruit scatters everywhere."
+     "after": "the lively parrot wearing a white and tan collar flaps its wings and the tall bearded grandfather in a yellow shirt and blue overalls gasps."
     }
    ],
    "heads": [
@@ -2530,6 +3365,28 @@
    "review": [
     "line 3: The idiom 'get out of hand' is typically used for situations, groups, or behaviors that become chaotic, not for inanimate objects like pillows rolling down a sidewalk. A native speaker would n",
     "line 4: Similar to line 3, attributing the idiom directly to 'fruit' rolling away is unnatural. The idiom applies to the situation or the mess, not the fruit itself. A better sentence is: 'This fruit "
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "vẽ ra hai con vẹt"
+     ],
+     "who": [
+      "arthur_b8",
+      "pepper_b8"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, The fruit cart gets hit by a gust of wind and all the oranges roll away uncontrollably as the lively parrot wearing a white and tan collar chases them, and the tall bearded grandfather in a yellow shirt and blue overalls stands close by and smiles; exactly one person and one parrot",
+     "before": "the tall bearded grandfather in a yellow shirt and blue overalls stands near the cart watching a small gust of wind pick up.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "This fruit has got out of hand.",
+     "after": "the tall bearded grandfather in a yellow shirt and blue overalls watches in shock as the lively parrot wearing a white and tan collar slips on an orange while the fruit scatters everywhere."
+    }
    ]
   },
   "bai640d": {
@@ -2545,11 +3402,11 @@
       "june_b8"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt lifts a giant cardboard hat toward the small round grandmother in a green pinafore with khaki accents at the bus stop; exactly two people",
-     "before": "A sunny street with a bus stop bench",
+     "img": "beside a tall green hedge in a quiet back garden, the tall lanky man in a gray vest and charcoal shirt takes off a giant plain straw hat and bows deeply and politely to the small round grandmother in a green pinafore with khaki accents; exactly two people",
+     "before": "the tall lanky man in a gray vest and charcoal shirt holds the wide brim of the giant hat.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "hats off to you",
-     "after": "the small round grandmother in a green pinafore with khaki accents laughs while looking at the hat"
+     "after": "the small round grandmother in a green pinafore with khaki accents smiles and claps."
     },
     {
      "who": [
@@ -2566,11 +3423,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tall lanky man in a gray vest and charcoal shirt watches the small round grandmother in a green pinafore with khaki accents successfully help a small bird out of a bush.; exactly two people",
-     "before": "the small round grandmother in a green pinafore with khaki accents gently lifts the bird and sets it free.",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tall lanky man in a gray vest and charcoal shirt holds one light brown straw hat with a wide brim in front of his chest with both hands, bowing his head to the small round grandmother in a green pinafore with khaki accents; exactly two people",
+     "before": "the tall lanky man in a gray vest and charcoal shirt holds the straw hat in front of his chest",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "hats off to your kindness",
-     "after": "the small round grandmother in a green pinafore with khaki accents pats the bird's wing softly."
+     "after": "the small round grandmother in a green pinafore with khaki accents smiles warmly"
     },
     {
      "who": [
@@ -2579,11 +3436,11 @@
       "biscuit_b8"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the scruffy mongrel wearing a navy and charcoal bandana balances a stack of canned goods perfectly while the tall lanky man in a gray vest and charcoal shirt and the small round grandmother in a green pinafore with khaki accents watch in surprise.; exactly two people and one dog",
-     "before": "the scruffy mongrel wearing a navy and charcoal bandana wags tail and holds the stack steady.",
+     "img": "in a bright grocery store aisle, the tall lanky man in a gray vest and charcoal shirt and the small round grandmother in a green pinafore with khaki accents stand side by side, looking down at the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana sitting on the floor with one tin can balanced on its nose; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana keeps very still",
      "voice": "a soft cheerful elderly American woman",
      "en": "hats off to that balancing act",
-     "after": "the scruffy mongrel wearing a navy and charcoal bandana drops to all fours and does a happy spin."
+     "after": "the tall lanky man in a gray vest and charcoal shirt and the small round grandmother in a green pinafore with khaki accents smile in surprise"
     }
    ],
    "heads": [
@@ -2597,7 +3454,7 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -2624,6 +3481,81 @@
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "hats off to you",
      "after": "the small round grandmother in a green pinafore with khaki accents bows playfully as the hat falls."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "máy soát loại hai lần: trạm xe buýt kéo theo bảng giờ và biển đường đầy chữ méo"
+     ],
+     "who": [
+      "leo_b8",
+      "june_b8"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall lanky man in a gray vest and charcoal shirt lifts a giant cardboard hat toward the small round grandmother in a green pinafore with khaki accents at the bus stop; exactly two people",
+     "before": "A sunny street with a bus stop bench",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "hats off to you",
+     "after": "the small round grandmother in a green pinafore with khaki accents laughs while looking at the hat"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tall lanky man in a gray vest and charcoal shirt watches the small round grandmother in a green pinafore with khaki accents successfully help a small bird out of a bush.; exactly two people",
+     "before": "the small round grandmother in a green pinafore with khaki accents gently lifts the bird and sets it free.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "hats off to your kindness",
+     "after": "the small round grandmother in a green pinafore with khaki accents pats the bird's wing softly."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "leo_b8",
+      "june_b8",
+      "biscuit_b8"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana balances a stack of canned goods perfectly while the tall lanky man in a gray vest and charcoal shirt and the small round grandmother in a green pinafore with khaki accents watch in surprise.; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana wags tail and holds the stack steady.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "hats off to that balancing act",
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur wearing a navy and charcoal bandana drops to all fours and does a happy spin."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the tall lanky man in a gray vest and charcoal shirt holds his flat cap in both hands against his chest, bowing his head to the small round grandmother in a green pinafore with khaki accents; exactly two people",
+     "before": "the tall lanky man in a gray vest and charcoal shirt takes his cap in his hands",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "hats off to your kindness",
+     "after": "the small round grandmother in a green pinafore with khaki accents smiles warmly"
     }
    ]
   }

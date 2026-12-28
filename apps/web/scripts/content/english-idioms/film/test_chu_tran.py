@@ -1,4 +1,5 @@
 """Chạy: python3 -m unittest test_chu_tran. Đề thật của Book 2 còn chữ A/B trần (13/12/2026): máy vẽ ra bốn người trong khi đề đòi hai."""
+import re
 import unittest
 
 import book_gen
@@ -157,6 +158,14 @@ class StoredScripts(unittest.TestCase):
     def test_no_stored_scene_puts_a_child_in_danger(self):
         import doi_canh
         self.assertEqual(doi_canh.held(), {})                       # thầy 10/12/2026: không vẽ trẻ em trong cảnh nguy hiểm
+
+    def test_the_people_counted_by_the_check_match_the_scene_text(self):
+        """bai740c-4 (29/12/2026): cảnh viết lại thành ba người mà số người máy soát đòi vẫn là hai → sáu ảnh đúng bị loại."""
+        n = {"one": 1, "two": 2, "three": 3, "four": 4}
+        left = [f"{code}-{i + 1}" for _, data in sorted(books.load().items()) for code, film in data["films"].items()
+                for i, shot in enumerate(film["shots"])
+                for m in [re.search(r"exactly (\w+) (?:people|person)", shot["img"])] if m and n.get(m.group(1), film["heads"][i][0]) != film["heads"][i][0]]
+        self.assertEqual(left, [], "số người trong heads khác lời tả cảnh")
 
     def test_no_stored_scene_still_needs_the_repair(self):
         left = []

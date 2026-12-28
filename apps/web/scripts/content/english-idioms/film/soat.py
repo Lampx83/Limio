@@ -540,7 +540,26 @@ def extra_in_clip(key, path, d=None):
             seen.update({f: count(f) for f in (round(at - EXTRA_NEAR, 2), round(at + EXTRA_NEAR, 2))})
         over = list(too_many().values())
         if len(over) >= 2: return f"{GROWN}: {max(over)} {name}, đúng ra {top}"
+    script, crowd = limit["people"][1], drawn.get("people")
+    if isinstance(crowd, int) and crowd > script and (n := strangers(path, d, script)): return f"{GROWN}: {n} người đứng phía trước, đúng ra {script}"
     return None
+
+
+ASK_NEW = ('Picture 1 is the first moment of a short cartoon clip. Picture 2 is a later moment of the same clip. Compare the big characters in front, people only; ignore small blurred people far in the background. '
+           'Answer with JSON only: {"front_1": ["<short description of each front person in picture 1>"], "front_2": ["<short description of each front person in picture 2>"], '
+           '"newcomers": ["<each front person in picture 2 who was not a front person in picture 1>"]}')
+
+
+def strangers(path, d, script):
+    """Người lạ bước vào tiền cảnh khi ảnh nguồn có đám đông mờ phía sau (đếm tổng thì vẫn đủ số, bai610b-c4 29/12/2026). Trả số người phía trước, 0 là đạt.
+    Phải thấy ở cả hai mốc và đông hơn kịch bản: người đứng xa bước lại gần đúng kịch bản thì không tính (bai634f-c4). Quét 502 clip đã duyệt: báo nhầm 0."""
+    first, most = _image(_jpeg(path, 0.05)), 0
+    for f in (0.45, 0.9):
+        seen = ask([{"type": "text", "text": "Picture 1:"}, first, {"type": "text", "text": "Picture 2:"}, _image(_jpeg(path, round(d * f, 2))), {"type": "text", "text": ASK_NEW}])
+        before, now = len(seen.get("front_1") or []), len(seen.get("front_2") or [])
+        if now <= script or now <= before or not seen.get("newcomers"): return 0
+        most = max(most, now)
+    return most
 
 
 def speaker_of(film, i):
@@ -718,13 +737,21 @@ FINE_FAULTS = {"detached_limb": "tay, chân rời hay một tay làm hai việc"
                "glitch": "hình vỡ: ô vuông, nhiễu số"}
 
 
+# bai754a-P 28/12/2026: mắt Jasper trắng hoàn toàn mà ASK_STRICT và ASK_FINE đều cho đạt. Hỏi riêng về mắt trên cả ảnh rộng 1280 là bắt được.
+EYES = "mắt trắng, thiếu con ngươi hay vẽ méo"
+ASK_EYES = ("Look at the eyes of every person in this picture. An eye is blank when it is open and visible but is plain white with no iris and no pupil. "
+            "Eyes covered by hair, closed or turned away are not blank. Is there any person with a blank or deformed eye? "
+            'Answer with JSON only: {"blank_eye": <true or false>, "who": "<short, or empty>"}')
+
+
 def strict_faults(path):
-    """Lỗi vẽ của một khung theo ASK_STRICT và ASK_FINE; rỗng là quay được."""
+    """Lỗi vẽ của một khung theo ASK_STRICT, ASK_FINE và ASK_EYES; rỗng là quay được."""
     jpeg = _jpeg(path)
     seen, fine = look(jpeg, ASK_STRICT), look(jpeg, ASK_FINE)
     faults = [label for name, label in STRICT_FAULTS.items() if seen.get(name) is True]
     faults += [label for name, label in FINE_FAULTS.items() if fine.get(name) is True]
     what = seen.get("what") if any(seen.get(n) is True for n in STRICT_FAULTS) else fine.get("what")
+    if not faults and (eyes := look(_jpeg(path, width=1280), ASK_EYES)).get("blank_eye") is True: faults, what = [EYES], eyes.get("who")
     return faults + ([f"máy soát: {what}"] if faults and what else [])
 
 
@@ -839,7 +866,11 @@ def scale_faults(key, path):
 # Ở đây Qwen chỉ khoanh khung từng nhân vật có tên (hai lượt đo gần như trùng nhau), rồi so mọi cặp, cả hai chiều.
 # Tỉ lệ đo được lệch quá ngần này lần so với chiều cao thiết kế (faces.HEIGHT) là sai. Ngưỡng chọn bằng mắt trên 33 ảnh bị bắt đầu tiên (28/12/2026):
 SIZE_CHILD = 1.2                  # có trẻ em, trẻ em vẽ quá to; hoặc hai trẻ em lệch nhau theo chiều nào cũng vậy
+SIZE_NEAR = 0.93                  # trẻ em thiết kế thấp hẳn hơn mà vẽ cao từ 0,93 lần người kia thì nhìn như bằng nhau
+SIZE_CLEARLY = 0.88               # «thấp hẳn hơn»: thiết kế dưới ngần này lần
 SIZE_SMALL_CHILD = 1.3            # trẻ em vẽ hơi nhỏ so với người lớn thì nhìn vẫn tự nhiên
+SIZE_MOVING = 1.23                # có người đang chạy, đi: thân nghiêng nên nới thêm một chút, và chỉ bắt người bị vẽ quá to
+SIZE_BENT = {"bend": 1.15, "kneel": 1.12, "crouch": 1.12, "squat": 1.12}      # trẻ em cúi, quỳ mà vẫn cao ngang người lớn đứng cạnh: đứng dậy là to hơn hẳn
 SIZE_ADULTS = 1.35                # hai người lớn chênh nhau tự nhiên hơn
 SIZE_SAME_DEPTH = 60              # chân cách nhau không quá ngần này (phần nghìn chiều cao ảnh) thì coi là đứng cùng tầm
 
@@ -864,13 +895,17 @@ def people_of(key):
 
 
 def sizes_off(found):
-    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, thấy chân, cùng tầm xa gần."""
+    """Mô tả cặp lệch nhất trong {id: {body, posture, feet_visible}}; chuỗi rỗng là ổn. Chỉ so người đứng, đi, chạy (trẻ em cúi, quỳ thì so với người đứng), thấy chân, cùng tầm xa gần."""
     from faces import HEIGHT
-    people = []
+    people, moving, unclear, bent = [], set(), set(), {}
     for who, p in found.items():
         try: top, feet = float(p["body"][1]), float(p["body"][3])
         except (TypeError, ValueError, KeyError, IndexError): continue
-        if feet > top and p.get("feet_visible") is True and str(p.get("posture", "")).lower().startswith("stand"): people.append((who, feet - top, feet))
+        posture = str(p.get("posture", "")).lower()
+        if feet > top and p.get("feet_visible") is True and posture.startswith(("stand", "walk", "run", "other", *SIZE_BENT)): people.append((who, feet - top, feet))
+        if posture.startswith(("walk", "run", "other")): moving.add(who)
+        if posture.startswith("other"): unclear.add(who)
+        bent.update({who: limit for start, limit in SIZE_BENT.items() if posture.startswith(start)})
     worst, said = 1.0, ""
     for n, (a, high, feet) in enumerate(people):
         for b, other, ground in people[n + 1:]:
@@ -879,6 +914,16 @@ def sizes_off(found):
             grown = [HEIGHT[w] >= HEIGHT["june"] for w in (a, b)]
             too_big = seen / real if HEIGHT[a] < HEIGHT[b] else real / seen                      # > 1: người thấp hơn bị vẽ to
             limit = SIZE_ADULTS if all(grown) else SIZE_SMALL_CHILD if any(grown) and too_big < 1 else SIZE_CHILD
+            gap = min(real, 1 / real)
+            short, tall = (a, b) if HEIGHT[a] < HEIGHT[b] else (b, a)
+            if bent.keys() & {a, b}:
+                if tall in bent or too_big < 1 or all(grown): continue
+                limit = bent[short]
+            elif moving & {a, b}:
+                # Tư thế nào cũng chỉ làm người ta thấp xuống: người thấp đi vì đang chạy thì bỏ qua, còn người đang chạy mà vẫn to quá là sai thật (763e).
+                if all(grown) or (too_big < 1 and (any(grown) or short in moving)) or (too_big > 1 and tall in unclear): continue
+                limit = SIZE_MOVING
+            if too_big > 1 and not all(grown) and gap <= SIZE_CLEARLY: limit = min(limit, SIZE_NEAR / gap)
             off = max(too_big, 1 / too_big) / limit
             if off > worst: worst = off; said = f"{a} cao bằng {seen:.2f} lần {b} (đúng thiết kế là {real:.2f})"
     return said
@@ -900,6 +945,42 @@ def size_faults(key, path):
     return [f"{SCALE}: {said}"]
 
 
+# LTX tự tiến máy quay dù lời quay dặn đứng yên: nửa sau người lớn mất đầu, ảnh nguồn vẫn đủ đầu (29/12/2026: 9 clip hỏng thật, xem bằng mắt).
+# Phép này bắt 8/9, sót bai608f-c2 (chỉ mất mắt, còn mũi miệng). Chỉ hỏi máy đọc ảnh thì 9 clip tốt khác cũng bị chê (người qua đường, nhắm mắt, đội mũ); 9 clip đó máy quay đều đứng yên, nên đo độ phóng trước.
+HEADLESS = "máy quay tiến sát, người trong cảnh mất đầu"
+ZOOMED = 1.06                                                                   # clip hỏng đo được từ 1,10; clip báo nhầm cao nhất 1,03
+HEAD_AT = (0.7, 0.82, 0.95)
+ASK_HEAD = ("Look at the edges of this picture and at the people standing, sitting or kneeling near the viewer. List every main person (not tiny background passers-by, not animals or toys), "
+            "also a person of whom only a part is inside the picture. Return JSON only: "
+            '{"people":[{"who":"short description of clothes","eyes_visible":true or false,'
+            '"why_not":"null, or: head is above the top edge / face is past the left or right edge / eyes closed / shaded by a hat / looking down / turned away / hidden behind something",'
+            '"face_cut":"none, or: top / left / right — the picture edge that cuts through the face or hides it (cut hair or hat alone is none)"}]}')
+
+
+def head_out(seen):
+    """Có người chính nào mất mặt vì mép khung không (mép trên, trái hay phải); nhắm mắt, quay mặt đi hay bị che thì không tính."""
+    gone = lambda p: p.get("face_cut") in ("top", "left", "right") or p.get("eyes_visible") is False and any(x in str(p.get("why_not")) for x in ("above the", "past the"))
+    return any(isinstance(p, dict) and gone(p) for p in (seen or {}).get("people") or [])
+
+
+def zoom_of(path):
+    """Máy quay tiến sát mấy lần từ đầu tới cuối clip (phong.py, đo bằng điểm ảnh); None là không đo được."""
+    real, here = os.path.realpath(path), os.path.realpath(HERE)
+    run = subprocess.run(["docker", "run", "--rm", "--network", "none", "--user", f"{os.getuid()}:{os.getgid()}", "-v", f"{os.path.dirname(real)}:/clips:ro",
+                          "-v", f"{here}:/code:ro", "--entrypoint", "python3", "vidgen-avatar:1", "/code/phong.py", f"/clips/{os.path.basename(real)}"],
+                         capture_output=True, text=True, check=True, timeout=600)
+    value = run.stdout.split()[-1]
+    return None if value == "?" else float(value)
+
+
+def head_cut_in_clip(path, d=None):
+    zoom = zoom_of(path)
+    if zoom is not None and zoom < ZOOMED: return False
+    d = d or duration(path)
+    out = lambda f: head_out(look(_jpeg(path, round(d * f, 2)), ASK_HEAD))
+    return not out(0.02) and any(out(f) for f in HEAD_AT)
+
+
 def inspect(key, path):
     """Soát một tệp đã sinh; trả danh sách lỗi. Máy soát không chạy được thì ném lỗi (thử lại sau, không tính là clip hỏng)."""
     if split(key)[1][0] != "c":
@@ -919,6 +1000,7 @@ def inspect(key, path):
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     problems += clip_faults(path)
     if grown := extra_in_clip(key, path): problems.append(grown)
+    if head_cut_in_clip(path): problems.append(HEADLESS)
     if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
     if heard.get("lead", 0) >= loi.STRAY: problems.append(f"{BABBLE}: «{heard.get('heard', '')[:120]}»")

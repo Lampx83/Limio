@@ -174,11 +174,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit shows The relaxed man in a turquoise polo shirt a drawing of a funny dog while The relaxed man in a turquoise polo shirt claps hands excitedly.; exactly two people",
-     "before": "The sturdy boy in a navy corduroy jumpsuit unfolds a paper with a silly dog sketch; The relaxed man in a turquoise polo shirt leans in to look closer.",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The relaxed man in a turquoise polo shirt and The sturdy boy in a navy corduroy jumpsuit sit on the grass, holding together one sheet of paper with a drawing of a yellow sun; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit looks at The relaxed man in a turquoise polo shirt",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I made this drawing to make your day.",
-     "after": "The relaxed man in a turquoise polo shirt gives The sturdy boy in a navy corduroy jumpsuit a big high five and laughs with joy."
+     "after": "The relaxed man in a turquoise polo shirt smiles happily"
     },
     {
      "who": [
@@ -235,6 +235,40 @@
      "voice": "a laid-back low-voiced American man",
      "en": "This cookie will bring you pure joy.",
      "after": "The sturdy boy in a navy corduroy jumpsuit takes a bite, eyes light up, and smiles broadly."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit shows The relaxed man in a turquoise polo shirt a drawing of a funny dog while The relaxed man in a turquoise polo shirt claps hands excitedly.; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit unfolds a paper with a silly dog sketch; The relaxed man in a turquoise polo shirt leans in to look closer.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I made this drawing to make your day.",
+     "after": "The relaxed man in a turquoise polo shirt gives The sturdy boy in a navy corduroy jumpsuit a big high five and laughs with joy."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: The relaxed man in a turquoise polo shirt hugs The sturdy boy in a navy corduroy jumpsuit after receiving the cookie; exactly two people",
+     "before": "The relaxed man in a turquoise polo shirt sits on the grass looking tired",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I made this drawing to make your day.",
+     "after": "The relaxed man in a turquoise polo shirt smiles with eyes closed in joy"
     }
    ]
   },
@@ -272,11 +306,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The little girl in a coral floral pinafore dress hugs a fluffy stuffed dog while The lanky boy in a lavender oversized denim jacket points to the warm sunshine coming through the window.; exactly two people",
-     "before": "The little girl in a coral floral pinafore dress holds a soft stuffed dog close while The lanky boy in a lavender oversized denim jacket points to the bright sun outside the window.",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The little girl in a coral floral pinafore dress and The lanky boy in a lavender oversized denim jacket look at the small plate of cookies; exactly two people",
+     "before": "The little girl in a coral floral pinafore dress looks at a broken toy with a sad face while The lanky boy in a lavender oversized denim jacket points to the window",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I want to count my blessings now.",
-     "after": "The lanky boy in a lavender oversized denim jacket nods and gives a thumbs up."
+     "after": "The little girl in a coral floral pinafore dress smiles at the cookies while The lanky boy in a lavender oversized denim jacket points to the cookies"
     },
     {
      "who": [
@@ -309,6 +343,25 @@
      3,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people and nobody else: The little girl in a coral floral pinafore dress hugs a fluffy stuffed dog while The lanky boy in a lavender oversized denim jacket points to the warm sunshine coming through the window.; exactly two people",
+     "before": "The little girl in a coral floral pinafore dress holds a soft stuffed dog close while The lanky boy in a lavender oversized denim jacket points to the bright sun outside the window.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I want to count my blessings now.",
+     "after": "The lanky boy in a lavender oversized denim jacket nods and gives a thumbs up."
+    }
    ]
   },
   "bai641e": {
@@ -731,7 +784,7 @@
       "nina_b9"
      ],
      "ref": null,
-     "img": "in the school gym, The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch The petite woman in a mustard knit sweater vest bounce a basketball with joy; exactly three people",
+     "img": "in the school gym, The athletic woman in an olive athletic windbreaker and The sturdy boy in a navy corduroy jumpsuit watch The petite woman in a mustard knit sweater vest and a long khaki skirt bounce a basketball with joy; exactly three people",
      "before": "The petite woman in a mustard knit sweater vest aims and shoots the ball toward the hoop",
      "voice": "a careful slightly anxious American woman",
      "en": "Your warm up helps you reap the benefits.",
@@ -817,11 +870,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: The lanky boy in a lavender oversized denim jacket kneels beside a large cardboard box while The ginger cat in a royal blue bandana holds a pair of safety scissors, and a duck waddles past in the background.; exactly one person and one cat",
-     "before": "The lanky boy in a lavender oversized denim jacket points at a line drawn on the cardboard box while The ginger cat in a royal blue bandana looks at the scissors.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: The lanky boy in a lavender oversized denim jacket kneels beside a large cardboard box on the grass with The ginger cat in a royal blue bandana sitting nearby resting paws on the box; exactly one person and one cat",
+     "before": "The lanky boy in a lavender oversized denim jacket looks at the box while The ginger cat in a royal blue bandana sits still.",
      "voice": "a dry bored American teenage boy",
      "en": "Let's measure twice before we cut.",
-     "after": "The ginger cat in a royal blue bandana nods and puts the scissors down."
+     "after": "The lanky boy in a lavender oversized denim jacket points to the box while The ginger cat in a royal blue bandana looks up."
     },
     {
      "who": [
@@ -847,12 +900,31 @@
     ],
     [
      1,
-     1
+     2
     ],
     [
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "thừa tay (một người có hơn hai bàn tay)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: The lanky boy in a lavender oversized denim jacket kneels beside a large cardboard box while The ginger cat in a royal blue bandana holds a pair of safety scissors, and a duck waddles past in the background.; exactly one person and one cat",
+     "before": "The lanky boy in a lavender oversized denim jacket points at a line drawn on the cardboard box while The ginger cat in a royal blue bandana looks at the scissors.",
+     "voice": "a dry bored American teenage boy",
+     "en": "Let's measure twice before we cut.",
+     "after": "The ginger cat in a royal blue bandana nods and puts the scissors down."
+    }
    ]
   },
   "bai642e": {
@@ -953,11 +1025,11 @@
       "rosie_b9"
      ],
      "ref": null,
-     "img": "in a cozy living room, The farmer in a yellow flannel button-down shirt sits in a big armchair holding a ball, turning their back to The little girl in a coral floral pinafore dress who wants to throw the ball back.; exactly two people",
-     "before": "The little girl in a coral floral pinafore dress throws the ball gently toward The farmer in a yellow flannel button-down shirt's direction.",
+     "img": "in a cozy living room, The farmer in a yellow flannel button-down shirt sits in a big armchair and turns their back to The little girl in a coral floral pinafore dress who stands safely on the floor holding a soft ball; exactly two people",
+     "before": "The farmer in a yellow flannel button-down shirt faces The little girl in a coral floral pinafore dress holding the ball.",
      "voice": "a slow rumbling rural American man",
      "en": "I turn away so you try harder.",
-     "after": "The little girl in a coral floral pinafore dress nods and prepares to throw the ball with more force."
+     "after": "The little girl in a coral floral pinafore dress looks at The farmer in a yellow flannel button-down shirt's back with the ball in hand."
     },
     {
      "who": [],
@@ -1002,6 +1074,88 @@
    ],
    "review": [
     "line 4: The idiom 'play hard to get' refers to social behavior regarding romantic or friendly interest, not the physical act of trying to obtain an object. The sentence 'We must play hard to get the p"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "joe_b9",
+      "rosie_b9"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The farmer in a yellow flannel button-down shirt sits in a big armchair holding a ball, turning their back to The little girl in a coral floral pinafore dress who wants to throw the ball back.; exactly two people",
+     "before": "The little girl in a coral floral pinafore dress throws the ball gently toward The farmer in a yellow flannel button-down shirt's direction.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I turn away so you try harder.",
+     "after": "The little girl in a coral floral pinafore dress nods and prepares to throw the ball with more force."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "joe_b9",
+      "rosie_b9"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The farmer in a yellow flannel button-down shirt sits in a big armchair holding a ball, turning their back to The little girl in a coral floral pinafore dress who stands safely on the floor wanting the ball; exactly two people",
+     "before": "The farmer in a yellow flannel button-down shirt looks at The little girl in a coral floral pinafore dress then turns away.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I turn away so you try harder.",
+     "after": "The little girl in a coral floral pinafore dress steps closer to the armchair."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "joe_b9",
+      "rosie_b9"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The farmer in a yellow flannel button-down shirt sits in a big armchair with a soft ball on the floor, turning their back to The little girl in a coral floral pinafore dress who sits safely on the rug reaching toward the ball; exactly two people",
+     "before": "The farmer in a yellow flannel button-down shirt holds the ball looking at The little girl in a coral floral pinafore dress",
+     "voice": "a slow rumbling rural American man",
+     "en": "I turn away so you try harder.",
+     "after": "The little girl in a coral floral pinafore dress leans forward waiting while The farmer in a yellow flannel button-down shirt keeps their back turned"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "joe_b9",
+      "rosie_b9"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, The farmer in a yellow flannel button-down shirt sits in a big armchair holding a ball, turning their back to The little girl in a coral floral pinafore dress who wants to throw the ball back; exactly two people",
+     "before": "The farmer in a yellow flannel button-down shirt waits on the floor.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I turn away so you try harder.",
+     "after": "The little girl in a coral floral pinafore dress smiles and steps forward."
+    }
    ]
   },
   "bai643c": {
@@ -1041,8 +1195,9 @@
      "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: The policewoman in an orange high-visibility jacket hands The chestnut pony in a sky blue wool saddle blanket a shiny silver bell near a workbench; exactly one person and one pony",
      "before": "The policewoman gestures toward a distant stage tent",
      "voice": "a firm friendly American policewoman",
-     "en": "Break a leg before you ring the bell.",
-     "after": "The pony looks at the bell"
+     "en": "Break a leg tonight!",
+     "after": "The pony looks at the bell",
+     "en_cu": "Break a leg before you ring the bell."
     },
     {
      "who": [
@@ -1053,8 +1208,9 @@
      "img": "in a bicycle repair shop, The policewoman in an orange high-visibility jacket waves goodbye to The chestnut pony in a sky blue wool saddle blanket who is fixing a small bicycle tire.; exactly one person and one pony",
      "before": "The chestnut pony in a sky blue wool saddle blanket looks up from the tire with a worried expression.",
      "voice": "a firm friendly American policewoman",
-     "en": "Break a leg when you ride the bike.",
-     "after": "The chestnut pony in a sky blue wool saddle blanket pedals away smoothly and waves a hoof."
+     "en": "Break a leg at the bike show!",
+     "after": "The chestnut pony in a sky blue wool saddle blanket pedals away smoothly and waves a hoof.",
+     "en_cu": "Break a leg when you ride the bike."
     }
    ],
    "heads": [
@@ -1130,7 +1286,10 @@
      "after": "The farmer in a yellow flannel button-down shirt smiles and takes a spoonful of the colorful mixture."
     },
     {
-     "who": [],
+     "who": [
+      "nina_b9",
+      "joe_b9"
+     ],
      "ref": "F",
      "img": "in the farmhouse kitchen, the same scene as the reference picture with the same two people and nobody else: in the farmhouse kitchen The petite woman in a mustard knit sweater vest and The farmer in a yellow flannel button-down shirt stir colorful fruit and sprinkles into the pot of gray oatmeal; exactly two people",
      "before": "The petite woman in a mustard knit sweater vest holds a spoon over the pot",
@@ -1658,11 +1817,11 @@
       "grace_b9"
      ],
      "ref": null,
-     "img": "in the garage workshop, The sturdy boy in a navy corduroy jumpsuit holds a large beach ball directly on top of The policewoman in an orange high-visibility jacket's head while The policewoman in an orange high-visibility jacket stands still.; exactly two people",
-     "before": "The sturdy boy in a navy corduroy jumpsuit carefully lifts the ball and places it on The policewoman in an orange high-visibility jacket's head.",
+     "img": "in the garage workshop, The sturdy boy in a navy corduroy jumpsuit holds a large soft ball on the floor directly in front of The policewoman in an orange high-visibility jacket; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit lifts the ball from the floor",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "Now the ball is in your court.",
-     "after": "The policewoman in an orange high-visibility jacket giggles and gently catches the ball."
+     "after": "The policewoman in an orange high-visibility jacket nods at the ball on the ground"
     },
     {
      "who": [
@@ -1670,7 +1829,7 @@
       "grace_b9"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, The policewoman in an orange high-visibility jacket points to a loose bike chain while The sturdy boy in a navy corduroy jumpsuit holds the wrench looking confused.; exactly two people",
+     "img": "in a bicycle repair shop, a full-length view from head to shoes: The policewoman in an orange high-visibility jacket stands upright beside a bike and points at its loose chain, and The sturdy boy in a navy corduroy jumpsuit, a whole head shorter, stands on the other side of the bike and holds a wrench with a confused face; exactly two people",
      "before": "The sturdy boy in a navy corduroy jumpsuit looks back and forth between the bike and the wrench.",
      "voice": "a firm friendly American policewoman",
      "en": "You need to fix that chain now.",
@@ -1679,24 +1838,23 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit holds a wrench near The policewoman in an orange high-visibility jacket who points at a loose chain; exactly two people",
-     "before": "The sturdy boy in a navy corduroy jumpsuit looks confused with wrench in hand",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else, a full-length view from head to shoes: The policewoman in an orange high-visibility jacket stands upright beside the bike and reaches out one open hand, and The sturdy boy in a navy corduroy jumpsuit, a whole head shorter, stands in front of her and holds out a big silver wrench to her with one hand; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit shrugs and holds out the wrench.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court now.",
-     "after": "The policewoman in an orange high-visibility jacket smiles confidently at the chain"
+     "after": "The policewoman in an orange high-visibility jacket smiles and takes the wrench."
     },
     {
      "who": [
-      "oscar_b9",
       "grace_b9",
-      "clover_b9"
+      "oscar_b9"
      ],
      "ref": null,
-     "img": "on the green soccer field, The policewoman in an orange high-visibility jacket stands ready to kick while The sturdy boy in a navy corduroy jumpsuit holds the ball and The chestnut pony in a sky blue wool saddle blanket bounces happily nearby.; exactly two people and one pony",
-     "before": "The sturdy boy in a navy corduroy jumpsuit gently rolls the ball toward The policewoman in an orange high-visibility jacket.",
+     "img": "on the green soccer field, a full-length view from head to shoes: The policewoman in an orange high-visibility jacket stands upright on the grass with a soccer ball at her feet, and The sturdy boy in a navy corduroy jumpsuit, only as tall as her waist, stands upright close beside her and points down at the ball; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit points at the ball.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court to score.",
-     "after": "The policewoman in an orange high-visibility jacket kicks the ball into the goal while The chestnut pony in a sky blue wool saddle blanket jumps."
+     "after": "The policewoman in an orange high-visibility jacket smiles and gives the ball a gentle kick."
     }
    ],
    "heads": [
@@ -1714,7 +1872,7 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -1734,6 +1892,26 @@
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court now.",
      "after": "The policewoman in an orange high-visibility jacket takes the tool and begins working."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "oscar_b9",
+      "grace_b9"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, The sturdy boy in a navy corduroy jumpsuit holds a large beach ball directly on top of The policewoman in an orange high-visibility jacket's head while The policewoman in an orange high-visibility jacket stands still.; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit carefully lifts the ball and places it on The policewoman in an orange high-visibility jacket's head.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Now the ball is in your court.",
+     "after": "The policewoman in an orange high-visibility jacket giggles and gently catches the ball."
     }
    ]
   },
@@ -1856,11 +2034,11 @@
       "jasper_b9"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, The lanky boy in a lavender oversized denim jacket asks The little girl in a coral floral pinafore dress about a game and The little girl in a coral floral pinafore dress yells back while waving a soft pillow, and The chestnut pony in a sky blue wool saddle blanket stands close by; exactly two people and one pony",
-     "before": "The lanky boy in a lavender oversized denim jacket leans in close to talk to The little girl in a coral floral pinafore dress while ducks swim nearby.",
+     "img": "at the town park by the duck pond, The little girl in a coral floral pinafore dress yells at The lanky boy in a lavender oversized denim jacket while waving a soft pillow near The chestnut pony in a sky blue wool saddle blanket; exactly two people and one pony",
+     "before": "The lanky boy in a lavender oversized denim jacket stands still and The little girl in a coral floral pinafore dress holds the pillow",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Why do you bite my head off now?",
-     "after": "The little girl in a coral floral pinafore dress lowers the pillow and smiles while The lanky boy in a lavender oversized denim jacket nods understandingly."
+     "after": "The little girl in a coral floral pinafore dress keeps waving the pillow and The chestnut pony in a sky blue wool saddle blanket stands still"
     }
    ],
    "heads": [
@@ -1878,8 +2056,31 @@
     ],
     [
      2,
-     3
+     1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      3
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 2"
+     ],
+     "who": [
+      "rosie_b9",
+      "clover_b9",
+      "jasper_b9"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, The lanky boy in a lavender oversized denim jacket asks The little girl in a coral floral pinafore dress about a game and The little girl in a coral floral pinafore dress yells back while waving a soft pillow, and The chestnut pony in a sky blue wool saddle blanket stands close by; exactly two people and one pony",
+     "before": "The lanky boy in a lavender oversized denim jacket leans in close to talk to The little girl in a coral floral pinafore dress while ducks swim nearby.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Why do you bite my head off now?",
+     "after": "The little girl in a coral floral pinafore dress lowers the pillow and smiles while The lanky boy in a lavender oversized denim jacket nods understandingly."
+    }
    ]
   },
   "bai645c": {
@@ -2012,11 +2213,11 @@
       "marcus_b9"
      ],
      "ref": null,
-     "img": "in an office with big windows, The relaxed man in a turquoise polo shirt pretends to pull a large switch on the wall and immediately falls flat on his face, while The sturdy boy in a navy corduroy jumpsuit stands nearby; exactly two people",
-     "before": "The relaxed man in a turquoise polo shirt reaches for an invisible switch while The sturdy boy in a navy corduroy jumpsuit watches with wide eyes.",
+     "img": "in an office with big windows, The relaxed man in a turquoise polo shirt falls flat on the floor with eyes closed and a large lamp shade attached to his back, The sturdy boy in a navy corduroy jumpsuit stands nearby watching; exactly two people",
+     "before": "The relaxed man in a turquoise polo shirt stands upright near the big window",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "He goes out like a light!",
-     "after": "The relaxed man in a turquoise polo shirt lies motionless on the floor while The sturdy boy in a navy corduroy jumpsuit giggles."
+     "after": "The sturdy boy in a navy corduroy jumpsuit points at the lamp shade on The relaxed man in a turquoise polo shirt's back"
     },
     {
      "who": [
@@ -2070,6 +2271,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "oscar_b9",
+      "marcus_b9"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, The relaxed man in a turquoise polo shirt pretends to pull a large switch on the wall and immediately falls flat on his face, while The sturdy boy in a navy corduroy jumpsuit stands nearby; exactly two people",
+     "before": "The relaxed man in a turquoise polo shirt reaches for an invisible switch while The sturdy boy in a navy corduroy jumpsuit watches with wide eyes.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "He goes out like a light!",
+     "after": "The relaxed man in a turquoise polo shirt lies motionless on the floor while The sturdy boy in a navy corduroy jumpsuit giggles."
+    }
    ]
   },
   "bai645f": {
@@ -2160,8 +2383,9 @@
      "img": "in a bright grocery store aisle, The athletic woman in an olive athletic windbreaker holds a large cardboard cutout of a bridge and crumples it with a toy hammer, while The relaxed man in a turquoise polo shirt stands nearby; exactly two people",
      "before": "The athletic woman in an olive athletic windbreaker looks at the camera holding the bridge and the hammer.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
-     "en": "I think I might burn your bridges.",
-     "after": "The athletic woman in an olive athletic windbreaker laughs as the cardboard bridge crumples completely."
+     "en": "I think I might burn my bridges.",
+     "after": "The athletic woman in an olive athletic windbreaker laughs as the cardboard bridge crumples completely.",
+     "en_cu": "I think I might burn your bridges."
     },
     {
      "who": [
@@ -2181,8 +2405,9 @@
      "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: The athletic woman in an olive athletic windbreaker points to a broken wooden ramp that The relaxed man in a turquoise polo shirt knocked over blocking the path; exactly two people",
      "before": "A broken wooden ramp blocks the bus stop path",
      "voice": "a loud encouraging American woman, clipped sporty voice",
-     "en": "You have to burn your bridges now.",
-     "after": "The relaxed man in a turquoise polo shirt looks sad and shakes head"
+     "en": "Be careful, you will burn your bridges.",
+     "after": "The relaxed man in a turquoise polo shirt looks sad and shakes head",
+     "en_cu": "You have to burn your bridges now."
     },
     {
      "who": [
@@ -2194,8 +2419,9 @@
      "img": "at the playground, The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt watch The chestnut pony in a sky blue wool saddle blanket pull soft blocks away from the slide path; exactly two people and one pony",
      "before": "The chestnut pony in a sky blue wool saddle blanket nudges blocks with its mouth",
      "voice": "a laid-back low-voiced American man",
-     "en": "Now you have to burn your bridges.",
-     "after": "The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt point at the blocked path"
+     "en": "Do not burn your bridges now.",
+     "after": "The athletic woman in an olive athletic windbreaker and The relaxed man in a turquoise polo shirt point at the blocked path",
+     "en_cu": "Now you have to burn your bridges."
     }
    ],
    "heads": [
@@ -2274,11 +2500,11 @@
       "nina_b9"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, The athletic woman in an olive athletic windbreaker holds a glowing green traffic light up to a ripe avocado while The petite woman in a mustard knit sweater vest looks confused.; exactly two people",
-     "before": "The athletic woman in an olive athletic windbreaker lifts the small light and points it directly at the avocado.",
+     "img": "at the outdoor fruit market, The athletic woman in an olive athletic windbreaker holds up a glowing green traffic light on a short pole beside a fruit stall and waves The petite woman in a mustard knit sweater vest forward with a smile; exactly two people",
+     "before": "The petite woman in a mustard knit sweater vest waits and looks at the light with a puzzled face.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "If you give the green light, we go.",
-     "after": "The petite woman in a mustard knit sweater vest laughs and shakes head at the silly idea."
+     "after": "The petite woman in a mustard knit sweater vest laughs and steps forward."
     },
     {
      "who": [
@@ -2335,6 +2561,28 @@
    ],
    "review": [
     "line 2: The sentence 'The boss said we can start now' explains the situation but does not use or define the idiom 'give the green light' as required by the lesson's goal; it should be rephrased to exp"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "quả bơ treo lơ lửng giữa trời"
+     ],
+     "who": [
+      "dani_b9",
+      "nina_b9"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, The athletic woman in an olive athletic windbreaker holds a glowing green traffic light up to a ripe avocado while The petite woman in a mustard knit sweater vest looks confused.; exactly two people",
+     "before": "The athletic woman in an olive athletic windbreaker lifts the small light and points it directly at the avocado.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "If you give the green light, we go.",
+     "after": "The petite woman in a mustard knit sweater vest laughs and shakes head at the silly idea."
+    }
    ]
   },
   "bai643f": {
@@ -2482,7 +2730,7 @@
       "amara_b9"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, The elegant woman in a red silk wrap dress waves calmly at a bus while The farmer in a yellow flannel button-down shirt dances wildly and The petite woman in a mustard knit sweater vest stands nearby.; exactly three people",
+     "img": "at the bus stop on a sunny street, The elegant woman in a red silk wrap dress, an older woman with short curly grey hair and red glasses, waves calmly at a bus while The farmer in a yellow flannel button-down shirt dances wildly and The petite woman in a mustard knit sweater vest, a young brown-haired woman with a hair bun, stands nearby.; exactly three people",
      "before": "The farmer in a yellow flannel button-down shirt does a silly dance and waves arms wildly while The elegant woman in a red silk wrap dress watches with a polite smile.",
      "voice": "a calm kind American woman doctor",
      "en": "You are making a scene!",
@@ -2600,8 +2848,8 @@
       "amara_b9"
      ],
      "ref": null,
-     "img": "in the cozy public library, The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress stand on a soft cushion and gently tap their heads together with a plush pillow.; exactly two people",
-     "before": "The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress look at the pillow with confused smiles.",
+     "img": "in the cozy public library, The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress face each other and playfully tap each other's shoulder with small plush pillows, both smiling broadly; exactly two people",
+     "before": "The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress hold their pillows and smile shyly.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "We hit it off instantly!",
      "after": "The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress laugh and high-five."
@@ -2657,6 +2905,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "hai người đỡ một cái gối trên đầu, không ai chạm ai"
+     ],
+     "who": [
+      "dani_b9",
+      "amara_b9"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress stand on a soft cushion and gently tap their heads together with a plush pillow.; exactly two people",
+     "before": "The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress look at the pillow with confused smiles.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "We hit it off instantly!",
+     "after": "The athletic woman in an olive athletic windbreaker and The elegant woman in a red silk wrap dress laugh and high-five."
+    }
    ]
   }
  },

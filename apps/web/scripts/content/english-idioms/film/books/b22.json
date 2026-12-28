@@ -55,7 +55,7 @@
   },
   "biscuit": {
    "outfit": "an olive collar with a small blue denim bandana tied loosely around the neck.",
-   "tag": "the scruffy mongrel dog with an olive collar"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive collar"
   },
   "marmalade": {
    "outfit": "a green bandana tied around the neck with a khaki collar featuring a brass bell.",
@@ -92,20 +92,20 @@
       "hobbs_b22"
      ],
      "ref": null,
-     "img": "at the playground, the short sturdy boy in a turquoise tee and charcoal shorts misses a jump on the swing while the produce seller in an orange striped apron demonstrates a perfect high swing in the background.; exactly two people",
-     "before": "the short sturdy boy in a turquoise tee and charcoal shorts tries to jump but falls back onto the seat.",
+     "img": "at the playground, the short sturdy boy in a turquoise tee and charcoal shorts swings on the low swing with a big happy smile and the produce seller in an orange striped apron claps his hands; exactly two people",
+     "before": "the short sturdy boy in a turquoise tee and charcoal shorts sits still on the swing looking unsure",
      "voice": "a booming cheerful American market trader",
      "en": "Just do what you did before.",
-     "after": "the short sturdy boy in a turquoise tee and charcoal shorts nods and prepares to jump again."
+     "after": "the produce seller in an orange striped apron gives a thumbs up and the short sturdy boy in a turquoise tee and charcoal shorts grins"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a turquoise tee and charcoal shorts successfully swings high while the produce seller in an orange striped apron points excitedly at the top of the arc.; exactly two people",
-     "before": "the short sturdy boy in a turquoise tee and charcoal shorts pumps legs and finally reaches the peak height.",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a turquoise tee and charcoal shorts sits on a low swing, holding the two chains, facing the produce seller in an orange striped apron standing with folded arms; exactly two people",
+     "before": "the short sturdy boy in a turquoise tee and charcoal shorts swings gently",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I will return to form.",
-     "after": "the short sturdy boy in a turquoise tee and charcoal shorts gives a thumbs up and smiles broadly."
+     "after": "the produce seller in an orange striped apron smiles at the short sturdy boy in a turquoise tee and charcoal shorts"
     },
     {
      "who": [
@@ -140,6 +140,45 @@
    ],
    "review": [
     "line 2: The explanation 'Just do what you did before' describes repeating an action, not necessarily performing well as one did in the past. A better sentence is: 'Do it as well as you used to.'"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "the picture shows a box floating in the air and nobody doing the move"
+     ],
+     "who": [
+      "oscar_b22",
+      "hobbs_b22"
+     ],
+     "ref": null,
+     "img": "at the playground, the short sturdy boy in a turquoise tee and charcoal shorts misses a jump on the swing while the produce seller in an orange striped apron demonstrates a perfect high swing in the background.; exactly two people",
+     "before": "the short sturdy boy in a turquoise tee and charcoal shorts tries to jump but falls back onto the seat.",
+     "voice": "a booming cheerful American market trader",
+     "en": "Just do what you did before.",
+     "after": "the short sturdy boy in a turquoise tee and charcoal shorts nods and prepares to jump again."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the playground, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a turquoise tee and charcoal shorts successfully swings high while the produce seller in an orange striped apron points excitedly at the top of the arc.; exactly two people",
+     "before": "the short sturdy boy in a turquoise tee and charcoal shorts pumps legs and finally reaches the peak height.",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "I will return to form.",
+     "after": "the short sturdy boy in a turquoise tee and charcoal shorts gives a thumbs up and smiles broadly."
+    }
    ]
   },
   "bai706c": {
@@ -450,11 +489,11 @@
       "biscuit_b22"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the petite woman with a bun in a yellow blouse and khaki vest watches the scruffy mongrel dog with an olive collar chase a floating flour puff around the counter while the petite woman with a bun in a yellow blouse and khaki vest points and laughs at the dog's silly antics, and the produce seller in an orange striped apron stands close by and smiles; exactly two people and one dog",
-     "before": "the scruffy mongrel dog with an olive collar jumps high into the air trying to catch the flour puff.",
+     "img": "in a small warm bakery, the petite woman with a bun in a yellow blouse and khaki vest watches the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive collar chase a floating flour puff around the counter while the petite woman with a bun in a yellow blouse and khaki vest points and laughs at the dog's silly antics, and the produce seller in an orange striped apron stands close by and smiles; exactly two people and one dog",
+     "before": "the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive collar jumps high into the air trying to catch the flour puff.",
      "voice": "a careful slightly anxious American woman",
      "en": "Do not put the dog on a pedestal.",
-     "after": "the scruffy mongrel dog with an olive collar lands softly and wags its tail while eating the flour."
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur dog with an olive collar lands softly and wags its tail while eating the flour."
     }
    ],
    "heads": [
@@ -554,8 +593,9 @@
      "img": "in an office with big windows, the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts hold cardboard bush and fence cutouts, trying to step through each other's legs together; exactly two people",
      "before": "the slim girl with braids in a red cardigan and tan trousers and the short sturdy boy in a turquoise tee and charcoal shorts lift cardboard props to show thick bush and thin fence.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "We go through thick and thin.",
-     "after": "the slim girl with braids in a red cardigan and tan trousers points at the short sturdy boy in a turquoise tee and charcoal shorts as they pause mid-step."
+     "en": "I am with you through thick and thin.",
+     "after": "the slim girl with braids in a red cardigan and tan trousers points at the short sturdy boy in a turquoise tee and charcoal shorts as they pause mid-step.",
+     "en_cu": "We go through thick and thin."
     },
     {
      "who": [
@@ -668,11 +708,11 @@
       "marmalade_b22"
      ],
      "ref": null,
-     "img": "at the playground, The ginger cat balances a stack of soft blocks on a swing while the grandfather laughs, while the tall bearded grandfather in a burgundy cap and sweater stands nearby, while the plump ginger cat with a green bandana stands nearby; exactly one person and one cat",
-     "before": "The cat arranges soft blocks on a swing seat.",
+     "img": "at the playground, the tall bearded grandfather in a burgundy cap and sweater stands with arms wide beside the plump ginger cat with a green bandana who balances a soft block tower on a swing; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana stand still together",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "We get on like a house on fire.",
-     "after": "The blocks tumble gently into the cat's paws."
+     "after": "the tall bearded grandfather in a burgundy cap and sweater laughs and the plump ginger cat with a green bandana wiggles the tower"
     },
     {
      "who": [
@@ -680,20 +720,21 @@
       "marmalade_b22"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, The grandfather hands the cat a box of crackers and they both shake their paws, while the tall bearded grandfather in a burgundy cap and sweater stands nearby, while the plump ginger cat with a green bandana stands nearby; exactly one person and one cat",
-     "before": "The cat reaches for a cracker box on the shelf.",
+     "img": "in a bright grocery store aisle, the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana sit close together smiling and sharing a box of crackers; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana look at each other with wide eyes",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "We just click and share everything.",
-     "after": "The cat puts the box in the cart happily."
+     "after": "the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana laugh together happily"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: The cat pushes a cart down the aisle while the grandfather points at cans, while the tall bearded grandfather in a burgundy cap and sweater stands nearby, while the plump ginger cat with a green bandana stands nearby; exactly one person and one cat",
-     "before": "The cat hops into the cart with a toy ball.",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana sit close together smiling and sharing a box of crackers; exactly one person and one cat",
+     "before": "the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana sit still and look at each other",
      "voice": "a warm elderly American man, gentle gravelly voice",
-     "en": "You and I go like a house on fire.",
-     "after": "The cat bounces the ball on the cart floor."
+     "en": "You and I get on like a house on fire.",
+     "after": "the plump ginger cat with a green bandana leans closer to the tall bearded grandfather in a burgundy cap and sweater while they both smile",
+     "en_cu": "You and I go like a house on fire."
     },
     {
      "who": [
@@ -704,8 +745,9 @@
      "img": "at the bus stop on a sunny street, the tall bearded grandfather in a burgundy cap and sweater and the plump ginger cat with a green bandana share a red umbrella while a bird lands on the cat's hat.; exactly one person and one cat",
      "before": "The cat holds the umbrella handle with its mouth.",
      "voice": "a warm elderly American man, gentle gravelly voice",
-     "en": "We are running around like a house on fire.",
-     "after": "The cat chirps at the bird as the bus arrives."
+     "en": "They get on like a house on fire.",
+     "after": "The cat chirps at the bird as the bus arrives.",
+     "en_cu": "We are running around like a house on fire."
     }
    ],
    "heads": [
@@ -730,6 +772,68 @@
     "line 3: The idiom 'get on like a house on fire' means to hit it off immediately, but the sentence uses 'go like a house on fire' which is incorrect. Additionally, the phrase 'go like a house on fire' ",
     "line 4: The idiom 'run around like a house on fire' means to move very quickly and busily, not to enjoy each other's company. This contradicts the lesson's definition of the idiom. A better sentence t",
     "line 4: The scene description shows the grandfather and the cat sharing an umbrella, which is a calm, cooperative action, not the frantic activity implied by 'running around like a house on fire'."
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1",
+      "con vật: thấy 2, kịch bản 1",
+      "ông Arthur tóc xù bung ra quanh mũ"
+     ],
+     "who": [
+      "arthur_b22",
+      "marmalade_b22"
+     ],
+     "ref": null,
+     "img": "at the playground, The ginger cat balances a stack of soft blocks on a swing while the grandfather laughs, while the tall bearded grandfather in a burgundy cap and sweater stands nearby, while the plump ginger cat with a green bandana stands nearby; exactly one person and one cat",
+     "before": "The cat arranges soft blocks on a swing seat.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We get on like a house on fire.",
+     "after": "The blocks tumble gently into the cat's paws."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "arthur_b22",
+      "marmalade_b22"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, The grandfather hands the cat a box of crackers and they both shake their paws, while the tall bearded grandfather in a burgundy cap and sweater stands nearby, while the plump ginger cat with a green bandana stands nearby; exactly one person and one cat",
+     "before": "The cat reaches for a cracker box on the shelf.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "We just click and share everything.",
+     "after": "The cat puts the box in the cart happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1",
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same person and nobody else: The cat pushes a cart down the aisle while the grandfather points at cans, while the tall bearded grandfather in a burgundy cap and sweater stands nearby, while the plump ginger cat with a green bandana stands nearby; exactly one person and one cat",
+     "before": "The cat hops into the cart with a toy ball.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "You and I go like a house on fire.",
+     "after": "The cat bounces the ball on the cart floor."
+    }
    ]
   },
   "bai708a": {
@@ -975,6 +1079,80 @@
    "shots": [
     {
      "who": [
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the little curly-haired girl in a purple pinafore dress stands with a giant empty flour sack on her head; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress stands still with the sack on her head",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I left you holding the bag.",
+     "after": "the little curly-haired girl in a purple pinafore dress pats the sack on her head",
+     "en_cu": "I leave you holding the bag."
+    },
+    {
+     "who": [
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the little curly-haired girl in a purple pinafore dress points to the spilled basket of berries on the ground; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress stands near the basket",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Now you must clean up the mess.",
+     "after": "the little curly-haired girl in a purple pinafore dress points at the berries"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a purple pinafore dress points to the spilled berry basket on the ground; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress stands near the basket looking down",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You left me holding the bag.",
+     "after": "the little curly-haired girl in a purple pinafore dress keeps pointing while shifting stance"
+    },
+    {
+     "who": [
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the little curly-haired girl in a purple pinafore dress stands on the sandy beach holding a large plastic bag while a gust of wind blows her dress and hair; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress holds the bag closed and smiles.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "The wind left you holding the bag.",
+     "after": "the little curly-haired girl in a purple pinafore dress looks surprised as the bag flutters open and empty."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'leave someone holding the bag' means the speaker is the one left with the blame, but the sentence 'You left me holding the bag' implies {B} left {A} with the blame. The scene shows "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "a child has something over the head: hands, sacks and boxes stay off the face and head"
+     ],
+     "who": [
       "rosie_b22",
       "biscuit_b22"
      ],
@@ -986,9 +1164,35 @@
      "after": "the scruffy mongrel dog with an olive collar stops spinning and tilts its head, wagging its tail."
     },
     {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "rosie_b22",
-      "biscuit_b22"
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "in a bright modern dining room with large windows, the little curly-haired girl in a purple pinafore dress holds the giant empty flour sack open so the scruffy mongrel dog with an olive collar looks inside; exactly one person and one dog",
+     "before": "the little curly-haired girl in a purple pinafore dress holds the sack still and the scruffy mongrel dog with an olive collar sits quietly",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I leave you holding the bag.",
+     "after": "the little curly-haired girl in a purple pinafore dress points to the sack and the scruffy mongrel dog with an olive collar wags its tail"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      2
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b22"
      ],
      "ref": null,
      "img": "at the town park by the duck pond, the little curly-haired girl in a purple pinafore dress points to a puddle where a duck has spilled a whole basket of berries while the scruffy mongrel dog with an olive collar looks innocent.; exactly one person and one dog",
@@ -998,6 +1202,14 @@
      "after": "the scruffy mongrel dog with an olive collar sighs and drops its head while the little curly-haired girl in a purple pinafore dress smiles sadly."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "at the town park by the duck pond, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a purple pinafore dress helps the scruffy mongrel dog with an olive collar pick up scattered marbles while the scruffy mongrel dog with an olive collar looks guilty.; exactly one person and one dog",
@@ -1007,9 +1219,16 @@
      "after": "the scruffy mongrel dog with an olive collar nudges a marble toward the little curly-haired girl in a purple pinafore dress with its nose."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "rosie_b22",
-      "biscuit_b22"
+      "rosie_b22"
      ],
      "ref": null,
      "img": "on a sandy beach, the little curly-haired girl in a purple pinafore dress builds a sandcastle while the scruffy mongrel dog with an olive collar stands next to a small pile of trash from the wind.; exactly one person and one dog",
@@ -1018,27 +1237,6 @@
      "en": "The wind left you holding the bag.",
      "after": "the scruffy mongrel dog with an olive collar scoops up the trash with a plastic bucket."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'leave someone holding the bag' means the speaker is the one left with the blame, but the sentence 'You left me holding the bag' implies {B} left {A} with the blame. The scene shows "
    ]
   },
   "bai708d": {
@@ -1126,66 +1324,63 @@
    "shots": [
     {
      "who": [
-      "nina_b22",
-      "biscuit_b22"
+      "nina_b22"
      ],
      "ref": null,
-     "img": "on the green soccer field, the petite woman with a bun in a yellow blouse and khaki vest gently pushes a small rock toward the scruffy mongrel dog with an olive collar on the green soccer field; exactly one person and one dog",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest holds the rock near the spinning dog the scruffy mongrel dog with an olive collar",
+     "img": "on the green soccer field, the petite woman with a bun in a yellow blouse and khaki vest leans forward and pushes a large cartoon rock toward the ground; exactly one person",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest stands holding a large cartoon rock near her feet",
      "voice": "a careful slightly anxious American woman",
      "en": "That little rock will rock your world.",
-     "after": "the scruffy mongrel dog with an olive collar spins happily as the rock stops nearby"
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest leans back as the large rock rolls in front of her"
     },
     {
      "who": [
-      "nina_b22",
-      "biscuit_b22"
+      "nina_b22"
      ],
      "ref": null,
-     "img": "in the garage workshop, the petite woman with a bun in a yellow blouse and khaki vest points to a colorful spinning top while the scruffy mongrel dog with an olive collar watches it wobble with excitement; exactly one person and one dog",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest explains the meaning using hand gestures.",
+     "img": "in the garage workshop, the petite woman with a bun in a yellow blouse and khaki vest points to a colorful spinning top on the floor; exactly one person",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest stands still in the garage",
      "voice": "a careful slightly anxious American woman",
      "en": "It means something fun and surprising happens.",
-     "after": "the scruffy mongrel dog with an olive collar stops watching and wags tail."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest smiles with eyes wide open"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the petite woman with a bun in a yellow blouse and khaki vest holds up a new toy car while the scruffy mongrel dog with an olive collar jumps up to sniff it; exactly one person and one dog",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest shows the toy to the scruffy mongrel dog with an olive collar.",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the petite woman with a bun in a yellow blouse and khaki vest stands in the garage workshop and points with both hands toward a colorful spinning top on the floor; exactly one person",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest stands still in the garage workshop next to a colorful spinning top on the floor.",
      "voice": "a careful slightly anxious American woman",
      "en": "This new car will rock your world.",
-     "after": "the scruffy mongrel dog with an olive collar barks happily and jumps for the car."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest leans forward with wide eyes and open arms toward the colorful spinning top on the floor."
     },
     {
      "who": [
-      "nina_b22",
-      "biscuit_b22"
+      "nina_b22"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the petite woman with a bun in a yellow blouse and khaki vest points to a shiny new bell on a bike while the scruffy mongrel dog with an olive collar sits nearby; exactly one person and one dog",
-     "before": "the petite woman with a bun in a yellow blouse and khaki vest rings the bell softly.",
+     "img": "in a bicycle repair shop, the petite woman with a bun in a yellow blouse and khaki vest points at the bell on the bike with an open hand; exactly one person",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest stands near the bike with a calm smile",
      "voice": "a careful slightly anxious American woman",
      "en": "This bell is going to rock your world.",
-     "after": "the scruffy mongrel dog with an olive collar tilts head listening to the ringing sound."
+     "after": "the petite woman with a bun in a yellow blouse and khaki vest points firmly at the bell and leans forward"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -1209,6 +1404,80 @@
      "voice": "a careful slightly anxious American woman",
      "en": "That little rock will rock your world.",
      "after": "the scruffy mongrel dog with an olive collar spins in circles with a big smile."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "nina_b22"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the petite woman with a bun in a yellow blouse and khaki vest gently pushes a small rock toward the scruffy mongrel dog with an olive collar on the green soccer field; exactly one person and one dog",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest holds the rock near the spinning dog the scruffy mongrel dog with an olive collar",
+     "voice": "a careful slightly anxious American woman",
+     "en": "That little rock will rock your world.",
+     "after": "the scruffy mongrel dog with an olive collar spins happily as the rock stops nearby"
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "nina_b22"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the petite woman with a bun in a yellow blouse and khaki vest points to a colorful spinning top while the scruffy mongrel dog with an olive collar watches it wobble with excitement; exactly one person and one dog",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest explains the meaning using hand gestures.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "It means something fun and surprising happens.",
+     "after": "the scruffy mongrel dog with an olive collar stops watching and wags tail."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the garage workshop, the same scene as the reference picture with the same person and nobody else: the petite woman with a bun in a yellow blouse and khaki vest holds up a new toy car while the scruffy mongrel dog with an olive collar jumps up to sniff it; exactly one person and one dog",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest shows the toy to the scruffy mongrel dog with an olive collar.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "This new car will rock your world.",
+     "after": "the scruffy mongrel dog with an olive collar barks happily and jumps for the car."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "nina_b22"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the petite woman with a bun in a yellow blouse and khaki vest points to a shiny new bell on a bike while the scruffy mongrel dog with an olive collar sits nearby; exactly one person and one dog",
+     "before": "the petite woman with a bun in a yellow blouse and khaki vest rings the bell softly.",
+     "voice": "a careful slightly anxious American woman",
+     "en": "This bell is going to rock your world.",
+     "after": "the scruffy mongrel dog with an olive collar tilts head listening to the ringing sound."
     }
    ]
   },
@@ -1467,8 +1736,80 @@
    "shots": [
     {
      "who": [
-      "rosie_b22",
-      "biscuit_b22"
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the little curly-haired girl in a purple pinafore dress shakes muddy paws over a bucket in a red barn; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress stands still with wet paws",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I wash my hands of this mess",
+     "after": "the little curly-haired girl in a purple pinafore dress holds dry hands up"
+    },
+    {
+     "who": [
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the little curly-haired girl in a purple pinafore dress sits at a desk and pushes a torn paper puzzle away with both hands; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress holds the torn puzzle close to her chest",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I cannot fix this any more",
+     "after": "the little curly-haired girl in a purple pinafore dress rests her hands on the desk looking frustrated"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a purple pinafore dress sits at a desk in an office with big windows and pushes a torn paper puzzle away with both hands; exactly one person",
+     "before": "the little curly-haired girl in a purple pinafore dress holds the torn paper puzzle with both hands",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I wash my hands of the toys",
+     "after": "the little curly-haired girl in a purple pinafore dress rests hands on the desk after pushing the puzzle"
+    },
+    {
+     "who": [
+      "rosie_b22"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the little curly-haired girl in a purple pinafore dress stands at the diner table with both hands lifted high and palms facing outward, showing she will not clean the spilled milk cup on the floor; exactly one person",
+     "before": "A spilled milk cup sits on the table near the little curly-haired girl in a purple pinafore dress's hands.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I wash my hands of the spill",
+     "after": "the little curly-haired girl in a purple pinafore dress holds her hands up and looks away from the mess."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'wash one's hands of' implies refusing responsibility for a situation or person, not a physical object like 'toys'. Pushing a toy away is a physical action, not an act of renouncing "
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b22"
      ],
      "ref": null,
      "img": "in a red barn with hay bales, the little curly-haired girl in a purple pinafore dress dips muddy paws into a bucket and shakes them dry while the scruffy mongrel dog with an olive collar watches with ears perked.; exactly one person and one dog",
@@ -1478,9 +1819,16 @@
      "after": "the scruffy mongrel dog with an olive collar shakes its tail and runs in circles on the hay."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "rosie_b22",
-      "biscuit_b22"
+      "rosie_b22"
      ],
      "ref": null,
      "img": "in an office with big windows, the little curly-haired girl in a purple pinafore dress sits at a desk with a torn paper puzzle while the scruffy mongrel dog with an olive collar chews on the corner.; exactly one person and one dog",
@@ -1490,6 +1838,14 @@
      "after": "the little curly-haired girl in a purple pinafore dress leans back and shrugs while the scruffy mongrel dog with an olive collar drops the paper."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a purple pinafore dress pushes a broken toy car away from the pile while the scruffy mongrel dog with an olive collar sniffs a nearby box.; exactly one person and one dog",
@@ -1499,9 +1855,16 @@
      "after": "the little curly-haired girl in a purple pinafore dress walks out the door and the scruffy mongrel dog with an olive collar follows happily."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "rosie_b22",
-      "biscuit_b22"
+      "rosie_b22"
      ],
      "ref": null,
      "img": "at the neighborhood diner, the little curly-haired girl in a purple pinafore dress leaves a spilled milk cup on the table while the scruffy mongrel dog with an olive collar licks the floor nearby.; exactly one person and one dog",
@@ -1510,27 +1873,6 @@
      "en": "I wash my hands of the spill",
      "after": "the little curly-haired girl in a purple pinafore dress turns away smiling while the scruffy mongrel dog with an olive collar finishes the milk."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'wash one's hands of' implies refusing responsibility for a situation or person, not a physical object like 'toys'. Pushing a toy away is a physical action, not an act of renouncing "
    ]
   },
   "bai710c": {
@@ -1656,11 +1998,11 @@
       "pepper_b22"
      ],
      "ref": null,
-     "img": "on the green soccer field, the lively parrot with a brown bandana wears a tiny bandana and juggles a soft orange ball while the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts watch and laugh.; exactly two people and one parrot",
-     "before": "the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts argue over a ball but then stop and look at the lively parrot with a brown bandana.",
+     "img": "on the green soccer field, the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts watch the lively parrot with a brown bandana flap wings; exactly two people and one parrot",
+     "before": "the lively parrot with a brown bandana stands still on the green soccer field",
      "voice": "a laid-back low-voiced American man",
      "en": "Let bygones be bygones and watch the bird.",
-     "after": "the lively parrot with a brown bandana drops the ball and spins around in a circle."
+     "after": "the lively parrot with a brown bandana flaps wings once more"
     }
    ],
    "heads": [
@@ -1705,6 +2047,50 @@
      "voice": "a laid-back low-voiced American man",
      "en": "Forget old breaks and fix new ones.",
      "after": "the short sturdy boy in a turquoise tee and charcoal shorts grins and holds the new wheel up high."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "marcus_b22",
+      "oscar_b22",
+      "pepper_b22"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the lively parrot with a brown bandana wears a tiny bandana and juggles a soft orange ball while the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts watch and laugh.; exactly two people and one parrot",
+     "before": "the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts argue over a ball but then stop and look at the lively parrot with a brown bandana.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Let bygones be bygones and watch the bird.",
+     "after": "the lively parrot with a brown bandana drops the ball and spins around in a circle."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1",
+      "có chữ vẽ vào hình",
+      "có dải đen ở mép hình"
+     ],
+     "who": [
+      "marcus_b22",
+      "oscar_b22",
+      "pepper_b22"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts sit on the green soccer field with a parrot the lively parrot with a brown bandana wearing a brown bandana nearby; exactly two people and one parrot",
+     "before": "the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts look at the parrot the lively parrot with a brown bandana",
+     "voice": "a laid-back low-voiced American man",
+     "en": "Let bygones be bygones and watch the bird.",
+     "after": "the relaxed man with a shaved head in a lavender polo and the short sturdy boy in a turquoise tee and charcoal shorts smile and point at the parrot the lively parrot with a brown bandana"
     }
    ]
   },
@@ -1831,29 +2217,75 @@
    "shots": [
     {
      "who": [
-      "june_b22",
-      "biscuit_b22"
+      "june_b22"
      ],
      "ref": null,
-     "img": "in the school gym, the round grandmother in a gray cardigan and blue denim dress smiles while the scruffy mongrel dog with an olive collar gently spins a soft beach ball around the round grandmother in a gray cardigan and blue denim dress's head.; exactly one person and one dog",
-     "before": "the scruffy mongrel dog with an olive collar barks happily and nudges the ball to start spinning.",
+     "img": "in the school gym, the round grandmother in a gray cardigan and blue denim dress spins a soft beach ball around her head and shows her cheek; exactly one person",
+     "before": "the round grandmother in a gray cardigan and blue denim dress faces forward with the ball held still",
      "voice": "a soft cheerful elderly American woman",
      "en": "We turn the other cheek.",
-     "after": "the round grandmother in a gray cardigan and blue denim dress giggles as the ball stops on the scruffy mongrel dog with an olive collar's nose."
+     "after": "the round grandmother in a gray cardigan and blue denim dress keeps the ball spinning and turns head to the side"
     },
     {
      "who": [
-      "june_b22",
-      "biscuit_b22"
+      "june_b22"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the round grandmother in a gray cardigan and blue denim dress sits calmly while the scruffy mongrel dog with an olive collar drops a muddy ball and looks guilty.; exactly one person and one dog",
-     "before": "the scruffy mongrel dog with an olive collar wags tail and backs away from the muddy ball.",
+     "img": "on the wooden front porch, the round grandmother in a gray cardigan and blue denim dress stands on the wooden front porch and gently places her hand on a muddy ball lying on the floor; exactly one person",
+     "before": "the muddy ball rests alone on the porch floor",
      "voice": "a soft cheerful elderly American woman",
      "en": "Do not hit back when hurt.",
-     "after": "the round grandmother in a gray cardigan and blue denim dress pets the scruffy mongrel dog with an olive collar's head while the scruffy mongrel dog with an olive collar licks the round grandmother in a gray cardigan and blue denim dress's hand."
+     "after": "the round grandmother in a gray cardigan and blue denim dress keeps her hand resting gently on the ball without moving"
     },
     {
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the round grandmother in a gray cardigan and blue denim dress stands on the wooden front porch and gently places her hand on a muddy ball lying on the floor; exactly one person",
+     "before": "the round grandmother in a gray cardigan and blue denim dress stands still on the porch",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Just turn the other cheek.",
+     "after": "the round grandmother in a gray cardigan and blue denim dress keeps her hand on the muddy ball"
+    },
+    {
+     "who": [
+      "june_b22"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the round grandmother in a gray cardigan and blue denim dress holds a book and turns her head away as soft pillows fall near her feet; exactly one person",
+     "before": "the round grandmother in a gray cardigan and blue denim dress holds a book while soft pillows rest on a table",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I will turn the other cheek.",
+     "after": "the round grandmother in a gray cardigan and blue denim dress keeps her head turned away from the fallen pillows"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "an extra animal is described (squirrel) that the picture count does not allow: remove it or use a toy"
+     ],
      "who": [],
      "ref": "F",
      "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the round grandmother in a gray cardigan and blue denim dress sits on a step while the scruffy mongrel dog with an olive collar barks at a squirrel on the fence.; exactly one person and one dog",
@@ -1863,9 +2295,71 @@
      "after": "the round grandmother in a gray cardigan and blue denim dress hums a tune while the scruffy mongrel dog with an olive collar sits and watches the squirrel."
     },
     {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "june_b22",
-      "biscuit_b22"
+      "june_b22"
+     ],
+     "ref": null,
+     "img": "in the school gym, the round grandmother in a gray cardigan and blue denim dress smiles while the scruffy mongrel dog with an olive collar gently spins a soft beach ball around the round grandmother in a gray cardigan and blue denim dress's head.; exactly one person and one dog",
+     "before": "the scruffy mongrel dog with an olive collar barks happily and nudges the ball to start spinning.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We turn the other cheek.",
+     "after": "the round grandmother in a gray cardigan and blue denim dress giggles as the ball stops on the scruffy mongrel dog with an olive collar's nose."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b22"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the round grandmother in a gray cardigan and blue denim dress sits calmly while the scruffy mongrel dog with an olive collar drops a muddy ball and looks guilty.; exactly one person and one dog",
+     "before": "the scruffy mongrel dog with an olive collar wags tail and backs away from the muddy ball.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Do not hit back when hurt.",
+     "after": "the round grandmother in a gray cardigan and blue denim dress pets the scruffy mongrel dog with an olive collar's head while the scruffy mongrel dog with an olive collar licks the round grandmother in a gray cardigan and blue denim dress's hand."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the wooden front porch, the same scene as the reference picture with the same person and nobody else: the round grandmother in a gray cardigan and blue denim dress sits on the wooden front porch step and pats the scruffy mongrel dog with an olive collar who drops the muddy ball and looks guilty; exactly one person and one dog",
+     "before": "the round grandmother in a gray cardigan and blue denim dress sits calmly and the scruffy mongrel dog with an olive collar holds the muddy ball",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Just turn the other cheek.",
+     "after": "the round grandmother in a gray cardigan and blue denim dress pats the scruffy mongrel dog with an olive collar's head and the scruffy mongrel dog with an olive collar rests the ball near its paws"
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b22"
      ],
      "ref": null,
      "img": "in the cozy public library, the round grandmother in a gray cardigan and blue denim dress holds a book while the scruffy mongrel dog with an olive collar accidentally knocks a stack of soft pillows to the floor.; exactly one person and one dog",
@@ -1874,24 +2368,6 @@
      "en": "I will turn the other cheek.",
      "after": "the round grandmother in a gray cardigan and blue denim dress picks up pillows and the scruffy mongrel dog with an olive collar helps carry one."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai706a": {
@@ -1903,8 +2379,81 @@
    "shots": [
     {
      "who": [
-      "ivy_b22",
-      "biscuit_b22"
+      "ivy_b22"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the slim girl with braids in a red cardigan and tan trousers swings a soft foam hammer at a cartoon piggy bank on the hay floor; exactly one person",
+     "before": "the slim girl with braids in a red cardigan and tan trousers raises the hammer high",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We struck it lucky!",
+     "after": "the slim girl with braids in a red cardigan and tan trousers lowers the hammer next to the bank",
+     "en_cu": "We strike it lucky!"
+    },
+    {
+     "who": [
+      "ivy_b22"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the slim girl with braids in a red cardigan and tan trousers bends low to lift the lost toy from the floor with both hands and smiles; exactly one person",
+     "before": "the slim girl with braids in a red cardigan and tan trousers stands looking under the chair",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I found the lost toy by pure luck.",
+     "after": "the slim girl with braids in a red cardigan and tan trousers stands holding the toy up"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a red cardigan and tan trousers bends low to lift a large soft cookie toy from the floor with both hands; exactly one person",
+     "before": "the slim girl with braids in a red cardigan and tan trousers reaches toward the floor with empty hands",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I can strike it lucky for cookies!",
+     "after": "the slim girl with braids in a red cardigan and tan trousers sits up holding the cookie toy close"
+    },
+    {
+     "who": [
+      "ivy_b22"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the slim girl with braids in a red cardigan and tan trousers sits at the booth and waves her hand in a big celebratory gesture over the free ice cream cone; exactly one person",
+     "before": "the slim girl with braids in a red cardigan and tan trousers sits alone at the booth looking at the ice cream cone.",
+     "voice": "a laid-back low-voiced American man",
+     "en": "I managed to strike it lucky today!",
+     "after": "the slim girl with braids in a red cardigan and tan trousers leans back with a big smile and open arms."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The sentence 'I can strike it lucky for cookies!' is grammatically incorrect and unnatural. The idiom 'strike it lucky' is an intransitive phrase describing an event that happens to someone, n"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ivy_b22"
      ],
      "ref": null,
      "img": "in a red barn with hay bales, the slim girl with braids in a red cardigan and tan trousers swings a soft foam hammer at a cartoon piggy bank while the scruffy mongrel dog with an olive collar holds the target, causing the bank to burst open with confetti.; exactly one person and one dog",
@@ -1914,9 +2463,16 @@
      "after": "the slim girl with braids in a red cardigan and tan trousers laughs and the scruffy mongrel dog with an olive collar wags its tail while catching a confetti piece."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "ivy_b22",
-      "biscuit_b22"
+      "ivy_b22"
      ],
      "ref": null,
      "img": "in an office with big windows, the slim girl with braids in a red cardigan and tan trousers looks at a lost toy under a chair, picks it up, and smiles while the scruffy mongrel dog with an olive collar sits nearby looking hopeful.; exactly one person and one dog",
@@ -1926,6 +2482,14 @@
      "after": "the slim girl with braids in a red cardigan and tan trousers hugs the toy and the scruffy mongrel dog with an olive collar jumps up happily."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in an office with big windows, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a red cardigan and tan trousers sits at a desk and pulls a fresh cookie from a hidden box while the scruffy mongrel dog with an olive collar sniffs the air nearby.; exactly one person and one dog",
@@ -1935,9 +2499,16 @@
      "after": "the slim girl with braids in a red cardigan and tan trousers offers the cookie to the scruffy mongrel dog with an olive collar who takes a bite."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "ivy_b22",
-      "biscuit_b22",
       "marcus_b22"
      ],
      "ref": null,
@@ -1947,27 +2518,6 @@
      "en": "I managed to strike it lucky today!",
      "after": "the relaxed man with a shaved head in a lavender polo smiles and the slim girl with braids in a red cardigan and tan trousers takes a bite while the scruffy mongrel dog with an olive collar licks the spoon."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The sentence 'I can strike it lucky for cookies!' is grammatically incorrect and unnatural. The idiom 'strike it lucky' is an intransitive phrase describing an event that happens to someone, n"
    ]
   },
   "bai707a": {
@@ -2208,7 +2758,8 @@
      2,
      0
     ]
-   ]
+   ],
+   "old_shots": []
   },
   "bai707f": {
    "idiom": "the apple doesn't fall far from the tree",
@@ -2351,11 +2902,11 @@
       "arthur_b22"
      ],
      "ref": null,
-     "img": "in the cozy public library, the tall bearded grandfather in a burgundy cap and sweater stands on a small step stool trying to reach a high book; the stool tips and the tall bearded grandfather in a burgundy cap and sweater slides down safely to the rug while holding the book, and the reporter woman in a royal blue trench coat stands close by and smiles, and the lively parrot with a brown bandana perches close by; exactly two people and one parrot",
-     "before": "the tall bearded grandfather in a burgundy cap and sweater stretches up, loses balance, and the stool wobbles before sliding the tall bearded grandfather in a burgundy cap and sweater down gently.",
+     "img": "in the cozy public library, the tall bearded grandfather in a burgundy cap and sweater sits on the rug near the reporter woman in a royal blue trench coat and the lively parrot with a brown bandana; exactly two people and one parrot",
+     "before": "the tall bearded grandfather in a burgundy cap and sweater stands near the rug with a wobbly posture",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "I almost fell flat on my face.",
-     "after": "the tall bearded grandfather in a burgundy cap and sweater smiles, puts the book on a lower shelf, and taps their burgundy cap."
+     "after": "the tall bearded grandfather in a burgundy cap and sweater sits safely on the rug with a surprised expression"
     }
    ],
    "heads": [
@@ -2379,6 +2930,29 @@
    "review": [
     "line 3: The idiom 'fall flat on one's face' is used in the first person ('my face'), but the speaker is Penny ({A}) describing a cake that fell off the table, not Penny falling. The situation describe",
     "line 4: The phrase 'I almost fell flat on my face' implies a near-miss of a physical fall, but the idiom means 'to fail completely.' Arthur successfully retrieved the book without failing. The situati"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 2"
+     ],
+     "who": [
+      "penny_b22",
+      "pepper_b22",
+      "arthur_b22"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall bearded grandfather in a burgundy cap and sweater stands on a small step stool trying to reach a high book; the stool tips and the tall bearded grandfather in a burgundy cap and sweater slides down safely to the rug while holding the book, and the reporter woman in a royal blue trench coat stands close by and smiles, and the lively parrot with a brown bandana perches close by; exactly two people and one parrot",
+     "before": "the tall bearded grandfather in a burgundy cap and sweater stretches up, loses balance, and the stool wobbles before sliding the tall bearded grandfather in a burgundy cap and sweater down gently.",
+     "voice": "a warm elderly American man, gentle gravelly voice",
+     "en": "I almost fell flat on my face.",
+     "after": "the tall bearded grandfather in a burgundy cap and sweater smiles, puts the book on a lower shelf, and taps their burgundy cap."
+    }
    ]
   },
   "bai708f": {
@@ -2504,11 +3078,12 @@
       "ivy_b22"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers stir a toy pot on the ground while the relaxed man with a shaved head in a lavender polo watches safely; leaves swirl; exactly three people",
-     "before": "the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers stand by a toy pot on the grass",
+     "img": "on a trail in the autumn woods, the relaxed man with a shaved head in a lavender polo and the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers point at a large pot on the blanket; exactly three people",
+     "before": "They stand around the pot looking at it",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "This cooking session is a real storm!",
-     "after": "the relaxed man with a shaved head in a lavender polo smiles as the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers wave safely"
+     "en": "We are cooking up a storm!",
+     "after": "They all smile broadly at the pot",
+     "en_cu": "This cooking session is a real storm!"
     }
    ],
    "heads": [
@@ -2554,6 +3129,48 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "This cooking session is a real storm!",
      "after": "the produce seller in an orange striped apron laughs and points to the empty bowls."
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "marcus_b22",
+      "hobbs_b22",
+      "ivy_b22"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers stir a toy pot on the ground while the relaxed man with a shaved head in a lavender polo watches safely; leaves swirl; exactly three people",
+     "before": "the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers stand by a toy pot on the grass",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "This cooking session is a real storm!",
+     "after": "the relaxed man with a shaved head in a lavender polo smiles as the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers wave safely"
+    },
+    {
+     "i": 3,
+     "heads": [
+      3,
+      0
+     ],
+     "why": [
+      "trẻ em trong cảnh nguy hiểm"
+     ],
+     "who": [
+      "marcus_b22",
+      "hobbs_b22",
+      "ivy_b22"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the relaxed man with a shaved head in a lavender polo and the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers stand on the ground with a big pot on a blanket; exactly three people",
+     "before": "the relaxed man with a shaved head in a lavender polo points at the pot while the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers hold spoons",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "This cooking session is a real storm!",
+     "after": "the relaxed man with a shaved head in a lavender polo laughs while the produce seller in an orange striped apron and the slim girl with braids in a red cardigan and tan trousers nod"
     }
    ]
   },

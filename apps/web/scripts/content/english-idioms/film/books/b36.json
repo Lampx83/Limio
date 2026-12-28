@@ -82,8 +82,9 @@
      "img": "in a cozy living room, the young woman with braids in a gray denim jacket sits on a large inflatable boat made of soft fabric while the plump ginger cat wearing a green bandana chews the rope holding it to a wall, making the boat sag.; exactly one person and one cat",
      "before": "the young woman with braids in a gray denim jacket holds the boat steady while the plump ginger cat wearing a green bandana looks at the rope.",
      "voice": "a confident young American woman, lively voice",
-     "en": "I burn my boats!",
-     "after": "the young woman with braids in a gray denim jacket laughs as the boat collapses into a pile of soft fabric."
+     "en": "I burned my boats!",
+     "after": "the young woman with braids in a gray denim jacket laughs as the boat collapses into a pile of soft fabric.",
+     "en_cu": "I burn my boats!"
     },
     {
      "who": [
@@ -155,11 +156,11 @@
       "tilly_b36"
      ],
      "ref": null,
-     "img": "in the garage workshop, the wiry girl with a ponytail in royal blue athletic wear wears a bird costume and squawks loudly while the upright woman in a mustard blazer and trousers points at a real bird in a cage.; exactly two people",
-     "before": "the wiry girl with a ponytail in royal blue athletic wear stands stiffly in the costume and the upright woman in a mustard blazer and trousers gestures toward the bird.",
+     "img": "in the garage workshop, the upright woman in a mustard blazer and trousers points at a bird toy on the floor for the wiry girl with a ponytail in royal blue athletic wear; exactly two people",
+     "before": "both characters stand still looking forward",
      "voice": "a calm authoritative older American woman",
      "en": "You'll sing a different tune.",
-     "after": "the wiry girl with a ponytail in royal blue athletic wear hops in place and the bird in the cage flaps its wings."
+     "after": "the wiry girl with a ponytail in royal blue athletic wear tilts head down looking at the toy"
     },
     {
      "who": [
@@ -198,7 +199,7 @@
    "heads": [
     [
      2,
-     1
+     0
     ],
     [
      2,
@@ -215,6 +216,28 @@
    ],
    "review": [
     "line 3: The idiom 'sing a different tune' means to change one's opinion or behavior after previously refusing or complaining. In this scene, Tilly is simply stating a future intention to fix a bike, n"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 1, kịch bản 2"
+     ],
+     "who": [
+      "harper_b36",
+      "tilly_b36"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the wiry girl with a ponytail in royal blue athletic wear wears a bird costume and squawks loudly while the upright woman in a mustard blazer and trousers points at a real bird in a cage.; exactly two people",
+     "before": "the wiry girl with a ponytail in royal blue athletic wear stands stiffly in the costume and the upright woman in a mustard blazer and trousers gestures toward the bird.",
+     "voice": "a calm authoritative older American woman",
+     "en": "You'll sing a different tune.",
+     "after": "the wiry girl with a ponytail in royal blue athletic wear hops in place and the bird in the cage flaps its wings."
+    }
    ]
   },
   "bai776c": {
@@ -541,20 +564,20 @@
       "tilly_b36"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the lanky boy with dark bangs in a red flannel outfit points to a shelf where the wiry girl with a ponytail in royal blue athletic wear is stacking boxes while the lanky boy with dark bangs in a red flannel outfit mimics holding a giant picture in their hands.; exactly two people",
-     "before": "the lanky boy with dark bangs in a red flannel outfit looks at the shelf and then gestures with big open arms to show the whole view.",
+     "img": "in a bright grocery store aisle, the lanky boy with dark bangs in a red flannel outfit stands and points at a shelf full of boxes, while the wiry girl with a ponytail in royal blue athletic wear stands beside him and holds one cardboard box in both hands; exactly two people",
+     "before": "the lanky boy with dark bangs in a red flannel outfit looks at the shelf and points.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You remember everything you see.",
-     "after": "the lanky boy with dark bangs in a red flannel outfit nods enthusiastically and points at a specific box on the shelf."
+     "after": "the wiry girl with a ponytail in royal blue athletic wear nods and smiles."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl with a ponytail in royal blue athletic wear holds a bag of chips while the lanky boy with dark bangs in a red flannel outfit points at the exact spot on the shelf where the bag was originally placed.; exactly two people",
-     "before": "the wiry girl with a ponytail in royal blue athletic wear looks confused while the lanky boy with dark bangs in a red flannel outfit stands with a proud stance and points with a straight finger.",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the lanky boy with dark bangs in a red flannel outfit stands and points at one empty spot on the shelf, while the wiry girl with a ponytail in royal blue athletic wear stands beside him, holds a bag of chips and looks surprised; exactly two people",
+     "before": "the lanky boy with dark bangs in a red flannel outfit points at the empty spot with a proud smile.",
      "voice": "a dry bored American teenage boy",
      "en": "You saw my photographic memory in action.",
-     "after": "the wiry girl with a ponytail in royal blue athletic wear gasps in surprise and covers their mouth with both hands."
+     "after": "the wiry girl with a ponytail in royal blue athletic wear opens her mouth in surprise."
     },
     {
      "who": [
@@ -563,11 +586,11 @@
       "pepper_b36"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the lively parrot wearing a burgundy bandana balances a large colorful hat on its head while the lanky boy with dark bangs in a red flannel outfit points at the hat and the wiry girl with a ponytail in royal blue athletic wear smiles with hands on hips.; exactly two people and one parrot",
-     "before": "the lively parrot wearing a burgundy bandana tilts its head to the side while the lanky boy with dark bangs in a red flannel outfit leans in to show the hat clearly.",
+     "img": "at the bus stop on a sunny street, the lanky boy with dark bangs in a red flannel outfit stands and points at the lively parrot wearing a burgundy bandana, who stands on the bench with a small colorful hat on its head, while the wiry girl with a ponytail in royal blue athletic wear stands beside him with her hands on her hips and smiles; exactly two people and one parrot",
+     "before": "the lively parrot wearing a burgundy bandana tilts its head to the side.",
      "voice": "a dry bored American teenage boy",
      "en": "That was a true photographic memory.",
-     "after": "the lively parrot wearing a burgundy bandana does a happy little wiggle while the lanky boy with dark bangs in a red flannel outfit and the wiry girl with a ponytail in royal blue athletic wear clap."
+     "after": "the lively parrot wearing a burgundy bandana does a happy little wiggle."
     }
    ],
    "heads": [

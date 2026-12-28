@@ -356,6 +356,11 @@ def adults_first(who):
     return sorted(who, key=lambda w: (book_plan.AGE.get(books.base(w)) or 0) < 13)
 
 
+CAP_SHORT = ", and the old grandfather wears his flat cap over short neat grey hair"
+LEAD_SHORT = "High-end 3d animated family feature film frame, widescreen, crisp sharp detail, warm cinematic lighting"
+KEEP_SHORT = "Keep the same faces, hair, fur, clothes and art style as in the reference pictures"
+
+
 def frame_parts(key):
     """Lời tả và ảnh mẫu (tối đa 3, ảnh đầu quyết định khổ) của một khung phim bài: dùng chung cho 232 và hàng Vidgen."""
     if is_outfit(key):                                              # chân dung đổi trang phục: một ảnh mẫu là chân dung gốc
@@ -394,8 +399,12 @@ def frame_parts(key):
     if kiem_de.public_place(img): blank += f" {PLAIN_SIGNS}"
     blank += reviewer_hint(key)
     tall = " " + faces.heights(present) if faces.heights(present) else ""
-    return (f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}. {keep}. New scene: {img}.{tall}{blank}",
-            refs[:3])
+    lead = f"Animated feature film frame, widescreen cinematic composition, crisp sharp detail, strong readable character silhouettes, {o['style_en']}"
+    rest = f"New scene: {img}.{tall}{blank}"
+    # Hàng Vidgen từ chối lời tả quá PROMPT_MAX (28/12: 22/4108 khung quá dài sau khi thêm câu chiều cao): bỏ dần lời dặn chung, giữ cảnh và chiều cao.
+    tries = [(lead, keep), (lead, keep.replace(cap, CAP_SHORT) if cap else keep), (LEAD_SHORT, keep.replace(cap, CAP_SHORT) if cap else keep), (LEAD_SHORT, KEEP_SHORT)]
+    prompts = [f"{l}. {k}. {rest}" for l, k in tries]
+    return next((p for p in prompts if len(p) <= PROMPT_MAX), prompts[-1]), refs[:3]
 
 
 def via_api(key):

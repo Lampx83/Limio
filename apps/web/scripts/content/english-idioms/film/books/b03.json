@@ -92,11 +92,11 @@
       "dani_b3"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the tall woman in a burgundy blazer pushes a plate of green slime away while the athletic woman in a sky blue windbreaker holds a plate of cookies and shrugs.; exactly two people",
-     "before": "the tall woman in a burgundy blazer takes one look at the green plate and recoils.",
+     "img": "on a quiet city sidewalk, the tall woman in a burgundy blazer and the athletic woman in a sky blue windbreaker hold the plate of cookies together; exactly two people",
+     "before": "both look at the cookies",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I know that food just isn't for you.",
-     "after": "the tall woman in a burgundy blazer smiles and waves a hand in refusal."
+     "after": "the tall woman in a burgundy blazer shakes her head and the athletic woman in a sky blue windbreaker shrugs"
     },
     {
      "who": [],
@@ -137,6 +137,28 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "sai hành động: The tall woman is holding the plate of green slime towards the other character instead of pushing it away."
+     ],
+     "who": [
+      "pennington_b3",
+      "dani_b3"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the tall woman in a burgundy blazer pushes a plate of green slime away while the athletic woman in a sky blue windbreaker holds a plate of cookies and shrugs.; exactly two people",
+     "before": "the tall woman in a burgundy blazer takes one look at the green plate and recoils.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I know that food just isn't for you.",
+     "after": "the tall woman in a burgundy blazer smiles and waves a hand in refusal."
+    }
    ]
   },
   "bai611c": {
@@ -152,11 +174,11 @@
       "rosie_b3"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the man in a white linen suit holds a can of bright blue paint with a blue tongue sticking out while the little girl in a turquoise tunic dress points at the can.; exactly two people",
-     "before": "the man in a white linen suit licks the blue paint off his lips with a large blue tongue.",
+     "img": "on the wooden front porch, the man in a white linen suit holds an open can of white paint and has a little white paint on the tip of his nose while the little girl in a turquoise tunic dress points at the can.; exactly two people",
+     "before": "the man in a white linen suit dabs a little white paint from his nose and grins.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "That is a white lie.",
-     "after": "the little girl in a turquoise tunic dress laughs and shakes her head at the silly blue tongue."
+     "after": "the little girl in a turquoise tunic dress laughs and shakes her head at the silly white nose."
     },
     {
      "who": [
@@ -213,6 +235,28 @@
    ],
    "review": [
     "line 3: The phrase 'This is a white lie for you' is unnatural; a white lie is an action or statement, not an object given to someone. Better: 'I told you a white lie.'"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] white lie thì sao lại sơn xanh có nên thay bằng sơn màu trắng không?"
+     ],
+     "who": [
+      "pike_b3",
+      "rosie_b3"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the man in a white linen suit holds a can of bright blue paint with a blue tongue sticking out while the little girl in a turquoise tunic dress points at the can.; exactly two people",
+     "before": "the man in a white linen suit licks the blue paint off his lips with a large blue tongue.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "That is a white lie.",
+     "after": "the little girl in a turquoise tunic dress laughs and shakes her head at the silly blue tongue."
+    }
    ]
   },
   "bai611a": {
@@ -240,16 +284,16 @@
       "clover_b3"
      ],
      "ref": null,
-     "img": "on the green soccer field, the soft-shouldered man in an olive sweater whispers a secret to the chestnut pony with a yellow halter while the chestnut pony with a yellow halter covers its own ears with its forelegs.; exactly one person and one pony",
+     "img": "on the green soccer field, the soft-shouldered man in an olive sweater bends down and whispers a secret into the ear of the chestnut pony with a yellow halter, which stands on its four hooves with its ears perked forward and its eyes wide.; exactly one person and one pony",
      "before": "the soft-shouldered man in an olive sweater leans in close to share a funny story, and the chestnut pony with a yellow halter looks around nervously.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Please do not say a word to anyone.",
-     "after": "the chestnut pony with a yellow halter nods slowly and puts a hoof over its nose to seal the secret."
+     "after": "the chestnut pony with a yellow halter nods slowly and presses its lips together to keep the secret."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater points to a hidden treasure chest under a tree while the chestnut pony with a yellow halter stands very still with its eyes closed.; exactly one person and one pony",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater holds one finger to his lips while the chestnut pony with a yellow halter stands very still on its four hooves with its mouth closed.; exactly one person and one pony",
      "before": "the soft-shouldered man in an olive sweater leans in to reveal the secret, and the chestnut pony with a yellow halter keeps its lips pressed tight together.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "Remember to keep your mouth shut.",
@@ -286,6 +330,45 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] Ngựa có 2 tay trước"
+     ],
+     "who": [
+      "dalton_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the soft-shouldered man in an olive sweater whispers a secret to the chestnut pony with a yellow halter while the chestnut pony with a yellow halter covers its own ears with its forelegs.; exactly one person and one pony",
+     "before": "the soft-shouldered man in an olive sweater leans in close to share a funny story, and the chestnut pony with a yellow halter looks around nervously.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Please do not say a word to anyone.",
+     "after": "the chestnut pony with a yellow halter nods slowly and puts a hoof over its nose to seal the secret."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] Không phù hợp với thực tế, cây lại mọc ở trong sân vận động"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater points to a hidden treasure chest under a tree while the chestnut pony with a yellow halter stands very still with its eyes closed.; exactly one person and one pony",
+     "before": "the soft-shouldered man in an olive sweater leans in to reveal the secret, and the chestnut pony with a yellow halter keeps its lips pressed tight together.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "Remember to keep your mouth shut.",
+     "after": "the chestnut pony with a yellow halter taps its hoof on the ground to show it understands the rule."
+    }
    ]
   },
   "bai611d": {
@@ -322,8 +405,8 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie throws a soft foam ball into the pond, splashing a duck, then smiles as the duck nudges the ball back, while the policewoman in a red utility jacket stands nearby.; exactly two people",
-     "before": "the chubby boy in a purple hoodie winds up and tosses the ball gently.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie sits on the grass and rolls a soft foam ball along the ground toward one white duck standing on the grass, while the policewoman in a red utility jacket stands nearby.; exactly two people",
+     "before": "the chubby boy in a purple hoodie holds the ball with both hands and looks at the duck.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "I am taking a chance with the duck.",
      "after": "the chubby boy in a purple hoodie waves at the duck while the policewoman in a red utility jacket smiles."
@@ -480,6 +563,23 @@
      "voice": "a firm friendly American policewoman",
      "en": "I will take a chance and try.",
      "after": "the chubby boy in a purple hoodie smiles and hugs the ball as the policewoman in a red utility jacket claps softly"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "[Không đạt] Cái hồ vịt bé, không phù hợp, cảnh trước không có mà cảnh này lại có"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie throws a soft foam ball into the pond, splashing a duck, then smiles as the duck nudges the ball back, while the policewoman in a red utility jacket stands nearby.; exactly two people",
+     "before": "the chubby boy in a purple hoodie winds up and tosses the ball gently.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "I am taking a chance with the duck.",
+     "after": "the chubby boy in a purple hoodie waves at the duck while the policewoman in a red utility jacket smiles."
     }
    ]
   },
@@ -530,7 +630,7 @@
       "alfie_b3"
      ],
      "ref": null,
-     "img": "in an office with big windows, the elegant woman in a royal blue dress hands a broken blue toy to the chubby boy in a purple hoodie who nods while the chestnut pony with a yellow halter watches from the door.; exactly two people and one pony",
+     "img": "in an office with big windows, the elegant woman in a royal blue dress and the chubby boy in a purple hoodie hold a large simple blue wooden toy car with one wheel off between them, and the chestnut pony with a yellow halter stands on all four hooves beside the desk on the left; only one pony in the whole picture; exactly two people and one pony",
      "before": "the elegant woman in a royal blue dress smiles at the chubby boy in a purple hoodie and the chubby boy in a purple hoodie looks at the broken toy.",
      "voice": "a calm kind American woman doctor",
      "en": "Let us keep it real.",
@@ -554,6 +654,50 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "[Không đạt] Món đồ chơi nhìn không rõ ràng lắm"
+     ],
+     "who": [
+      "amara_b3",
+      "clover_b3",
+      "alfie_b3"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the elegant woman in a royal blue dress hands a broken blue toy to the chubby boy in a purple hoodie who nods while the chestnut pony with a yellow halter watches from the door.; exactly two people and one pony",
+     "before": "the elegant woman in a royal blue dress smiles at the chubby boy in a purple hoodie and the chubby boy in a purple hoodie looks at the broken toy.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Let us keep it real.",
+     "after": "the chubby boy in a purple hoodie smiles and the chestnut pony with a yellow halter wags its tail."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "thêm con ngựa thứ hai có tay người"
+     ],
+     "who": [
+      "amara_b3",
+      "clover_b3",
+      "alfie_b3"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the elegant woman in a royal blue dress hands a large simple blue wooden toy car with one wheel off to the chubby boy in a purple hoodie while the chestnut pony with a yellow halter watches from the door.; exactly two people and one pony",
+     "before": "the elegant woman in a royal blue dress smiles at the chubby boy in a purple hoodie and the chubby boy in a purple hoodie looks at the broken toy.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Let us keep it real.",
+     "after": "the chubby boy in a purple hoodie smiles and the chestnut pony with a yellow halter wags its tail."
+    }
    ]
   },
   "bai612a": {
@@ -581,7 +725,7 @@
       "pennington_b3"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the tall woman in a burgundy blazer holds a red umbrella while the man in a white linen suit looks at a small, squishy toy bear.; exactly two people",
+     "img": "at the bus stop on a sunny street, the tall woman in a burgundy blazer holds one open red umbrella above her head while the man in a white linen suit looks at a small, squishy toy bear.; exactly two people",
      "before": "the tall woman in a burgundy blazer taps the toy bear gently and smiles at the man in a white linen suit.",
      "voice": "a shrill gossipy older American woman",
      "en": "Remember that the weather might change soon.",
@@ -666,6 +810,26 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "Bear in mind I am not a bear.",
      "after": "the tall woman in a burgundy blazer nods and smiles gently."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] người phụ nữ có 2 ô l"
+     ],
+     "who": [
+      "pike_b3",
+      "pennington_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the tall woman in a burgundy blazer holds a red umbrella while the man in a white linen suit looks at a small, squishy toy bear.; exactly two people",
+     "before": "the tall woman in a burgundy blazer taps the toy bear gently and smiles at the man in a white linen suit.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Remember that the weather might change soon.",
+     "after": "the man in a white linen suit nods and tucks the toy into a pocket."
     }
    ]
   },
@@ -833,11 +997,11 @@
       "clover_b3"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the policewoman in a red utility jacket balances a giant frosted cake on the chestnut pony with a yellow halter's back while holding a literal giant red spoon.; exactly one person and one pony",
-     "before": "the policewoman in a red utility jacket struggles to walk while holding the cake and spoon.",
+     "img": "on a quiet city sidewalk, the policewoman in a red utility jacket stands on the pavement holding a giant red spoon beside the chestnut pony with a yellow halter, which carries a frosted cake on a flat tray on its back.; exactly one person and one pony",
+     "before": "the policewoman in a red utility jacket steadies the cake on the pony with one hand and holds the spoon in the other.",
      "voice": "a firm friendly American policewoman",
      "en": "that is the icing on the cake",
-     "after": "the chestnut pony with a yellow halter giggles and does a happy spin with the spoon."
+     "after": "the chestnut pony with a yellow halter giggles and does a happy little trot."
     },
     {
      "who": [
@@ -845,11 +1009,11 @@
       "clover_b3"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the policewoman in a red utility jacket holds a bag of apples and points to a free cup of juice on the counter, while the chestnut pony with a yellow halter stands nearby; exactly one person and one pony",
-     "before": "the policewoman in a red utility jacket looks at the apples with a happy smile.",
+     "img": "at the outdoor fruit market, the policewoman in a red utility jacket hugs a big bag of apples and raises a huge glass of orange juice with a delighted smile beside the chestnut pony with a yellow halter, in front of tall heaps of fruit; exactly one person and one pony",
+     "before": "the policewoman in a red utility jacket looks at the juice.",
      "voice": "a firm friendly American policewoman",
      "en": "Free juice makes this great day even better",
-     "after": "the chestnut pony with a yellow halter sniffs the juice and wiggles their ears."
+     "after": "the chestnut pony with a yellow halter bobs its head."
     },
     {
      "who": [],
@@ -893,6 +1057,48 @@
    ],
    "review": [
     "line 4: The idiom is used incorrectly. The blue ribbon is the main achievement, and the hat is an extra bonus, but the sentence 'Your hat is the icing on the cake' implies the hat is the only good thi"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người soát: chữ méo trên biển sạp chợ; tả nơi không bảng, không biển"
+     ],
+     "who": [
+      "grace_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the policewoman in a red utility jacket holds a bag of apples and points to a free cup of juice on the counter, while the chestnut pony with a yellow halter stands nearby; exactly one person and one pony",
+     "before": "the policewoman in a red utility jacket looks at the apples with a happy smile.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Free juice makes this great day even better",
+     "after": "the chestnut pony with a yellow halter sniffs the juice and wiggles their ears."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] tay người mọc ở chỗ con ngựa"
+     ],
+     "who": [
+      "grace_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the policewoman in a red utility jacket balances a giant frosted cake on the chestnut pony with a yellow halter's back while holding a literal giant red spoon.; exactly one person and one pony",
+     "before": "the policewoman in a red utility jacket struggles to walk while holding the cake and spoon.",
+     "voice": "a firm friendly American policewoman",
+     "en": "that is the icing on the cake",
+     "after": "the chestnut pony with a yellow halter giggles and does a happy spin with the spoon."
+    }
    ]
   },
   "bai613a": {
@@ -1002,11 +1208,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit and the soft-shouldered man in an olive sweater try to lift a heavy but soft beanbag chair over a high shelf together.; exactly two people",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit and the soft-shouldered man in an olive sweater stand and lift one big soft beanbag chair together, each holding it with both hands.; exactly two people",
      "before": "They lift the beanbag slowly and carefully.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "We will stick it out together.",
-     "after": "The beanbag lands safely on the shelf."
+     "after": "They set the beanbag down on the floor and smile."
     },
     {
      "who": [
@@ -1039,6 +1245,25 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] Lỗi ảnh: Sai tay, chân, mặt."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit and the soft-shouldered man in an olive sweater try to lift a heavy but soft beanbag chair over a high shelf together.; exactly two people",
+     "before": "They lift the beanbag slowly and carefully.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We will stick it out together.",
+     "after": "The beanbag lands safely on the shelf."
+    }
    ]
   },
   "bai613d": {
@@ -1057,8 +1282,9 @@
      "img": "in a cozy living room, the wiry girl in a lavender jacket wears a tiny backpack while the fluffy cat with a brown collar sits on a giant inflatable anchor, both struggling to move a small toy boat.; exactly one person and one cat",
      "before": "the wiry girl in a lavender jacket tugs hard on the boat's rope while the fluffy cat with a brown collar leans forward, making the boat wobble.",
      "voice": "a bold energetic eight-year-old American girl",
-     "en": "I need to pull your weight!",
-     "after": "the wiry girl in a lavender jacket lets go and the boat floats away; the fluffy cat with a brown collar slips and lands on its back."
+     "en": "I need to pull my weight!",
+     "after": "the wiry girl in a lavender jacket lets go and the boat floats away; the fluffy cat with a brown collar slips and lands on its back.",
+     "en_cu": "I need to pull your weight!"
     },
     {
      "who": [
@@ -1066,7 +1292,7 @@
       "marmalade_b3"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the wiry girl in a lavender jacket and the fluffy cat with a brown collar try to carry a fallen log across a small stream; the wiry girl in a lavender jacket pushes from one side while the fluffy cat with a brown collar pushes from the other.; exactly one person and one cat",
+     "img": "on a trail in the autumn woods, the wiry girl in a lavender jacket pushes one end of a short fallen log with both hands while the fluffy cat with a brown collar rests its two front paws on the other end of the log, on dry ground.; exactly one person and one cat",
      "before": "the wiry girl in a lavender jacket strains with a determined face while the fluffy cat with a brown collar pushes with its paws, sliding on a leaf.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "We must share the heavy load.",
@@ -1075,11 +1301,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the wiry girl in a lavender jacket and the fluffy cat with a brown collar pull a heavy wagon filled with apples; the fluffy cat with a brown collar stops and sits down while the wiry girl in a lavender jacket looks at the empty space behind the wagon.; exactly one person and one cat",
-     "before": "the wiry girl in a lavender jacket pulls hard on the rope while the fluffy cat with a brown collar sits still watching a squirrel.",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the wiry girl in a lavender jacket and the fluffy cat with a brown collar push a short fallen log together on a trail in the autumn woods; exactly one person and one cat",
+     "before": "both rest paws or hands on the log",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You aren't pulling your weight.",
-     "after": "the fluffy cat with a brown collar gets up and helps push the wagon; both move forward happily."
+     "after": "the wiry girl in a lavender jacket pushes harder while the fluffy cat with a brown collar rests paws"
     },
     {
      "who": [
@@ -1115,6 +1341,45 @@
    ],
    "review": [
     "line 3: The idiom 'pull your weight' is used correctly in the dialogue, but the visual description contains a logical error for the idiom's meaning. The scene describes {B} sitting down while {A} look"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] Khúc gỗ khiêng không đúng"
+     ],
+     "who": [
+      "tilly_b3",
+      "marmalade_b3"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the wiry girl in a lavender jacket and the fluffy cat with a brown collar try to carry a fallen log across a small stream; the wiry girl in a lavender jacket pushes from one side while the fluffy cat with a brown collar pushes from the other.; exactly one person and one cat",
+     "before": "the wiry girl in a lavender jacket strains with a determined face while the fluffy cat with a brown collar pushes with its paws, sliding on a leaf.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "We must share the heavy load.",
+     "after": "the wiry girl in a lavender jacket smiles as the fluffy cat with a brown collar successfully nudges the log onto a rock."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "sai hành động: The cat is sitting down but not pulling the wagon, and the girl is pushing it rather than looking at an empty space behind it."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the wiry girl in a lavender jacket and the fluffy cat with a brown collar pull a heavy wagon filled with apples; the fluffy cat with a brown collar stops and sits down while the wiry girl in a lavender jacket looks at the empty space behind the wagon.; exactly one person and one cat",
+     "before": "the wiry girl in a lavender jacket pulls hard on the rope while the fluffy cat with a brown collar sits still watching a squirrel.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You aren't pulling your weight.",
+     "after": "the fluffy cat with a brown collar gets up and helps push the wagon; both move forward happily."
+    }
    ]
   },
   "bai613e": {
@@ -1142,7 +1407,7 @@
       "rosie_b3"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the man in a white linen suit holds a wrench and fixes a blue bike while the little girl in a turquoise tunic dress sits on a red bike wearing the same turquoise tunic dress, mimicking the man in a white linen suit's posture.; exactly two people",
+     "img": "in a bicycle repair shop, the man in a white linen suit kneels and turns a wrench on a blue bicycle on the left while the little girl in a turquoise tunic dress kneels and turns a small wrench on a small red bicycle on the right, copying him.; exactly two people",
      "before": "the man in a white linen suit stops working and looks at the little girl in a turquoise tunic dress with a gentle smile.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I just want to do what you do.",
@@ -1151,11 +1416,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit puts on a red helmet and the little girl in a turquoise tunic dress immediately puts on an identical red helmet while holding a matching red bike pump.; exactly two people",
-     "before": "the little girl in a turquoise tunic dress looks at the man in a white linen suit and copies the way the man in a white linen suit adjusts the helmet strap.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit and the little girl in a turquoise tunic dress stand side by side with the same red bicycle helmet on, both arms folded across the chest; exactly two people",
+     "before": "the man in a white linen suit looks at the little girl in a turquoise tunic dress",
      "voice": "a smooth boastful American man in his fifties",
      "en": "Stop being a copycat and try something new.",
-     "after": "the little girl in a turquoise tunic dress takes off the helmet and tries a different hat."
+     "after": "the man in a white linen suit and the little girl in a turquoise tunic dress smile"
     },
     {
      "who": [
@@ -1224,6 +1489,60 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "You are such a copycat.",
      "after": "the man in a white linen suit smiles while the little girl in a turquoise tunic dress looks shy."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] 2 x eddapj bị dính vào nhau"
+     ],
+     "who": [
+      "pike_b3",
+      "rosie_b3"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the man in a white linen suit holds a wrench and fixes a blue bike while the little girl in a turquoise tunic dress sits on a red bike wearing the same turquoise tunic dress, mimicking the man in a white linen suit's posture.; exactly two people",
+     "before": "the man in a white linen suit stops working and looks at the little girl in a turquoise tunic dress with a gentle smile.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I just want to do what you do.",
+     "after": "the man in a white linen suit nods and hands the little girl in a turquoise tunic dress a small tool."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] Xe đapj sai rồi, mũ bảo hiểm cũng ko đúng"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit puts on a red helmet and the little girl in a turquoise tunic dress immediately puts on an identical red helmet while holding a matching red bike pump.; exactly two people",
+     "before": "the little girl in a turquoise tunic dress looks at the man in a white linen suit and copies the way the man in a white linen suit adjusts the helmet strap.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Stop being a copycat and try something new.",
+     "after": "the little girl in a turquoise tunic dress takes off the helmet and tries a different hat."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the man in a white linen suit and the little girl in a turquoise tunic dress each wear an identical red bicycle helmet on their head and each touch the helmet strap in the same way.; exactly two people",
+     "before": "the little girl in a turquoise tunic dress looks at the man in a white linen suit and copies the way the man in a white linen suit adjusts the helmet strap.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Stop being a copycat and try something new.",
+     "after": "the little girl in a turquoise tunic dress takes off the helmet and tries a different hat."
     }
    ]
   },
@@ -1261,8 +1580,8 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the wiry girl in a lavender jacket and the fluffy cat with a brown collar watch a rolling jar stop on the edge of a table before falling.; exactly one person and one cat",
-     "before": "the fluffy cat with a brown collar bumps a glass jar of jam rolling towards the table edge.",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the wiry girl in a lavender jacket holds with both hands a round glass cookie jar full of cookies at the edge of a wooden table while the fluffy cat with a brown collar looks on.; exactly one person and one cat",
+     "before": "the fluffy cat with a brown collar bumps the glass cookie jar toward the table edge.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "We stopped it in the nick of time.",
      "after": "the wiry girl in a lavender jacket sighs with relief and the fluffy cat with a brown collar gently nudges the jar back."
@@ -1273,7 +1592,7 @@
       "marmalade_b3"
      ],
      "ref": null,
-     "img": "in a flower garden, the wiry girl in a lavender jacket catches a falling butterfly net with the fluffy cat with a brown collar inside just before it hits the ground.; exactly one person and one cat",
+     "img": "in a flower garden, the wiry girl in a lavender jacket kneels on the grass and hugs one tipped terracotta flower pot with both arms, holding it safe and sighing with relief, while the fluffy cat with a brown collar sits beside the girl and watches with wide eyes; exactly one flower pot, one person and one cat",
      "before": "the fluffy cat with a brown collar hops into a net that tips over towards the flower bed.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I got you in the nick of time.",
@@ -1297,6 +1616,65 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] Chiệc lọ không thật"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the wiry girl in a lavender jacket and the fluffy cat with a brown collar watch a rolling jar stop on the edge of a table before falling.; exactly one person and one cat",
+     "before": "the fluffy cat with a brown collar bumps a glass jar of jam rolling towards the table edge.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "We stopped it in the nick of time.",
+     "after": "the wiry girl in a lavender jacket sighs with relief and the fluffy cat with a brown collar gently nudges the jar back."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "ảnh không ra nghĩa «vừa kịp lúc»"
+     ],
+     "who": [
+      "tilly_b3",
+      "marmalade_b3"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the wiry girl in a lavender jacket catches a falling butterfly net with the fluffy cat with a brown collar inside just before it hits the ground.; exactly one person and one cat",
+     "before": "the fluffy cat with a brown collar hops into a net that tips over towards the flower bed.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I got you in the nick of time.",
+     "after": "the wiry girl in a lavender jacket holds the fluffy cat with a brown collar safely and the fluffy cat with a brown collar wags its tail happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "thừa một chậu hoa lơ lửng"
+     ],
+     "who": [
+      "tilly_b3",
+      "marmalade_b3"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the wiry girl in a lavender jacket catches one falling terracotta flower pot with both hands just above the grass while the fluffy cat with a brown collar sits nearby and watches with wide eyes; exactly one person and one cat",
+     "before": "the fluffy cat with a brown collar hops into a net that tips over towards the flower bed.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I got you in the nick of time.",
+     "after": "the wiry girl in a lavender jacket holds the fluffy cat with a brown collar safely and the fluffy cat with a brown collar wags its tail happily."
+    }
    ]
   },
   "bai613f": {
@@ -1312,11 +1690,11 @@
       "pennington_b3"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the farmer in a coral flannel shirt throws his cap high into a basket of apples while the tall woman in a burgundy blazer watches with a grin.; exactly two people",
-     "before": "the farmer in a coral flannel shirt looks confused, holding his cap above his head, then flings it upward.",
+     "img": "at the outdoor fruit market, the farmer in a coral flannel shirt lifts his own straw hat high off his head with one hand beside a basket of apples while the tall woman in a burgundy blazer watches with a grin.; exactly two people",
+     "before": "the farmer in a coral flannel shirt touches the brim of his hat, then lifts it up.",
      "voice": "a slow rumbling rural American man",
      "en": "Why would I pitch in like this?",
-     "after": "the farmer in a coral flannel shirt catches the falling cap on his head as the tall woman in a burgundy blazer laughs."
+     "after": "the farmer in a coral flannel shirt puts the hat back on his head as the tall woman in a burgundy blazer laughs."
     },
     {
      "who": [
@@ -1333,11 +1711,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer stand side by side and push the hay bale across the grass with both hands, leaning forward.; exactly two people",
-     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer put their hands on the bale and lean in.",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer bend low behind the hay bale lying flat on the grass and push it forward together with all four hands; exactly two people",
+     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer take a breath.",
      "voice": "a slow rumbling rural American man",
      "en": "Let us pitch in to get it moving.",
-     "after": "the bale slides forward and they smile at each other."
+     "after": "the tall woman in a burgundy blazer wipes his forehead and smiles."
     },
     {
      "who": [
@@ -1346,8 +1724,8 @@
       "clover_b3"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the farmer in a coral flannel shirt, the tall woman in a burgundy blazer, and the chestnut pony with a yellow halter lift a fallen flower pot together on the sidewalk.; exactly two people and one pony",
-     "before": "the chestnut pony with a yellow halter nudges the pot with a hoof while the farmer in a coral flannel shirt and the tall woman in a burgundy blazer look at it.",
+     "img": "on a quiet city sidewalk, the farmer in a coral flannel shirt and the tall woman in a burgundy blazer set a large terracotta flower pot upright together, each holding one side with both hands, while the chestnut pony with a yellow halter stands a step away and watches.; exactly two people and one pony",
+     "before": "the chestnut pony with a yellow halter sniffs at the fallen pot while the farmer in a coral flannel shirt and the tall woman in a burgundy blazer look at it.",
      "voice": "a shrill gossipy older American woman",
      "en": "Everyone, pitch in to lift this pot up.",
      "after": "the chestnut pony with a yellow halter whinnies happily as the pot is safely lifted."
@@ -1428,6 +1806,64 @@
      "voice": "a slow rumbling rural American man",
      "en": "Let us pitch in to get it moving.",
      "after": "the bale moves and they smile"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người soát: gần y hệt cảnh 2 dù cảnh 3 là đẩy kiện rơm"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same two people and nobody else: the farmer in a coral flannel shirt and the tall woman in a burgundy blazer stand side by side and push the hay bale across the grass with both hands, leaning forward.; exactly two people",
+     "before": "the farmer in a coral flannel shirt and the tall woman in a burgundy blazer put their hands on the bale and lean in.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Let us pitch in to get it moving.",
+     "after": "the bale slides forward and they smile at each other."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] tay cầm mũ bị sai"
+     ],
+     "who": [
+      "joe_b3",
+      "pennington_b3"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the farmer in a coral flannel shirt throws his cap high into a basket of apples while the tall woman in a burgundy blazer watches with a grin.; exactly two people",
+     "before": "the farmer in a coral flannel shirt looks confused, holding his cap above his head, then flings it upward.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Why would I pitch in like this?",
+     "after": "the farmer in a coral flannel shirt catches the falling cap on his head as the tall woman in a burgundy blazer laughs."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "[Không đạt] Ngựa và cái xô bị sai"
+     ],
+     "who": [
+      "joe_b3",
+      "pennington_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the farmer in a coral flannel shirt, the tall woman in a burgundy blazer, and the chestnut pony with a yellow halter lift a fallen flower pot together on the sidewalk.; exactly two people and one pony",
+     "before": "the chestnut pony with a yellow halter nudges the pot with a hoof while the farmer in a coral flannel shirt and the tall woman in a burgundy blazer look at it.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Everyone, pitch in to lift this pot up.",
+     "after": "the chestnut pony with a yellow halter whinnies happily as the pot is safely lifted."
     }
    ]
   },
@@ -1619,16 +2055,16 @@
       "grace_b3"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the tall woman in a burgundy blazer sits with a sad face holding a broken crayon while the policewoman in a red utility jacket points to a nearby shop window display.; exactly two people",
-     "before": "the tall woman in a burgundy blazer sighs and looks at the floor.",
+     "img": "in a sunny school classroom, the tall woman in a burgundy blazer hugs a big colorful shopping bag with a delighted smile beside the policewoman in a red utility jacket, a grown-up blonde woman with a long braid and as tall as the other woman, who claps happily; exactly two people",
+     "before": "the tall woman in a burgundy blazer sighs and looks down.",
      "voice": "a firm friendly American policewoman",
      "en": "Buying new things can make you feel better.",
-     "after": "the tall woman in a burgundy blazer stands up and smiles at the display."
+     "after": "the tall woman in a burgundy blazer beams and the policewoman in a red utility jacket nods."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the tall woman in a burgundy blazer walks out of the classroom holding a colorful paper bag while the policewoman in a red utility jacket gives a thumbs up.; exactly two people",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the tall woman in a burgundy blazer walks out of the classroom holding a colorful paper bag while the grown-up blonde woman with a long braid in a red utility jacket, as tall as the other woman, gives a thumbs up.; exactly two people",
      "before": "the tall woman in a burgundy blazer walks to the door with a happy skip.",
      "voice": "a shrill gossipy older American woman",
      "en": "I needed some retail therapy.",
@@ -1665,6 +2101,28 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "cô cảnh sát bị vẽ thành con trai, chỉ tay vào tranh"
+     ],
+     "who": [
+      "pennington_b3",
+      "grace_b3"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the tall woman in a burgundy blazer sits with a sad face holding a broken crayon while the policewoman in a red utility jacket points to a nearby shop window display.; exactly two people",
+     "before": "the tall woman in a burgundy blazer sighs and looks at the floor.",
+     "voice": "a firm friendly American policewoman",
+     "en": "Buying new things can make you feel better.",
+     "after": "the tall woman in a burgundy blazer stands up and smiles at the display."
+    }
    ]
   },
   "bai615a": {
@@ -1680,11 +2138,11 @@
       "clover_b3"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the man in a white linen suit tries to ride a tiny unicycle while the chestnut pony with a yellow halter wears a white suit and holds a literal whistle.; exactly one person and one pony",
-     "before": "the man in a white linen suit wobbles on the unicycle while the chestnut pony with a yellow halter chews the handlebars of the suit.",
+     "img": "in a bicycle repair shop, the man in a white linen suit rides a tiny unicycle while the chestnut pony with a yellow halter stands beside him on its four hooves with a toy whistle hanging on a cord around its neck.; exactly one person and one pony",
+     "before": "the man in a white linen suit wobbles on the tiny unicycle while the chestnut pony with a yellow halter watches.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "You have to play by the rules",
-     "after": "the chestnut pony with a yellow halter drops the whistle and the man in a white linen suit falls gently into foam."
+     "after": "the whistle swings on its cord and the man in a white linen suit falls gently into soft foam."
     },
     {
      "who": [
@@ -1701,11 +2159,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the man in a white linen suit helps the chestnut pony with a yellow halter put on a referee shirt while the chestnut pony with a yellow halter nods and holds a toy whistle.; exactly one person and one pony",
-     "before": "the man in a white linen suit adjusts the shirt and the chestnut pony with a yellow halter stands tall.",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the man in a white linen suit stands beside the chestnut pony with a yellow halter, holding a whistle at his lips with one hand, the other arm hanging down; exactly one person and one pony",
+     "before": "the man in a white linen suit looks at the chestnut pony with a yellow halter",
      "voice": "a smooth boastful American man in his fifties",
      "en": "We just play by the rules",
-     "after": "the chestnut pony with a yellow halter blows the toy whistle loudly."
+     "after": "the man in a white linen suit nods"
     },
     {
      "who": [
@@ -1737,6 +2195,62 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] Ngựa có tay"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the man in a white linen suit helps the chestnut pony with a yellow halter put on a referee shirt while the chestnut pony with a yellow halter nods and holds a toy whistle.; exactly one person and one pony",
+     "before": "the man in a white linen suit adjusts the shirt and the chestnut pony with a yellow halter stands tall.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We just play by the rules",
+     "after": "the chestnut pony with a yellow halter blows the toy whistle loudly."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "ngựa có tay người"
+     ],
+     "who": [
+      "pike_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "in a bicycle repair shop, the man in a white linen suit tries to ride a tiny unicycle while the chestnut pony with a yellow halter wears a white suit and holds a literal whistle.; exactly one person and one pony",
+     "before": "the man in a white linen suit wobbles on the unicycle while the chestnut pony with a yellow halter chews the handlebars of the suit.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "You have to play by the rules",
+     "after": "the chestnut pony with a yellow halter drops the whistle and the man in a white linen suit falls gently into foam."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on the green soccer field, the same scene as the reference picture with the same person and nobody else: the man in a white linen suit smooths a black and white striped referee shirt on the chestnut pony with a yellow halter, which stands on its four hooves and nods with a toy whistle hanging on a cord around its neck.; exactly one person and one pony",
+     "before": "the man in a white linen suit adjusts the shirt and the chestnut pony with a yellow halter stands tall.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "We just play by the rules",
+     "after": "the toy whistle swings on its cord as the chestnut pony with a yellow halter nods proudly."
+    }
    ]
   },
   "bai615b": {
@@ -1849,11 +2363,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a royal blue dress and the chubby boy in a purple hoodie walk back to the start of a long sidewalk path after the chubby boy in a purple hoodie accidentally rolled a ball into the pond.; exactly two people",
-     "before": "the chubby boy in a purple hoodie looks sad holding an empty hand while the elegant woman in a royal blue dress gestures toward the starting line of the path.",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a royal blue dress shows the chubby boy in a purple hoodie a fresh folded kite; exactly two people",
+     "before": "the chubby boy in a purple hoodie holds a broken blue kite with both hands",
      "voice": "a calm kind American woman doctor",
      "en": "Let us go back to square one.",
-     "after": "the chubby boy in a purple hoodie runs ahead happily to pick up a new ball."
+     "after": "the chubby boy in a purple hoodie looks up at the elegant woman in a royal blue dress with hope"
     },
     {
      "who": [
@@ -1880,7 +2394,7 @@
     ],
     [
      2,
-     3
+     0
     ],
     [
      2,
@@ -1926,6 +2440,57 @@
      "voice": "a calm kind American woman doctor",
      "en": "We must go back to square one.",
      "after": "the chubby boy in a purple hoodie nods and touches the box."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      3
+     ],
+     "why": [
+      "[Không đạt] cảnh này bị khác so với cảnh trước"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the elegant woman in a royal blue dress and the chubby boy in a purple hoodie walk back to the start of a long sidewalk path after the chubby boy in a purple hoodie accidentally rolled a ball into the pond.; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks sad holding an empty hand while the elegant woman in a royal blue dress gestures toward the starting line of the path.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Let us go back to square one.",
+     "after": "the chubby boy in a purple hoodie runs ahead happily to pick up a new ball."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      3
+     ],
+     "why": [
+      "người phụ nữ có ba tay"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie holds one new blue kite with both hands and smiles while the elegant woman in a royal blue dress points back to the start of the path.; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks at the new kite, then at the path.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Let us go back to square one.",
+     "after": "the chubby boy in a purple hoodie holds the kite up happily."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      3
+     ],
+     "why": [
+      "sai hành động: The boy is holding the kite with only one hand instead of both."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie holds one new blue kite with both hands and smiles while the elegant woman in a royal blue dress stands beside him with her two hands folded in front of her waist; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks at the new kite, then smiles.",
+     "voice": "a calm kind American woman doctor",
+     "en": "Let us go back to square one.",
+     "after": "the chubby boy in a purple hoodie holds the kite up happily."
     }
    ]
   },
@@ -2203,7 +2768,7 @@
       "grace_b3"
      ],
      "ref": null,
-     "img": "in the school gym, the chubby boy in a purple hoodie balances a giant plush ball on their head while the policewoman in a red utility jacket points at the ball with a worried smile.; exactly two people",
+     "img": "in the school gym, the chubby boy in a purple hoodie balances a giant plush ball on their head while the policewoman in a red utility jacket and tan cargo trousers points at the ball with a worried smile.; exactly two people",
      "before": "the chubby boy in a purple hoodie tries to do a circus act with a soft toy but looks wobbly.",
      "voice": "a firm friendly American policewoman",
      "en": "Let's just play it safe today.",
@@ -2223,12 +2788,12 @@
     },
     {
      "who": [],
-     "ref": "F",
-     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie and the policewoman in a red utility jacket watch a gentle rain fall on a small potted plant without going outside.; exactly two people",
-     "before": "the chubby boy in a purple hoodie reaches for the door handle but stops when rain starts.",
+     "ref": null,
+     "img": "on the wooden front porch, the chubby boy in a purple hoodie and the policewoman in a red utility jacket and tan cargo trousers stand on the wooden front porch with hands on hips watching rain fall on a small potted plant; exactly two people",
+     "before": "rain falls on the plant",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "We will play it safe inside.",
-     "after": "the policewoman in a red utility jacket waves from the porch window as rain falls."
+     "after": "the chubby boy in a purple hoodie points to the plant then the policewoman in a red utility jacket nods"
     },
     {
      "who": [
@@ -2264,6 +2829,61 @@
    ],
    "review": [
     "line 4: The situation (reading quietly while a dog sleeps) does not match the idiom's meaning of avoiding risk or danger; staying quiet is about being polite or not disturbing others, not about safety"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "hai người đổi thìa, không ngắm mưa"
+     ],
+     "who": [],
+     "ref": null,
+     "img": "on the wooden front porch, the same scene as the reference picture with the same two people and nobody else: the chubby boy in a purple hoodie and the policewoman in a red utility jacket watch a gentle rain fall on a small potted plant without going outside.; exactly two people",
+     "before": "the chubby boy in a purple hoodie reaches for the door handle but stops when rain starts.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We will play it safe inside.",
+     "after": "the policewoman in a red utility jacket waves from the porch window as rain falls."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 0, kịch bản 2",
+      "con vật: thấy 2, kịch bản 0"
+     ],
+     "who": [],
+     "ref": null,
+     "img": "on the wooden front porch, the chubby boy in a purple hoodie and the policewoman in a red utility jacket sit together on a soft rug beside the open front door and watch the gentle rain outside, both smiling; exactly two people",
+     "before": "the chubby boy in a purple hoodie looks at the rain and holds still.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We will play it safe inside.",
+     "after": "the policewoman in a red utility jacket pats the rug and the chubby boy in a purple hoodie smiles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 0, kịch bản 2",
+      "con vật: thấy 2, kịch bản 0"
+     ],
+     "who": [],
+     "ref": null,
+     "img": "on the wooden front porch, the chubby boy in a purple hoodie and the policewoman in a red utility jacket stand on the wooden front porch and point at a small potted plant without going outside; exactly two people",
+     "before": "the chubby boy in a purple hoodie and the policewoman in a red utility jacket stand still on the porch looking at the plant.",
+     "voice": "a very small American boy, high sweet voice, simple words",
+     "en": "We will play it safe inside.",
+     "after": "the chubby boy in a purple hoodie and the policewoman in a red utility jacket nod together while pointing at the plant."
+    }
    ]
   },
   "bai614b": {
@@ -2300,7 +2920,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater makes a cross with two fingers while looking at the cooling cookies, while the fluffy cat with a brown collar stands nearby; exactly one person and one cat",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater clasps both hands together under his chin and looks hopefully at the cooling cookies with a wishful smile, and the fluffy cat with a brown collar stands nearby; exactly one person and one cat",
      "before": "The timer beeps and the soft-shouldered man in an olive sweater checks the cookies while the fluffy cat with a brown collar watches closely.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "I will keep my fingers crossed.",
@@ -2336,6 +2956,59 @@
      1,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] Tay người bị sai"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater makes a cross with two fingers while looking at the cooling cookies, while the fluffy cat with a brown collar stands nearby; exactly one person and one cat",
+     "before": "The timer beeps and the soft-shouldered man in an olive sweater checks the cookies while the fluffy cat with a brown collar watches closely.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I will keep my fingers crossed.",
+     "after": "the soft-shouldered man in an olive sweater smiles as the cookies look golden."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "không thấy ngón tay bắt chéo"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater holds up one hand with his first two fingers wrapped around each other for good luck while looking at the cooling cookies, while the fluffy cat with a brown collar stands nearby; exactly one person and one cat",
+     "before": "The timer beeps and the soft-shouldered man in an olive sweater checks the cookies while the fluffy cat with a brown collar watches closely.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I will keep my fingers crossed.",
+     "after": "the soft-shouldered man in an olive sweater smiles as the cookies look golden."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "không ra được ngón tay bắt chéo"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the farmhouse kitchen, the same scene as the reference picture with the same person and nobody else: the soft-shouldered man in an olive sweater raises one relaxed open hand close to the camera with the middle finger crossed over the index finger in the classic good luck sign, the ring finger and little finger folded down, while looking at the cooling cookies, and the fluffy cat with a brown collar stands nearby; exactly one person and one cat",
+     "before": "The timer beeps and the soft-shouldered man in an olive sweater checks the cookies while the fluffy cat with a brown collar watches closely.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I will keep my fingers crossed.",
+     "after": "the soft-shouldered man in an olive sweater smiles as the cookies look golden."
+    }
    ]
   },
   "bai614c": {
@@ -2363,11 +3036,11 @@
       "marmalade_b3"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the soft-shouldered man in an olive sweater holds three heavy laundry baskets in both arms while the fluffy cat with a brown collar chases a ball around the soft-shouldered man in an olive sweater's legs, forcing the soft-shouldered man in an olive sweater to balance carefully.; exactly one person and one cat",
-     "before": "the soft-shouldered man in an olive sweater struggles to hold the stacks of laundry as the fluffy cat with a brown collar zooms around the ankles.",
+     "img": "in the sunny backyard, the soft-shouldered man in an olive sweater balances laundry baskets against the fluffy cat with a brown collar's legs; exactly one person and one cat",
+     "before": "the soft-shouldered man in an olive sweater steadies baskets and the fluffy cat with a brown collar touches legs.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "I am very busy with all this washing.",
-     "after": "the soft-shouldered man in an olive sweater laughs as the fluffy cat with a brown collar bumps into the laundry pile, causing a sock to fall."
+     "after": "the soft-shouldered man in an olive sweater leans and the fluffy cat with a brown collar rubs legs."
     },
     {
      "who": [],
@@ -2409,6 +3082,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "sai hành động: The man is holding two baskets, not three as specified in the description."
+     ],
+     "who": [
+      "dalton_b3",
+      "marmalade_b3"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the soft-shouldered man in an olive sweater holds three heavy laundry baskets in both arms while the fluffy cat with a brown collar chases a ball around the soft-shouldered man in an olive sweater's legs, forcing the soft-shouldered man in an olive sweater to balance carefully.; exactly one person and one cat",
+     "before": "the soft-shouldered man in an olive sweater struggles to hold the stacks of laundry as the fluffy cat with a brown collar zooms around the ankles.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I am very busy with all this washing.",
+     "after": "the soft-shouldered man in an olive sweater laughs as the fluffy cat with a brown collar bumps into the laundry pile, causing a sock to fall."
+    }
    ]
   },
   "bai614e": {
@@ -2445,24 +3140,23 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket leans against a shelf and covers their eyes with a sleeping cap, while the elegant woman in a royal blue dress stands nearby; exactly two people",
-     "before": "the wiry girl in a lavender jacket yawns widely and closes their eyes as if drifting off immediately.",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket stands with eyes closed, hugging one big soft white pillow with both arms and resting her cheek on it, the black and white football and the milk carton rest on the floor beside her feet, and the elegant woman in a royal blue dress stands beside her with her own hands folded in front and smiles; exactly two people",
+     "before": "the wiry girl in a lavender jacket closes her eyes.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I want to sleep like a baby now.",
-     "after": "the wiry girl in a lavender jacket starts to doze off with a peaceful smile."
+     "after": "the elegant woman in a royal blue dress nods and smiles."
     },
     {
      "who": [
       "tilly_b3",
-      "amara_b3",
-      "clover_b3"
+      "amara_b3"
      ],
      "ref": null,
-     "img": "at the bus stop on a sunny street, the chestnut pony with a yellow halter curls up on the bench next to the wiry girl in a lavender jacket and snores softly, and the elegant woman in a royal blue dress stands close by and smiles; exactly two people and one pony",
-     "before": "the wiry girl in a lavender jacket sits up straight waiting for the bus while the chestnut pony with a yellow halter falls asleep instantly.",
+     "img": "at the bus stop on a sunny morning street, the wiry girl in a lavender jacket stretches both arms up above her head with a big fresh smile, wide awake, while the elegant woman in a royal blue dress stands beside her with her hands folded in front, smiling at her; exactly two people",
+     "before": "the wiry girl in a lavender jacket stretches happily",
      "voice": "a bold energetic eight-year-old American girl",
-     "en": "Clover is sleeping like a baby.",
-     "after": "the chestnut pony with a yellow halter wiggles a hoof in the dream and nuzzles a nearby flower."
+     "en": "Last night I slept like a baby.",
+     "after": "the elegant woman in a royal blue dress smiles and nods"
     }
    ],
    "heads": [
@@ -2480,7 +3174,7 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [
@@ -2523,6 +3217,217 @@
      "voice": "a calm kind American woman doctor",
      "en": "He is resting very soundly right now.",
      "after": "the wiry girl in a lavender jacket puts a finger to their lips and whispers quietly."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "thừa tay (một người có hơn hai bàn tay)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket leans against a shelf and covers their eyes with a sleeping cap, while the elegant woman in a royal blue dress stands nearby; exactly two people",
+     "before": "the wiry girl in a lavender jacket yawns widely and closes their eyes as if drifting off immediately.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I want to sleep like a baby now.",
+     "after": "the wiry girl in a lavender jacket starts to doze off with a peaceful smile."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket sleeps soundly on a soft cushion on the grocery store floor with the elegant woman in a royal blue dress kneeling nearby smiling; exactly two people",
+     "before": "the wiry girl in a lavender jacket stands holding a milk carton looking tired",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I want to sleep like a baby now.",
+     "after": "the elegant woman in a royal blue dress gently pats the wiry girl in a lavender jacket's shoulder as the wiry girl in a lavender jacket sleeps soundly"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người soát: cô bé bị vẽ hai lần, vừa đứng vừa nằm"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket lies on a soft cushion in the aisle with eyes closed and hands folded, the elegant woman in a royal blue dress stands nearby smiling; exactly two people",
+     "before": "the wiry girl in a lavender jacket walks to the cushion and lies down",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I want to sleep like a baby now.",
+     "after": "the elegant woman in a royal blue dress nods at the wiry girl in a lavender jacket's peaceful face"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "[Không đạt] Lỗi ảnh: Sai tay, chân, mặt."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket stands in the aisle with eyes closed, hugging one big soft white pillow and resting her cheek on it, and the elegant woman in a royal blue dress stands beside her and smiles; exactly two people",
+     "before": "the wiry girl in a lavender jacket closes her eyes.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I want to sleep like a baby now.",
+     "after": "the elegant woman in a royal blue dress nods and smiles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "thừa một bàn tay cầm bóng"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the wiry girl in a lavender jacket stands with eyes closed, hugging one big soft white pillow with both arms and resting her cheek on it, and the elegant woman in a royal blue dress stands beside her with her hands folded and smiles; exactly two people",
+     "before": "the wiry girl in a lavender jacket closes her eyes.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I want to sleep like a baby now.",
+     "after": "the elegant woman in a royal blue dress nods and smiles."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the chestnut pony with a yellow halter curls up on the bench next to the wiry girl in a lavender jacket and snores softly, and the elegant woman in a royal blue dress stands close by and smiles; exactly two people and one pony",
+     "before": "the wiry girl in a lavender jacket sits up straight waiting for the bus while the chestnut pony with a yellow halter falls asleep instantly.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Clover is sleeping like a baby.",
+     "after": "the chestnut pony with a yellow halter wiggles a hoof in the dream and nuzzles a nearby flower."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the wiry girl in a lavender jacket sits on the bench with the chestnut pony with a yellow halter curled up sleeping peacefully next to her and the elegant woman in a royal blue dress stands nearby smiling; exactly two people and one pony",
+     "before": "the wiry girl in a lavender jacket and the chestnut pony with a yellow halter stay still and the elegant woman in a royal blue dress stands ready",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Clover is sleeping like a baby.",
+     "after": "the wiry girl in a lavender jacket and the chestnut pony with a yellow halter remain still and the elegant woman in a royal blue dress keeps smiling"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the wiry girl in a lavender jacket and the elegant woman in a royal blue dress stand quietly beside the chestnut pony with a yellow halter lying flat on a soft blanket on the ground, its eyes tightly closed, fast asleep; exactly two people and one pony",
+     "before": "the wiry girl in a lavender jacket looks at the sleeping the chestnut pony with a yellow halter",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Clover is sleeping like a baby.",
+     "after": "the wiry girl in a lavender jacket smiles softly at the elegant woman in a royal blue dress"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "soát 24/12: câu tả không vẽ được hoặc kịch bản sai nghĩa"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the chestnut pony with a yellow halter sleeps curled up on a soft blanket on the ground, eyelids shut like two thin curved lines, chin resting on its front legs; the wiry girl in a lavender jacket and the elegant woman in a royal blue dress stand quietly behind it, looking down at it with arms hanging down; exactly two people and one pony",
+     "before": "the wiry girl in a lavender jacket looks down at the sleeping pony",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Clover is sleeping like a baby.",
+     "after": "the pony keeps sleeping with its eyelids shut and breathes slowly"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "soát 24/12: câu tả không vẽ được hoặc kịch bản sai nghĩa"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the chestnut pony with a yellow halter lies flat on its side on a soft blanket, fast asleep, its long blond mane fallen over its whole face so no eyes are visible; the wiry girl in a lavender jacket and the elegant woman in a royal blue dress stand quietly behind it, smiling down at it with arms hanging down; exactly two people and one pony",
+     "before": "the wiry girl in a lavender jacket looks down at the sleeping pony",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Clover is sleeping like a baby.",
+     "after": "the pony keeps sleeping and breathes slowly"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "soát 24/12: câu tả không vẽ được hoặc kịch bản sai nghĩa"
+     ],
+     "who": [
+      "tilly_b3",
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, seen from behind the sleeping pony: the chestnut pony with a yellow halter lies on a soft blanket with its back and rump toward the viewer, its head resting on the far side of the blanket, face turned away and hidden; the wiry girl in a lavender jacket and the elegant woman in a royal blue dress stand on the far side of the blanket, smiling down at the pony, empty hands; exactly two people and one pony",
+     "before": "the wiry girl in a lavender jacket looks down at the sleeping pony",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "Clover is sleeping like a baby.",
+     "after": "the pony keeps sleeping and breathes slowly"
     }
    ]
   },
@@ -2648,7 +3553,7 @@
       "rosie_b3"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the little girl in a turquoise tunic dress stares at a box of new toys while the farmer in a coral flannel shirt and the fluffy cat with a brown collar watch.; exactly two people and one cat",
+     "img": "on the wooden front porch, the little girl in a turquoise tunic dress kneels at a box of new toys while the farmer in a coral flannel shirt stands behind the box and the fluffy cat with a brown collar, an orange ginger tabby, sits on the right with its orange tail curled around its paws.; exactly two people and one cat",
      "before": "the little girl in a turquoise tunic dress opens the box and sees colorful shapes inside.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I feel like a kid in a candy store!",
@@ -2672,6 +3577,50 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "[Không đạt] Rossie mọc đuôi"
+     ],
+     "who": [
+      "joe_b3",
+      "marmalade_b3",
+      "rosie_b3"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the little girl in a turquoise tunic dress stares at a box of new toys while the farmer in a coral flannel shirt and the fluffy cat with a brown collar watch.; exactly two people and one cat",
+     "before": "the little girl in a turquoise tunic dress opens the box and sees colorful shapes inside.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I feel like a kid in a candy store!",
+     "after": "the little girl in a turquoise tunic dress hugs a plush bear and the fluffy cat with a brown collar purrs."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "mèo đổi màu, khác các cảnh khác của bài"
+     ],
+     "who": [
+      "joe_b3",
+      "marmalade_b3",
+      "rosie_b3"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the little girl in a turquoise tunic dress kneels at a box of new toys while the farmer in a coral flannel shirt stands behind the box and the fluffy cat with a brown collar sits on the right with its tail curled around its paws.; exactly two people and one cat",
+     "before": "the little girl in a turquoise tunic dress opens the box and sees colorful shapes inside.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "I feel like a kid in a candy store!",
+     "after": "the little girl in a turquoise tunic dress hugs a plush bear and the fluffy cat with a brown collar purrs."
+    }
    ]
   },
   "bai613c": {
@@ -2690,8 +3639,9 @@
      "img": "at the bus stop on a sunny street, the elegant woman in a royal blue dress balances on a bench while the chestnut pony with a yellow halter stands below with its head tilted so the pony's forehead touches the elegant woman in a royal blue dress's chin.; exactly one person and one pony",
      "before": "the elegant woman in a royal blue dress points down at the pony while the pony slowly lifts its neck to meet her face.",
      "voice": "a calm kind American woman doctor",
-     "en": "We must put heads together.",
-     "after": "the elegant woman in a royal blue dress laughs and gently pats the pony's nose."
+     "en": "We must put our heads together.",
+     "after": "the elegant woman in a royal blue dress laughs and gently pats the pony's nose.",
+     "en_cu": "We must put heads together."
     },
     {
      "who": [
@@ -2699,11 +3649,11 @@
       "clover_b3"
      ],
      "ref": null,
-     "img": "at the playground, the elegant woman in a royal blue dress holds a tangled kite string while the chestnut pony with a yellow halter chews on a loose end with its teeth.; exactly one person and one pony",
-     "before": "the elegant woman in a royal blue dress looks confused at the knot, then smiles as the pony pulls the string from the other side.",
+     "img": "at the playground, the elegant woman in a royal blue dress holds a bright diamond-shaped kite with both hands while the chestnut pony with a yellow halter stands beside her and sniffs the edge of the kite.; exactly one person and one pony",
+     "before": "the elegant woman in a royal blue dress looks at the kite, then smiles as the chestnut pony with a yellow halter gently nudges it.",
      "voice": "a calm kind American woman doctor",
      "en": "We need to work together on this.",
-     "after": "the elegant woman in a royal blue dress untangles the final loop and holds the kite high."
+     "after": "the elegant woman in a royal blue dress holds the kite high."
     },
     {
      "who": [],
@@ -2711,8 +3661,9 @@
      "img": "at the playground, the same scene as the reference picture with the same person and nobody else: the elegant woman in a royal blue dress points at a broken playground slide while the chestnut pony with a yellow halter nudges a pile of soft blocks nearby.; exactly one person and one pony",
      "before": "the elegant woman in a royal blue dress looks worried at the broken part while the pony waits with blocks in its mouth.",
      "voice": "a calm kind American woman doctor",
-     "en": "Let's put heads together to fix it.",
-     "after": "the elegant woman in a royal blue dress smiles and nods at the pony's idea."
+     "en": "Let's put our heads together to fix it.",
+     "after": "the elegant woman in a royal blue dress smiles and nods at the pony's idea.",
+     "en_cu": "Let's put heads together to fix it."
     },
     {
      "who": [
@@ -2723,8 +3674,9 @@
      "img": "in a bright grocery store aisle, the elegant woman in a royal blue dress holds a heavy jar of pickles while the chestnut pony with a yellow halter stands on its hind legs to nudge the jar from below.; exactly one person and one pony",
      "before": "the elegant woman in a royal blue dress struggles to reach the high shelf, then the pony bumps the jar upward.",
      "voice": "a calm kind American woman doctor",
-     "en": "You and I should put heads together here.",
-     "after": "the elegant woman in a royal blue dress places the jar on the top shelf and claps."
+     "en": "You and I should put our heads together here.",
+     "after": "the elegant woman in a royal blue dress places the jar on the top shelf and claps.",
+     "en_cu": "You and I should put heads together here."
     }
    ],
    "heads": [
@@ -2747,6 +3699,48 @@
    ],
    "review": [
     "line 4: The idiom 'put heads together' implies collaborative problem-solving or planning, but the scene shows Clover physically lifting a jar to help Amara, which is a physical assist rather than a jo"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "[Không đạt] dây bị sai rồi"
+     ],
+     "who": [
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the playground, the elegant woman in a royal blue dress holds a tangled kite string while the chestnut pony with a yellow halter chews on a loose end with its teeth.; exactly one person and one pony",
+     "before": "the elegant woman in a royal blue dress looks confused at the knot, then smiles as the pony pulls the string from the other side.",
+     "voice": "a calm kind American woman doctor",
+     "en": "We need to work together on this.",
+     "after": "the elegant woman in a royal blue dress untangles the final loop and holds the kite high."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "dây diều nối sai vào ống nghe"
+     ],
+     "who": [
+      "amara_b3",
+      "clover_b3"
+     ],
+     "ref": null,
+     "img": "at the playground, the elegant woman in a royal blue dress holds a bright diamond-shaped kite with both hands while the chestnut pony with a yellow halter gently holds the end of its single long string in its mouth.; exactly one person and one pony",
+     "before": "the elegant woman in a royal blue dress looks at the kite string, then smiles as the pony gently pulls it.",
+     "voice": "a calm kind American woman doctor",
+     "en": "We need to work together on this.",
+     "after": "the elegant woman in a royal blue dress holds the kite high."
+    }
    ]
   }
  },

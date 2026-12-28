@@ -59,7 +59,7 @@
   },
   "biscuit": {
    "outfit": "a red bandana tied around the neck.",
-   "tag": "the scruffy mongrel dog with a red bandana"
+   "tag": "the short-haired mongrel with fine, thin, smooth, silky fur dog with a red bandana"
   },
   "clover": {
    "outfit": "an olive halter with a charcoal leather strap.",
@@ -114,11 +114,11 @@
       "dalton_b17"
      ],
      "ref": null,
-     "img": "in the school gym, the tall soft-shouldered man in a lavender corduroy jacket throws a soft foam ball at a hoop and it bounces off the rim while the stocky chestnut pony with an olive halter watches from the floor, and the elegant woman with silver-streaked curls in a white lab coat stands close by and smiles; exactly two people and one pony",
-     "before": "the tall soft-shouldered man in a lavender corduroy jacket winds up for a big throw.",
+     "img": "in the school gym, the tall soft-shouldered man in a lavender corduroy jacket misses the hoop, the stocky chestnut pony with an olive halter watches, and the elegant woman with silver-streaked curls in a white lab coat smiles nearby; exactly two people and one pony",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket holds the ball ready to throw",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We missed the mark today.",
-     "after": "the elegant woman with silver-streaked curls in a white lab coat nods and smiles kindly."
+     "after": "the elegant woman with silver-streaked curls in a white lab coat smiles as the ball misses the hoop"
     }
    ],
    "heads": [
@@ -142,6 +142,29 @@
    "review": [
     "line 4: The pronoun 'We' is incorrect because Dalton is the only one speaking about his own throw; he should use 'I'.",
     "line 4: The idiom 'missed the mark' is used incorrectly here. The ball bounced off the rim, which is a literal miss in a game, but the idiom specifically refers to failing to achieve an intended meani"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "amara_b17",
+      "clover_b17",
+      "dalton_b17"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall soft-shouldered man in a lavender corduroy jacket throws a soft foam ball at a hoop and it bounces off the rim while the stocky chestnut pony with an olive halter watches from the floor, and the elegant woman with silver-streaked curls in a white lab coat stands close by and smiles; exactly two people and one pony",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket winds up for a big throw.",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We missed the mark today.",
+     "after": "the elegant woman with silver-streaked curls in a white lab coat nods and smiles kindly."
+    }
    ]
   },
   "bai681b": {
@@ -258,16 +281,16 @@
     },
     {
      "who": [
-      "rosie_b17",
       "pike_b17",
+      "rosie_b17",
       "biscuit_b17"
      ],
      "ref": null,
-     "img": "in a flower garden, the little curly-haired girl in a gray hooded windbreaker tries to pick a high flower but cannot reach, while the scruffy mongrel dog with a red bandana jumps up and gently pushes a low flower toward the little curly-haired girl in a gray hooded windbreaker, and the thin man with a pencil mustache in a yellow blazer stands close by and smiles; exactly two people and one dog",
-     "before": "the little curly-haired girl in a gray hooded windbreaker stretches her arm toward a tall red flower.",
+     "img": "in a flower garden, the thin man with a pencil mustache in a yellow blazer stands and smiles, while the little curly-haired girl in a gray hooded windbreaker stands beside him and reaches one arm toward a tall red sunflower that is taller than she is, and the short-haired mongrel with fine, thin, smooth, silky fur dog with a red bandana sits on the grass next to her; exactly two people and one dog",
+     "before": "the little curly-haired girl in a gray hooded windbreaker stretches her arm toward the tall flower.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I came up short on that flower.",
-     "after": "the scruffy mongrel dog with a red bandana wags tail as the little curly-haired girl in a gray hooded windbreaker smiles."
+     "after": "the little curly-haired girl in a gray hooded windbreaker smiles and shrugs."
     }
    ],
    "heads": [
@@ -414,8 +437,83 @@
    "shots": [
     {
      "who": [
-      "ivy_b17",
-      "biscuit_b17"
+      "ivy_b17"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the slim girl with braids in a burgundy turtleneck holds four giant plastic cards in front of her face with a wide smile; exactly one person",
+     "before": "the slim girl with braids in a burgundy turtleneck stands still holding the cards upright",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "I must play my cards right to win.",
+     "after": "the slim girl with braids in a burgundy turtleneck tilts the cards slightly toward the camera",
+     "en_cu": "I must play your cards right to win."
+    },
+    {
+     "who": [
+      "ivy_b17"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the slim girl with braids in a burgundy turtleneck stands alone on a dry patch of pavement, holding a closed umbrella with both hands; exactly one person",
+     "before": "the slim girl with braids in a burgundy turtleneck looks at the puddles outside",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We choose the dry spot to stay comfortable.",
+     "after": "the slim girl with braids in a burgundy turtleneck smiles"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a burgundy turtleneck holds up a red bandana like a card; exactly one person",
+     "before": "the slim girl with braids in a burgundy turtleneck stands still with hands at sides",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Play your cards right to catch the bus.",
+     "after": "the slim girl with braids in a burgundy turtleneck smiles and nods"
+    },
+    {
+     "who": [
+      "ivy_b17"
+     ],
+     "ref": null,
+     "img": "at the playground, the slim girl with braids in a burgundy turtleneck stands on a playground spring rider and pushes down hard with both hands on the metal bars to launch herself high into the air; exactly one person",
+     "before": "the slim girl with braids in a burgundy turtleneck sits still on the spring rider, holding the bars.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "Play your cards right and you will win.",
+     "after": "the slim girl with braids in a burgundy turtleneck leans back with arms extended upward at the peak of the bounce.",
+     "en_cu": "Play your cards right to get high."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'play your cards right' means to act wisely to achieve a good result, but the scene shows Ivy waiting for a bus while Biscuit watches a car. Waiting passively is not an example of 'p",
+    "line 4: The phrase 'get high' is unsuitable for a 6-year-old as it is commonly associated with drug use or intoxication, even if the literal meaning is 'reach a high point on a swing.' This violates t"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "ivy_b17"
      ],
      "ref": null,
      "img": "in a bright grocery store aisle, the slim girl with braids in a burgundy turtleneck holds four giant plastic cards instead of groceries while the scruffy mongrel dog with a red bandana tries to eat the corner of a card.; exactly one person and one dog",
@@ -425,9 +523,16 @@
      "after": "the slim girl with braids in a burgundy turtleneck smiles and the scruffy mongrel dog with a red bandana drops the card, wagging its tail."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "ivy_b17",
-      "biscuit_b17"
+      "ivy_b17"
      ],
      "ref": null,
      "img": "at the bus stop on a sunny street, the slim girl with braids in a burgundy turtleneck points to a puddle while the scruffy mongrel dog with a red bandana happily hops onto the dry bench seat.; exactly one person and one dog",
@@ -437,6 +542,14 @@
      "after": "the scruffy mongrel dog with a red bandana wags its tail and the slim girl with braids in a burgundy turtleneck nods happily."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the slim girl with braids in a burgundy turtleneck waits calmly while the scruffy mongrel dog with a red bandana watches a passing car.; exactly one person and one dog",
@@ -446,9 +559,16 @@
      "after": "the scruffy mongrel dog with a red bandana barks happily as the bus arrives."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "ivy_b17",
-      "biscuit_b17"
+      "ivy_b17"
      ],
      "ref": null,
      "img": "at the playground, the slim girl with braids in a burgundy turtleneck pushes a swing while the scruffy mongrel dog with a red bandana runs to catch a hat.; exactly one person and one dog",
@@ -456,29 +576,26 @@
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Play your cards right to get high.",
      "after": "the scruffy mongrel dog with a red bandana catches the hat and the slim girl with braids in a burgundy turtleneck claps with a smile."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "ivy_b17"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the slim girl with braids in a burgundy turtleneck points to a dry patch of ground on the sunny street; exactly one person",
+     "before": "the slim girl with braids in a burgundy turtleneck looks at the wet ground with a worried face.",
+     "voice": "a clever eleven-year-old American girl, precise confident voice",
+     "en": "We choose the dry spot to stay comfortable.",
+     "after": "the slim girl with braids in a burgundy turtleneck smiles and gestures toward the dry spot."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'play your cards right' means to act wisely to achieve a good result, but the scene shows Ivy waiting for a bus while Biscuit watches a car. Waiting passively is not an example of 'p",
-    "line 4: The phrase 'get high' is unsuitable for a 6-year-old as it is commonly associated with drug use or intoxication, even if the literal meaning is 'reach a high point on a swing.' This violates t"
    ]
   },
   "bai681f": {
@@ -497,8 +614,9 @@
      "img": "in a sunny school classroom, the slim girl with braids in a burgundy turtleneck runs on floor; the stocky chestnut pony with an olive halter gallops past, leaving a soft dust cloud near its hooves; exactly one person and one pony",
      "before": "the slim girl with braids in a burgundy turtleneck starts running",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "You really leave someone in the dust!",
-     "after": "the slim girl with braids in a burgundy turtleneck stops and looks at dust"
+     "en": "You really leave everyone in the dust!",
+     "after": "the slim girl with braids in a burgundy turtleneck stops and looks at dust",
+     "en_cu": "You really leave someone in the dust!"
     },
     {
      "who": [
@@ -704,11 +822,11 @@
       "dani_b17"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the short sturdy boy in a sky blue puffer vest wears a toy sword and a cape while the strong athletic woman in a navy track jacket gently pushes a soft foam pillow toward him.; exactly two people",
-     "before": "the short sturdy boy in a sky blue puffer vest strikes a dramatic pose with the toy sword while the strong athletic woman in a navy track jacket holds the pillow.",
+     "img": "on a quiet city sidewalk, a full-length view from head to shoes: the strong athletic woman in a navy track jacket with beige shorts stands upright and claps her hands, and the short sturdy boy in a sky blue puffer vest, only as tall as her waist, stands proudly beside her with a long red cape on his shoulders, a tall black top hat on his head and both hands on his hips; exactly two people",
+     "before": "the short sturdy boy in a sky blue puffer vest strikes a proud pose in the red cape and the top hat.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "I am dressed to kill!",
-     "after": "the strong athletic woman in a navy track jacket laughs and pats the pillow with a smile."
+     "after": "the strong athletic woman in a navy track jacket laughs and claps her hands."
     },
     {
      "who": [
@@ -725,11 +843,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy track jacket puts on a bright scarf and waves to a passing dog while the short sturdy boy in a sky blue puffer vest claps happily.; exactly two people",
-     "before": "the strong athletic woman in a navy track jacket adjusts the scarf and smiles at the dog approaching them.",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the short sturdy boy in a sky blue puffer vest and the strong athletic woman in a navy track jacket pose together; exactly two people",
+     "before": "the short sturdy boy in a sky blue puffer vest holds a shiny apple while the strong athletic woman in a navy track jacket stands still",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "I am dressed to kill today.",
-     "after": "the short sturdy boy in a sky blue puffer vest jumps up and down with excitement."
+     "after": "the short sturdy boy in a sky blue puffer vest and the strong athletic woman in a navy track jacket smile at the camera"
     },
     {
      "who": [
@@ -756,12 +874,31 @@
     ],
     [
      2,
-     1
+     0
     ],
     [
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "at the outdoor fruit market, the same scene as the reference picture with the same two people and nobody else: the strong athletic woman in a navy track jacket puts on a bright scarf and waves to a passing dog while the short sturdy boy in a sky blue puffer vest claps happily.; exactly two people",
+     "before": "the strong athletic woman in a navy track jacket adjusts the scarf and smiles at the dog approaching them.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "I am dressed to kill today.",
+     "after": "the short sturdy boy in a sky blue puffer vest jumps up and down with excitement."
+    }
    ]
   },
   "bai682d": {
@@ -773,8 +910,77 @@
    "shots": [
     {
      "who": [
-      "joe_b17",
-      "biscuit_b17"
+      "joe_b17"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the big sunburnt farmer in an orange flannel shirt pushes a toy theater cart with a tiny clown; exactly one person",
+     "before": "the big sunburnt farmer in an orange flannel shirt stands still holding the cart handle",
+     "voice": "a slow rumbling rural American man",
+     "en": "Let's get the show on the road.",
+     "after": "the big sunburnt farmer in an orange flannel shirt smiles while the cart moves slightly forward"
+    },
+    {
+     "who": [
+      "joe_b17"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the big sunburnt farmer in an orange flannel shirt points to sandcastles and buckets; exactly one person",
+     "before": "the big sunburnt farmer in an orange flannel shirt stands still looking at the pile",
+     "voice": "a slow rumbling rural American man",
+     "en": "We have the toys ready so we start building.",
+     "after": "the big sunburnt farmer in an orange flannel shirt gestures toward the pile with open hands"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the big sunburnt farmer in an orange flannel shirt lifts a large blue toy boat on the sand; exactly one person",
+     "before": "the big sunburnt farmer in an orange flannel shirt stands beside the boat ready to move it",
+     "voice": "a slow rumbling rural American man",
+     "en": "Now we can get the show on the road.",
+     "after": "the big sunburnt farmer in an orange flannel shirt smiles holding the boat up high"
+    },
+    {
+     "who": [
+      "joe_b17"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the big sunburnt farmer in an orange flannel shirt stands in the kitchen holding a wooden spoon with a large red bandana tied to the spoon handle; exactly one person",
+     "before": "the big sunburnt farmer in an orange flannel shirt holds the spoon and bandana still",
+     "voice": "a slow rumbling rural American man",
+     "en": "Time to get the show on the road.",
+     "after": "the big sunburnt farmer in an orange flannel shirt moves the spoon and bandana forward in a big gesture"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      3
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "joe_b17"
      ],
      "ref": null,
      "img": "at the town park by the duck pond, the big sunburnt farmer in an orange flannel shirt pushes a toy theater cart with a tiny clown while the scruffy mongrel dog with a red bandana chases its own tail around the wheels.; exactly one person and one dog",
@@ -784,9 +990,16 @@
      "after": "the big sunburnt farmer in an orange flannel shirt winks and the scruffy mongrel dog with a red bandana stops spinning to wag its tail happily."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "joe_b17",
-      "biscuit_b17"
+      "joe_b17"
      ],
      "ref": null,
      "img": "on a sandy beach, the big sunburnt farmer in an orange flannel shirt points to a pile of sandcastles and buckets while the scruffy mongrel dog with a red bandana digs a hole in the sand with its paws.; exactly one person and one dog",
@@ -796,6 +1009,14 @@
      "after": "the scruffy mongrel dog with a red bandana drops a bucket and the big sunburnt farmer in an orange flannel shirt smiles while standing up."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "on a sandy beach, the same scene as the reference picture with the same person and nobody else: the big sunburnt farmer in an orange flannel shirt pushes the toy cart toward the ocean while the scruffy mongrel dog with a red bandana runs ahead pulling a small red wagon.; exactly one person and one dog",
@@ -805,9 +1026,16 @@
      "after": "the scruffy mongrel dog with a red bandana turns around and the big sunburnt farmer in an orange flannel shirt laughs while walking."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "joe_b17",
-      "biscuit_b17"
+      "joe_b17"
      ],
      "ref": null,
      "img": "in the farmhouse kitchen, the big sunburnt farmer in an orange flannel shirt holds a wooden spoon and the scruffy mongrel dog with a red bandana jumps up to lick a bowl of batter on the counter.; exactly one person and one dog",
@@ -816,24 +1044,6 @@
      "en": "Time to get the show on the road.",
      "after": "the scruffy mongrel dog with a red bandana wags its tail and the big sunburnt farmer in an orange flannel shirt starts stirring the mix."
     }
-   ],
-   "heads": [
-    [
-     1,
-     3
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai682e": {
@@ -845,38 +1055,75 @@
    "shots": [
     {
      "who": [
-      "rosie_b17",
-      "biscuit_b17"
+      "rosie_b17"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the little curly-haired girl in a gray hooded windbreaker holds a tiny wooden brain above the scruffy mongrel dog with a red bandana's head while the scruffy mongrel dog with a red bandana eats a croissant with paws.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a gray hooded windbreaker points to the wooden brain, then lifts it over the dog's head.",
+     "img": "in a small warm bakery, the little curly-haired girl in a gray hooded windbreaker holds a wooden brain toy above their own head; exactly one person",
+     "before": "the little curly-haired girl in a gray hooded windbreaker stands with hands at sides",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You do have a mind of your own.",
-     "after": "the scruffy mongrel dog with a red bandana licks the little curly-haired girl in a gray hooded windbreaker's chin, ignoring the brain."
+     "after": "the little curly-haired girl in a gray hooded windbreaker smiles and keeps the toy above head"
     },
     {
      "who": [
-      "rosie_b17",
-      "biscuit_b17"
+      "rosie_b17"
      ],
      "ref": null,
-     "img": "in a flower garden, the little curly-haired girl in a gray hooded windbreaker holds out a red flower, but the scruffy mongrel dog with a red bandana sniffs a blue flower instead.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a gray hooded windbreaker offers the red bloom, the scruffy mongrel dog with a red bandana turns away.",
+     "img": "in a flower garden, the little curly-haired girl in a gray hooded windbreaker holds a red flower and points to a blue flower; exactly one person",
+     "before": "the little curly-haired girl in a gray hooded windbreaker looks at red flower",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You choose what you want without me.",
-     "after": "the scruffy mongrel dog with a red bandana wags tail and nudges the blue flower."
+     "after": "the little curly-haired girl in a gray hooded windbreaker smiles and points to blue flower"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a gray hooded windbreaker picks a yellow daisy, while the scruffy mongrel dog with a red bandana trots past to grab a purple petunia.; exactly one person and one dog",
-     "before": "the little curly-haired girl in a gray hooded windbreaker looks at the yellow flower, the scruffy mongrel dog with a red bandana walks past.",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a gray hooded windbreaker holds a yellow daisy and points to a purple petunia; exactly one person",
+     "before": "the little curly-haired girl in a gray hooded windbreaker looks at the yellow daisy",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You have a mind of your own.",
-     "after": "the scruffy mongrel dog with a red bandana drops the petunia at the little curly-haired girl in a gray hooded windbreaker's feet happily."
+     "after": "the little curly-haired girl in a gray hooded windbreaker points firmly at the purple petunia"
     },
     {
+     "who": [
+      "rosie_b17"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the little curly-haired girl in a gray hooded windbreaker points to the red bandana on the ground; exactly one person",
+     "before": "the little curly-haired girl in a gray hooded windbreaker looks at the red bandana",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "That dog does have a mind of its own.",
+     "after": "the little curly-haired girl in a gray hooded windbreaker smiles at the red bandana"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
      "who": [
       "rosie_b17",
       "biscuit_b17",
@@ -888,25 +1135,82 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "That dog does have a mind of its own.",
      "after": "the thin man with a pencil mustache in a yellow blazer laughs and watches the scruffy mongrel dog with a red bandana play."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b17"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the little curly-haired girl in a gray hooded windbreaker holds a tiny wooden brain above the scruffy mongrel dog with a red bandana's head while the scruffy mongrel dog with a red bandana eats a croissant with paws.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a gray hooded windbreaker points to the wooden brain, then lifts it over the dog's head.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You do have a mind of your own.",
+     "after": "the scruffy mongrel dog with a red bandana licks the little curly-haired girl in a gray hooded windbreaker's chin, ignoring the brain."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b17"
+     ],
+     "ref": null,
+     "img": "in a flower garden, the little curly-haired girl in a gray hooded windbreaker holds out a red flower, but the scruffy mongrel dog with a red bandana sniffs a blue flower instead.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a gray hooded windbreaker offers the red bloom, the scruffy mongrel dog with a red bandana turns away.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You choose what you want without me.",
+     "after": "the scruffy mongrel dog with a red bandana wags tail and nudges the blue flower."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a flower garden, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in a gray hooded windbreaker picks a yellow daisy, while the scruffy mongrel dog with a red bandana trots past to grab a purple petunia.; exactly one person and one dog",
+     "before": "the little curly-haired girl in a gray hooded windbreaker looks at the yellow flower, the scruffy mongrel dog with a red bandana walks past.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You have a mind of your own.",
+     "after": "the scruffy mongrel dog with a red bandana drops the petunia at the little curly-haired girl in a gray hooded windbreaker's feet happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b17",
+      "pike_b17"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the little curly-haired girl in a gray hooded windbreaker and the thin man with a pencil mustache in a yellow blazer watch the scruffy mongrel dog with a red bandana sit firmly on the grass; exactly two people and one dog",
+     "before": "the scruffy mongrel dog with a red bandana looks at a toy then turns away",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "That dog does have a mind of its own.",
+     "after": "the thin man with a pencil mustache in a yellow blazer nods and the little curly-haired girl in a gray hooded windbreaker smiles at the scruffy mongrel dog with a red bandana's choice"
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
    ]
   },
   "bai683b": {
@@ -994,8 +1298,81 @@
    "shots": [
     {
      "who": [
-      "oscar_b17",
-      "biscuit_b17"
+      "oscar_b17"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the short sturdy boy in a sky blue puffer vest pushes a giant pumpkin with tiny bicycle wheels attached; exactly one person",
+     "before": "the short sturdy boy in a sky blue puffer vest stands still holding the pumpkin",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "This will set the wheels in motion.",
+     "after": "the short sturdy boy in a sky blue puffer vest leans forward pushing the rolling pumpkin"
+    },
+    {
+     "who": [
+      "oscar_b17"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the short sturdy boy in a sky blue puffer vest pushes the small wooden cart forward on the grass; exactly one person",
+     "before": "the short sturdy boy in a sky blue puffer vest stands still holding the cart handle",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "We just started our big plan now.",
+     "after": "the short sturdy boy in a sky blue puffer vest smiles as the cart moves slightly"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a sky blue puffer vest pushes the small wooden cart forward on the grassy field beside plain striped tents and balloons; exactly one person",
+     "before": "the short sturdy boy in a sky blue puffer vest stands behind the small wooden cart on the grass",
+     "voice": "a lively nine-year-old American boy, quick excited voice",
+     "en": "Let's set the wheels in motion.",
+     "after": "the short sturdy boy in a sky blue puffer vest continues pushing the small wooden cart forward"
+    },
+    {
+     "who": [
+      "oscar_b17"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the short sturdy boy in a sky blue puffer vest pushes a large wheeled cart; exactly one person",
+     "before": "the short sturdy boy in a sky blue puffer vest stands ready with hands on cart",
+     "voice": "a firm friendly American policewoman",
+     "en": "You set the wheels in motion.",
+     "after": "the short sturdy boy in a sky blue puffer vest pushes forward and the cart rolls"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 2: The sentence 'We just started our big plan now' is grammatically incorrect due to the redundant use of 'just' and 'now' with the simple past tense. A native speaker would say 'We just started ",
+    "line 4: The sentence 'You set the wheels in motion' is ambiguous in this context. Since Oscar is the one performing the action, Grace should use the present perfect tense to indicate the action has ju"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "oscar_b17"
      ],
      "ref": null,
      "img": "at the outdoor fruit market, the short sturdy boy in a sky blue puffer vest pushes a giant pumpkin with tiny bicycle wheels attached, making it roll away while the scruffy mongrel dog with a red bandana chases it.; exactly one person and one dog",
@@ -1005,9 +1382,16 @@
      "after": "the scruffy mongrel dog with a red bandana barks happily at the rolling pumpkin."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "oscar_b17",
-      "biscuit_b17"
+      "oscar_b17"
      ],
      "ref": null,
      "img": "on a grassy field beside plain striped tents and balloons, the short sturdy boy in a sky blue puffer vest points to a small wooden cart on the ground while the scruffy mongrel dog with a red bandana pulls the handle with a rope.; exactly one person and one dog",
@@ -1017,6 +1401,14 @@
      "after": "the scruffy mongrel dog with a red bandana pulls the cart forward with effort."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "on a grassy field beside plain striped tents and balloons, the same scene as the reference picture with the same person and nobody else: the short sturdy boy in a sky blue puffer vest turns a crank on a ride mechanism while the scruffy mongrel dog with a red bandana watches the gears start to spin.; exactly one person and one dog",
@@ -1026,9 +1418,16 @@
      "after": "the scruffy mongrel dog with a red bandana tilts head as the ride begins to move."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "oscar_b17",
-      "biscuit_b17",
       "grace_b17"
      ],
      "ref": null,
@@ -1038,28 +1437,6 @@
      "en": "You set the wheels in motion.",
      "after": "the sturdy policewoman in a royal blue windbreaker smiles and waves at the moving box."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 2: The sentence 'We just started our big plan now' is grammatically incorrect due to the redundant use of 'just' and 'now' with the simple past tense. A native speaker would say 'We just started ",
-    "line 4: The sentence 'You set the wheels in motion' is ambiguous in this context. Since Oscar is the one performing the action, Grace should use the present perfect tense to indicate the action has ju"
    ]
   },
   "bai683f": {
@@ -1105,15 +1482,15 @@
     {
      "who": [
       "dani_b17",
-      "pike_b17",
-      "biscuit_b17"
+      "pike_b17"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the strong athletic woman in a navy track jacket guides the scruffy mongrel dog with a red bandana while the scruffy mongrel dog with a red bandana chases a duck and the thin man with a pencil mustache in a yellow blazer waves from a bench.; exactly two people and one dog",
-     "before": "the scruffy mongrel dog with a red bandana runs toward the water and the strong athletic woman in a navy track jacket steps in fast.",
+     "img": "at the town park by the duck pond, the strong athletic woman in a navy track jacket passes the ball to the thin man with a pencil mustache in a yellow blazer; exactly two people",
+     "before": "the strong athletic woman in a navy track jacket holds the ball ready to pass",
      "voice": "a smooth boastful American man in his fifties",
-     "en": "Good job, you carry the ball.",
-     "after": "the scruffy mongrel dog with a red bandana barks happily and the strong athletic woman in a navy track jacket smiles at the dog."
+     "en": "Good job, you carried the ball.",
+     "after": "the thin man with a pencil mustache in a yellow blazer catches the ball and smiles",
+     "en_cu": "Good job, you carry the ball."
     }
    ],
    "heads": [
@@ -1131,11 +1508,33 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "review": [
     "line 4: The idiom 'carry the ball' is a transitive verb phrase requiring an object (e.g., 'carry the ball' implies carrying a specific task), but the sentence 'you carry the ball' is used intransitive"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b17",
+      "pike_b17"
+     ],
+     "ref": null,
+     "img": "at the town park by the duck pond, the strong athletic woman in a navy track jacket guides the scruffy mongrel dog with a red bandana while the scruffy mongrel dog with a red bandana chases a duck and the thin man with a pencil mustache in a yellow blazer waves from a bench.; exactly two people and one dog",
+     "before": "the scruffy mongrel dog with a red bandana runs toward the water and the strong athletic woman in a navy track jacket steps in fast.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "Good job, you carry the ball.",
+     "after": "the scruffy mongrel dog with a red bandana barks happily and the strong athletic woman in a navy track jacket smiles at the dog."
+    }
    ]
   },
   "bai684a": {
@@ -1320,11 +1719,12 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in an orange flannel shirt tries to wear a tiny hat while the tall woman with purple-rinsed hair in a purple blazer points at it.; exactly two people",
-     "before": "the big sunburnt farmer in an orange flannel shirt puts the hat on, but it sits way too small on the head.",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in an orange flannel shirt stands beside the tall woman with purple-rinsed hair in a purple blazer, wearing one tiny hat on top of his head, both arms hanging down; exactly two people",
+     "before": "the big sunburnt farmer in an orange flannel shirt looks up at the tiny hat",
      "voice": "a slow rumbling rural American man",
-     "en": "I am a square peg here.",
-     "after": "the big sunburnt farmer in an orange flannel shirt takes the hat off and smiles at the tall woman with purple-rinsed hair in a purple blazer."
+     "en": "I am a square peg in a round hole here.",
+     "after": "the tall woman with purple-rinsed hair in a purple blazer smiles kindly",
+     "en_cu": "I am a square peg here."
     },
     {
      "who": [
@@ -1335,8 +1735,9 @@
      "img": "in a cozy living room, the tall woman with purple-rinsed hair in a purple blazer tries to wear a tiny sweater while the big sunburnt farmer in an orange flannel shirt holds a soft measuring tape.; exactly two people",
      "before": "the tall woman with purple-rinsed hair in a purple blazer pulls the sweater on, but it is clearly too small and tight.",
      "voice": "a shrill gossipy older American woman",
-     "en": "This makes me a square peg.",
-     "after": "the tall woman with purple-rinsed hair in a purple blazer shrugs and takes the sweater off gently."
+     "en": "I feel like a square peg in a round hole.",
+     "after": "the tall woman with purple-rinsed hair in a purple blazer shrugs and takes the sweater off gently.",
+     "en_cu": "This makes me a square peg."
     }
    ],
    "heads": [
@@ -1360,6 +1761,25 @@
    "review": [
     "line 3: The idiom 'square peg in a round hole' requires the preposition 'in' to specify the group or situation. Saying 'I am a square peg here' is grammatically incomplete and unnatural for this idiom",
     "line 4: The idiom is incomplete without the second part ('in a round hole') or a clear reference to the situation. Saying 'This makes me a square peg' is awkward and does not convey the full meaning o"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the big sunburnt farmer in an orange flannel shirt tries to wear a tiny hat while the tall woman with purple-rinsed hair in a purple blazer points at it.; exactly two people",
+     "before": "the big sunburnt farmer in an orange flannel shirt puts the hat on, but it sits way too small on the head.",
+     "voice": "a slow rumbling rural American man",
+     "en": "I am a square peg here.",
+     "after": "the big sunburnt farmer in an orange flannel shirt takes the hat off and smiles at the tall woman with purple-rinsed hair in a purple blazer."
+    }
    ]
   },
   "bai684e": {
@@ -1405,15 +1825,14 @@
     {
      "who": [
       "rosie_b17",
-      "oscar_b17",
-      "biscuit_b17"
+      "oscar_b17"
      ],
      "ref": null,
-     "img": "in the garage workshop, the short sturdy boy in a sky blue puffer vest builds a block tower while the scruffy mongrel dog with a red bandana tries to push a block with its nose and the little curly-haired girl in a gray hooded windbreaker watches.; exactly two people and one dog",
-     "before": "the scruffy mongrel dog with a red bandana sniffs the tower and bumps a block with its wet nose.",
+     "img": "in the garage workshop, the short sturdy boy in a sky blue puffer vest and the little curly-haired girl in a gray hooded windbreaker hold the block tower together; exactly two people",
+     "before": "the little curly-haired girl in a gray hooded windbreaker and the short sturdy boy in a sky blue puffer vest lean close to the tower",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Stop sticking your nose into that work.",
-     "after": "the scruffy mongrel dog with a red bandana licks the short sturdy boy in a sky blue puffer vest's hand and the short sturdy boy in a sky blue puffer vest laughs."
+     "after": "the little curly-haired girl in a gray hooded windbreaker pulls the short sturdy boy in a sky blue puffer vest back slightly"
     }
    ],
    "heads": [
@@ -1431,11 +1850,75 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "review": [
     "line 3: The idiom 'stick your nose into' is used with the wrong pronoun. Oscar is speaking to Rosie, so he should say 'your' instead of 'this' to match the idiom's structure, or rephrase to address th"
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "rosie_b17",
+      "oscar_b17",
+      "biscuit_b17"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the short sturdy boy in a sky blue puffer vest builds a block tower while the scruffy mongrel dog with a red bandana tries to push a block with its nose and the little curly-haired girl in a gray hooded windbreaker watches.; exactly two people and one dog",
+     "before": "the scruffy mongrel dog with a red bandana sniffs the tower and bumps a block with its wet nose.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Stop sticking your nose into that work.",
+     "after": "the scruffy mongrel dog with a red bandana licks the short sturdy boy in a sky blue puffer vest's hand and the short sturdy boy in a sky blue puffer vest laughs."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "rosie_b17",
+      "oscar_b17",
+      "biscuit_b17"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the little curly-haired girl in a gray hooded windbreaker points at the short sturdy boy in a sky blue puffer vest who holds a block near the scruffy mongrel dog with a red bandana's nose; exactly two people and one dog",
+     "before": "the short sturdy boy in a sky blue puffer vest lifts the block to his face while the scruffy mongrel dog with a red bandana watches",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Stop sticking your nose into that work.",
+     "after": "the short sturdy boy in a sky blue puffer vest lowers the block and the little curly-haired girl in a gray hooded windbreaker shakes her head"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "rosie_b17",
+      "oscar_b17"
+     ],
+     "ref": null,
+     "img": "in the garage workshop, the little curly-haired girl in a gray hooded windbreaker points at the short sturdy boy in a sky blue puffer vest and the scruffy mongrel dog with a red bandana as they both touch a single block; exactly two people and one dog",
+     "before": "the short sturdy boy in a sky blue puffer vest and the scruffy mongrel dog with a red bandana place hands and nose on block",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "Stop sticking your nose into that work.",
+     "after": "the little curly-haired girl in a gray hooded windbreaker points firmly, the short sturdy boy in a sky blue puffer vest and the scruffy mongrel dog with a red bandana lift hands and nose"
+    }
    ]
   },
   "bai684f": {
@@ -1564,8 +2047,77 @@
    "shots": [
     {
      "who": [
-      "dalton_b17",
-      "biscuit_b17"
+      "dalton_b17"
+     ],
+     "ref": null,
+     "img": "on the wooden front porch, the tall soft-shouldered man in a lavender corduroy jacket stands on a stack of pillows and hammers a soft mallet onto the wooden porch floor; exactly one person",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket lifts the soft mallet high above his head",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "You have to lay the groundwork first.",
+     "after": "the tall soft-shouldered man in a lavender corduroy jacket brings the soft mallet down to tap the wooden porch floor"
+    },
+    {
+     "who": [
+      "dalton_b17"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the tall soft-shouldered man in a lavender corduroy jacket clears toys from a large table and places fresh blank paper on it; exactly one person",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket stands beside the cluttered table",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We must clear the table before art.",
+     "after": "the tall soft-shouldered man in a lavender corduroy jacket smiles at the clean surface"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a lavender corduroy jacket places a large blank book on the table; exactly one person",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket stands near the table with empty hands",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "I am laying the groundwork for our story.",
+     "after": "the tall soft-shouldered man in a lavender corduroy jacket smiles and touches the book"
+    },
+    {
+     "who": [
+      "dalton_b17"
+     ],
+     "ref": null,
+     "img": "in the school gym, the tall soft-shouldered man in a lavender corduroy jacket places a soft foam mat on the gym floor; exactly one person",
+     "before": "the tall soft-shouldered man in a lavender corduroy jacket holds the mat slightly above the floor",
+     "voice": "a gentle deep-voiced American teacher",
+     "en": "We lay the groundwork for our big game.",
+     "after": "the tall soft-shouldered man in a lavender corduroy jacket pats the mat flat on the floor"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dalton_b17"
      ],
      "ref": null,
      "img": "on the wooden front porch, the tall soft-shouldered man in a lavender corduroy jacket stands on a stack of pillows while the scruffy mongrel dog with a red bandana tries to hammer a tiny plastic nail into the air with a soft mallet.; exactly one person and one dog",
@@ -1575,9 +2127,16 @@
      "after": "the scruffy mongrel dog with a red bandana accidentally hits the tall soft-shouldered man in a lavender corduroy jacket's hand, and the tall soft-shouldered man in a lavender corduroy jacket wobbles but laughs."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "dalton_b17",
-      "biscuit_b17"
+      "dalton_b17"
      ],
      "ref": null,
      "img": "in the cozy public library, the tall soft-shouldered man in a lavender corduroy jacket carefully clears a large table of toys and sets out fresh blank paper and crayons for a drawing session, while the scruffy mongrel dog with a red bandana stands nearby; exactly one person and one dog",
@@ -1587,6 +2146,14 @@
      "after": "the tall soft-shouldered man in a lavender corduroy jacket smiles at the empty space and gestures for the scruffy mongrel dog with a red bandana to join."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in the cozy public library, the same scene as the reference picture with the same person and nobody else: the tall soft-shouldered man in a lavender corduroy jacket arranges colorful blocks in a neat circle on the floor while the scruffy mongrel dog with a red bandana watches with its ears perked up.; exactly one person and one dog",
@@ -1596,9 +2163,16 @@
      "after": "the tall soft-shouldered man in a lavender corduroy jacket smiles at the scruffy mongrel dog with a red bandana and points to the empty space in the center."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "dalton_b17",
-      "biscuit_b17"
+      "dalton_b17"
      ],
      "ref": null,
      "img": "in the school gym, the tall soft-shouldered man in a lavender corduroy jacket and the scruffy mongrel dog with a red bandana place soft foam mats in a neat row on the gym floor while other toys sit nearby.; exactly one person and one dog",
@@ -1607,24 +2181,6 @@
      "en": "We lay the groundwork for our big game.",
      "after": "the tall soft-shouldered man in a lavender corduroy jacket gives the scruffy mongrel dog with a red bandana a high five and they both look proud."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai685c": {
@@ -1640,7 +2196,7 @@
       "dani_b17"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the short sturdy boy in a sky blue puffer vest holds a wilted flower while his thumb is painted bright green, and the strong athletic woman in a navy track jacket points at the thumb with a puzzled look.; exactly two people",
+     "img": "in the sunny backyard, a full-length view from head to shoes: the strong athletic woman in a navy track jacket and beige shorts stands upright and points down at the boy's hand with a puzzled look, and the short sturdy boy in a sky blue puffer vest, a whole head shorter, stands beside her, holds a wilted flower in one hand and shows the thumb of his other hand painted bright green; exactly two people",
      "before": "the short sturdy boy in a sky blue puffer vest dips his hand in green paint and touches a sad flower.",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "You have a green thumb.",
@@ -1746,11 +2302,11 @@
       "biscuit_b17"
      ],
      "ref": null,
-     "img": "in an office with big windows, the sturdy policewoman in a royal blue windbreaker and the slim girl with braids in a burgundy turtleneck sit at a desk sorting papers while the scruffy mongrel dog with a red bandana chases a soft red ball across the floor.; exactly two people and one dog",
-     "before": "the sturdy policewoman in a royal blue windbreaker and the slim girl with braids in a burgundy turtleneck look at a messy pile of papers, then the scruffy mongrel dog with a red bandana runs in with the ball.",
+     "img": "in an office with big windows, the sturdy policewoman in a royal blue windbreaker and the slim girl with braids in a burgundy turtleneck sit at a desk sorting papers while the short-haired mongrel with fine, thin, smooth, silky fur dog with a red bandana chases a soft red ball across the floor.; exactly two people and one dog",
+     "before": "the sturdy policewoman in a royal blue windbreaker and the slim girl with braids in a burgundy turtleneck look at a messy pile of papers, then the short-haired mongrel with fine, thin, smooth, silky fur dog with a red bandana runs in with the ball.",
      "voice": "a firm friendly American policewoman",
      "en": "We must pull our socks up.",
-     "after": "the scruffy mongrel dog with a red bandana drops the ball at their feet as the sturdy policewoman in a royal blue windbreaker and the slim girl with braids in a burgundy turtleneck smile and start working."
+     "after": "the short-haired mongrel with fine, thin, smooth, silky fur dog with a red bandana drops the ball at their feet as the sturdy policewoman in a royal blue windbreaker and the slim girl with braids in a burgundy turtleneck smile and start working."
     }
    ],
    "heads": [
@@ -2094,8 +2650,9 @@
      "img": "in a bicycle repair shop, the slim girl with braids in a burgundy turtleneck puts on a small apron and takes a wrench to fix a bike while the stocky chestnut pony with an olive halter watches.; exactly one person and one pony",
      "before": "the slim girl with braids in a burgundy turtleneck sees the old apron, puts it on, and grabs a tool to start working.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "Now you do the job that left.",
-     "after": "the slim girl with braids in a burgundy turtleneck smiles and waves the wrench happily."
+     "en": "Now you do the job they left behind.",
+     "after": "the slim girl with braids in a burgundy turtleneck smiles and waves the wrench happily.",
+     "en_cu": "Now you do the job that left."
     },
     {
      "who": [],
@@ -2444,8 +3001,9 @@
      "img": "in an office with big windows, the same scene as the reference picture with the same two people and nobody else: the sturdy policewoman in a royal blue windbreaker dances in bright shoes and the strong athletic woman in a navy track jacket taps a toy drum nearby in an office; exactly two people",
      "before": "the sturdy policewoman in a royal blue windbreaker stands still and the strong athletic woman in a navy track jacket holds the drum",
      "voice": "a loud encouraging American woman, clipped sporty voice",
-     "en": "A is marching to the beat of a different drum",
-     "after": "the strong athletic woman in a navy track jacket smiles at the sturdy policewoman in a royal blue windbreaker dancing"
+     "en": "They march to the beat of a different drum.",
+     "after": "the strong athletic woman in a navy track jacket smiles at the sturdy policewoman in a royal blue windbreaker dancing",
+     "en_cu": "A is marching to the beat of a different drum"
     },
     {
      "who": [

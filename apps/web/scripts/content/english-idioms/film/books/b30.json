@@ -589,7 +589,8 @@
      3,
      0
     ]
-   ]
+   ],
+   "old_shots": []
   },
   "bai747d": {
    "idiom": "lightning never strikes twice in the same place",
@@ -842,8 +843,9 @@
      "img": "on the green soccer field, the bearded grandfather in a gray tweed vest points to a large soccer ball with a cartoon brain bouncing inside it while the round-faced man in a purple flannel shirt looks confused.; exactly two people",
      "before": "A small cartoon brain jumps out of the soccer ball wearing a tiny helmet.",
      "voice": "a hearty good-natured American man around forty",
-     "en": "Where do I keep your wits about you?",
-     "after": "the bearded grandfather in a gray tweed vest laughs and points to the round-faced man in a purple flannel shirt's head."
+     "en": "How do I keep my wits about me?",
+     "after": "the bearded grandfather in a gray tweed vest laughs and points to the round-faced man in a purple flannel shirt's head.",
+     "en_cu": "Where do I keep your wits about you?"
     },
     {
      "who": [
@@ -988,11 +990,11 @@
       "alfie_b30"
      ],
      "ref": null,
-     "img": "in the cozy public library, the woman in a green denim jacket points at a large stuffed horse while the chubby boy in a red hooded tunic opens the toy's mouth with both hands to inspect the plastic teeth.; exactly two people",
-     "before": "the woman in a green denim jacket holds the toy horse steady while the chubby boy in a red hooded tunic leans in closely.",
+     "img": "in the cozy public library, a full-length view from head to shoes: the woman in a green denim jacket stands upright and points at the mouth of one big plush toy horse with a red gift ribbon around its neck, and the chubby boy in a red hooded tunic, only as tall as her waist, stands in front of the plush horse and looks up at its mouth with both hands behind his back; exactly two people",
+     "before": "the woman in a green denim jacket holds the plush horse steady while the chubby boy in a red hooded tunic leans in closely.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "We shouldn't look a gift horse in the mouth.",
-     "after": "the chubby boy in a red hooded tunic giggles and gently closes the toy's mouth."
+     "after": "the chubby boy in a red hooded tunic giggles and hugs the plush horse."
     },
     {
      "who": [
@@ -1090,16 +1092,16 @@
     },
     {
      "who": [
+      "rosie_b30",
       "alfie_b30",
-      "marmalade_b30",
-      "rosie_b30"
+      "marmalade_b30"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress joins the chubby boy in a red hooded tunic and the ginger cat with a yellow bandana to hang a blanket on a line while a toy plane flies overhead.; exactly two people and one cat",
-     "before": "the curly-haired girl in a white corduroy pinafore dress arrives holding a blanket while the ginger cat with a yellow bandana watches a toy plane.",
+     "img": "in the sunny backyard, the curly-haired girl in a white corduroy pinafore dress stands and hangs a blanket on a clothesline, while the chubby boy in a red hooded tunic sits on the grass beside her feet next to a laundry basket, with the ginger cat with a yellow bandana lying beside him; exactly two people and one cat",
+     "before": "the curly-haired girl in a white corduroy pinafore dress hangs the blanket on the clothesline.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Let us keep the home fires burning.",
-     "after": "the curly-haired girl in a white corduroy pinafore dress and the chubby boy in a red hooded tunic smile at the flying toy plane."
+     "after": "the chubby boy in a red hooded tunic looks up at her and smiles."
     }
    ],
    "heads": [
@@ -1272,8 +1274,9 @@
      "img": "at the outdoor fruit market, the upright woman in a coral linen blazer stands holding two large wooden logs while the ginger cat with a yellow bandana tries to push them apart with paws.; exactly one person and one cat",
      "before": "the upright woman in a coral linen blazer holds the logs crossed over each other's chest while the ginger cat with a yellow bandana looks confused and pushes the wood.",
      "voice": "a calm authoritative older American woman",
-     "en": "These logs make us be at loggerheads.",
-     "after": "the ginger cat with a yellow bandana drops a log and shrugs at the camera."
+     "en": "Are we at loggerheads over these logs?",
+     "after": "the ginger cat with a yellow bandana drops a log and shrugs at the camera.",
+     "en_cu": "These logs make us be at loggerheads."
     },
     {
      "who": [
@@ -1281,11 +1284,11 @@
       "marmalade_b30"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the upright woman in a coral linen blazer points to a tug-of-war rope where two teams pull hard against each other while the ginger cat with a yellow bandana watches.; exactly one person and one cat",
-     "before": "the upright woman in a coral linen blazer gestures to the rope with both hands while the ginger cat with a yellow bandana tilts head watching the struggle.",
+     "img": "on a grassy field beside plain striped tents and balloons, the upright woman in a coral linen blazer and the ginger cat with a yellow bandana lean back with wide eyes showing serious disagreement over a rope; exactly one person and one cat",
+     "before": "the upright woman in a coral linen blazer and the ginger cat with a yellow bandana stand ready holding the rope",
      "voice": "a calm authoritative older American woman",
      "en": "Those teams pull hard because they disagree.",
-     "after": "the ginger cat with a yellow bandana meows and bats at a floating balloon."
+     "after": "the upright woman in a coral linen blazer and the ginger cat with a yellow bandana pull harder with strained faces"
     },
     {
      "who": [],
@@ -1327,6 +1330,28 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "someone who is not in the cast was described (two teams), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [
+      "harper_b30",
+      "marmalade_b30"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the upright woman in a coral linen blazer points to a tug-of-war rope where two teams pull hard against each other while the ginger cat with a yellow bandana watches.; exactly one person and one cat",
+     "before": "the upright woman in a coral linen blazer gestures to the rope with both hands while the ginger cat with a yellow bandana tilts head watching the struggle.",
+     "voice": "a calm authoritative older American woman",
+     "en": "Those teams pull hard because they disagree.",
+     "after": "the ginger cat with a yellow bandana meows and bats at a floating balloon."
+    }
    ]
   },
   "bai750a": {
@@ -1540,8 +1565,9 @@
      "img": "in a sunny school classroom, the same scene as the reference picture with the same two people and nobody else: the young woman in a pink denim jumpsuit and the lanky young man in a mustard cardigan look at the plant; exactly two people",
      "before": "The plant sits between them in the sunlit room",
      "voice": "a confident young American woman, lively voice",
-     "en": "Please do not get the runaround now.",
-     "after": "the lanky young man in a mustard cardigan shrugs with an evasive smile"
+     "en": "Please do not give me the runaround.",
+     "after": "the lanky young man in a mustard cardigan shrugs with an evasive smile",
+     "en_cu": "Please do not get the runaround now."
     },
     {
      "who": [
@@ -1552,8 +1578,9 @@
      "img": "in a cozy living room, the young woman in a pink denim jumpsuit points at the toy bowl held by the lanky young man in a mustard cardigan; exactly two people",
      "before": "the lanky young man in a mustard cardigan offers the bowl",
      "voice": "an eager young American man, quick slightly nervous voice",
-     "en": "I will not get the runaround today.",
-     "after": "the young woman in a pink denim jumpsuit shakes head firmly"
+     "en": "I always get the runaround here.",
+     "after": "the young woman in a pink denim jumpsuit shakes head firmly",
+     "en_cu": "I will not get the runaround today."
     }
    ],
    "heads": [
@@ -1684,7 +1711,7 @@
       "claire_b30"
      ],
      "ref": null,
-     "img": "on the green soccer field, the chubby boy in a red hooded tunic stands with mud covering his face and shirt after falling in a puddle, while the woman in a green denim jacket holds a towel and smiles.; exactly two people",
+     "img": "on the green soccer field, a full-length view from head to shoes: the woman in a green denim jacket and long white trousers stands upright on the grass and holds a white towel with both hands and smiles, and the chubby boy in a red hooded tunic, only as tall as her waist, stands beside her in a small mud puddle with brown mud spots on both cheeks and on his shirt; exactly two people",
      "before": "the chubby boy in a red hooded tunic tries to wipe his face but only smears the mud more, looking embarrassed and stuck in his wet clothes.",
      "voice": "a brisk friendly American woman in her thirties",
      "en": "You are stuck with mud.",
@@ -1902,7 +1929,8 @@
      1,
      1
     ]
-   ]
+   ],
+   "old_shots": []
   },
   "bai746a": {
    "idiom": "hot under the collar",
@@ -2177,8 +2205,9 @@
      "img": "on a trail in the autumn woods, the same scene as the reference picture with the same two people and nobody else: the woman in a green denim jacket places a soft toy on the ground near the slim girl in a burgundy corduroy jumper dress to cheer her up; exactly two people",
      "before": "the slim girl in a burgundy corduroy jumper dress sits on the autumn trail looking sad",
      "voice": "a brisk friendly American woman in her thirties",
-     "en": "You can pour oil on the trouble.",
-     "after": "the slim girl in a burgundy corduroy jumper dress smiles and hugs the toy"
+     "en": "You can pour oil on troubled waters.",
+     "after": "the slim girl in a burgundy corduroy jumper dress smiles and hugs the toy",
+     "en_cu": "You can pour oil on the trouble."
     },
     {
      "who": [
@@ -2190,8 +2219,9 @@
      "img": "in a sunny school classroom, the woman in a green denim jacket and the slim girl in a burgundy corduroy jumper dress stand between two arguing the bearded grandfather in a gray tweed vests while handing them a shared toy truck; exactly three people",
      "before": "The two the bearded grandfather in a gray tweed vests argue loudly.",
      "voice": "a brisk friendly American woman in her thirties",
-     "en": "Let us pour oil on the water here.",
-     "after": "The the bearded grandfather in a gray tweed vests smile and share the truck."
+     "en": "Let us pour oil on troubled waters here.",
+     "after": "The the bearded grandfather in a gray tweed vests smile and share the truck.",
+     "en_cu": "Let us pour oil on the water here."
     }
    ],
    "heads": [
@@ -2350,7 +2380,8 @@
    ],
    "review": [
     "line 3: The idiom 'flies in the face of' is used with a different meaning here; the scene describes a physical impossibility (forcing a large block into a narrow slot), which is better described as 'd"
-   ]
+   ],
+   "old_shots": []
   },
   "bai748c": {
    "idiom": "close ranks",
@@ -2377,11 +2408,11 @@
       "pepper_b30"
      ],
      "ref": null,
-     "img": "on a sandy beach, A gust of wind blows the parrot with a sky blue bandana's blue bandana away, and the lanky young man in a mustard cardigan quickly stands shoulder-to-shoulder with the parrot with a sky blue bandana to shield the parrot from the wind while holding the bandana safe.; exactly one person and one parrot",
-     "before": "the parrot with a sky blue bandana flutters anxiously as the wind picks up and the bandana lifts off the ground.",
+     "img": "on a sandy beach, the lanky young man in a mustard cardigan and the parrot with a sky blue bandana stand side by side on the sand with arms around each other's shoulders; exactly one person and one parrot",
+     "before": "the lanky young man in a mustard cardigan stands alone near the parrot with a sky blue bandana on the sandy beach.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "We stick together when things get tough.",
-     "after": "the parrot with a sky blue bandana tucks its head safely into the lanky young man in a mustard cardigan's chest as the wind settles."
+     "after": "the lanky young man in a mustard cardigan and the parrot with a sky blue bandana remain side by side with arms linked."
     },
     {
      "who": [],
@@ -2447,6 +2478,87 @@
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "We need to close ranks now.",
      "after": "the lanky young man in a mustard cardigan wraps the parrot with a sky blue bandana in a warm hug while the ducks swim by."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "{B} is described twice, so the picture gets an extra person: name {B} exactly once"
+     ],
+     "who": [
+      "leo_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, A gust of wind blows the parrot with a sky blue bandana's blue bandana away, and the lanky young man in a mustard cardigan quickly stands shoulder-to-shoulder with the parrot with a sky blue bandana to shield the parrot from the wind while holding the bandana safe.; exactly one person and one parrot",
+     "before": "the parrot with a sky blue bandana flutters anxiously as the wind picks up and the bandana lifts off the ground.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We stick together when things get tough.",
+     "after": "the parrot with a sky blue bandana tucks its head safely into the lanky young man in a mustard cardigan's chest as the wind settles."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "leo_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the lanky young man in a mustard cardigan stands shoulder-to-shoulder with the parrot with a sky blue bandana on the sand; exactly one person and one parrot",
+     "before": "the lanky young man in a mustard cardigan and the parrot with a sky blue bandana stand side by side.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We stick together when things get tough.",
+     "after": "the lanky young man in a mustard cardigan holds the position steady."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1",
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "leo_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the lanky young man in a mustard cardigan stands shoulder-to-shoulder with the parrot with a sky blue bandana on the sand to block the wind; exactly one person and one parrot",
+     "before": "the parrot with a sky blue bandana stands alone near a blue bandana on the ground.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We stick together when things get tough.",
+     "after": "the lanky young man in a mustard cardigan leans slightly against the parrot with a sky blue bandana as the wind passes."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "leo_b30",
+      "pepper_b30"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the lanky young man in a mustard cardigan stands shoulder-to-shoulder with the parrot with a sky blue bandana on the sand; exactly one person and one parrot",
+     "before": "the lanky young man in a mustard cardigan and the parrot with a sky blue bandana stand apart on the sand",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "We stick together when things get tough.",
+     "after": "the lanky young man in a mustard cardigan and the parrot with a sky blue bandana hold the pose together"
     }
    ]
   },
@@ -2475,7 +2587,7 @@
       "alfie_b30"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the bearded grandfather in a gray tweed vest and the chubby boy in a red hooded tunic stand with their arms crossed while a squirrel chatters on the railing between them.; exactly two people",
+     "img": "on the wooden front porch, a full-length view from head to shoes: the bearded grandfather in a gray tweed vest stands upright with his arms crossed, and the chubby boy in a red hooded tunic, only as tall as the man's waist, stands beside him with his arms crossed too, while a squirrel sits on the railing behind them; exactly two people",
      "before": "the bearded grandfather in a gray tweed vest whispers to the chubby boy in a red hooded tunic while pointing at the chattering squirrel.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "We must not make them fight for treats.",
@@ -2560,11 +2672,11 @@
       "claire_b30"
      ],
      "ref": null,
-     "img": "on a sandy beach, the young woman in a pink denim jumpsuit tries to shove a large blue rubber toy bull through a small cardboard gate while the woman in a green denim jacket watches and laughs; exactly two people",
-     "before": "the young woman in a pink denim jumpsuit pushes the rubber bull hard into the flimsy gate, bouncing it back with a funny wobble.",
+     "img": "on a sandy beach, the young woman in a pink denim jumpsuit and the woman in a green denim jacket hold the blue toy bull against the cardboard gate; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit holds the bull ready to push",
      "voice": "a confident young American woman, lively voice",
      "en": "I went like a bull at a gate.",
-     "after": "the woman in a green denim jacket laughs and shakes head as the toy bull wobbles."
+     "after": "the woman in a green denim jacket laughs with hands on hips at the stuck bull"
     },
     {
      "who": [
@@ -2604,7 +2716,7 @@
    "heads": [
     [
      2,
-     0
+     1
     ],
     [
      2,
@@ -2621,6 +2733,28 @@
    ],
    "review": [
     "line 3: The idiom 'like a bull at a gate' describes a hasty, forceful action without stopping to think. In the scene, Maya is rushing toward the door, which fits the meaning, but Claire's command 'Sto"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "con vật: thấy 1, kịch bản 0"
+     ],
+     "who": [
+      "maya_b30",
+      "claire_b30"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the young woman in a pink denim jumpsuit tries to shove a large blue rubber toy bull through a small cardboard gate while the woman in a green denim jacket watches and laughs; exactly two people",
+     "before": "the young woman in a pink denim jumpsuit pushes the rubber bull hard into the flimsy gate, bouncing it back with a funny wobble.",
+     "voice": "a confident young American woman, lively voice",
+     "en": "I went like a bull at a gate.",
+     "after": "the woman in a green denim jacket laughs and shakes head as the toy bull wobbles."
+    }
    ]
   },
   "bai749f": {

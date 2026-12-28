@@ -95,8 +95,9 @@
      "img": "on a quiet city sidewalk, the man with wire glasses in a lavender corduroy jacket holds an apple bag and the plump cat wearing a gray collar with a cream bell taps it with a paw; exactly one person and one cat",
      "before": "A plump cat looks at an apple bag",
      "voice": "a gentle deep-voiced American teacher",
-     "en": "He wanted the smallest size for same price.",
-     "after": "the man with wire glasses in a lavender corduroy jacket nods to the cat"
+     "en": "He wants the best for the lowest price.",
+     "after": "the man with wire glasses in a lavender corduroy jacket nods to the cat",
+     "en_cu": "He wanted the smallest size for same price."
     },
     {
      "who": [],
@@ -194,7 +195,7 @@
       "arthur_b10"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the man in his fifties in a turquoise shirt and cream vest holds a giant, fluffy blue egg with a tiny golden coin inside while the grandfather with a burgundy cap and charcoal sweater points at it with a confused look.; exactly two people",
+     "img": "in the farmhouse kitchen, the man in his fifties in a turquoise shirt and cream vest, with a smooth clean-shaven chin, only a neat moustache and uncovered swept-back grey hair, holds a giant, fluffy blue egg with a tiny golden coin inside while the grandfather with a burgundy cap and charcoal sweater points at it with a confused look.; exactly two people",
      "before": "the man in his fifties in a turquoise shirt and cream vest lifts the giant egg from the table and offers it to the grandfather with a burgundy cap and charcoal sweater who leans in to inspect it closely.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "This is a nest egg.",
@@ -339,8 +340,77 @@
    "shots": [
     {
      "who": [
-      "dani_b10",
-      "biscuit_b10"
+      "dani_b10"
+     ],
+     "ref": null,
+     "img": "at the neighborhood diner, the athletic woman in a purple track jacket and shorts holds a tiny plate in one hand and gestures broadly with the other to a giant pile of pancakes on a nearby spot; exactly one person",
+     "before": "the athletic woman in a purple track jacket and shorts stands with a tiny plate in one hand",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "The lion always gets the lion's share.",
+     "after": "the athletic woman in a purple track jacket and shorts points to the giant pile of pancakes"
+    },
+    {
+     "who": [
+      "dani_b10"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the athletic woman in a purple track jacket and shorts points to the big apple pile; exactly one person",
+     "before": "the athletic woman in a purple track jacket and shorts stands with arms at sides",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "The biggest pile goes to the biggest eater.",
+     "after": "the athletic woman in a purple track jacket and shorts keeps pointing to the pile"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the athletic woman in a purple track jacket and shorts points to a large apple pile; exactly one person",
+     "before": "the athletic woman in a purple track jacket and shorts stands near the hay bales",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You get the lion's share today.",
+     "after": "the athletic woman in a purple track jacket and shorts keeps pointing at the big pile"
+    },
+    {
+     "who": [
+      "dani_b10"
+     ],
+     "ref": null,
+     "img": "in an office with big windows, the athletic woman in a purple track jacket and shorts pushes a large red block pile across the desk while standing next to a small single red block; exactly one person",
+     "before": "the athletic woman in a purple track jacket and shorts stands still with hands near the blocks.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "You keep the lion's share of the money.",
+     "after": "the athletic woman in a purple track jacket and shorts smiles and leans back slightly."
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "dani_b10"
      ],
      "ref": null,
      "img": "at the neighborhood diner, the athletic woman in a purple track jacket and shorts holds a tiny plate while the scruffy dog wearing a yellow bandana wears a stuffed lion mask and has a giant pile of pancakes on its own plate.; exactly one person and one dog",
@@ -350,9 +420,16 @@
      "after": "the scruffy dog wearing a yellow bandana tips the whole giant pile into its mouth happily."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "dani_b10",
-      "biscuit_b10"
+      "dani_b10"
      ],
      "ref": null,
      "img": "in a red barn with hay bales, the athletic woman in a purple track jacket and shorts points to a large stack of apples while the scruffy dog wearing a yellow bandana has a single apple on the ground.; exactly one person and one dog",
@@ -362,6 +439,14 @@
      "after": "the scruffy dog wearing a yellow bandana wags tail and pushes the small apple toward the big pile."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the athletic woman in a purple track jacket and shorts hands a large wrapped gift to the scruffy dog wearing a yellow bandana who is sitting next to a very small wrapped gift.; exactly one person and one dog",
@@ -371,9 +456,16 @@
      "after": "the scruffy dog wearing a yellow bandana hugs the big gift tightly and wags tail fast."
     },
     {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "dani_b10",
-      "biscuit_b10"
+      "dani_b10"
      ],
      "ref": null,
      "img": "in an office with big windows, the athletic woman in a purple track jacket and shorts slides a large stack of coins to the scruffy dog wearing a yellow bandana who is standing next to a single coin on the desk.; exactly one person and one dog",
@@ -382,24 +474,6 @@
      "en": "You keep the lion's share of the money.",
      "after": "the scruffy dog wearing a yellow bandana nudges the coins with a paw and wags tail."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ]
    ]
   },
   "bai646f": {
@@ -411,8 +485,80 @@
    "shots": [
     {
      "who": [
-      "june_b10",
-      "biscuit_b10"
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "in a bright grocery store aisle, the grandmother in a red floral dress and tan apron gently bumps her head on a large toy brick wall in the aisle; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron walks toward the wall",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "I hit a brick wall!",
+     "after": "the grandmother in a red floral dress and tan apron rubs her head near the wall"
+    },
+    {
+     "who": [
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "at the bus stop on a sunny street, the grandmother in a red floral dress and tan apron pushes the jar lid with both hands; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron holds the jar upright",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We cannot fit any more money in here.",
+     "after": "the grandmother in a red floral dress and tan apron presses the lid down firmly"
+    },
+    {
+     "who": [],
+     "ref": "F",
+     "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the grandmother in a red floral dress and tan apron pushes a large empty jar lid with both hands against the bus stop bench; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron leans forward with hands on the lid",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "My savings hit a brick wall.",
+     "after": "the grandmother in a red floral dress and tan apron stops pushing and looks at the stuck lid"
+    },
+    {
+     "who": [
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "at the playground, the grandmother in a red floral dress and tan apron stands with hands on hips beside a fallen soft block tower; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron holds a block above the ground",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We hit a brick wall here.",
+     "after": "the grandmother in a red floral dress and tan apron lowers hands to sides"
+    }
+   ],
+   "heads": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "review": [
+    "line 3: The idiom 'hit a brick wall' means to reach a point where one cannot proceed or succeed. In this scene, June is simply holding a stack of bills that is too big to hold; she has not failed to c"
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b10"
      ],
      "ref": null,
      "img": "in a bright grocery store aisle, the grandmother in a red floral dress and tan apron gently bumps her head on a toy brick wall while the scruffy dog wearing a yellow bandana wears a foam brick as a hat.; exactly one person and one dog",
@@ -422,9 +568,16 @@
      "after": "the grandmother in a red floral dress and tan apron rubs her head and laughs, the scruffy dog wearing a yellow bandana shakes the foam brick off."
     },
     {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
-      "june_b10",
-      "biscuit_b10"
+      "june_b10"
      ],
      "ref": null,
      "img": "at the bus stop on a sunny street, the grandmother in a red floral dress and tan apron holds a full jar of coins but cannot fit any more in, while the scruffy dog wearing a yellow bandana stands nearby; exactly one person and one dog",
@@ -434,6 +587,14 @@
      "after": "the grandmother in a red floral dress and tan apron opens the jar and the scruffy dog wearing a yellow bandana sniffs the coins."
     },
     {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [],
      "ref": "F",
      "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same person and nobody else: the grandmother in a red floral dress and tan apron tries to count out bills but the stack is too big to hold, while the scruffy dog wearing a yellow bandana sits nearby; exactly one person and one dog",
@@ -443,9 +604,16 @@
      "after": "the grandmother in a red floral dress and tan apron puts the pile down gently and the scruffy dog wearing a yellow bandana barks playfully at the bills."
     },
     {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
      "who": [
       "june_b10",
-      "biscuit_b10",
       "rosie_b10"
      ],
      "ref": null,
@@ -455,27 +623,6 @@
      "en": "We hit a brick wall here.",
      "after": "the little girl in a royal blue polka dot shirt and shorts smiles and the scruffy dog wearing a yellow bandana sits calmly watching the fallen blocks."
     }
-   ],
-   "heads": [
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     2,
-     1
-    ]
-   ],
-   "review": [
-    "line 3: The idiom 'hit a brick wall' means to reach a point where one cannot proceed or succeed. In this scene, June is simply holding a stack of bills that is too big to hold; she has not failed to c"
    ]
   },
   "bai647b": {
@@ -506,8 +653,9 @@
      "img": "in the garage workshop, the four-year-old boy in a mustard hoodie and khaki shorts and the grandfather with a burgundy cap and charcoal sweater watch a small red toy car sitting still on a workbench while the grandfather with a burgundy cap and charcoal sweater gently pushes a spring under it.; exactly two people",
      "before": "the four-year-old boy in a mustard hoodie and khaki shorts tries to push the car too hard and it bumps back.",
      "voice": "a warm elderly American man, gentle gravelly voice",
-     "en": "if you be patient the car will go far",
-     "after": "the four-year-old boy in a mustard hoodie and khaki shorts steps back and the car zooms forward smoothly."
+     "en": "If you are patient, the car will go far.",
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts steps back and the car zooms forward smoothly.",
+     "en_cu": "if you be patient the car will go far"
     },
     {
      "who": [],
@@ -615,8 +763,9 @@
      "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: the eleven-year-old girl in a sky blue skirt and cream cardigan pushes a toy car into a stack of soft blocks and the grandmother in a red floral dress and tan apron shakes head.; exactly two people",
      "before": "the eleven-year-old girl in a sky blue skirt and cream cardigan pushes the car, then the grandmother in a red floral dress and tan apron stops the action.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "I don't pick a fight.",
-     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan pushes the car gently aside."
+     "en": "I never pick a fight.",
+     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan pushes the car gently aside.",
+     "en_cu": "I don't pick a fight."
     },
     {
      "who": [
@@ -627,8 +776,9 @@
      "img": "in the sunny backyard, the grandmother in a red floral dress and tan apron points at a toy boat while the eleven-year-old girl in a sky blue skirt and cream cardigan nods and moves it away from another boat.; exactly two people",
      "before": "the grandmother in a red floral dress and tan apron points, then the eleven-year-old girl in a sky blue skirt and cream cardigan moves the boat.",
      "voice": "a soft cheerful elderly American woman",
-     "en": "He don't pick a fight.",
-     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan and the grandmother in a red floral dress and tan apron both laugh softly."
+     "en": "He never picks a fight.",
+     "after": "the eleven-year-old girl in a sky blue skirt and cream cardigan and the grandmother in a red floral dress and tan apron both laugh softly.",
+     "en_cu": "He don't pick a fight."
     }
    ],
    "heads": [
@@ -773,7 +923,7 @@
       "ivy_b10"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the eleven-year-old girl in a sky blue skirt and cream cardigan points a finger at the man with wire glasses in a lavender corduroy jacket while the little girl in a royal blue polka dot shirt and shorts covers the eleven-year-old girl in a sky blue skirt and cream cardigan's eyes with both hands.; exactly three people",
+     "img": "in a bright grocery store aisle, the eleven-year-old girl in a sky blue skirt and cream cardigan points a finger at the man with wire glasses in a lavender corduroy jacket while the little girl in a royal blue polka dot shirt and shorts covers her own mouth with both hands.; exactly three people",
      "before": "the eleven-year-old girl in a sky blue skirt and cream cardigan tries to peek at what the man with wire glasses in a lavender corduroy jacket is hiding behind their back.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
      "en": "Don't spill the beans now.",
@@ -808,66 +958,63 @@
    "shots": [
     {
      "who": [
-      "pike_b10",
-      "biscuit_b10"
+      "pike_b10"
      ],
      "ref": null,
-     "img": "in a cozy living room, the man in his fifties in a turquoise shirt and cream vest wears a patch over one eye and pretends a cookie on a plate is invisible while the scruffy dog wearing a yellow bandana wags its tail and steals the cookie.; exactly one person and one dog",
-     "before": "the man in his fifties in a turquoise shirt and cream vest puts on a black eye patch and points at a cookie on the table.",
+     "img": "in a cozy living room, the man in his fifties in a turquoise shirt and cream vest stands alone with one palm covering one eye, the other arm hanging down; exactly one person",
+     "before": "the man in his fifties in a turquoise shirt and cream vest lifts his palm to his eye",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I will turn a blind eye.",
-     "after": "the man in his fifties in a turquoise shirt and cream vest winks with the open eye as the scruffy dog wearing a yellow bandana runs away with the treat."
+     "after": "the man in his fifties in a turquoise shirt and cream vest grins"
     },
     {
      "who": [
-      "pike_b10",
-      "biscuit_b10"
+      "pike_b10"
      ],
      "ref": null,
-     "img": "on a trail in the autumn woods, the man in his fifties in a turquoise shirt and cream vest points at a pile of wet leaves hiding a muddy puddle, then the scruffy dog wearing a yellow bandana slips and slides through it.; exactly one person and one dog",
-     "before": "the man in his fifties in a turquoise shirt and cream vest sees a muddy puddle under leaves and looks away quickly.",
+     "img": "on a trail in the autumn woods, the man in his fifties in a turquoise shirt and cream vest points at a muddy puddle while stepping carefully over it; exactly one person",
+     "before": "the man in his fifties in a turquoise shirt and cream vest looks at the puddle",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I pretend not to notice mud.",
-     "after": "the scruffy dog wearing a yellow bandana slides happily into the puddle while the man in his fifties in a turquoise shirt and cream vest smiles."
+     "after": "the man in his fifties in a turquoise shirt and cream vest keeps looking away from the puddle"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the man in his fifties in a turquoise shirt and cream vest in a turquoise shirt and cream vest looks past the scruffy dog wearing a yellow bandana holding a toy acorn; exactly one person and one dog",
-     "before": "the man in his fifties in a turquoise shirt and cream vest spots the toy acorn",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the man in his fifties in a turquoise shirt and cream vest stands on the trail and points away from a large brown acorn on the ground; exactly one person",
+     "before": "the man in his fifties in a turquoise shirt and cream vest looks at the acorn and then quickly turns head away",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I turn a blind eye to snacks.",
-     "after": "the man in his fifties in a turquoise shirt and cream vest looks away"
+     "after": "the man in his fifties in a turquoise shirt and cream vest keeps head turned away with hand raised to block view"
     },
     {
      "who": [
-      "pike_b10",
-      "biscuit_b10"
+      "pike_b10"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the man in his fifties in a turquoise shirt and cream vest sees a spilled juice box, then the man in his fifties in a turquoise shirt and cream vest looks at a toy car and pretends not to see the spill, and the scruffy dog wearing a yellow bandana sits close by; exactly one person and one dog",
-     "before": "the man in his fifties in a turquoise shirt and cream vest notices a puddle on the floor, then the man in his fifties in a turquoise shirt and cream vest turns away.",
+     "img": "in a sunny school classroom, the man in his fifties in a turquoise shirt and cream vest stands near a spilled juice box and deliberately looks away at a toy car; exactly one person",
+     "before": "the man in his fifties in a turquoise shirt and cream vest looks at the spilled juice box.",
      "voice": "a smooth boastful American man in his fifties",
      "en": "I can turn a blind eye to spills.",
-     "after": "the scruffy dog wearing a yellow bandana barks softly and the man in his fifties in a turquoise shirt and cream vest gives a thumbs up."
+     "after": "the man in his fifties in a turquoise shirt and cream vest turns head to look at the toy car."
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ]
    ],
    "review": [
@@ -891,6 +1038,99 @@
      "voice": "a smooth boastful American man in his fifties",
      "en": "I turn a blind eye to snacks.",
      "after": "the scruffy dog wearing a yellow bandana sniffs the acorn and the man in his fifties in a turquoise shirt and cream vest shrugs with a smile."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pike_b10"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the man in his fifties in a turquoise shirt and cream vest wears a plain black fabric eye patch with a thin black strap over one eye and pretends a cookie on a plate is invisible while the scruffy dog wearing a yellow bandana wags its tail and steals the cookie.; exactly one person and one dog",
+     "before": "the man in his fifties in a turquoise shirt and cream vest puts on a black eye patch and points at a cookie on the table.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I will turn a blind eye.",
+     "after": "the man in his fifties in a turquoise shirt and cream vest winks with the open eye as the scruffy dog wearing a yellow bandana runs away with the treat."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pike_b10"
+     ],
+     "ref": null,
+     "img": "on a trail in the autumn woods, the man in his fifties in a turquoise shirt and cream vest points at a pile of wet leaves hiding a muddy puddle, then the scruffy dog wearing a yellow bandana slips and slides through it.; exactly one person and one dog",
+     "before": "the man in his fifties in a turquoise shirt and cream vest sees a muddy puddle under leaves and looks away quickly.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I pretend not to notice mud.",
+     "after": "the scruffy dog wearing a yellow bandana slides happily into the puddle while the man in his fifties in a turquoise shirt and cream vest smiles."
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a trail in the autumn woods, the same scene as the reference picture with the same person and nobody else: the man in his fifties in a turquoise shirt and cream vest in a turquoise shirt and cream vest looks past the scruffy dog wearing a yellow bandana holding a toy acorn; exactly one person and one dog",
+     "before": "the man in his fifties in a turquoise shirt and cream vest spots the toy acorn",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I turn a blind eye to snacks.",
+     "after": "the man in his fifties in a turquoise shirt and cream vest looks away"
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "pike_b10"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the man in his fifties in a turquoise shirt and cream vest sees a spilled juice box, then the man in his fifties in a turquoise shirt and cream vest looks at a toy car and pretends not to see the spill, and the scruffy dog wearing a yellow bandana sits close by; exactly one person and one dog",
+     "before": "the man in his fifties in a turquoise shirt and cream vest notices a puddle on the floor, then the man in his fifties in a turquoise shirt and cream vest turns away.",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I can turn a blind eye to spills.",
+     "after": "the scruffy dog wearing a yellow bandana barks softly and the man in his fifties in a turquoise shirt and cream vest gives a thumbs up."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "pike_b10"
+     ],
+     "ref": null,
+     "img": "in a cozy living room, the man in his fifties in a turquoise shirt and cream vest turns head away from a cookie and closes one eye with a hand over face; exactly one person",
+     "before": "the man in his fifties in a turquoise shirt and cream vest looks at cookie with both eyes open",
+     "voice": "a smooth boastful American man in his fifties",
+     "en": "I will turn a blind eye.",
+     "after": "the man in his fifties in a turquoise shirt and cream vest keeps head turned with one eye closed"
     }
    ]
   },
@@ -1055,7 +1295,7 @@
       "dani_b10"
      ],
      "ref": null,
-     "img": "in the school gym, the four-year-old boy in a mustard hoodie and khaki shorts pulls a giant sheet off a glowing ball that is literally standing on a streetlamp in the middle of the gym, while the athletic woman in a purple track jacket and shorts stands nearby; exactly two people",
+     "img": "in the school gym, the four-year-old boy in a mustard hoodie and khaki shorts pulls a long white sheet down off a big round glowing ball that is fixed on the very top of a short lamp post in the middle of the gym, the ball sits high on the post like a giant lamp, far above the floor, while the athletic woman in a purple track jacket and shorts stands nearby; exactly two people",
      "before": "the four-year-old boy in a mustard hoodie and khaki shorts walks to the center of the gym, looks up at the ball on the lamp, and pulls the sheet.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "The secret came to light.",
@@ -1089,11 +1329,11 @@
       "biscuit_b10"
      ],
      "ref": null,
-     "img": "in the cozy public library, the athletic woman in a purple track jacket and shorts lifts a book cover while the scruffy dog wearing a yellow bandana pulls a hidden squeaky toy out from under a table leg, and the four-year-old boy in a mustard hoodie and khaki shorts stands close by and smiles; exactly two people and one dog",
-     "before": "the athletic woman in a purple track jacket and shorts lifts the book, and the scruffy dog wearing a yellow bandana digs a paw under the table to reveal the toy.",
+     "img": "in the cozy public library, the athletic woman in a purple track jacket and shorts lifts a book cover near a table leg where the scruffy dog wearing a yellow bandana holds a squeaky toy and the four-year-old boy in a mustard hoodie and khaki shorts smiles; exactly two people and one dog",
+     "before": "the athletic woman in a purple track jacket and shorts holds the book closed and the scruffy dog wearing a yellow bandana sits still near the table",
      "voice": "a loud encouraging American woman, clipped sporty voice",
      "en": "The secret toy came to light.",
-     "after": "the scruffy dog wearing a yellow bandana wags its tail and the four-year-old boy in a mustard hoodie and khaki shorts laughs."
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts points at the toy and the athletic woman in a purple track jacket and shorts smiles back"
     }
    ],
    "heads": [
@@ -1113,6 +1353,29 @@
      2,
      1
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 4, kịch bản 2"
+     ],
+     "who": [
+      "alfie_b10",
+      "dani_b10",
+      "biscuit_b10"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the athletic woman in a purple track jacket and shorts lifts a book cover while the scruffy dog wearing a yellow bandana pulls a hidden squeaky toy out from under a table leg, and the four-year-old boy in a mustard hoodie and khaki shorts stands close by and smiles; exactly two people and one dog",
+     "before": "the athletic woman in a purple track jacket and shorts lifts the book, and the scruffy dog wearing a yellow bandana digs a paw under the table to reveal the toy.",
+     "voice": "a loud encouraging American woman, clipped sporty voice",
+     "en": "The secret toy came to light.",
+     "after": "the scruffy dog wearing a yellow bandana wags its tail and the four-year-old boy in a mustard hoodie and khaki shorts laughs."
+    }
    ]
   },
   "bai649a": {
@@ -1279,8 +1542,9 @@
      "img": "in an office with big windows, the woman in her fifties wearing a green blouse and skirt stands in a shallow pool of water on the office floor while the plump cat wearing a gray collar with a cream bell jumps on a rubber duck to stay dry.; exactly one person and one cat",
      "before": "the woman in her fifties wearing a green blouse and skirt slips into a puddle and splashes water onto a stack of papers.",
      "voice": "a calm authoritative older American woman",
-     "en": "I need to keep your head above water.",
-     "after": "the woman in her fifties wearing a green blouse and skirt tries to stand up but slips again while the plump cat wearing a gray collar with a cream bell knocks the rubber duck away."
+     "en": "I need to keep my head above water.",
+     "after": "the woman in her fifties wearing a green blouse and skirt tries to stand up but slips again while the plump cat wearing a gray collar with a cream bell knocks the rubber duck away.",
+     "en_cu": "I need to keep your head above water."
     },
     {
      "who": [
@@ -1300,8 +1564,9 @@
      "img": "at the neighborhood diner, the same scene as the reference picture with the same person and nobody else: the woman in her fifties wearing a green blouse and skirt pushes a pile of bills toward the plump cat wearing a gray collar with a cream bell who is wearing a tiny straw hat and holding a napkin.; exactly one person and one cat",
      "before": "the woman in her fifties wearing a green blouse and skirt looks at the bills, then at the plump cat wearing a gray collar with a cream bell, who looks confused by the hat.",
      "voice": "a calm authoritative older American woman",
-     "en": "We keep your head above water now.",
-     "after": "the plump cat wearing a gray collar with a cream bell tips the straw hat and the woman in her fifties wearing a green blouse and skirt pats the table happily."
+     "en": "We keep our heads above water now.",
+     "after": "the plump cat wearing a gray collar with a cream bell tips the straw hat and the woman in her fifties wearing a green blouse and skirt pats the table happily.",
+     "en_cu": "We keep your head above water now."
     },
     {
      "who": [
@@ -1313,8 +1578,9 @@
      "img": "in a red barn with hay bales, the eleven-year-old girl in a sky blue skirt and cream cardigan helps the woman in her fifties wearing a green blouse and skirt stack hay bales while the plump cat wearing a gray collar with a cream bell rides on the top bale like a surfboard.; exactly two people and one cat",
      "before": "the woman in her fifties wearing a green blouse and skirt almost drops a bale but the eleven-year-old girl in a sky blue skirt and cream cardigan catches it before it falls.",
      "voice": "a clever eleven-year-old American girl, precise confident voice",
-     "en": "We keep your head above water today.",
-     "after": "the plump cat wearing a gray collar with a cream bell slides off the bale and lands on a soft hay bale as the woman in her fifties wearing a green blouse and skirt and the eleven-year-old girl in a sky blue skirt and cream cardigan high five."
+     "en": "We keep our heads above water today.",
+     "after": "the plump cat wearing a gray collar with a cream bell slides off the bale and lands on a soft hay bale as the woman in her fifties wearing a green blouse and skirt and the eleven-year-old girl in a sky blue skirt and cream cardigan high five.",
+     "en_cu": "We keep your head above water today."
     }
    ],
    "heads": [
@@ -1499,66 +1765,63 @@
    "shots": [
     {
      "who": [
-      "june_b10",
-      "biscuit_b10"
+      "june_b10"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the grandmother in a red floral dress and tan apron pushes a rusty tricycle while the scruffy dog wearing a yellow bandana tries to lift the front wheel with its paws.; exactly one person and one dog",
-     "before": "the grandmother in a red floral dress and tan apron struggles to push the stuck tricycle wheel over a small bump.",
+     "img": "on a grassy field beside plain striped tents and balloons, the grandmother in a red floral dress and tan apron pushes the rusty tricycle forward on the grass; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron stands behind the tricycle with hands on the handlebars",
      "voice": "a soft cheerful elderly American woman",
      "en": "We must get off the ground to ride.",
-     "after": "the scruffy dog wearing a yellow bandana barks happily and wags its tail."
+     "after": "the grandmother in a red floral dress and tan apron leans forward pushing the tricycle to start its motion"
     },
     {
      "who": [
-      "june_b10",
-      "biscuit_b10"
+      "june_b10"
      ],
      "ref": null,
-     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron holds the leash attached to the scruffy dog wearing a yellow bandana while they stand together on the quiet city sidewalk; exactly one person and one dog",
-     "before": "the grandmother in a red floral dress and tan apron stands still with the leash in hand and the scruffy dog wearing a yellow bandana sits calmly beside her",
+     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron stands alone on the pavement, holding one red leash with both hands, ready to walk; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron looks at the leash",
      "voice": "a soft cheerful elderly American woman",
      "en": "This is how we start our walk today.",
-     "after": "the grandmother in a red floral dress and tan apron smiles and the scruffy dog wearing a yellow bandana wags its tail"
+     "after": "the grandmother in a red floral dress and tan apron smiles"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the grandmother in a red floral dress and tan apron and the scruffy dog wearing a yellow bandana push a small wooden cart that now rolls smoothly along the pavement.; exactly one person and one dog",
-     "before": "the grandmother in a red floral dress and tan apron pushes the cart while the scruffy dog wearing a yellow bandana pulls a small toy bag.",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the grandmother in a red floral dress and tan apron lifts the red leash loop from the fire hydrant; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron stands still with the red leash loop on the fire hydrant",
      "voice": "a soft cheerful elderly American woman",
      "en": "Our lemonade stand finally gets off the ground.",
-     "after": "the scruffy dog wearing a yellow bandana tilts its head and looks proud."
+     "after": "the grandmother in a red floral dress and tan apron smiles while holding the hanging red leash loop"
     },
     {
      "who": [
-      "june_b10",
-      "biscuit_b10"
+      "june_b10"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the grandmother in a red floral dress and tan apron arranges apples on a table while the scruffy dog wearing a yellow bandana drops a red ball under the stand.; exactly one person and one dog",
-     "before": "the grandmother in a red floral dress and tan apron and the scruffy dog wearing a yellow bandana finish setting up the fruit display.",
+     "img": "at the outdoor fruit market, the grandmother in a red floral dress and tan apron arranges apples on the table while pushing a red ball under the stand; exactly one person",
+     "before": "the grandmother in a red floral dress and tan apron holds apples and the red ball near the ground",
      "voice": "a soft cheerful elderly American woman",
      "en": "Our fruit stand gets off the ground now.",
-     "after": "the scruffy dog wearing a yellow bandana chases the red ball happily."
+     "after": "the grandmother in a red floral dress and tan apron smiles with hands on apples and the ball"
     }
    ],
    "heads": [
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ],
     [
      1,
-     1
+     0
     ]
    ],
    "review": [
@@ -1584,6 +1847,99 @@
      "voice": "a soft cheerful elderly American woman",
      "en": "This is how we start our walk today.",
      "after": "the scruffy dog wearing a yellow bandana runs forward happily on the sidewalk."
+    },
+    {
+     "i": 0,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the grandmother in a red floral dress and tan apron pushes a rusty tricycle while the scruffy dog wearing a yellow bandana tries to lift the front wheel with its paws.; exactly one person and one dog",
+     "before": "the grandmother in a red floral dress and tan apron struggles to push the stuck tricycle wheel over a small bump.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "We must get off the ground to ride.",
+     "after": "the scruffy dog wearing a yellow bandana barks happily and wags its tail."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron holds the leash attached to the scruffy dog wearing a yellow bandana while they stand together on the quiet city sidewalk; exactly one person and one dog",
+     "before": "the grandmother in a red floral dress and tan apron stands still with the leash in hand and the scruffy dog wearing a yellow bandana sits calmly beside her",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "This is how we start our walk today.",
+     "after": "the grandmother in a red floral dress and tan apron smiles and the scruffy dog wearing a yellow bandana wags its tail"
+    },
+    {
+     "i": 2,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "on a quiet city sidewalk, the same scene as the reference picture with the same person and nobody else: the grandmother in a red floral dress and tan apron and the scruffy dog wearing a yellow bandana push a small wooden cart that now rolls smoothly along the pavement.; exactly one person and one dog",
+     "before": "the grandmother in a red floral dress and tan apron pushes the cart while the scruffy dog wearing a yellow bandana pulls a small toy bag.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Our lemonade stand finally gets off the ground.",
+     "after": "the scruffy dog wearing a yellow bandana tilts its head and looks proud."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "the dog has been taken out of this story: it must not appear and must not be mentioned; keep the same idea and the same key object, and let the people do it"
+     ],
+     "who": [
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the grandmother in a red floral dress and tan apron arranges apples on a table while the scruffy dog wearing a yellow bandana drops a red ball under the stand.; exactly one person and one dog",
+     "before": "the grandmother in a red floral dress and tan apron and the scruffy dog wearing a yellow bandana finish setting up the fruit display.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "Our fruit stand gets off the ground now.",
+     "after": "the scruffy dog wearing a yellow bandana chases the red ball happily."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      0
+     ],
+     "why": [
+      "mỗi người chỉ hai tay (thầy 23/12)"
+     ],
+     "who": [
+      "june_b10"
+     ],
+     "ref": null,
+     "img": "on a quiet city sidewalk, the grandmother in a red floral dress and tan apron lifts a red leash loop from a fire hydrant so it hangs free; exactly one person",
+     "before": "the red loop is hooked on the hydrant",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "This is how we start our walk today.",
+     "after": "the loop hangs down in the grandmother in a red floral dress and tan apron's hands"
     }
    ]
   },
@@ -1603,8 +1959,9 @@
      "img": "in a bright modern dining room with large windows, the four-year-old boy in a mustard hoodie and khaki shorts pushes a large wooden door open while his foot sticks halfway inside, and the grandfather with a burgundy cap and charcoal sweater laughs.; exactly two people",
      "before": "the four-year-old boy in a mustard hoodie and khaki shorts tries to run through the slightly open door but gets his foot stuck.",
      "voice": "a warm elderly American man, gentle gravelly voice",
-     "en": "You really get your foot in the door!",
-     "after": "the four-year-old boy in a mustard hoodie and khaki shorts wiggles his stuck foot and the grandfather with a burgundy cap and charcoal sweater claps."
+     "en": "You really got your foot in the door!",
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts wiggles his stuck foot and the grandfather with a burgundy cap and charcoal sweater claps.",
+     "en_cu": "You really get your foot in the door!"
     },
     {
      "who": [
@@ -1624,8 +1981,9 @@
      "img": "at the town park by the duck pond, the same scene as the reference picture with the same two people and nobody else: the four-year-old boy in a mustard hoodie and khaki shorts holds a tiny seed and the grandfather with a burgundy cap and charcoal sweater holds a big bread roll.; exactly two people",
      "before": "the four-year-old boy in a mustard hoodie and khaki shorts looks at the small seed in his hand.",
      "voice": "a very small American boy, high sweet voice, simple words",
-     "en": "This small seed got my foot in the door.",
-     "after": "the four-year-old boy in a mustard hoodie and khaki shorts laughs and the grandfather with a burgundy cap and charcoal sweater hands him the bread."
+     "en": "This got my foot in the door.",
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts laughs and the grandfather with a burgundy cap and charcoal sweater hands him the bread.",
+     "en_cu": "This small seed got my foot in the door."
     },
     {
      "who": [
@@ -1636,8 +1994,9 @@
      "img": "on a sandy beach, the four-year-old boy in a mustard hoodie and khaki shorts digs a small hole while the grandfather with a burgundy cap and charcoal sweater digs a big hole nearby.; exactly two people",
      "before": "the four-year-old boy in a mustard hoodie and khaki shorts looks at his small pile of sand.",
      "voice": "a very small American boy, high sweet voice, simple words",
-     "en": "This small hole got my foot in the door.",
-     "after": "the four-year-old boy in a mustard hoodie and khaki shorts smiles and high-fives the grandfather with a burgundy cap and charcoal sweater."
+     "en": "Now I have my foot in the door.",
+     "after": "the four-year-old boy in a mustard hoodie and khaki shorts smiles and high-fives the grandfather with a burgundy cap and charcoal sweater.",
+     "en_cu": "This small hole got my foot in the door."
     }
    ],
    "heads": [
@@ -2174,7 +2533,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the man with wire glasses in a lavender corduroy jacket whispers to the athletic woman in a purple track jacket and shorts while pointing at a wobbly stack of cereal boxes.; exactly two people",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the man in a lavender corduroy jacket, his wire glasses resting on top of his head, leans to whisper into the ear of the athletic woman in a purple track jacket and shorts and points his own finger at a wobbly stack of cereal boxes, while her hands stay down by her sides.; exactly two people",
      "before": "the man with wire glasses in a lavender corduroy jacket looks nervous and leans closer to whisper.",
      "voice": "a gentle deep-voiced American teacher",
      "en": "We must walk on eggshells",

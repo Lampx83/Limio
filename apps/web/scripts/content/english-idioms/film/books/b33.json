@@ -165,7 +165,7 @@
       "tilly_b33"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the tall thin woman in an olive green blazer blocks the slide with the wiry eight-year-old in a navy blue track jacket waiting below; exactly two people",
+     "img": "in the sunny backyard, the tall thin woman in an olive green blazer sits on the left on a yellow slide with her hands on both rails, facing the wiry eight-year-old in a navy blue track jacket who stands on the right on the grass at the bottom of the slide; exactly two people",
      "before": "the wiry eight-year-old in a navy blue track jacket looks up at the blocked slide",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "She won't slide but won't let others go.",
@@ -174,11 +174,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer sits on the slide blocking the wiry eight-year-old in a navy blue track jacket who waits on the grass; exactly two people",
-     "before": "the tall thin woman in an olive green blazer holds slide chains tightly while the wiry eight-year-old in a navy blue track jacket stands below",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer still sits on the slide, now with crossed arms, and the wiry eight-year-old in a navy blue track jacket stands in the same place on the grass with hands on hips; exactly two people",
+     "before": "the tall thin woman in an olive green blazer sits still on the slide; the wiry eight-year-old in a navy blue track jacket stands below",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You are being a dog in the manger.",
-     "after": "the wiry eight-year-old in a navy blue track jacket frowns and crosses arms"
+     "after": "the tall thin woman in an olive green blazer shakes head no; the wiry eight-year-old in a navy blue track jacket frowns"
     },
     {
      "who": [
@@ -187,11 +187,11 @@
       "clover_b33"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the small stocky pony in a coral leather halter is a small stocky pony eating a muffin while the tall thin woman in an olive green blazer holds a basket of muffins she cannot eat and stops the wiry eight-year-old in a navy blue track jacket from taking one.; exactly two people and one pony",
-     "before": "the small stocky pony in a coral leather halter munches loudly on a muffin while the tall thin woman in an olive green blazer blocks the wiry eight-year-old in a navy blue track jacket's reach to the basket.",
+     "img": "in a small warm bakery, the tall thin woman in an olive green blazer blocks the wiry eight-year-old in a navy blue track jacket from the small stocky pony in a coral leather halter with arms wide; exactly two people and one pony",
+     "before": "the tall thin woman in an olive green blazer stands with arms spread wide",
      "voice": "a shrill gossipy older American woman",
      "en": "Stop being a dog in the manger.",
-     "after": "the tall thin woman in an olive green blazer hands a muffin to the wiry eight-year-old in a navy blue track jacket and they all eat together."
+     "after": "the wiry eight-year-old in a navy blue track jacket steps back from the tall thin woman in an olive green blazer and the small stocky pony in a coral leather halter"
     }
    ],
    "heads": [
@@ -254,6 +254,101 @@
      "voice": "a bold energetic eight-year-old American girl",
      "en": "You are being a dog in the manger.",
      "after": "the tall thin woman in an olive green blazer laughs, jumps off, and the wiry eight-year-old in a navy blue track jacket swings happily."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "pennington_b33",
+      "tilly_b33",
+      "clover_b33"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the small stocky pony in a coral leather halter is a small stocky pony eating a muffin while the tall thin woman in an olive green blazer holds a basket of muffins she cannot eat and stops the wiry eight-year-old in a navy blue track jacket from taking one.; exactly two people and one pony",
+     "before": "the small stocky pony in a coral leather halter munches loudly on a muffin while the tall thin woman in an olive green blazer blocks the wiry eight-year-old in a navy blue track jacket's reach to the basket.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "Stop being a dog in the manger.",
+     "after": "the tall thin woman in an olive green blazer hands a muffin to the wiry eight-year-old in a navy blue track jacket and they all eat together."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Sai hành động: bà Pennington phải ngồi trên cầu trượt chắn đường, bé Tilly đứng chờ trên bãi cỏ."
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer sits on the slide blocking the wiry eight-year-old in a navy blue track jacket who waits on the grass; exactly two people",
+     "before": "the tall thin woman in an olive green blazer holds slide chains tightly while the wiry eight-year-old in a navy blue track jacket stands below",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You are being a dog in the manger.",
+     "after": "the wiry eight-year-old in a navy blue track jacket frowns and crosses arms"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [
+      "pennington_b33",
+      "tilly_b33"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall thin woman in an olive green blazer blocks the slide with the wiry eight-year-old in a navy blue track jacket waiting below; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket looks up at the blocked slide",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "She won't slide but won't let others go.",
+     "after": "the tall thin woman in an olive green blazer shakes head and keeps hands on slide"
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the tall thin woman in an olive green blazer sits on the slide blocking the path with the wiry eight-year-old in a navy blue track jacket waiting on the grass; exactly two people",
+     "before": "the tall thin woman in an olive green blazer sits still on the slide; the wiry eight-year-old in a navy blue track jacket stands below",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "You are being a dog in the manger.",
+     "after": "the tall thin woman in an olive green blazer shakes head no; the wiry eight-year-old in a navy blue track jacket frowns"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12 lần 2"
+     ],
+     "who": [
+      "pennington_b33",
+      "tilly_b33"
+     ],
+     "ref": null,
+     "img": "in the sunny backyard, the tall thin woman in an olive green blazer sits in the middle of a yellow slide with her hands on both rails, and the wiry eight-year-old in a navy blue track jacket stands on the grass beside the slide looking up at her; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket looks up at the blocked slide",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "She won't slide but won't let others go.",
+     "after": "the tall thin woman in an olive green blazer shakes head and keeps hands on slide"
     }
    ]
   },
@@ -307,8 +402,9 @@
      "img": "in a red barn with hay bales, the thin man in a lavender suit jacket holds a shiny toy gem while the broad round-faced man in a mustard yellow polo shakes head and points at two happy goats eating hay, and the tiny chubby boy in a turquoise hooded fleece stands close by and smiles; exactly three people",
      "before": "the thin man in a lavender suit jacket offers the gem; the broad round-faced man in a mustard yellow polo laughs and gestures to the goats.",
      "voice": "a hearty good-natured American man around forty",
-     "en": "Do not give pearls before swine.",
-     "after": "the thin man in a lavender suit jacket tosses the gem to the goats; they nudge it happily."
+     "en": "Do not cast your pearls before swine.",
+     "after": "the thin man in a lavender suit jacket tosses the gem to the goats; they nudge it happily.",
+     "en_cu": "Do not give pearls before swine."
     }
    ],
    "heads": [
@@ -607,11 +703,11 @@
       "clover_b33"
      ],
      "ref": null,
-     "img": "on a sandy beach, the big sunburnt farmer in a gray flannel shirt and the small stocky pony in a coral leather halter watch a pile of old, forgotten shells that have slowly crumbled into sand over the seasons.; exactly one person and one pony",
-     "before": "the big sunburnt farmer in a gray flannel shirt points to the pile of sand.",
+     "img": "on a sandy beach, the big sunburnt farmer in a gray flannel shirt and the small stocky pony in a coral leather halter look at a pile of sand; exactly one person and one pony",
+     "before": "the big sunburnt farmer in a gray flannel shirt stands with the small stocky pony in a coral leather halter",
      "voice": "a slow rumbling rural American man",
      "en": "Those old shells turned to dust.",
-     "after": "the small stocky pony in a coral leather halter shakes its mane and splashes water."
+     "after": "the big sunburnt farmer in a gray flannel shirt and the small stocky pony in a coral leather halter keep looking"
     }
    ],
    "heads": [
@@ -655,6 +751,26 @@
      "voice": "a slow rumbling rural American man",
      "en": "Things left too long just fade away.",
      "after": "the small stocky pony in a coral leather halter kicks a small leaf and the big sunburnt farmer in a gray flannel shirt smiles."
+    },
+    {
+     "i": 3,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "joe_b33",
+      "clover_b33"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the big sunburnt farmer in a gray flannel shirt and the small stocky pony in a coral leather halter watch a pile of old, forgotten shells that have slowly crumbled into sand over the seasons.; exactly one person and one pony",
+     "before": "the big sunburnt farmer in a gray flannel shirt points to the pile of sand.",
+     "voice": "a slow rumbling rural American man",
+     "en": "Those old shells turned to dust.",
+     "after": "the small stocky pony in a coral leather halter shakes its mane and splashes water."
     }
    ]
   },
@@ -756,11 +872,11 @@
       "leo_b33"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the tall thin woman in an olive green blazer picks up a soft pillow and sets it on the ground between them to start a game, while the tall lanky young man in a brown tweed cardigan stands nearby; exactly two people",
-     "before": "the tall thin woman in an olive green blazer and the tall lanky young man in a brown tweed cardigan look at each other with smiles.",
+     "img": "in a red barn with hay bales, the tall thin woman in an olive green blazer places a soft pillow on the ground near the tall lanky young man in a brown tweed cardigan; exactly two people",
+     "before": "the tall thin woman in an olive green blazer holds the soft pillow in her hands.",
      "voice": "an eager young American man, quick slightly nervous voice",
      "en": "You are starting a challenge.",
-     "after": "the tall thin woman in an olive green blazer nods and bows slightly."
+     "after": "the tall lanky young man in a brown tweed cardigan looks at the pillow with a wide smile."
     },
     {
      "who": [],
@@ -805,6 +921,28 @@
    "review": [
     "line 3: The idiom 'throw down the gauntlet' means to issue a challenge, but the scene shows Leo throwing a pillow at hay bales, which depicts playing a game or throwing an object rather than issuing a",
     "line 4: The idiom is used with the phrase 'Let us throw down the gauntlet,' which implies both parties are issuing a challenge to each other simultaneously. However, the scene shows Pennington placing"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "pennington_b33",
+      "leo_b33"
+     ],
+     "ref": null,
+     "img": "in a red barn with hay bales, the tall thin woman in an olive green blazer picks up a soft pillow and sets it on the ground between them to start a game, while the tall lanky young man in a brown tweed cardigan stands nearby; exactly two people",
+     "before": "the tall thin woman in an olive green blazer and the tall lanky young man in a brown tweed cardigan look at each other with smiles.",
+     "voice": "an eager young American man, quick slightly nervous voice",
+     "en": "You are starting a challenge.",
+     "after": "the tall thin woman in an olive green blazer nods and bows slightly."
+    }
    ]
   },
   "bai763a": {
@@ -1439,36 +1577,36 @@
    "shots": [
     {
      "who": [
-      "tilly_b33",
-      "maya_b33"
+      "maya_b33",
+      "tilly_b33"
      ],
      "ref": null,
-     "img": "in the garage workshop, the wiry eight-year-old in a navy blue track jacket pushes a rusted bike that suddenly sprouts green shoots and turns into a bush of dandelions while the young Black woman in a yellow knit vest watches in shock.; exactly two people",
-     "before": "the wiry eight-year-old in a navy blue track jacket pushes the rusty bike handlebars while the young Black woman in a yellow knit vest looks on curiously.",
+     "img": "in the garage workshop, the young Black woman in a yellow knit vest stands and points at an old rusty bicycle that leans against the wall with green weeds and yellow dandelions growing through its wheels, while the wiry eight-year-old in a navy blue track jacket stands beside her and looks at the bicycle with her mouth open; exactly two people",
+     "before": "the young Black woman in a yellow knit vest points at the rusty bicycle.",
      "voice": "a confident young American woman, lively voice",
      "en": "That bike did go to seed.",
-     "after": "the young Black woman in a yellow knit vest laughs and points at the dandelion bike."
+     "after": "the wiry eight-year-old in a navy blue track jacket bends down and touches a yellow dandelion."
     },
     {
      "who": [
-      "tilly_b33",
-      "maya_b33"
+      "maya_b33",
+      "tilly_b33"
      ],
      "ref": null,
-     "img": "in a bicycle repair shop, the wiry eight-year-old in a navy blue track jacket holds a clean, shiny new bicycle while the young Black woman in a yellow knit vest gestures to a dusty, wobbly bike leaning against the wall.; exactly two people",
-     "before": "the young Black woman in a yellow knit vest wipes dust off the wobbly bike while the wiry eight-year-old in a navy blue track jacket holds the clean one.",
+     "img": "in a bicycle repair shop, the young Black woman in a yellow knit vest stands and points at a dusty old bicycle that leans against the wall, while the wiry eight-year-old in a navy blue track jacket stands beside her with her hands on her hips and looks at the bicycle; exactly two people",
+     "before": "the young Black woman in a yellow knit vest wipes dust off the old bicycle.",
      "voice": "a confident young American woman, lively voice",
      "en": "Look how messy that old one got.",
-     "after": "the wiry eight-year-old in a navy blue track jacket nods and smiles at the messy bike."
+     "after": "the wiry eight-year-old in a navy blue track jacket nods and smiles at the old bicycle."
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a yellow knit vest points at their own messy, unwashed hair and wrinkled clothes while the wiry eight-year-old in a navy blue track jacket looks surprised.; exactly two people",
-     "before": "the young Black woman in a yellow knit vest smooths their hair back while the wiry eight-year-old in a navy blue track jacket watches closely.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the young Black woman in a yellow knit vest stands with messy hair and looks down at the wrinkles in her clothes, while the wiry eight-year-old in a navy blue track jacket stands beside her and covers her smile with one hand; exactly two people",
+     "before": "the young Black woman in a yellow knit vest smooths the wrinkles with one hand.",
      "voice": "a confident young American woman, lively voice",
      "en": "My clothes really went to seed.",
-     "after": "the wiry eight-year-old in a navy blue track jacket giggles and mimics the messy hair."
+     "after": "the wiry eight-year-old in a navy blue track jacket giggles."
     },
     {
      "who": [
@@ -1540,7 +1678,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a navy blue track jacket and the little curly-haired girl in an orange corduroy pinafore carry a heavy box of rocks together, walking forward without stopping to rest.; exactly two people",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a navy blue track jacket holds the left end and the little curly-haired girl in an orange corduroy pinafore holds the right end of one big cardboard box of stones, carrying it together across the grass, and the watering can stands on the ground; exactly two people",
      "before": "the little curly-haired girl in an orange corduroy pinafore speaks while carrying the box with the wiry eight-year-old in a navy blue track jacket.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "You put your hand to the plough now.",
@@ -1579,6 +1717,25 @@
    ],
    "review": [
     "line 3: The idiom 'put one's hand to the plough' is a statement of personal resolve made by the person starting the task, not a command or observation made by an onlooker. Rosie saying 'You put your h"
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a navy blue track jacket and the little curly-haired girl in an orange corduroy pinafore carry a heavy box of rocks together, walking forward without stopping to rest.; exactly two people",
+     "before": "the little curly-haired girl in an orange corduroy pinafore speaks while carrying the box with the wiry eight-year-old in a navy blue track jacket.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "You put your hand to the plough now.",
+     "after": "the wiry eight-year-old in a navy blue track jacket nods and keeps walking with the box."
+    }
    ]
   },
   "bai765d": {
@@ -1739,24 +1896,24 @@
    "shots": [
     {
      "who": [
-      "tilly_b33",
-      "rosie_b33"
+      "rosie_b33",
+      "tilly_b33"
      ],
      "ref": null,
-     "img": "in the cozy public library, the wiry eight-year-old in a navy blue track jacket swings a giant cardboard ribbon around the little curly-haired girl in an orange corduroy pinafore while a librarian looks surprised.; exactly two people",
-     "before": "the wiry eight-year-old in a navy blue track jacket grabs the ribbon and spins fast.",
+     "img": "in the cozy public library, the little curly-haired girl in an orange corduroy pinafore stands in front on the carpet, close to the viewer, with her hands behind her back and a big smile, and the wiry eight-year-old in a navy blue track jacket stands a few steps behind her with both arms stretched out wide and wears a long red cape; both heads are at the same height in the picture; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket turns a little and the red cape swings.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I cut a wide swath in here.",
-     "after": "the little curly-haired girl in an orange corduroy pinafore giggles and covers her eyes."
+     "after": "the little curly-haired girl in an orange corduroy pinafore giggles and covers her mouth."
     },
     {
      "who": [
-      "tilly_b33",
-      "rosie_b33"
+      "rosie_b33",
+      "tilly_b33"
      ],
      "ref": null,
-     "img": "in the school gym, the wiry eight-year-old in a navy blue track jacket dribbles a bouncy ball while the little curly-haired girl in an orange corduroy pinafore watches with big eyes.; exactly two people",
-     "before": "the wiry eight-year-old in a navy blue track jacket bounces the ball high and low.",
+     "img": "in the school gym, the little curly-haired girl in an orange corduroy pinafore stands in front on the wooden floor, close to the viewer, with both hands on her cheeks and a big smile, and the wiry eight-year-old in a navy blue track jacket stands a few steps behind her, holds an orange ball under one arm and lifts her chin; both heads are at the same height in the picture; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket bounces the ball once and catches it.",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "Everyone is looking right at you.",
      "after": "the wiry eight-year-old in a navy blue track jacket winks and smiles proudly."
@@ -1764,11 +1921,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a navy blue track jacket holds the ball high as the little curly-haired girl in an orange corduroy pinafore points to the watching group.; exactly two people",
-     "before": "the wiry eight-year-old in a navy blue track jacket throws the ball in a smooth arc.",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an orange corduroy pinafore stands in front, close to the viewer, and claps her hands, and the wiry eight-year-old in a navy blue track jacket stands a few steps behind her, smiles proudly and holds the orange ball against her chest with both hands; both heads are at the same height in the picture; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket lifts her chin proudly.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "I cut a wide swath today.",
-     "after": "the little curly-haired girl in an orange corduroy pinafore claps hands happily."
+     "after": "the wiry eight-year-old in a navy blue track jacket smiles and the little curly-haired girl in an orange corduroy pinafore nods"
     },
     {
      "who": [
@@ -1800,6 +1957,45 @@
      2,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (a librarian), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [
+      "tilly_b33",
+      "rosie_b33"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the wiry eight-year-old in a navy blue track jacket swings a giant cardboard ribbon around the little curly-haired girl in an orange corduroy pinafore while a librarian looks surprised.; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket grabs the ribbon and spins fast.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I cut a wide swath in here.",
+     "after": "the little curly-haired girl in an orange corduroy pinafore giggles and covers her eyes."
+    },
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (watching group), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in the school gym, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old in a navy blue track jacket holds the ball high as the little curly-haired girl in an orange corduroy pinafore points to the watching group.; exactly two people",
+     "before": "the wiry eight-year-old in a navy blue track jacket throws the ball in a smooth arc.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "I cut a wide swath today.",
+     "after": "the little curly-haired girl in an orange corduroy pinafore claps hands happily."
+    }
    ]
   },
   "bai764f": {
@@ -1903,11 +2099,11 @@
       "pennington_b33"
      ],
      "ref": null,
-     "img": "in the cozy public library, the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer argue over which book to read, dropping the books in a pile while the other characters in the background ignore them.; exactly two people",
-     "before": "the little curly-haired girl in an orange corduroy pinafore pulls a book one way while the tall thin woman in an olive green blazer pulls the other.",
+     "img": "in the cozy public library, the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer push against each other with hands on the library floor; exactly two people",
+     "before": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer stand facing each other with arms bent",
      "voice": "a shrill gossipy older American woman",
      "en": "if we keep fighting like this we will lose everything.",
-     "after": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer look at the scattered books and stop arguing."
+     "after": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer lean further apart with bodies shaking"
     },
     {
      "who": [],
@@ -1915,8 +2111,9 @@
      "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer work together to lift a heavy box of toys, smiling as they succeed.; exactly two people",
      "before": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer look at the box and nod to each other.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "When a house divided against itself cannot stand, we lose.",
-     "after": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer high five over the lifted box."
+     "en": "A house divided against itself cannot stand, friends.",
+     "after": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer high five over the lifted box.",
+     "en_cu": "When a house divided against itself cannot stand, we lose."
     },
     {
      "who": [
@@ -1928,8 +2125,9 @@
      "img": "in the school gym, the little curly-haired girl in an orange corduroy pinafore, the tall thin woman in an olive green blazer, and the tall upright woman in a burgundy blazer push a large inflatable ball together while a dog watches from the sideline.; exactly three people",
      "before": "the little curly-haired girl in an orange corduroy pinafore, the tall thin woman in an olive green blazer, and the tall upright woman in a burgundy blazer line up and push the ball in the same direction.",
      "voice": "a calm authoritative older American woman",
-     "en": "A house divided against itself cannot stand now.",
-     "after": "the little curly-haired girl in an orange corduroy pinafore, the tall thin woman in an olive green blazer, and the tall upright woman in a burgundy blazer laugh and hold the ball steady."
+     "en": "A house divided against itself cannot stand.",
+     "after": "the little curly-haired girl in an orange corduroy pinafore, the tall thin woman in an olive green blazer, and the tall upright woman in a burgundy blazer laugh and hold the ball steady.",
+     "en_cu": "A house divided against itself cannot stand now."
     }
    ],
    "heads": [
@@ -1953,6 +2151,28 @@
    "review": [
     "line 3: The sentence 'When a house divided against itself cannot stand, we lose' is grammatically awkward and unnatural for a child. The idiom is a complete statement of fact, not a dependent clause s",
     "line 4: The sentence 'A house divided against itself cannot stand now' is unnatural. The word 'now' implies the house is currently standing but will fall immediately, which contradicts the idiom's mea"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "someone who is not in the cast was described (the other characters in the background), so an extra person was drawn: only the listed characters may appear"
+     ],
+     "who": [
+      "rosie_b33",
+      "pennington_b33"
+     ],
+     "ref": null,
+     "img": "in the cozy public library, the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer argue over which book to read, dropping the books in a pile while the other characters in the background ignore them.; exactly two people",
+     "before": "the little curly-haired girl in an orange corduroy pinafore pulls a book one way while the tall thin woman in an olive green blazer pulls the other.",
+     "voice": "a shrill gossipy older American woman",
+     "en": "if we keep fighting like this we will lose everything.",
+     "after": "the little curly-haired girl in an orange corduroy pinafore and the tall thin woman in an olive green blazer look at the scattered books and stop arguing."
+    }
    ]
   },
   "bai765a": {
@@ -2159,11 +2379,11 @@
       "joe_b33"
      ],
      "ref": null,
-     "img": "in a sunny school classroom, the broad round-faced man in a mustard yellow polo holds a fluffy cloud and gently pats it with a wooden rolling pin while the big sunburnt farmer in a gray flannel shirt watches with wide eyes.; exactly two people",
-     "before": "the broad round-faced man in a mustard yellow polo pats the cloud with the rolling pin while the big sunburnt farmer in a gray flannel shirt looks on in confusion.",
+     "img": "in a sunny school classroom, the broad round-faced man in a mustard yellow polo and the big sunburnt farmer in a gray flannel shirt press down with open hands on a soft white cloud lying on a school desk between them; exactly two people",
+     "before": "the broad round-faced man in a mustard yellow polo holds the rolling pin near the cloud",
      "voice": "a hearty good-natured American man around forty",
      "en": "We must beat it into shape.",
-     "after": "the broad round-faced man in a mustard yellow polo pats the cloud again as the big sunburnt farmer in a gray flannel shirt smiles."
+     "after": "the big sunburnt farmer in a gray flannel shirt touches the cloud with a big smile"
     },
     {
      "who": [
@@ -2239,6 +2459,46 @@
      "voice": "a slow rumbling rural American man",
      "en": "We have to beat it into shape.",
      "after": "the tiny chubby boy in a turquoise hooded fleece claps happily as the nest looks perfect."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Anh Ben bị vẽ không râu. Anh Ben phải có râu quai nón màu hung như ảnh mẫu."
+     ],
+     "who": [
+      "ben_b33",
+      "joe_b33"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the broad round-faced man in a mustard yellow polo holds a fluffy cloud and gently pats it with a wooden rolling pin while the big sunburnt farmer in a gray flannel shirt watches with wide eyes.; exactly two people",
+     "before": "the broad round-faced man in a mustard yellow polo pats the cloud with the rolling pin while the big sunburnt farmer in a gray flannel shirt looks on in confusion.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We must beat it into shape.",
+     "after": "the broad round-faced man in a mustard yellow polo pats the cloud again as the big sunburnt farmer in a gray flannel shirt smiles."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "viết tay 27/12"
+     ],
+     "who": [
+      "ben_b33",
+      "joe_b33"
+     ],
+     "ref": null,
+     "img": "in a sunny school classroom, the broad round-faced man in a mustard yellow polo and the big sunburnt farmer in a gray flannel shirt hold the flattened cloud together; exactly two people",
+     "before": "the broad round-faced man in a mustard yellow polo holds the rolling pin near the cloud",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "We must beat it into shape.",
+     "after": "the big sunburnt farmer in a gray flannel shirt touches the cloud with a big smile"
     }
    ]
   },
@@ -2267,11 +2527,11 @@
       "marmalade_b33"
      ],
      "ref": null,
-     "img": "at the outdoor fruit market, the broad round-faced man in a mustard yellow polo points to a tall pile of apples while the plump fluffy cat in a white collar with charcoal dots pushes a small pile of grapes to the front.; exactly one person and one cat",
-     "before": "the broad round-faced man in a mustard yellow polo lifts a large apple high above a small grape.",
+     "img": "at the outdoor fruit market, the broad round-faced man in a mustard yellow polo shows the plump fluffy cat in a white collar with charcoal dots the apple and grape piles; exactly one person and one cat",
+     "before": "the broad round-faced man in a mustard yellow polo and the plump fluffy cat in a white collar with charcoal dots stand still",
      "voice": "a hearty good-natured American man around forty",
      "en": "Big things get picked before small ones.",
-     "after": "the plump fluffy cat in a white collar with charcoal dots nudges the grapes and looks proud."
+     "after": "the broad round-faced man in a mustard yellow polo and the plump fluffy cat in a white collar with charcoal dots look at the piles"
     },
     {
      "who": [],
@@ -2289,11 +2549,11 @@
       "joe_b33"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the big sunburnt farmer in a gray flannel shirt lifts the broad round-faced man in a mustard yellow polo onto his shoulders while the plump fluffy cat in a white collar with charcoal dots sits calmly on the ground between them.; exactly two people and one cat",
-     "before": "the big sunburnt farmer in a gray flannel shirt places the broad round-faced man in a mustard yellow polo high up while the plump fluffy cat in a white collar with charcoal dots stays low.",
+     "img": "on a grassy field beside plain striped tents and balloons, the big sunburnt farmer in a gray flannel shirt holds the broad round-faced man in a mustard yellow polo and the plump fluffy cat in a white collar with charcoal dots together on the grass; exactly two people and one cat",
+     "before": "The three characters stand in a loose line on the grass.",
      "voice": "a slow rumbling rural American man",
      "en": "This is the right pecking order.",
-     "after": "the broad round-faced man in a mustard yellow polo waves happily while the plump fluffy cat in a white collar with charcoal dots purrs."
+     "after": "the big sunburnt farmer in a gray flannel shirt nods at the broad round-faced man in a mustard yellow polo and the plump fluffy cat in a white collar with charcoal dots purrs quietly."
     }
    ],
    "heads": [
@@ -2316,6 +2576,70 @@
    ],
    "review": [
     "line 3: The idiom 'pecking order' refers to a hierarchy of importance or status within a group, not the physical height of a cat. A cat knowing the order does not fit the context of Ben standing below"
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "ben_b33",
+      "marmalade_b33"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the broad round-faced man in a mustard yellow polo points to a tall pile of apples while the plump fluffy cat in a white collar with charcoal dots pushes a small pile of grapes to the front.; exactly one person and one cat",
+     "before": "the broad round-faced man in a mustard yellow polo lifts a large apple high above a small grape.",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Big things get picked before small ones.",
+     "after": "the plump fluffy cat in a white collar with charcoal dots nudges the grapes and looks proud."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "ben_b33",
+      "marmalade_b33"
+     ],
+     "ref": null,
+     "img": "at the outdoor fruit market, the broad round-faced man in a mustard yellow polo shows the plump fluffy cat in a white collar with charcoal dots a tall pile of apples; exactly one person and one cat",
+     "before": "both characters stand still at the market stall",
+     "voice": "a hearty good-natured American man around forty",
+     "en": "Big things get picked before small ones.",
+     "after": "the broad round-faced man in a mustard yellow polo lowers hand and the plump fluffy cat in a white collar with charcoal dots looks at the apples"
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 1, kịch bản 2",
+      "con vật: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "ben_b33",
+      "marmalade_b33",
+      "joe_b33"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the big sunburnt farmer in a gray flannel shirt lifts the broad round-faced man in a mustard yellow polo onto his shoulders while the plump fluffy cat in a white collar with charcoal dots sits calmly on the ground between them.; exactly two people and one cat",
+     "before": "the big sunburnt farmer in a gray flannel shirt places the broad round-faced man in a mustard yellow polo high up while the plump fluffy cat in a white collar with charcoal dots stays low.",
+     "voice": "a slow rumbling rural American man",
+     "en": "This is the right pecking order.",
+     "after": "the broad round-faced man in a mustard yellow polo waves happily while the plump fluffy cat in a white collar with charcoal dots purrs."
+    }
    ]
   },
   "bai765b": {

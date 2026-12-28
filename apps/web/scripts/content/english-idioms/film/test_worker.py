@@ -95,6 +95,22 @@ class LongPromptTest(unittest.TestCase):
         self.assertTrue(p.endswith(shot["en"]), p)
 
 
+class LongFramePromptTest(unittest.TestCase):
+    """28/12/2026: 22/4108 khung dài quá 1500 ký tự sau khi thêm câu chiều cao; Vidgen trả 400, một khung chặn cả hàng vẽ."""
+
+    def test_every_frame_prompt_fits_and_keeps_the_scene_and_the_heights(self):
+        for film, data in worker.LESSON_FILMS.items():
+            if not film.startswith("bai"): continue
+            for n, part in enumerate(worker.FRAMES[:len(data["shots"])]):
+                p = worker.frame_parts(f"{film}-{part}")[0]
+                self.assertLessEqual(len(p), worker.PROMPT_MAX, f"{film}-{part}")
+                self.assertIn("New scene: ", p)
+
+    def test_a_long_one_drops_general_wording_not_the_heights(self):
+        long = [(f, n) for f, d in worker.LESSON_FILMS.items() if f.startswith("bai") for n in range(4) if worker.frame_parts(f"{f}-{worker.FRAMES[n]}")[0].startswith(worker.LEAD_SHORT)]
+        for f, n in long: self.assertIn("in the reference pictures", worker.frame_parts(f"{f}-{worker.FRAMES[n]}")[0])
+
+
 class CancelledJobComesBackTest(unittest.TestCase):
     """16/12/2026: Vidgen trả lại việc đã huỷ khi trùng dedupe_key, nên 8 clip đầu hàng đứng mãi và chặn cả máy phim."""
 

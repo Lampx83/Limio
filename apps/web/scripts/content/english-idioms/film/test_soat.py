@@ -165,6 +165,7 @@ class JudgeTest(unittest.TestCase):
         self.assertEqual(keys - set(soat.EXPECT), set())
 
 
+@mock.patch.object(soat, "zoom_of", lambda path: 1.0)      # máy đo chạy trong docker của máy chủ
 class ClipTest(unittest.TestCase):
     """05/12 khuôn video cắt dải đáy nên phụ đề ở đó từng được bỏ qua. 07/12 thầy chốt: clip gốc không được có chữ ở đâu cả
     (bai601a-c4 có «Pracci makes peferect!» mà vẫn đạt), nên soát cả khung hình, ở nhiều thời điểm trải đều clip."""
@@ -258,7 +259,8 @@ class GrowsPeopleInClip(unittest.TestCase):
         soat.look_counts = lambda at, tries=3: dict(frame) if at is None else dict(zip(("people", "animals"), next(clip)))
         soat.duration, soat.expected, soat.os.path.exists = lambda path: 8.0, lambda key: limit, lambda path: True
         soat.EXPECT = {soat.source_of(self.KEY): limit}
-        try: return soat.extra_in_clip(self.KEY, "out/clips/x.mp4")
+        try:
+            with mock.patch.object(soat, "strangers", return_value=0): return soat.extra_in_clip(self.KEY, "out/clips/x.mp4")
         finally: soat._jpeg, soat.look_counts, soat.duration, soat.expected, soat.os.path.exists, soat.EXPECT = kept
 
     def test_a_person_who_grows_in_fails_the_clip(self):
@@ -375,6 +377,7 @@ class VerdictTest(unittest.TestCase):
         self.assertFalse(soat.ready(2, state, lambda k: "m"))
 
 
+@mock.patch.object(soat, "zoom_of", lambda path: 1.0)      # máy đo chạy trong docker của máy chủ
 class SubtitleVsSceneTextTest(unittest.TestCase):
     """07/12: soát báo «có chữ vẽ vào hình» cho biển số xe buýt và áp phích trong cảnh (601f-c3, 603f-c3, 605d-c3): không phải phụ đề, vẽ lại chỉ tốn GPU."""
 
@@ -473,7 +476,7 @@ class LookCountsTest(unittest.TestCase):
 
 
 class StrictFaultsTest(unittest.TestCase):
-    def setUp(self): self.old = (soat.look, soat._jpeg); soat._jpeg = lambda path: b""
+    def setUp(self): self.old = (soat.look, soat._jpeg); soat._jpeg = lambda path, **k: b""
     def tearDown(self): soat.look, soat._jpeg = self.old
 
     def test_each_true_answer_is_one_fault_with_the_reason(self):
@@ -494,6 +497,13 @@ class StrictFaultsTest(unittest.TestCase):
     def test_a_clean_answer_to_the_fine_question_adds_nothing(self):
         clean = {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
         soat.look = lambda jpeg, question=None: {"detached_limb": False, "through_body": False, "glitch": False, "what": ""} if question == soat.ASK_FINE else clean
+        self.assertEqual(soat.strict_faults("x"), [])
+
+    def test_a_blank_eye_is_a_fault(self):
+        # bai754a-P 28/12/2026: mắt Jasper trắng hoàn toàn, không con ngươi, mà mọi câu soát đều cho đạt
+        soat.look = lambda jpeg, question=None: {"blank_eye": True, "who": "boy on right"} if question == soat.ASK_EYES else {}
+        self.assertEqual(soat.strict_faults("x"), [soat.EYES, "máy soát: boy on right"])
+        soat.look = lambda jpeg, question=None: {"blank_eye": False, "who": ""} if question == soat.ASK_EYES else {}
         self.assertEqual(soat.strict_faults("x"), [])
 
 
@@ -628,11 +638,45 @@ class SizeTest(unittest.TestCase):
         self.assertEqual(soat.sizes_off({"rosie": self.body(324, 900), "june": june}), "")
         self.assertIn("rosie", soat.sizes_off({"rosie": self.body(27, 900), "june": june}))
 
+    def test_a_child_must_look_clearly_shorter_than_someone_designed_much_taller(self):
+        """Xem bằng mắt 28/12: dưới ngưỡng 1,2 lần mà nhìn vẫn gần bằng nhau (637b-den Alfie 0,94 Rosie; 619a-P Oscar 0,96 bà June)."""
+        self.assertIn("alfie", soat.sizes_off({"alfie": self.body(48, 900), "rosie": self.body(0, 900)}))
+        self.assertIn("oscar", soat.sizes_off({"oscar": self.body(36, 900), "june": self.body(0, 900)}))
+        self.assertEqual(soat.sizes_off({"alfie": self.body(90, 900), "rosie": self.body(0, 900)}), "")          # 0,90: thấy rõ là thấp hơn
+        self.assertEqual(soat.sizes_off({"rosie": self.body(18, 900), "oscar": self.body(0, 900)}), "")          # thiết kế đã gần bằng nhau
+
     def test_two_children_are_compared_strictly_both_ways(self):
         self.assertIn("oscar", soat.sizes_off({"oscar": self.body(66, 900), "rosie": self.body(300, 900)}))      # 607c-den
 
     def test_natural_sizes_pass(self):
         self.assertEqual(soat.sizes_off({"oscar": self.body(228, 943), "dani": self.body(35, 921)}), "")
+
+    def test_a_running_child_is_compared_with_a_little_more_room(self):
+        """Xem bằng mắt 28/12: 651c-T Tilly đang chạy cao bằng ông Pike, 729e-F cao hơn cô Nina là sai; 655c-T 0,88 bà Pennington nhìn vẫn ổn."""
+        pike = self.body(0, 900)
+        self.assertIn("tilly", soat.sizes_off({"tilly": self.body(9, 900, "running"), "pike": pike}))
+        self.assertIn("tilly", soat.sizes_off({"tilly": self.body(0, 900, "walking"), "nina": self.body(90, 900, "running")}))
+        self.assertEqual(soat.sizes_off({"tilly": self.body(108, 900, "running"), "pennington": pike}), "")
+
+    def test_a_bent_or_kneeling_child_still_as_tall_as_a_grown_up_is_off(self):
+        """Xem bằng mắt 28/12: 759f-F Oscar cúi 0,96 cô Nina và 623f-F Alfie quỳ 0,64 anh Ben là sai; 685e-P Rosie cúi 0,75 bác Joe là ổn."""
+        tall = self.body(0, 900)
+        self.assertIn("oscar", soat.sizes_off({"oscar": self.body(36, 900, "bending"), "nina": tall}))
+        self.assertIn("alfie", soat.sizes_off({"alfie": self.body(324, 900, "kneeling"), "ben": tall}))
+        self.assertEqual(soat.sizes_off({"rosie": self.body(225, 900, "bending"), "joe": tall}), "")
+        self.assertEqual(soat.sizes_off({"rosie": tall, "grace": self.body(200, 900, "bending")}), "")          # người lớn cúi xuống cho bằng trẻ em là tự nhiên
+
+    def test_a_walking_child_drawn_far_bigger_than_another_child_is_off(self):
+        """Xem bằng mắt 28/12: 763e-den Tilly đang bước 1,45 lần Rosie, 763e-F tư thế «other» 1,52 lần. Bước đi chỉ làm thấp xuống, nên to quá là sai thật."""
+        rosie = self.body(311, 956)
+        for posture in ("walking", "running", "other"):
+            self.assertIn("tilly", soat.sizes_off({"tilly": self.body(36, 974, posture), "rosie": rosie}), posture)
+            self.assertIn("tilly", soat.sizes_off({"rosie": rosie, "tilly": self.body(36, 974, posture)}), posture)
+        self.assertEqual(soat.sizes_off({"tilly": self.body(250, 956, "walking"), "rosie": rosie}), "")          # 1,09: đúng thiết kế
+        self.assertEqual(soat.sizes_off({"rosie": self.body(500, 956, "other"), "tilly": self.body(250, 956)}), "")          # người thấp đi vì tư thế thì không chê
+
+    def test_someone_bent_by_running_is_never_called_too_small(self):
+        self.assertEqual(soat.sizes_off({"rosie": self.body(500, 900, "running"), "grace": self.body(0, 900)}), "")
 
     def test_only_people_standing_in_full_view_at_the_same_depth_are_compared(self):
         ivy = self.body(178, 922)
@@ -1130,7 +1174,7 @@ class SaiNguoiNoi(unittest.TestCase):
     def inspect_heard(self, **heard):
         with mock.patch.object(soat, "listen", return_value={"ok": True, "heard": "Orm's about two seconds. Hi.", **heard}), mock.patch.object(soat, "clip_faults", return_value=[]), \
              mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=""), \
-             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None) as asked:
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "head_cut_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None) as asked:
             return soat.inspect("bai002a-c1", "x.mp4"), asked
 
     def test_babble_before_the_line_fails_and_the_heard_time_is_passed_on(self):
@@ -1141,8 +1185,82 @@ class SaiNguoiNoi(unittest.TestCase):
     def test_the_clip_inspection_reports_it(self):
         with mock.patch.object(soat, "listen", return_value={"ok": True}), mock.patch.object(soat, "clip_faults", return_value=[]), \
              mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=None), \
-             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value="sai người nói: x"):
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "head_cut_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value="sai người nói: x"):
             self.assertEqual(soat.inspect("bai002a-c1", "x.mp4"), ["sai người nói: x"])
+
+
+class CutHead(unittest.TestCase):
+    """Máy quay tiến sát làm người lớn mất đầu ở nửa sau (bai623f-c2, bai644e-c1, bai648f-c4, 28/12/2026): khung nguồn đúng nên phải soát trong clip."""
+    CUT = {"people": [{"who": "man in brown jacket", "eyes_visible": False, "why_not": "head is above the top edge"}, {"who": "boy", "eyes_visible": True, "why_not": None}]}
+    FINE = {"people": [{"who": "man in brown jacket", "eyes_visible": True, "why_not": None}]}
+    AWAY = {"people": [{"who": "woman", "eyes_visible": False, "why_not": "eyes closed"}, {"who": "boy", "eyes_visible": False, "why_not": "shaded by a hat"}]}
+
+    def test_only_a_head_above_the_edge_counts(self):
+        self.assertTrue(soat.head_out(self.CUT))
+        for seen in (self.FINE, self.AWAY, {}, {"people": None}, {"people": ["x"]}): self.assertFalse(soat.head_out(seen))
+
+    def test_a_face_cut_by_a_side_edge_counts_too(self):
+        """bai624c-c4 (29/12/2026): cậu thanh niên mất nửa mặt ở mép phải, mắt còn thấy một bên nên câu hỏi về mắt bỏ sót."""
+        half = lambda edge: {"people": [{"who": "young man in green jacket", "eyes_visible": True, "why_not": None, "face_cut": edge}]}
+        for edge in ("top", "left", "right"): self.assertTrue(soat.head_out(half(edge)), edge)
+        for edge in ("none", None, ""): self.assertFalse(soat.head_out(half(edge)), edge)
+        self.assertTrue(soat.head_out({"people": [{"who": "man", "eyes_visible": False, "why_not": "face is past the left or right edge"}]}))
+
+    def cut(self, zoom, start, *later):
+        with mock.patch.object(soat, "_jpeg", return_value=b""), mock.patch.object(soat, "duration", return_value=10.0), \
+             mock.patch.object(soat, "zoom_of", return_value=zoom), mock.patch.object(soat, "look", side_effect=[start, *later]) as asked:
+            return soat.head_cut_in_clip("out/clips/x.mp4"), asked.call_count
+
+    def test_one_late_moment_is_enough_when_the_camera_moved_in(self):
+        self.assertTrue(self.cut(1.45, self.FINE, self.FINE, self.FINE, self.CUT)[0])
+        self.assertFalse(self.cut(1.45, self.FINE, self.FINE, self.AWAY, self.AWAY)[0])
+
+    def test_a_still_camera_cuts_nobody_and_costs_no_question(self):
+        """bai606a-c1, bai615b-c4, bai631c-c1: máy quay đứng yên mà máy đọc ảnh vẫn chê (người qua đường, nhắm mắt)."""
+        self.assertEqual(self.cut(1.0, self.CUT), (False, 0))
+
+    def test_a_head_already_out_at_the_start_is_not_the_cameras_doing(self):
+        self.assertFalse(self.cut(1.5, self.CUT, self.CUT, self.CUT, self.CUT)[0])
+
+    def test_an_unmeasurable_zoom_still_gets_looked_at(self):
+        self.assertTrue(self.cut(None, self.FINE, self.CUT)[0])
+
+    def test_the_zoom_is_read_from_the_meter(self):
+        for line, want in (("x.mp4 1.45", 1.45), ("x.mp4 ?", None)):
+            with mock.patch.object(soat.subprocess, "run", return_value=mock.Mock(stdout=line + "\n")): self.assertEqual(soat.zoom_of("out/clips/x.mp4"), want)
+
+    def test_inspect_reports_it(self):
+        with mock.patch.object(soat, "listen", return_value={"ok": True}), mock.patch.object(soat, "clip_faults", return_value=[]), \
+             mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=None), \
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None), \
+             mock.patch.object(soat, "head_cut_in_clip", return_value=True):
+            self.assertEqual(soat.inspect("bai623f-c2", "out/clips/bai623f-c2.mp4"), [soat.HEADLESS])
+
+
+class StrangersInFront(unittest.TestCase):
+    """bai610b-c4 (29/12/2026): khung nguồn có hai bạn ngồi mờ phía sau nên trần thành 3 người; hai người lạ bước vào tiền cảnh mà vẫn «đủ số»."""
+    ALONE, CROWD = {"front_1": ["girl"], "front_2": ["girl"], "newcomers": []}, {"front_1": ["girl"], "front_2": ["girl", "twin", "boy"], "newcomers": ["twin", "boy"]}
+
+    def verdict(self, answers, drawn=3, limit=1):
+        answers = iter(answers)
+        with mock.patch.object(soat, "_jpeg", side_effect=lambda path, at=None, crop=False: b"x"), mock.patch.object(soat, "duration", return_value=8.0), \
+             mock.patch.object(soat, "look_counts", return_value={"people": drawn, "animals": 0}), mock.patch.object(soat, "expected", return_value=soat._e(limit)), \
+             mock.patch.object(soat.os.path, "exists", return_value=True), mock.patch.dict(soat.EXPECT, {soat.source_of("bai502a-c1"): soat._e(limit)}), \
+             mock.patch.object(soat, "ask", side_effect=lambda content: next(answers)) as asked:
+            return soat.extra_in_clip("bai502a-c1", "out/clips/x.mp4"), asked.call_count
+
+    def test_strangers_stepping_in_front_fail_even_when_the_total_fits(self):
+        self.assertTrue(self.verdict([self.CROWD, self.CROWD])[0].startswith(soat.GROWN))
+
+    def test_nobody_new_or_seen_only_once_is_fine(self):
+        self.assertIsNone(self.verdict([self.ALONE, self.ALONE])[0]); self.assertIsNone(self.verdict([self.CROWD, self.ALONE])[0]); self.assertIsNone(self.verdict([{}, {}])[0])
+
+    def test_a_scripted_person_who_walks_up_is_fine(self):
+        # bai634f-c4: cô cảnh sát đứng xa rồi bước lại đập tay, kịch bản có 3 người
+        self.assertIsNone(self.verdict([self.CROWD, self.CROWD], drawn=4, limit=3)[0])
+
+    def test_it_only_asks_when_a_background_crowd_raised_the_limit(self):
+        self.assertEqual(self.verdict([], drawn=1), (None, 0))
 
 
 if __name__ == "__main__":

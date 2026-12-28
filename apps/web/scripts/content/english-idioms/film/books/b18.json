@@ -23,7 +23,7 @@
   },
   "alfie": {
    "outfit": "a green hooded sweatshirt with tan stripes and matching tan shorts with green side panels.",
-   "tag": "the tiny chubby boy in a green hooded sweatshirt"
+   "tag": "the tiny chubby boy in a green striped hooded sweatshirt"
   },
   "tilly": {
    "outfit": "a coral ribbed tank top under a cream pleated tennis skirt with coral trim and coral knee-high socks.",
@@ -332,11 +332,11 @@
       "alfie_b18"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the tiny chubby boy in a green hooded sweatshirt hugs a box of cereal while the quick reporter woman in an olive trench coat and the lively parrot with a navy bandana look on.; exactly two people and one parrot",
-     "before": "the tiny chubby boy in a green hooded sweatshirt finds the last box of favorite snacks.",
+     "img": "in a bright grocery store aisle, the tiny chubby boy in a green striped hooded sweatshirt hugs a box of cereal while the quick reporter woman in an olive trench coat and the lively parrot with a navy bandana look on.; exactly two people and one parrot",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt finds the last box of favorite snacks.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "I am walking on air today!",
-     "after": "the tiny chubby boy in a green hooded sweatshirt spins in place while the quick reporter woman in an olive trench coat and the lively parrot with a navy bandana cheer."
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt spins in place while the quick reporter woman in an olive trench coat and the lively parrot with a navy bandana cheer."
     }
    ],
    "heads": [
@@ -486,11 +486,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a coral tank top carefully hands a new shiny bell to a small figure in the background while the little curly-haired girl in an orange polka-dot t-shirt watches.; exactly two people",
-     "before": "the wiry eight-year-old girl in a coral tank top picks up the bell and looks at the small figure with love.",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a coral tank top points to the little curly-haired girl in an orange polka-dot t-shirt who smiles; exactly two people",
+     "before": "both stand in the shop",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "he is the apple of my eye",
-     "after": "the wiry eight-year-old girl in a coral tank top hugs the small figure and smiles."
+     "after": "the wiry eight-year-old girl in a coral tank top keeps pointing at the little curly-haired girl in an orange polka-dot t-shirt"
     },
     {
      "who": [
@@ -499,11 +499,11 @@
       "marmalade_b18"
      ],
      "ref": null,
-     "img": "on the green soccer field, the wiry eight-year-old girl in a coral tank top watches the little curly-haired girl in an orange polka-dot t-shirt kick a soft ball while the plump ginger cat with a burgundy bandana chases a butterfly nearby.; exactly two people and one cat",
-     "before": "the wiry eight-year-old girl in a coral tank top points to the little curly-haired girl in an orange polka-dot t-shirt playing soccer with a big smile.",
+     "img": "on the green soccer field, the wiry eight-year-old girl in a coral tank top holds the little curly-haired girl in an orange polka-dot t-shirt close on the green soccer field with the plump ginger cat with a burgundy bandana sitting nearby; exactly two people and one cat",
+     "before": "the wiry eight-year-old girl in a coral tank top stands ready with arms open on the green field",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "you are the apple of my eye",
-     "after": "the little curly-haired girl in an orange polka-dot t-shirt waves back while the plump ginger cat with a burgundy bandana sits and watches."
+     "after": "the wiry eight-year-old girl in a coral tank top hugs the little curly-haired girl in an orange polka-dot t-shirt tightly and smiles while the plump ginger cat with a burgundy bandana looks up"
     }
    ],
    "heads": [
@@ -526,6 +526,46 @@
    ],
    "review": [
     "line 2: The sentence 'that little kid is my favorite person' does not explain the idiom 'the apple of one's eye' (which means 'the one person adored above everyone else'), it only states a preference."
+   ],
+   "old_shots": [
+    {
+     "i": 2,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [],
+     "ref": "F",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: the wiry eight-year-old girl in a coral tank top carefully hands a new shiny bell to a small figure in the background while the little curly-haired girl in an orange polka-dot t-shirt watches.; exactly two people",
+     "before": "the wiry eight-year-old girl in a coral tank top picks up the bell and looks at the small figure with love.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "he is the apple of my eye",
+     "after": "the wiry eight-year-old girl in a coral tank top hugs the small figure and smiles."
+    },
+    {
+     "i": 3,
+     "heads": [
+      2,
+      1
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "tilly_b18",
+      "rosie_b18",
+      "marmalade_b18"
+     ],
+     "ref": null,
+     "img": "on the green soccer field, the wiry eight-year-old girl in a coral tank top watches the little curly-haired girl in an orange polka-dot t-shirt kick a soft ball while the plump ginger cat with a burgundy bandana chases a butterfly nearby.; exactly two people and one cat",
+     "before": "the wiry eight-year-old girl in a coral tank top points to the little curly-haired girl in an orange polka-dot t-shirt playing soccer with a big smile.",
+     "voice": "a bold energetic eight-year-old American girl",
+     "en": "you are the apple of my eye",
+     "after": "the little curly-haired girl in an orange polka-dot t-shirt waves back while the plump ginger cat with a burgundy bandana sits and watches."
+    }
    ]
   },
   "bai688a": {
@@ -641,8 +681,9 @@
      "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the woman with chestnut ponytail in a yellow blazer points to a tall shelf where a heavy box sits, explaining that the manager needs to move it instead of the short produce seller in a lavender checkered apron.; exactly two people",
      "before": "the short produce seller in a lavender checkered apron tries to reach the box but cannot stretch high enough.",
      "voice": "a brisk friendly American woman in her thirties",
-     "en": "The boss must go over your head.",
-     "after": "the short produce seller in a lavender checkered apron crosses arms and looks up at the box with a grin."
+     "en": "That talk went right over my head.",
+     "after": "the short produce seller in a lavender checkered apron crosses arms and looks up at the box with a grin.",
+     "en_cu": "The boss must go over your head."
     },
     {
      "who": [
@@ -809,8 +850,9 @@
      "img": "in the cozy public library, the same scene as the reference picture with the same two people and nobody else: the relaxed man in a turquoise polo shirt sits quietly reading while the woman with chestnut ponytail in a yellow blazer smiles and adjusts their glasses.; exactly two people",
      "before": "the relaxed man in a turquoise polo shirt leans back in the chair looking very proud and relaxed.",
      "voice": "a laid-back low-voiced American man",
-     "en": "Let us keep your feet on the ground.",
-     "after": "the woman with chestnut ponytail in a yellow blazer smiles warmly."
+     "en": "Let us keep our feet on the ground.",
+     "after": "the woman with chestnut ponytail in a yellow blazer smiles warmly.",
+     "en_cu": "Let us keep your feet on the ground."
     },
     {
      "who": [
@@ -822,8 +864,9 @@
      "img": "in the school gym, the lively parrot with a navy bandana balances a soft beanbag on its head while the relaxed man in a turquoise polo shirt and the woman with chestnut ponytail in a yellow blazer watch.; exactly two people and one parrot",
      "before": "the lively parrot with a navy bandana flaps its wings wildly and almost falls over.",
      "voice": "a brisk friendly American woman in her thirties",
-     "en": "We can keep your feet on the ground.",
-     "after": "the lively parrot with a navy bandana steadies itself."
+     "en": "We can keep our feet on the ground.",
+     "after": "the lively parrot with a navy bandana steadies itself.",
+     "en_cu": "We can keep your feet on the ground."
     }
    ],
    "heads": [
@@ -865,8 +908,9 @@
      "img": "in the sunny backyard, the little curly-haired girl in an orange polka-dot t-shirt sits on grass while the plump ginger cat with a burgundy bandana nudges her head gently down; exactly one person and one cat",
      "before": "the little curly-haired girl in an orange polka-dot t-shirt looks up then lowers head as the plump ginger cat with a burgundy bandana nudges.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "I must keep your head down.",
-     "after": "the little curly-haired girl in an orange polka-dot t-shirt smiles with head low near the plump ginger cat with a burgundy bandana."
+     "en": "I must keep my head down.",
+     "after": "the little curly-haired girl in an orange polka-dot t-shirt smiles with head low near the plump ginger cat with a burgundy bandana.",
+     "en_cu": "I must keep your head down."
     },
     {
      "who": [
@@ -874,11 +918,11 @@
       "marmalade_b18"
      ],
      "ref": null,
-     "img": "in a small warm bakery, the little curly-haired girl in an orange polka-dot t-shirt hears the baker talking about a secret recipe and quickly covers the little curly-haired girl in an orange polka-dot t-shirt's ears while the plump ginger cat with a burgundy bandana sits nearby looking sleepy.; exactly one person and one cat",
-     "before": "The baker whispers loudly about a surprise flavor.",
+     "img": "in a small warm bakery, the little curly-haired girl in an orange polka-dot t-shirt cups a hand beside the plump ginger cat with a burgundy bandana's ear while both look forward quietly; exactly one person and one cat",
+     "before": "the little curly-haired girl in an orange polka-dot t-shirt and the plump ginger cat with a burgundy bandana sit calmly in the bakery",
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "We should stay very quiet.",
-     "after": "the plump ginger cat with a burgundy bandana opens one eye and gives a slow wink."
+     "after": "the little curly-haired girl in an orange polka-dot t-shirt keeps the hand in place while the plump ginger cat with a burgundy bandana blinks slowly"
     },
     {
      "who": [],
@@ -886,8 +930,9 @@
      "img": "in a small warm bakery, the same scene as the reference picture with the same person and nobody else: the little curly-haired girl in an orange polka-dot t-shirt sees a spilled flour cloud and quickly points at the plump ginger cat with a burgundy bandana while keeping the little curly-haired girl in an orange polka-dot t-shirt's head low to avoid the dust.; exactly one person and one cat",
      "before": "A bag of flour drops creating a white puff.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "Let's keep your head down.",
-     "after": "the plump ginger cat with a burgundy bandana sneezes and the little curly-haired girl in an orange polka-dot t-shirt giggles behind a loaf of bread."
+     "en": "Let's keep our heads down.",
+     "after": "the plump ginger cat with a burgundy bandana sneezes and the little curly-haired girl in an orange polka-dot t-shirt giggles behind a loaf of bread.",
+     "en_cu": "Let's keep your head down."
     },
     {
      "who": [
@@ -898,8 +943,9 @@
      "img": "in a flower garden, the little curly-haired girl in an orange polka-dot t-shirt sees two bees buzzing loudly near a nose and quickly ducks the little curly-haired girl in an orange polka-dot t-shirt's head while the plump ginger cat with a burgundy bandana chases a butterfly.; exactly one person and one cat",
      "before": "The bees get very close to the little curly-haired girl in an orange polka-dot t-shirt's face.",
      "voice": "a cheerful little American girl, bright clear voice",
-     "en": "We need to keep your head down.",
-     "after": "the plump ginger cat with a burgundy bandana lands on a flower and the little curly-haired girl in an orange polka-dot t-shirt stands up safely."
+     "en": "We need to keep our heads down.",
+     "after": "the plump ginger cat with a burgundy bandana lands on a flower and the little curly-haired girl in an orange polka-dot t-shirt stands up safely.",
+     "en_cu": "We need to keep your head down."
     }
    ],
    "heads": [
@@ -944,6 +990,26 @@
      "voice": "a cheerful little American girl, bright clear voice",
      "en": "I must keep your head down.",
      "after": "the plump ginger cat with a burgundy bandana lets go and the little curly-haired girl in an orange polka-dot t-shirt smiles while holding the apple."
+    },
+    {
+     "i": 1,
+     "heads": [
+      1,
+      1
+     ],
+     "why": [
+      "người: thấy 2, kịch bản 1"
+     ],
+     "who": [
+      "rosie_b18",
+      "marmalade_b18"
+     ],
+     "ref": null,
+     "img": "in a small warm bakery, the little curly-haired girl in an orange polka-dot t-shirt hears the baker talking about a secret recipe and quickly covers the little curly-haired girl in an orange polka-dot t-shirt's ears while the plump ginger cat with a burgundy bandana sits nearby looking sleepy.; exactly one person and one cat",
+     "before": "The baker whispers loudly about a surprise flavor.",
+     "voice": "a cheerful little American girl, bright clear voice",
+     "en": "We should stay very quiet.",
+     "after": "the plump ginger cat with a burgundy bandana opens one eye and gives a slow wink."
     }
    ]
   },
@@ -952,7 +1018,7 @@
    "hl": "You're shooting your mouth off",
    "en": "to speak too much or say things that are inappropriate or secret",
    "sense_en": "saying too much or secrets",
-   "ask_en": "Is the cat really holding a gun?",
+   "ask_en": "Is the cat really shooting something?",
    "shots": [
     {
      "who": [
@@ -960,11 +1026,11 @@
       "marmalade_b18"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, the tiny chubby boy in a green hooded sweatshirt holds a toy bow and arrow up to the plump ginger cat with a burgundy bandana's face while the cat wears a bandana.; exactly one person and one cat",
-     "before": "the tiny chubby boy in a green hooded sweatshirt points the toy arrow at the plump ginger cat with a burgundy bandana while the cat blinks.",
+     "img": "at the neighborhood diner, a full-length view from head to shoes: the tiny chubby boy in a green striped hooded sweatshirt stands upright and covers both of his ears with his hands, and the plump ginger cat with a burgundy bandana, a small pet only half as tall as him, sits on the floor beside him on its four paws and meows with a wide open mouth into a red toy megaphone that lies on a low wooden box; exactly one person and one cat",
+     "before": "the plump ginger cat with a burgundy bandana meows loudly into the toy megaphone while the tiny chubby boy in a green striped hooded sweatshirt covers his ears.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "You're shooting your mouth off",
-     "after": "the plump ginger cat with a burgundy bandana sneezes and knocks the arrow away with a paw."
+     "after": "the plump ginger cat with a burgundy bandana closes its mouth and blinks."
     },
     {
      "who": [
@@ -972,8 +1038,8 @@
       "marmalade_b18"
      ],
      "ref": null,
-     "img": "in a red barn with hay bales, the tiny chubby boy in a green hooded sweatshirt whispers loudly while the plump ginger cat with a burgundy bandana shakes its head and hides behind a hay bale.; exactly one person and one cat",
-     "before": "the tiny chubby boy in a green hooded sweatshirt leans in close with a wide grin and open mouth.",
+     "img": "in a red barn with hay bales, the tiny chubby boy in a green striped hooded sweatshirt whispers loudly while the plump ginger cat with a burgundy bandana shakes its head and hides behind a hay bale.; exactly one person and one cat",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt leans in close with a wide grin and open mouth.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "Speak quietly or you will tell too much.",
      "after": "the plump ginger cat with a burgundy bandana covers its eyes with its paws."
@@ -981,8 +1047,8 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a green hooded sweatshirt talks fast with big gestures while the plump ginger cat with a burgundy bandana rolls a hay bale over to block the tiny chubby boy in a green hooded sweatshirt.; exactly one person and one cat",
-     "before": "the tiny chubby boy in a green hooded sweatshirt talks rapidly with hands waving in the air.",
+     "img": "in a red barn with hay bales, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a green striped hooded sweatshirt talks fast with big gestures while the plump ginger cat with a burgundy bandana rolls a hay bale over to block the tiny chubby boy in a green striped hooded sweatshirt.; exactly one person and one cat",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt talks rapidly with hands waving in the air.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "Stop shooting your mouth off about the prize.",
      "after": "the plump ginger cat with a burgundy bandana looks smugly at the hidden prize."
@@ -994,11 +1060,11 @@
       "hobbs_b18"
      ],
      "ref": null,
-     "img": "in an office with big windows, the short produce seller in a lavender checkered apron taps the tiny chubby boy in a green hooded sweatshirt's shoulder while the tiny chubby boy in a green hooded sweatshirt stops talking and looks guilty, and the plump ginger cat with a burgundy bandana sits close by; exactly two people and one cat",
-     "before": "the tiny chubby boy in a green hooded sweatshirt starts to whisper a secret but stops when the short produce seller in a lavender checkered apron arrives.",
+     "img": "in an office with big windows, the short produce seller in a lavender checkered apron taps the tiny chubby boy in a green striped hooded sweatshirt's shoulder while the tiny chubby boy in a green striped hooded sweatshirt stops talking and looks guilty, and the plump ginger cat with a burgundy bandana sits close by; exactly two people and one cat",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt starts to whisper a secret but stops when the short produce seller in a lavender checkered apron arrives.",
      "voice": "a booming cheerful American market trader",
      "en": "Please stop shooting your mouth off now.",
-     "after": "the short produce seller in a lavender checkered apron smiles and the tiny chubby boy in a green hooded sweatshirt nods quietly."
+     "after": "the short produce seller in a lavender checkered apron smiles and the tiny chubby boy in a green striped hooded sweatshirt nods quietly."
     }
    ],
    "heads": [
@@ -1060,8 +1126,9 @@
      "img": "at the bus stop on a sunny street, the same scene as the reference picture with the same two people and nobody else: the quick reporter woman in an olive trench coat waves a small card at the relaxed man in a turquoise polo shirt who is holding a phone.; exactly two people",
      "before": "the relaxed man in a turquoise polo shirt looks at the phone and then up at the quick reporter woman in an olive trench coat.",
      "voice": "a rapid eager American woman reporter",
-     "en": "I will drop a line about the park.",
-     "after": "the relaxed man in a turquoise polo shirt gives a thumbs up and the quick reporter woman in an olive trench coat continues waiting for the bus."
+     "en": "I will drop you a line about the park.",
+     "after": "the relaxed man in a turquoise polo shirt gives a thumbs up and the quick reporter woman in an olive trench coat continues waiting for the bus.",
+     "en_cu": "I will drop a line about the park."
     },
     {
      "who": [
@@ -1072,8 +1139,9 @@
      "img": "at the playground, the quick reporter woman in an olive trench coat and the relaxed man in a turquoise polo shirt sit on a bench while the quick reporter woman in an olive trench coat shows a drawing of a cat to the relaxed man in a turquoise polo shirt.; exactly two people",
      "before": "A toy squirrel sits on the ground nearby while the quick reporter woman in an olive trench coat smiles.",
      "voice": "a laid-back low-voiced American man",
-     "en": "Please drop a line to tell us more.",
-     "after": "the quick reporter woman in an olive trench coat nods and the relaxed man in a turquoise polo shirt puts the drawing in a bag."
+     "en": "Please drop us a line and tell us more.",
+     "after": "the quick reporter woman in an olive trench coat nods and the relaxed man in a turquoise polo shirt puts the drawing in a bag.",
+     "en_cu": "Please drop a line to tell us more."
     }
    ],
    "heads": [
@@ -1431,8 +1499,8 @@
       "penny_b18"
      ],
      "ref": null,
-     "img": "on the wooden front porch, the quick reporter woman in an olive trench coat stands next to the petite woman in a sky blue blouse as the petite woman in a sky blue blouse points to a dog sniffing a fake plastic tree while the lively parrot with a navy bandana tries to bite a shoe.; exactly two people and one parrot",
-     "before": "the lively parrot with a navy bandana chews on the shoe while the dog sniffs the fake plastic tree.",
+     "img": "on the wooden front porch, a small brown dog barks up at a potted lemon tree, the quick reporter woman in an olive trench coat with a short red bob, and the petite woman in a sky blue blouse with a dark brown bun and glasses, stand on the left and watch the dog, and the lively parrot with a navy bandana, small in size, sits near the tree; exactly two people and one parrot",
+     "before": "the small brown dog barks at the potted lemon tree while the lively parrot with a navy bandana watches the dog.",
      "voice": "a rapid eager American woman reporter",
      "en": "The dog is barking up the wrong tree.",
      "after": "the quick reporter woman in an olive trench coat smiles and the petite woman in a sky blue blouse nods in agreement."
@@ -1473,32 +1541,32 @@
       "hobbs_b18"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the tiny chubby boy in a green hooded sweatshirt points at a sleeping dog on the grass while the short produce seller in a lavender checkered apron holds a toy that looks like a dog; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt pokes the toy dog with a stick and the toy barks loudly, startling the real dog.",
+     "img": "at the town park by the duck pond, the tiny chubby boy in a green striped hooded sweatshirt points at a sleeping dog on the grass while the short produce seller in a lavender checkered apron holds a toy that looks like a dog; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt pokes the toy dog with a stick and the toy barks loudly, startling the real dog.",
      "voice": "a booming cheerful American market trader",
      "en": "We should let sleeping dogs lie.",
      "after": "the short produce seller in a lavender checkered apron takes the toy away and smiles gently."
     },
     {
      "who": [
-      "alfie_b18",
-      "hobbs_b18"
+      "hobbs_b18",
+      "alfie_b18"
      ],
      "ref": null,
-     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves hands to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy on the sandy beach; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt holds a small shovel over the sand",
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron kneels on the sand and smiles kindly at the tiny chubby boy in a green striped hooded sweatshirt, who stands holding a wooden spoon beside a small hole and a soft toy; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt looks at the small hole and the short produce seller in a lavender checkered apron watches",
      "voice": "a booming cheerful American market trader",
      "en": "Digging too deep causes trouble.",
-     "after": "the tiny chubby boy in a green hooded sweatshirt lowers the shovel and looks at the short produce seller in a lavender checkered apron"
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt lowers the wooden spoon and the short produce seller in a lavender checkered apron nods"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a green hooded sweatshirt looks at a buried soft toy and the short produce seller in a lavender checkered apron shakes head while holding a shovel; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt reaches for the buried toy and the short produce seller in a lavender checkered apron gently pushes the shovel away.",
+     "img": "on a sandy beach, the same scene as the reference picture with the same two people and nobody else: the tiny chubby boy in a green striped hooded sweatshirt looks at a buried soft toy and the short produce seller in a lavender checkered apron shakes head while holding a shovel; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt reaches for the buried toy and the short produce seller in a lavender checkered apron gently pushes the shovel away.",
      "voice": "a booming cheerful American market trader",
      "en": "Just leave the sleeping dogs alone.",
-     "after": "the tiny chubby boy in a green hooded sweatshirt puts the shovel down and watches the waves."
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt puts the shovel down and watches the waves."
     },
     {
      "who": [
@@ -1506,11 +1574,11 @@
       "hobbs_b18"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the short produce seller in a lavender checkered apron points to a closed jar on a table while the tiny chubby boy in a green hooded sweatshirt looks at a cookie crumb nearby.; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt reaches for the crumb and the jar rattles slightly on the table.",
+     "img": "in a bright modern dining room with large windows, the short produce seller in a lavender checkered apron points to a closed jar on a table while the tiny chubby boy in a green striped hooded sweatshirt looks at a cookie crumb nearby.; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt reaches for the crumb and the jar rattles slightly on the table.",
      "voice": "a booming cheerful American market trader",
      "en": "Let sleeping dogs lie.",
-     "after": "the tiny chubby boy in a green hooded sweatshirt pulls hand back and smiles at the short produce seller in a lavender checkered apron."
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt pulls hand back and smiles at the short produce seller in a lavender checkered apron."
     }
    ],
    "heads": [
@@ -1551,6 +1619,147 @@
      "voice": "a booming cheerful American market trader",
      "en": "Digging too deep causes trouble.",
      "after": "the tiny chubby boy in a green hooded sweatshirt nods and steps back from the sand."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves hands to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy on the sandy beach; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt holds a small shovel over the sand",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the tiny chubby boy in a green hooded sweatshirt lowers the shovel and looks at the short produce seller in a lavender checkered apron"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2",
+      "có chữ vẽ vào hình"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves hands to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt digs a hole in the sand with a plastic shovel",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the short produce seller in a lavender checkered apron holds up a flat palm to block the digging"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves a large hand to stop the tiny chubby boy in a green hooded sweatshirt from digging near a soft toy on the sand; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt pauses with a shovel in hand looking at the toy",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the short produce seller in a lavender checkered apron keeps hand up and the tiny chubby boy in a green hooded sweatshirt lowers the shovel"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves both hands wide to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy on the sand; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt bends down to dig near the toy while the short produce seller in a lavender checkered apron stands watching",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the tiny chubby boy in a green hooded sweatshirt stops and looks at the short produce seller in a lavender checkered apron with a surprised face"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves a large hand to stop the tiny chubby boy in a green hooded sweatshirt from digging near a buried soft toy; exactly two people",
+     "before": "the tiny chubby boy in a green hooded sweatshirt holds a shovel above sand near the toy",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the tiny chubby boy in a green hooded sweatshirt lowers the shovel and looks at the short produce seller in a lavender checkered apron"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "the model keeps the standing boy from the reference and adds a second boy who digs"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron waves large hands to stop the tiny chubby boy in a green striped hooded sweatshirt from digging near a buried soft toy on the sand; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt holds a shovel and the short produce seller in a lavender checkered apron stands ready",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt stops digging and looks at the short produce seller in a lavender checkered apron"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "a giant hand was drawn close to the camera"
+     ],
+     "who": [
+      "alfie_b18",
+      "hobbs_b18"
+     ],
+     "ref": null,
+     "img": "on a sandy beach, the short produce seller in a lavender checkered apron holds out a big hand to stop the tiny chubby boy in a green striped hooded sweatshirt, who stands holding a wooden spoon beside a small hole in the sand near a soft toy; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt looks at the hole and the short produce seller in a lavender checkered apron watches",
+     "voice": "a booming cheerful American market trader",
+     "en": "Digging too deep causes trouble.",
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt lowers the wooden spoon and looks up at the short produce seller in a lavender checkered apron"
     }
    ]
   },
@@ -1860,7 +2069,7 @@
       "marmalade_b18"
      ],
      "ref": null,
-     "img": "on a sandy beach, the plump ginger cat with a burgundy bandana grabs the tiny chubby boy in a green hooded sweatshirt's hood and physically lifts the tiny figure up, pretending to carry them while the ocean waves crash nearby.; exactly one person and one cat",
+     "img": "on a sandy beach, the plump ginger cat with a burgundy bandana grabs the tiny chubby boy in a green striped hooded sweatshirt's hood and physically lifts the tiny figure up, pretending to carry them while the ocean waves crash nearby.; exactly one person and one cat",
      "before": "The cat looks at the tiny figure, then grabs the hood with both paws.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "He tried to sweep someone off their feet!",
@@ -1872,7 +2081,7 @@
       "marmalade_b18"
      ],
      "ref": null,
-     "img": "in a bright modern dining room with large windows, the tiny chubby boy in a green hooded sweatshirt sets a plate of shiny red apples before the plump ginger cat with a burgundy bandana, who stares at them with wide, hungry eyes.; exactly one person and one cat",
+     "img": "in a bright modern dining room with large windows, the tiny chubby boy in a green striped hooded sweatshirt sets a plate of shiny red apples before the plump ginger cat with a burgundy bandana, who stares at them with wide, hungry eyes.; exactly one person and one cat",
      "before": "The tiny figure places the fruit down gently while the cat watches closely.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "The apples made the cat fall in love.",
@@ -1881,7 +2090,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a green hooded sweatshirt hums a happy tune while the plump ginger cat with a burgundy bandana stops eating and dances a silly jig on the floor.; exactly one person and one cat",
+     "img": "in a bright modern dining room with large windows, the same scene as the reference picture with the same person and nobody else: the tiny chubby boy in a green striped hooded sweatshirt hums a happy tune while the plump ginger cat with a burgundy bandana stops eating and dances a silly jig on the floor.; exactly one person and one cat",
      "before": "The tiny figure starts singing loudly while the cat looks up curiously.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "My song will sweep him off his feet.",
@@ -1894,8 +2103,8 @@
       "june_b18"
      ],
      "ref": null,
-     "img": "at the town park by the duck pond, the tiny chubby boy in a green hooded sweatshirt shows the shiny rock to the small round grandmother in a gray cardigan with the plump ginger cat with a burgundy bandana sitting beside them; exactly two people and one cat",
-     "before": "the tiny chubby boy in a green hooded sweatshirt holds the rock up",
+     "img": "at the town park by the duck pond, the tiny chubby boy in a green striped hooded sweatshirt shows the shiny rock to the small round grandmother in a gray cardigan with the plump ginger cat with a burgundy bandana sitting beside them; exactly two people and one cat",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt holds the rock up",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "This rock will sweep her off her feet.",
      "after": "the small round grandmother in a gray cardigan smiles and the plump ginger cat with a burgundy bandana blinks"
@@ -1983,8 +2192,9 @@
      "img": "in the sunny backyard, the same scene as the reference picture with the same two people and nobody else: the quick reporter woman in an olive trench coat walks toward the fence holding a basket while the wiry eight-year-old girl in a coral tank top sits on the grass nearby; exactly two people",
      "before": "the quick reporter woman in an olive trench coat approaches with a smile.",
      "voice": "a rapid eager American woman reporter",
-     "en": "Come over and I give you a shout.",
-     "after": "the wiry eight-year-old girl in a coral tank top waves from the ground."
+     "en": "I will give you a shout when it is ready.",
+     "after": "the wiry eight-year-old girl in a coral tank top waves from the ground.",
+     "en_cu": "Come over and I give you a shout."
     },
     {
      "who": [
@@ -1995,8 +2205,9 @@
      "img": "in a small warm bakery, the quick reporter woman in an olive trench coat stands behind the counter pointing at a fresh pie while the wiry eight-year-old girl in a coral tank top stands near the door with a backpack.; exactly two people",
      "before": "the quick reporter woman in an olive trench coat smiles at the wiry eight-year-old girl in a coral tank top; the wiry eight-year-old girl in a coral tank top nods and smiles back.",
      "voice": "a bold energetic eight-year-old American girl",
-     "en": "I give you a shout for cake.",
-     "after": "the quick reporter woman in an olive trench coat laughs and waves the wiry eight-year-old girl in a coral tank top inside warmly."
+     "en": "I will give you a shout for cake.",
+     "after": "the quick reporter woman in an olive trench coat laughs and waves the wiry eight-year-old girl in a coral tank top inside warmly.",
+     "en_cu": "I give you a shout for cake."
     }
    ],
    "heads": [
@@ -2054,11 +2265,11 @@
       "penny_b18"
      ],
      "ref": null,
-     "img": "in the farmhouse kitchen, the short produce seller in a lavender checkered apron holds a green plush frog to their mouth while a small real frog jumps from a jar onto their tongue, while the quick reporter woman in an olive trench coat stands nearby; exactly two people",
-     "before": "the short produce seller in a lavender checkered apron looks at the jar, a frog jumps out and lands on their tongue, the short produce seller in a lavender checkered apron tries to speak but squeaks.",
+     "img": "in the farmhouse kitchen, the short produce seller in a lavender checkered apron holds a big green plush frog against their mouth and the quick reporter woman in an olive trench coat points at the frog; exactly two people",
+     "before": "the short produce seller in a lavender checkered apron stands still holding the frog",
      "voice": "a booming cheerful American market trader",
      "en": "I've got a frog in my throat",
-     "after": "the short produce seller in a lavender checkered apron laughs and gently puts the real frog back in the jar."
+     "after": "the short produce seller in a lavender checkered apron coughs slightly with the frog still at the mouth"
     },
     {
      "who": [
@@ -2098,7 +2309,7 @@
    "heads": [
     [
      2,
-     2
+     1
     ],
     [
      2,
@@ -2135,6 +2346,26 @@
      "voice": "a careful slightly anxious American woman",
      "en": "Sorry, I have a frog in my throat",
      "after": "the petite woman in a sky blue blouse takes a sip of water from a thermos and smiles."
+    },
+    {
+     "i": 0,
+     "heads": [
+      2,
+      2
+     ],
+     "why": [
+      "người duyệt chê: Sai nhân vật, quần áo; Penny phải mặc áo khoác màu ô liu như ảnh mẫu; con ếch thật nhảy về phía lưỡi ông Hobbs, Penny không ngậm ếch."
+     ],
+     "who": [
+      "hobbs_b18",
+      "penny_b18"
+     ],
+     "ref": null,
+     "img": "in the farmhouse kitchen, the short produce seller in a lavender checkered apron holds a green plush frog to their mouth while a small real frog jumps from a jar onto their tongue, while the quick reporter woman in an olive trench coat stands nearby; exactly two people",
+     "before": "the short produce seller in a lavender checkered apron looks at the jar, a frog jumps out and lands on their tongue, the short produce seller in a lavender checkered apron tries to speak but squeaks.",
+     "voice": "a booming cheerful American market trader",
+     "en": "I've got a frog in my throat",
+     "after": "the short produce seller in a lavender checkered apron laughs and gently puts the real frog back in the jar."
     }
    ]
   },
@@ -2154,8 +2385,9 @@
      "img": "in a bicycle repair shop, the wiry eight-year-old girl in a coral tank top wears a bicycle helmet with actual white fluffy clouds attached to the top while the plump ginger cat with a burgundy bandana pulls the clouds back with a string.; exactly one person and one cat",
      "before": "the wiry eight-year-old girl in a coral tank top looks up at the ceiling clouds with a big smile while the plump ginger cat with a burgundy bandana tugs the string.",
      "voice": "a bold energetic eight-year-old American girl",
-     "en": "Don't put your head in the clouds",
-     "after": "the plump ginger cat with a burgundy bandana lets go and the helmet floats up to the ceiling."
+     "en": "Get your head out of the clouds.",
+     "after": "the plump ginger cat with a burgundy bandana lets go and the helmet floats up to the ceiling.",
+     "en_cu": "Don't put your head in the clouds"
     },
     {
      "who": [
@@ -2185,11 +2417,11 @@
       "alfie_b18"
      ],
      "ref": null,
-     "img": "in the garage workshop, the wiry eight-year-old girl in a coral tank top and the tiny chubby boy in a green hooded sweatshirt build a wooden birdhouse while the plump ginger cat with a burgundy bandana helps hold the pieces.; exactly two people and one cat",
-     "before": "the tiny chubby boy in a green hooded sweatshirt draws in the air instead of using the wood hammer.",
+     "img": "in the garage workshop, the wiry eight-year-old girl in a coral tank top and the tiny chubby boy in a green striped hooded sweatshirt build a wooden birdhouse while the plump ginger cat with a burgundy bandana helps hold the pieces.; exactly two people and one cat",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt draws in the air instead of using the wood hammer.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "Stop daydreaming with your head in the clouds",
-     "after": "the tiny chubby boy in a green hooded sweatshirt nods and starts hammering the wood carefully."
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt nods and starts hammering the wood carefully."
     }
    ],
    "heads": [
@@ -2227,8 +2459,9 @@
      "img": "on a trail in the autumn woods, the relaxed man in a turquoise polo shirt points to a tiny bird shadow on the ground while the lively parrot with a navy bandana holds a giant soft teddy bear over it to block the shadow completely.; exactly one person and one parrot",
      "before": "the relaxed man in a turquoise polo shirt looks confused at the ground, the lively parrot with a navy bandana hops excitedly holding the bear.",
      "voice": "a laid-back low-voiced American man",
-     "en": "That is beyond a shadow of a doubt.",
-     "after": "the lively parrot with a navy bandana wiggles the bear triumphantly as the shadow vanishes."
+     "en": "It is a bird, beyond a shadow of a doubt.",
+     "after": "the lively parrot with a navy bandana wiggles the bear triumphantly as the shadow vanishes.",
+     "en_cu": "That is beyond a shadow of a doubt."
     },
     {
      "who": [
@@ -2248,8 +2481,9 @@
      "img": "in a sunny school classroom, the same scene as the reference picture with the same person and nobody else: the relaxed man in a turquoise polo shirt shows a perfect drawing to the lively parrot with a navy bandana, who tilts its head to see that no mistakes are hidden in the paper.; exactly one person and one parrot",
      "before": "the relaxed man in a turquoise polo shirt smiles broadly, the lively parrot with a navy bandana inspects the paper closely.",
      "voice": "a laid-back low-voiced American man",
-     "en": "The drawing is beyond a shadow of a doubt.",
-     "after": "the lively parrot with a navy bandana claps its wings and cheers."
+     "en": "It is perfect, beyond a shadow of a doubt.",
+     "after": "the lively parrot with a navy bandana claps its wings and cheers.",
+     "en_cu": "The drawing is beyond a shadow of a doubt."
     },
     {
      "who": [
@@ -2260,8 +2494,9 @@
      "img": "in a cozy living room, the relaxed man in a turquoise polo shirt points to a locked piggy bank while the lively parrot with a navy bandana holds the key that fits the lock perfectly.; exactly one person and one parrot",
      "before": "the relaxed man in a turquoise polo shirt looks at the lock, the lively parrot with a navy bandana inserts the key with a happy chirp.",
      "voice": "a laid-back low-voiced American man",
-     "en": "The lock opens beyond a shadow of a doubt.",
-     "after": "the lively parrot with a navy bandana turns the key and the lid pops open."
+     "en": "This key fits beyond a shadow of a doubt.",
+     "after": "the lively parrot with a navy bandana turns the key and the lid pops open.",
+     "en_cu": "The lock opens beyond a shadow of a doubt."
     }
    ],
    "heads": [
@@ -2299,11 +2534,11 @@
       "arthur_b18"
      ],
      "ref": null,
-     "img": "in a small warm bakery, Grandfather the tall bearded grandfather in a white button-down shirt places the tiny chubby boy in a green hooded sweatshirt's feet on a soft orange pillow; exactly two people",
-     "before": "the tall bearded grandfather in a white button-down shirt lifts the tiny chubby boy in a green hooded sweatshirt's feet onto the pillow.",
+     "img": "in a small warm bakery, Grandfather the tall bearded grandfather in a white button-down shirt places the tiny chubby boy in a green striped hooded sweatshirt's feet on a soft orange pillow; exactly two people",
+     "before": "the tall bearded grandfather in a white button-down shirt lifts the tiny chubby boy in a green striped hooded sweatshirt's feet onto the pillow.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Time to put your feet up.",
-     "after": "Both smile while the tiny chubby boy in a green hooded sweatshirt's feet stay on the pillow."
+     "after": "Both smile while the tiny chubby boy in a green striped hooded sweatshirt's feet stay on the pillow."
     },
     {
      "who": [
@@ -2311,20 +2546,20 @@
       "arthur_b18"
      ],
      "ref": null,
-     "img": "in a flower garden, the tall bearded grandfather in a white button-down shirt sits on a bench with the tiny chubby boy in a green hooded sweatshirt resting beside him in a flower garden; exactly two people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt stops running and approaches the bench",
+     "img": "in a flower garden, the tall bearded grandfather in a white button-down shirt sits on a bench with the tiny chubby boy in a green striped hooded sweatshirt resting beside him in a flower garden; exactly two people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt stops running and approaches the bench",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Let us sit and rest our legs.",
-     "after": "the tall bearded grandfather in a white button-down shirt gestures for the tiny chubby boy in a green hooded sweatshirt to sit and relax"
+     "after": "the tall bearded grandfather in a white button-down shirt gestures for the tiny chubby boy in a green striped hooded sweatshirt to sit and relax"
     },
     {
      "who": [],
      "ref": "F",
-     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a white button-down shirt sits on a bench while the tiny chubby boy in a green hooded sweatshirt sits on the grass and lifts both legs to rest on the tall bearded grandfather in a white button-down shirt's lap.; exactly two people",
+     "img": "in a flower garden, the same scene as the reference picture with the same two people and nobody else: the tall bearded grandfather in a white button-down shirt sits on a bench while the tiny chubby boy in a green striped hooded sweatshirt sits on the grass and lifts both legs to rest on the tall bearded grandfather in a white button-down shirt's lap.; exactly two people",
      "before": "the tall bearded grandfather in a white button-down shirt pats the empty space on the tall bearded grandfather in a white button-down shirt's lap and points to it.",
      "voice": "a warm elderly American man, gentle gravelly voice",
      "en": "Now we can put our feet up.",
-     "after": "the tiny chubby boy in a green hooded sweatshirt leans back and smiles happily."
+     "after": "the tiny chubby boy in a green striped hooded sweatshirt leans back and smiles happily."
     },
     {
      "who": [
@@ -2333,8 +2568,8 @@
       "tilly_b18"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the tiny chubby boy in a green hooded sweatshirt, the tall bearded grandfather in a white button-down shirt, and the wiry eight-year-old girl in a coral tank top sit in a circle on a picnic blanket, all lifting their feet onto the blanket.; exactly three people",
-     "before": "the tiny chubby boy in a green hooded sweatshirt and the wiry eight-year-old girl in a coral tank top finish running and stumble toward the blanket.",
+     "img": "in the sunny backyard, the tiny chubby boy in a green striped hooded sweatshirt, the tall bearded grandfather in a white button-down shirt, and the wiry eight-year-old girl in a coral tank top sit in a circle on a picnic blanket, all lifting their feet onto the blanket.; exactly three people",
+     "before": "the tiny chubby boy in a green striped hooded sweatshirt and the wiry eight-year-old girl in a coral tank top finish running and stumble toward the blanket.",
      "voice": "a very small American boy, high sweet voice, simple words",
      "en": "Let's put our feet up.",
      "after": "the wiry eight-year-old girl in a coral tank top nods and takes a big bite."
@@ -2431,11 +2666,11 @@
       "june_b18"
      ],
      "ref": null,
-     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan watch a tiny infant in a stroller laugh as the tall bearded grandfather in a white button-down shirt makes a funny face.; exactly two people",
-     "before": "the tall bearded grandfather in a white button-down shirt leans in close to the stroller making a silly expression.",
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan stand on grass smiling at a wrapped bundle in a stroller between striped tents; exactly two people",
+     "before": "grandparents look forward with open arms",
      "voice": "a soft cheerful elderly American woman",
      "en": "That little one brings so much happiness.",
-     "after": "the small round grandmother in a gray cardigan smiles gently while the infant giggles."
+     "after": "grandparents smile wider while hugging the stroller"
     },
     {
      "who": [],
@@ -2477,6 +2712,68 @@
      3,
      0
     ]
+   ],
+   "old_shots": [
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "arthur_b18",
+      "june_b18"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan watch a tiny infant in a stroller laugh as the tall bearded grandfather in a white button-down shirt makes a funny face.; exactly two people",
+     "before": "the tall bearded grandfather in a white button-down shirt leans in close to the stroller making a silly expression.",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That little one brings so much happiness.",
+     "after": "the small round grandmother in a gray cardigan smiles gently while the infant giggles."
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "arthur_b18",
+      "june_b18"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a white button-down shirt makes a funny face for the small round grandmother in a gray cardigan and a tiny infant in a stroller; exactly two people",
+     "before": "the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan stand near the stroller",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That little one brings so much happiness.",
+     "after": "the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan smile at the infant"
+    },
+    {
+     "i": 1,
+     "heads": [
+      2,
+      0
+     ],
+     "why": [
+      "người: thấy 3, kịch bản 2"
+     ],
+     "who": [
+      "arthur_b18",
+      "june_b18"
+     ],
+     "ref": null,
+     "img": "on a grassy field beside plain striped tents and balloons, the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan sit on the grass looking at a tiny infant in a stroller; exactly two people",
+     "before": "the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan sit still with calm faces",
+     "voice": "a soft cheerful elderly American woman",
+     "en": "That little one brings so much happiness.",
+     "after": "the tall bearded grandfather in a white button-down shirt and the small round grandmother in a gray cardigan smile broadly"
+    }
    ]
   },
   "bai687d": {
