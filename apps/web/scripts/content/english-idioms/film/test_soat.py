@@ -1198,6 +1198,13 @@ class CutHead(unittest.TestCase):
         self.assertTrue(soat.head_out(self.CUT))
         for seen in (self.FINE, self.AWAY, {}, {"people": None}, {"people": ["x"]}): self.assertFalse(soat.head_out(seen))
 
+    def test_a_face_cut_by_a_side_edge_counts_too(self):
+        """bai624c-c4 (29/12/2026): cậu thanh niên mất nửa mặt ở mép phải, mắt còn thấy một bên nên câu hỏi về mắt bỏ sót."""
+        half = lambda edge: {"people": [{"who": "young man in green jacket", "eyes_visible": True, "why_not": None, "face_cut": edge}]}
+        for edge in ("top", "left", "right"): self.assertTrue(soat.head_out(half(edge)), edge)
+        for edge in ("none", None, ""): self.assertFalse(soat.head_out(half(edge)), edge)
+        self.assertTrue(soat.head_out({"people": [{"who": "man", "eyes_visible": False, "why_not": "face is past the left or right edge"}]}))
+
     def cut(self, zoom, start, *later):
         with mock.patch.object(soat, "_jpeg", return_value=b""), mock.patch.object(soat, "duration", return_value=10.0), \
              mock.patch.object(soat, "zoom_of", return_value=zoom), mock.patch.object(soat, "look", side_effect=[start, *later]) as asked:

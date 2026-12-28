@@ -931,15 +931,17 @@ def size_faults(key, path):
 HEADLESS = "máy quay tiến sát, người trong cảnh mất đầu"
 ZOOMED = 1.06                                                                   # clip hỏng đo được từ 1,10; clip báo nhầm cao nhất 1,03
 HEAD_AT = (0.7, 0.82, 0.95)
-ASK_HEAD = ("Look only at the top edge of this picture and at the people standing or sitting near the viewer. For every main person (not tiny background passers-by), "
-            "say how much of the head is inside the picture. Return JSON only: "
+ASK_HEAD = ("Look at the edges of this picture and at the people standing, sitting or kneeling near the viewer. List every main person (not tiny background passers-by, not animals or toys), "
+            "also a person of whom only a part is inside the picture. Return JSON only: "
             '{"people":[{"who":"short description of clothes","eyes_visible":true or false,'
-            '"why_not":"null, or: head is above the top edge / eyes closed / shaded by a hat / looking down / turned away / hidden behind something"}]}')
+            '"why_not":"null, or: head is above the top edge / face is past the left or right edge / eyes closed / shaded by a hat / looking down / turned away / hidden behind something",'
+            '"face_cut":"none, or: top / left / right — the picture edge that cuts through the face or hides it (cut hair or hat alone is none)"}]}')
 
 
 def head_out(seen):
-    """Có người chính nào không thấy mắt vì đầu nằm trên mép khung không; nhắm mắt, quay mặt đi hay bị che thì không tính."""
-    return any(isinstance(p, dict) and p.get("eyes_visible") is False and "above" in str(p.get("why_not")) for p in (seen or {}).get("people") or [])
+    """Có người chính nào mất mặt vì mép khung không (mép trên, trái hay phải); nhắm mắt, quay mặt đi hay bị che thì không tính."""
+    gone = lambda p: p.get("face_cut") in ("top", "left", "right") or p.get("eyes_visible") is False and any(x in str(p.get("why_not")) for x in ("above the", "past the"))
+    return any(isinstance(p, dict) and gone(p) for p in (seen or {}).get("people") or [])
 
 
 def zoom_of(path):
