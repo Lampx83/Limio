@@ -1838,11 +1838,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else: The sturdy boy in a navy corduroy jumpsuit holds a wrench near The policewoman in an orange high-visibility jacket who points at a loose chain; exactly two people",
-     "before": "The sturdy boy in a navy corduroy jumpsuit looks confused with wrench in hand",
+     "img": "in a bicycle repair shop, the same scene as the reference picture with the same two people and nobody else, a full-length view from head to shoes: The policewoman in an orange high-visibility jacket stands upright beside the bike and reaches out one open hand, and The sturdy boy in a navy corduroy jumpsuit, a whole head shorter, stands in front of her and holds out a big silver wrench to her with one hand; exactly two people",
+     "before": "The sturdy boy in a navy corduroy jumpsuit shrugs and holds out the wrench.",
      "voice": "a lively nine-year-old American boy, quick excited voice",
      "en": "The ball is in your court now.",
-     "after": "The policewoman in an orange high-visibility jacket smiles confidently at the chain"
+     "after": "The policewoman in an orange high-visibility jacket smiles and takes the wrench."
     },
     {
      "who": [
