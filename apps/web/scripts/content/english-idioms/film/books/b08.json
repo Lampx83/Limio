@@ -2160,11 +2160,10 @@
     {
      "who": [
       "dalton_b8",
-      "biscuit_b8",
       "tilly_b8"
      ],
      "ref": null,
-     "img": "in the sunny backyard, the soft-shouldered man in a sky blue flannel with khaki suspenders stands on the grass with his knees slightly bent and holds a red kite in one hand, while the wiry girl in a brown jacket and cream floral top stands beside him on the grass with her knees slightly bent and both arms at her sides, and the scruffy mongrel wearing a navy and charcoal bandana sits on the grass between them, all feet on the ground; exactly two people and one dog",
+     "img": "in the sunny backyard, a full-length view from head to shoes: the soft-shouldered man in a sky blue flannel with khaki suspenders stands upright on the grass and holds a red kite in one hand, and the wiry girl in a brown jacket and cream floral top, much shorter, stands beside him on the grass and looks up at the kite with a big smile; exactly two people",
      "before": "the soft-shouldered man in a sky blue flannel with khaki suspenders smiles and lifts the kite.",
      "voice": "a bold energetic eight-year-old American girl",
      "en": "The wind is perfect, let's jump for joy!",
@@ -2186,7 +2185,7 @@
     ],
     [
      2,
-     1
+     0
     ]
    ],
    "old_shots": [
