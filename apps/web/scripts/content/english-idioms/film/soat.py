@@ -18,7 +18,7 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, re, subprocess, time, urllib.request
+import base64, collections, functools, itertools, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
@@ -795,6 +795,74 @@ def wrong_people(path, portraits):
         if p.get("portrait_beard") is True and p.get("frame_beard") is False: why.append("không râu, mẫu có râu")     # chiều kia: râu lún phún hay bị đọc thành có râu
         if other_hair(p.get("portrait_hair"), p.get("frame_hair")): why.append(f"tóc {p['frame_hair']}, mẫu {p['portrait_hair']}")
         if why: faults.append(f"{WRONG_PERSON}: {portraits[n - 1][0]} ({'; '.join(why)})")
+    return faults
+
+
+# 29/12/2026: hai người mặc nhầm áo của nhau (bai620c, bai614a-P, bai642e-P). ASK_PEOPLE chỉ so mặt và tóc nên cả hai đều «có mặt». Cho Qwen xem khung kèm chân dung thì nó
+# tả theo chân dung (bỏ sót bai620c-F); cho xem riêng từng tấm thì tả đúng cả, nên đọc riêng rồi so màu ở đây.
+SWAPPED = "mặc nhầm áo của nhau"
+ASK_DRESS = ('List every main person near the viewer (not background passers-by, animals or toys). Look at the real pixels of each person separately, first the hair, then the clothes on the same body. '
+             'Return JSON only: {"people":[{"side":"left / middle / right","hair":"<colour and style>","kind":"man / woman / boy / girl","skin":"light / brown / dark",'
+             '"top":"<colour and kind of the upper clothes>","bottom":"<colour and kind of the lower clothes>"}]}')
+TINTS = {"red": "red maroon burgundy crimson coral pink", "orange": "orange coral rust peach", "yellow": "yellow mustard gold golden", "green": "green olive teal turquoise", "blue": "blue navy teal turquoise",
+         "purple": "purple lavender violet magenta maroon burgundy", "pink": "pink magenta coral", "brown": "brown", "beige": "beige cream tan khaki ivory", "white": "white cream ivory", "grey": "grey gray silver charcoal", "black": "black charcoal"}
+
+
+def tints(text):
+    """Các họ màu trong lời tả áo; một chữ có thể thuộc hai họ (teal vừa xanh lá vừa xanh dương)."""
+    words = set(re.findall(r"[a-z]+", str(text).lower()))
+    return {name for name, shades in TINTS.items() if words & set(shades.split())}
+
+
+STYLES = {"búi": r"\bbun\b|updo|bouffant", "buộc": r"pony|\btied\b(?! up in a bun)", "tết": r"braid", "xoăn": r"curl", "ngắn": r"short"}
+
+
+def same_head(portrait, frame):
+    """Người trong khung giống người trên chân dung tới đâu nhờ mặt mũi; None là không thể (khác nam nữ, da sáng với da sẫm). Màu tóc nặng nhất; lớn bé và sắc da hay bị đọc lệch nên nhẹ hơn."""
+    kinds, skins = ([str(p.get(k)).lower() for p in (portrait, frame)] for k in ("kind", "skin"))
+    if (kinds[0] in ("man", "boy")) != (kinds[1] in ("man", "boy")) or set(skins) == {"light", "dark"}: return None
+    first = [next((w for w in re.findall(r"[a-z]+", str(p.get("hair")).lower()) if w in HAIR), None) for p in (portrait, frame)]
+    old = {"grey", "gray", "white", "silver"}                                             # tóc xám và tóc trắng đọc lẫn nhau, coi như một
+    same = first[0] and (HAIR.get(first[0]) is HAIR.get(first[1]) or old >= set(first))
+    hair = 4 if same else 0 if other_hair(portrait.get("hair"), frame.get("hair")) else 2
+    style = [{n for n, words in STYLES.items() if re.search(words, str(p.get("hair")).lower())} for p in (portrait, frame)]
+    return hair + 2 * (kinds[0] == kinds[1]) + (skins[0] == skins[1]) + bool(style[0] & style[1])
+
+
+@functools.lru_cache(maxsize=None)
+def dress_of_portrait(path):
+    people = [p for p in look(_jpeg(path, width=640), ASK_DRESS).get("people") or [] if isinstance(p, dict)]
+    return people[0] if len(people) == 1 else None
+
+
+def own_clothes(portrait, frame):
+    """Áo trong khung có phải áo trên chân dung không: màu áo ngoài của bên này phải có ở bên kia và ngược lại. Đồ liền thân lúc đọc vào ô áo, lúc đọc vào ô quần."""
+    whole = lambda p: re.search(r"overall|dress|jumpsuit|pinafore|robe", str(p.get("top")).lower())
+    text = {id(p): f"{p.get('top')} {p.get('bottom') if whole(p) or whole(q) else ''}" for p, q in ((portrait, frame), (frame, portrait))}
+    outer = lambda p: tints(re.split(r" over | with ", str(p.get("top")))[0]) or tints(text[id(p)])
+    return bool(outer(frame) & tints(text[id(portrait)]) and outer(portrait) & tints(text[id(frame)]))
+
+
+def swapped_clothes(path, portraits):
+    """Lỗi tráo áo của một khung: người nhận ra được nhờ mặt mũi mà áo lại là áo của người khác trong cùng cảnh, không phải áo mình.
+    Ghép cả nhóm người trong khung với chân dung cùng lúc; có cách ghép nào hợp áo cả nhóm mà mặt mũi kém không đáng kể thì thôi. Chủ áo còn mặc áo ấy thì chỉ báo khi hai người cùng loại (hai cô, hai bé gái): khác loại thường chỉ là trùng màu."""
+    if len(portraits) < 2: return []
+    cast = [(name, d) for name, p in portraits if (d := dress_of_portrait(p))]
+    ask = lambda: [f for f in look(_jpeg(path, width=1024), ASK_DRESS).get("people") or [] if isinstance(f, dict)]
+    people = ask() or ask(); n, m = len(people), len(cast); ways = []
+    for pick in (zip(range(n), p) for p in itertools.permutations(range(m), n)) if n <= m else (zip(p, range(m)) for p in itertools.permutations(range(n), m)):
+        pairs = list(pick); heads = [same_head(cast[c][1], people[f]) for f, c in pairs]
+        if None not in heads: ways.append((sum(heads), sum(own_clothes(cast[c][1], people[f]) for f, c in pairs), pairs))
+    if not ways: return []
+    best = max(w[0] for w in ways)
+    if any(own == len(pairs) and best - total < 4 for total, own, pairs in ways): return []
+    who = dict(max(ways, key=lambda w: w[:2])[2]); faults = []
+    for f, c in who.items():
+        if own_clothes(cast[c][1], people[f]): continue
+        for i, (name, d) in enumerate(cast):
+            if i == c or not own_clothes(d, people[f]): continue
+            owner = next((people[g] for g, k in who.items() if k == i), None)
+            if owner is None or not own_clothes(d, owner) or owner.get("kind") == people[f].get("kind"): faults.append(f"{SWAPPED}: {cast[c][0]} mặc áo của {name} ({people[f].get('top')})"); break
     return faults
 
 

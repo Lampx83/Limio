@@ -1061,6 +1061,125 @@ class TheActionQuestion(unittest.TestCase):
                 self.assertFalse(soat.action_due(key, entry), (key, entry))
 
 
+class SwappedClothesTest(unittest.TestCase):
+    """29/12/2026: hai người mặc nhầm áo của nhau (bai614a-P, bai620c-F/T/P, bai642e-P). Câu hỏi sai người chỉ so mặt và tóc, cả hai đều có mặt nên lọt."""
+    NINA = {"hair": "brown, updo", "kind": "woman", "skin": "light", "top": "white shirt", "bottom": "blue skirt"}
+    GRACE = {"hair": "blonde, long, braided", "kind": "woman", "skin": "light", "top": "yellow hoodie", "bottom": "white cargo pants"}
+
+    def setUp(self): soat.dress_of_portrait.cache_clear()
+    tearDown = setUp
+
+    def faults(self, frame, *cast):
+        """cast: (tên, lời đọc chân dung). Chân dung đọc bằng cùng câu hỏi, mỗi tệp một lần."""
+        reads = {name: {"people": [read]} for name, read in cast}; self.asked = []
+        def look(jpeg, question): self.asked.append(jpeg); return reads.get(jpeg) or {"people": frame}
+        with mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda path, **k: path):
+            return soat.swapped_clothes("khung", [(name, name) for name, _ in cast])
+
+    def person(self, hair, top, bottom="black pants", kind="woman", skin="light"): return {"hair": hair, "kind": kind, "skin": skin, "top": top, "bottom": bottom}
+
+    def test_two_people_in_each_others_clothes(self):                                                            # bai620c-F, lời đọc thật
+        got = self.faults([self.person("dark brown, in a bun", "yellow hoodie", "dark blue pants"), self.person("blonde, in a braid", "white shirt", "blue skirt")],
+                          ("Nina", self.NINA), ("Officer Grace", self.GRACE))
+        self.assertEqual(len(got), 2)
+        self.assertTrue(all(g.startswith(soat.SWAPPED) for g in got)); self.assertIn("Nina", got[0]); self.assertIn("Officer Grace", got[0])
+
+    def test_everybody_in_their_own_clothes(self):                                                               # bai620c-den
+        self.assertEqual(self.faults([self.person("brown, updo", "white shirt", "blue skirt"), self.person("blonde, braid", "yellow shirt")],
+                                     ("Nina", self.NINA), ("Officer Grace", self.GRACE)), [])
+
+    def test_one_person_takes_the_dress_the_other_keeps_a_part_of_it(self):                                      # bai642e-P
+        got = self.faults([self.person("grey, curly", "white cardigan", "red skirt"), self.person("purple, styled", "red dress", "red dress")],
+                          ("Dr. Amara", self.person("grey and curly", "red dress", "red dress")), ("Mrs. Pennington", self.person("purple, bouffant", "white blazer over a dark shirt")))
+        self.assertIn("Mrs. Pennington", " ".join(got))
+
+    def test_a_shade_read_in_other_words_is_the_same_colour(self):
+        for a, b in (("maroon blazer", "burgundy jacket"), ("mustard vest", "yellow vest"), ("teal polo", "turquoise shirt"), ("teal polo", "green shirt"), ("lavender jacket", "purple coat"),
+                     ("navy sweater", "dark blue sweater"), ("coral shirt", "orange shirt"), ("coral shirt", "red shirt"), ("cream blouse", "white blouse")):
+            self.assertEqual(self.faults([self.person("purple", a), self.person("blonde", "black coat")], ("P", self.person("purple", b)), ("G", self.person("blonde", "black coat, " + a))), [], (a, b))
+
+    def test_clothes_of_nobody_in_the_scene_are_not_a_swap(self):                                                # áo khoác thêm, đồ hoá trang trong cảnh
+        self.assertEqual(self.faults([self.person("brown", "green raincoat"), self.person("blonde", "yellow hoodie")], ("Nina", self.NINA), ("Officer Grace", self.GRACE)), [])
+
+    def test_two_people_with_the_same_hair_are_left_alone(self):
+        self.assertEqual(self.faults([self.person("brown", "yellow hoodie"), self.person("brown", "white shirt")], ("Nina", self.NINA), ("Dani", {**self.GRACE, "hair": "brown, ponytail"})), [])
+
+    def test_the_same_hair_but_a_child_and_an_adult_can_be_told_apart(self):
+        rosie = self.person("brown, curly", "green dress", "green dress", "girl")
+        got = self.faults([self.person("brown, curly", "white shirt", kind="girl"), self.person("brown, bun", "green dress")], ("Nina", self.NINA), ("Rosie", rosie))
+        self.assertEqual(len(got), 2)
+
+    def test_grey_and_white_hair_do_not_make_the_grandfather_the_grandmother(self):                              # bai617c-T, bai687c-F: 60 khung báo nhầm vì đọc lẫn hai màu tóc này
+        arthur, june = self.person("grey", "purple jacket", kind="man"), self.person("white, bun", "pink cardigan")
+        self.assertEqual(self.faults([self.person("grey", "purple jacket", kind="man"), self.person("grey", "pink cardigan")], ("Grandpa Arthur", arthur), ("Grandma June", june)), [])
+        self.assertEqual(self.faults([self.person("white", "purple jacket", kind="man"), self.person("white", "pink cardigan")], ("Grandpa Arthur", arthur), ("Grandma June", june)), [])
+
+    def test_two_old_men_whose_hair_is_read_the_other_way_round(self):                                           # bai646c-F
+        pike, arthur = self.person("grey", "blue shirt and white vest", kind="man"), self.person("white", "grey sweater", kind="man")
+        self.assertEqual(self.faults([self.person("white", "blue shirt and cream vest", kind="man"), self.person("grey", "grey sweater and maroon suspenders", kind="man")], ("Mr. Pike", pike), ("Grandpa Arthur", arthur)), [])
+
+    def test_skin_tells_two_old_men_apart(self):                                                                 # bai611a-P
+        dalton, joe = self.person("grey", "green cardigan", kind="man", skin="dark"), self.person("white", "red plaid shirt", kind="man")
+        got = self.faults([self.person("grey", "red plaid shirt", kind="man", skin="dark"), self.person("grey", "green cardigan", kind="man")], ("Mr. Dalton", dalton), ("Farmer Joe", joe))
+        self.assertEqual(len(got), 2)
+
+    def test_a_similar_colour_is_no_swap_while_the_owner_still_wears_it(self):                                   # bai643b-F, bai717f-T
+        joe, rosie = self.person("white", "yellow plaid shirt", kind="man"), self.person("brown curly", "brown polka dot shirt", kind="girl")
+        self.assertEqual(self.faults([self.person("grey", "yellow plaid shirt", kind="man"), self.person("brown curly", "yellow long sleeve shirt", kind="girl")], ("Farmer Joe", joe), ("Rosie", rosie)), [])
+
+    def test_two_people_in_the_very_same_clothes(self):                                                          # bai630e-T: bác sĩ Amara mặc đồng phục cảnh sát y hệt cô Grace
+        amara, grace = self.person("grey, curly", "maroon turtleneck sweater", skin="dark"), self.person("blonde, long braid", "blue polo shirt")
+        got = self.faults([self.person("blonde, braided", "teal uniform shirt"), self.person("grey, curly", "teal uniform shirt", skin="dark")], ("Dr. Amara", amara), ("Officer Grace", grace))
+        self.assertEqual(len(got), 1); self.assertIn("Dr. Amara", got[0])
+
+    def test_overalls_named_as_the_top(self):                                                                    # bai720c-T
+        arthur, rosie = self.person("grey", "yellow shirt and brown cardigan", kind="man"), self.person("brown curly", "beige t-shirt", "brown overalls", "girl")
+        self.assertEqual(self.faults([self.person("white", "yellow sweater", kind="man"), self.person("brown curly", "brown overalls", kind="girl")], ("Grandpa Arthur", arthur), ("Rosie", rosie)), [])
+
+    def test_a_grown_woman_read_as_a_girl_is_still_told_by_her_hair(self):                                       # bai620c-den, bai668a-F, bai684a-F, bai708f-P
+        nina, dani, ivy, rosie = self.person("brown, updo", "white shirt"), self.person("brown, ponytail", "yellow jacket"), self.person("red, braided", "maroon sweater", kind="girl"), self.person("brown curly", "grey hoodie", kind="girl")
+        self.assertEqual(self.faults([self.person("brown, bun", "white shirt"), self.person("blonde, braid", "yellow shirt")], ("Nina", nina), ("Officer Grace", {**self.GRACE, "kind": "girl"})), [])
+        self.assertEqual(self.faults([self.person("brown curly", "grey hoodie", kind="girl"), self.person("brown ponytail", "yellow jacket", kind="girl")], ("Coach Dani", dani), ("Rosie", rosie)), [])
+        self.assertEqual(self.faults([self.person("red, braided", "maroon sweater", kind="girl"), self.person("red, curly", "grey hoodie", kind="girl")], ("Rosie", rosie), ("Ivy", ivy)), [])
+
+    def test_the_outer_garment_decides(self):                                                                    # bai675b-P, bai682c-P: áo trong cùng xanh không che được áo khoác đã đổi
+        ivy, nina = self.person("red, braided", "red jacket", kind="girl"), self.person("brown, tied up", "brown cardigan over blue shirt")
+        self.assertEqual(len(self.faults([self.person("red, braided", "brown sweater over blue shirt", kind="girl"), self.person("brown, bun", "red jacket over blue shirt")], ("Ivy", ivy), ("Nina", nina))), 2)
+        penny, grace = self.person("purple, updo", "purple blazer with blue lapels and cuffs"), self.person("blonde, braided", "blue jacket")
+        self.assertEqual(len(self.faults([self.person("purple, bouffant", "blue jacket"), self.person("blonde, long braid", "purple jacket")], ("Mrs. Pennington", penny), ("Officer Grace", grace))), 2)
+
+    def test_a_vest_over_a_shirt_may_be_told_in_either_order(self):                                              # bai736d-P
+        arthur, june = self.person("white", "blue vest over white shirt", kind="man"), self.person("white, bun", "green cardigan")
+        self.assertEqual(self.faults([self.person("grey", "white shirt with blue vest", kind="man"), self.person("white", "green cardigan")], ("Grandpa Arthur", arthur), ("Grandma June", june)), [])
+
+    def test_two_shades_between_red_and_pink_are_not_the_same_clothes(self):                                     # bai755e-den
+        penny, dani = self.person("purple, bun", "pink and white plaid jacket"), self.person("brown", "red jacket")
+        self.assertEqual(self.faults([self.person("purple", "pink jacket"), self.person("brown, ponytail", "pink jacket")], ("Mrs. Pennington", penny), ("Coach Dani", dani)), [])
+
+    def test_a_reply_without_people_is_asked_again(self):                                                        # bai620c-P: Qwen trả danh sách rỗng
+        replies = {"Nina": [self.NINA], "Officer Grace": [self.GRACE]}; frame = [[], [self.person("brown, updo", "yellow hoodie"), self.person("blonde, braid", "white shirt")]]
+        with mock.patch.object(soat, "look", lambda j, q: {"people": replies[j] if j in replies else frame.pop(0)}), mock.patch.object(soat, "_jpeg", lambda path, **k: path):
+            self.assertEqual(len(soat.swapped_clothes("khung", [("Nina", "Nina"), ("Officer Grace", "Officer Grace")])), 2)
+
+    def test_the_hair_style_helps_when_the_ages_are_read_the_wrong_way(self):                                    # bai644f-den
+        dani, nina = self.person("brown and tied", "green jacket", kind="girl"), self.person("brown and styled in a bun", "yellow sweater vest over a green shirt")
+        self.assertEqual(self.faults([self.person("brown, tied back in a ponytail", "green zip-up jacket"), self.person("brown, styled in a bun", "yellow knitted sweater vest over a green collared shirt", kind="girl")], ("Coach Dani", dani), ("Nina", nina)), [])
+
+    def test_two_girls_in_the_same_dress_while_one_of_them_has_her_own_coat(self):                               # bai638b-P: Tilly mặc váy của Rosie, Rosie vẫn mặc váy mình
+        tilly, rosie = self.person("white, ponytail", "brown jacket", kind="girl"), self.person("brown curly", "teal dress", kind="girl")
+        got = self.faults([self.person("brown curly", "teal top", kind="girl"), self.person("white, ponytail", "teal dress", kind="girl")], ("Tilly", tilly), ("Rosie", rosie))
+        self.assertEqual(len(got), 1); self.assertIn("Tilly", got[0])
+
+    def test_a_scene_with_one_person_is_not_asked(self):
+        self.assertEqual(self.faults([], ("Nina", self.NINA)), []); self.assertEqual(self.asked, [])
+
+    def test_each_portrait_is_read_only_once(self):
+        cast = ("Nina", self.NINA), ("Officer Grace", self.GRACE)
+        seen = [self.person("brown", "white shirt")]
+        self.faults(seen, *cast); self.assertEqual(sorted(self.asked), ["Nina", "Officer Grace", "khung"])
+        self.faults(seen, *cast); self.assertEqual(self.asked, ["khung"])
+
+
 class AWrongActionIsRedrawnOnce(unittest.TestCase):
     def test_it_asks_for_a_new_seed_without_using_up_an_attempt(self):
         state, seeds = {"bai999z-T": {"tries": 3, "fails": 4}}, {}
