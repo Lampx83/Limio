@@ -484,6 +484,21 @@ class StrictFaultsTest(unittest.TestCase):
         soat.look = lambda jpeg, question=None: {"animal_hands": True, "body": False, "objects": True, "physics": False, "place": False, "what": "the pony holds a cup"}
         self.assertEqual(soat.strict_faults("x"), ["con vật có tay người", "đồ vật vẽ sai hoặc cầm sai", "máy soát: the pony holds a cup"])
 
+    def test_garbled_text_on_a_box_or_sign_is_not_a_fault(self):
+        """Thầy 14/12/2026: chữ méo trong hình phim không phải lỗi. 632e-P bị loại đủ sáu lần chỉ vì chữ trên hộp bánh (29/12)."""
+        answer = {"animal_hands": False, "body": False, "objects": True, "physics": False, "place": False}
+        for what in ("The cereal boxes feature illegible, nonsensical text and distorted logos instead of recognizable branding.", "The sign has misspelled lettering."):
+            soat.look = lambda jpeg, question=None, what=what: {**answer, "what": what}
+            self.assertEqual(soat.strict_faults("x"), [], what)
+
+    def test_a_broken_object_with_text_is_still_a_fault(self):
+        """Câu vừa chê chữ vừa chê vật dính nhau thì vẫn là lỗi vật; lỗi khác đi kèm thì giữ nguyên."""
+        for what in ("The cereal boxes are merged and duplicated with nonsensical text and branding.", "The labeled jar is fused into the hand."):
+            soat.look = lambda jpeg, question=None, what=what: {"objects": True, "what": what}
+            self.assertIn("đồ vật vẽ sai hoặc cầm sai", soat.strict_faults("x"), what)
+        soat.look = lambda jpeg, question=None: {"body": True, "objects": True, "what": "The sign has misspelled lettering."}
+        self.assertIn("tay chân, mặt hay đuôi vẽ sai", soat.strict_faults("x"))
+
     def test_a_clean_picture_has_none(self):
         soat.look = lambda jpeg, question=None: {"animal_hands": False, "body": False, "objects": False, "physics": False, "place": False, "what": ""}
         self.assertEqual(soat.strict_faults("x"), [])

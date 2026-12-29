@@ -744,10 +744,21 @@ ASK_EYES = ("Look at the eyes of every person in this picture. An eye is blank w
             'Answer with JSON only: {"blank_eye": <true or false>, "who": "<short, or empty>"}')
 
 
+# Thầy 14/12/2026: chữ méo trên biển, hộp hàng trong phim hoạt hình không phải lỗi. Câu chê vừa nói chữ vừa nói vật dính, vỡ, thừa thì vẫn là lỗi vật.
+GARBLED = re.compile(r"\b(text|letter(s|ing)?|logos?|brand(s|ing)?|words?|writing|misspell\w*|illegible|spelling)\b", re.I)
+BROKEN = re.compile(r"\b(merg\w*|fus\w*|duplicat\w*|doubl\w*|float\w*|malform\w*|deform\w*|broken|detach\w*|missing|extra|hold\w*|held|upside|impossib\w*)\b", re.I)
+
+
+def only_text(what):
+    """Câu chê chỉ nói về chữ, nhãn hiệu trong hình."""
+    return bool(GARBLED.search(what or "")) and not BROKEN.search(what)
+
+
 def strict_faults(path):
     """Lỗi vẽ của một khung theo ASK_STRICT, ASK_FINE và ASK_EYES; rỗng là quay được."""
     jpeg = _jpeg(path)
     seen, fine = look(jpeg, ASK_STRICT), look(jpeg, ASK_FINE)
+    if seen.get("objects") is True and only_text(seen.get("what")): seen = {**seen, "objects": False}
     faults = [label for name, label in STRICT_FAULTS.items() if seen.get(name) is True]
     faults += [label for name, label in FINE_FAULTS.items() if fine.get(name) is True]
     what = seen.get("what") if any(seen.get(n) is True for n in STRICT_FAULTS) else fine.get("what")
