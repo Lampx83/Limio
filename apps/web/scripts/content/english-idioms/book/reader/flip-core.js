@@ -65,6 +65,19 @@
 
   const dragProgress = (distance, pageWidth) => clamp(distance / (1.5 * pageWidth), 0, 1);
 
+  /** Màn hẹp, lật lùi: ở mức này mép ngoài tờ giấy vừa chạm mép trái màn hình (nhỏ hơn là đã ló ra). */
+  const PEEK = 0.62;
+  /**
+   * Tờ giấy đang ở phần t nào khi ngón tay đã kéo `distance`. Lật tới và lật ở sách mở hai trang: theo dragProgress.
+   * Một trang mà lật lùi thì nửa đầu đường lật nằm khuất ngoài mép trái, người kéo không thấy gì và tưởng không lùi được
+   * (người đọc báo 29/12/2026), nên bỏ qua phần khuất: tờ giấy ló ra ngay và phủ kín khi kéo hết bề ngang trang.
+   */
+  const dragPose = (forward, distance, pageWidth, single) =>
+    forward ? dragProgress(distance, pageWidth) : single ? PEEK * (1 - clamp(distance / pageWidth, 0, 1)) : 1 - dragProgress(distance, pageWidth);
+
+  /** Thả ngón tay: 1 là lật, 0 là trả trang về. Đi một phần năm trang hay hất nhẹ là đủ; hất ngược lại là đổi ý. */
+  const swiped = (distance, velocity, pageWidth) => (velocity < -0.3 ? 0 : distance >= pageWidth * 0.2 || (velocity > 0.3 && distance >= 24) ? 1 : 0);
+
   /** Thả tay: hất nhanh thì theo chiều hất (vận tốc px/ms, dương = đang lật tới), không thì theo nửa đường. */
   function settle(t, velocity) {
     if (velocity > 0.45) return 1;
@@ -233,5 +246,5 @@
     return { page: m ? `idioms-page-${m[1]}` : "idioms-page", pdf: `English-Idioms-Book-${m ? m[2] : 1}.pdf` };
   }
 
-  globalThis.FlipCore = { bookIds, matchTap, dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, settle, label, sameWord };
+  globalThis.FlipCore = { bookIds, matchTap, dictate, lyricWord, pickGaps, gapRight, singScore, lineAt, gradable, grade, tally, setFor, clamp, spreads, spreadOf, angles, stripCount, perspective, zoomAt, farOut, swipe, dragProgress, dragPose, swiped, settle, label, sameWord };
 })();

@@ -79,6 +79,26 @@ describe("toán lật trang của sách lật", () => {
     expect(core.settle(0.8, -0.9)).toBe(0);
   });
 
+  it("điện thoại, một trang: vuốt lùi thì tờ giấy ló ra theo ngón tay ngay, không nằm khuất ngoài mép trái", () => {
+    // mép ngoài tờ giấy cách gáy bao xa (âm: còn nằm ngoài màn hình)
+    const edge = (t: number) => core.angles(t, 24, 86).reduce((sum: number, a: number) => sum + (Math.cos((a * Math.PI) / 180) * 360) / 24, 0);
+    expect(edge(core.dragPose(false, 40, 360, true)), "kéo 40px đã thấy tờ giấy").toBeGreaterThan(20);
+    expect(edge(core.dragPose(false, 180, 360, true)), "kéo nửa trang thì tờ giấy phủ quá nửa").toBeGreaterThan(180);
+    for (let d = 10; d <= 360; d += 10) expect(core.dragPose(false, d, 360, true)).toBeLessThan(core.dragPose(false, d - 10, 360, true));
+    // vuốt tới, và sách mở hai trang, giữ như cũ
+    expect(core.dragPose(true, 270, 360, true)).toBeCloseTo(0.5);
+    expect(core.dragPose(false, 270, 360, false)).toBeCloseTo(0.5);
+  });
+
+  it("vuốt bằng ngón tay: đi 1/5 trang hay hất nhẹ là lật, kéo ngược lại thì thôi", () => {
+    expect(core.swiped(140, 0, 360)).toBe(1);
+    expect(core.swiped(75, 0.1, 360)).toBe(1);
+    expect(core.swiped(40, 0.5, 360)).toBe(1);
+    expect(core.swiped(40, 0, 360)).toBe(0);
+    expect(core.swiped(12, 0.9, 360), "chạm run tay").toBe(0);
+    expect(core.swiped(200, -0.6, 360), "đổi ý, hất ngược").toBe(0);
+  });
+
   it("ghi nhãn trang đang mở", () => {
     expect(core.label({ left: 12, right: 13 }, 24)).toBe("Pages 12–13 of 24");
     expect(core.label({ left: null, right: 1 }, 24)).toBe("Cover");
