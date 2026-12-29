@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import {
+  assertCanEditCohort,
   deleteCohort,
   findOrInviteUserByEmail,
   updateCohort,
@@ -24,6 +25,15 @@ export async function PATCH(req: Request, props: { params: Promise<{ id: string 
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const body = (await readJson(req)) as Record<string, unknown> | null;
   if (!body) return NextResponse.json({ error: "validation_failed" }, { status: 400 });
+
+  // Kiểm quyền TRƯỚC khi mời: findOrInviteUserByEmail tạo tài khoản và gửi thư.
+  try {
+    await assertCanEditCohort(userId, params.id);
+  } catch (e) {
+    const mapped = mapKnownError(e);
+    if (mapped) return mapped;
+    throw e;
+  }
 
   // PR2.14 — Accept `instructorEmail` as alternative to `instructorId`.
   // Resolve email → existing user, or invite if not found.
