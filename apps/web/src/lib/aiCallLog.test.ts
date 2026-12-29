@@ -93,6 +93,11 @@ describe("withAiCallLog", () => {
     const v = setup(async () => new Response(new Uint8Array([1, 2]), { headers: { "content-type": "audio/mpeg" } }));
     expect((await (await v.f("https://api.openai.com/v1/audio/speech", { method: "POST", body: JSON.stringify({ model: "tts-1" }) })).arrayBuffer()).byteLength).toBe(2);
     expect(v.rows[0]).toMatchObject({ kind: "tts", modelRequested: "tts-1", status: "ok" });
+
+    // Dịch vụ đọc của NEU không có tham số mô hình, chỉ có giọng.
+    const n = setup(async () => new Response(new Uint8Array([1])));
+    await (await n.f("http://h/v1/audio/speech", { method: "POST", body: JSON.stringify({ text: 'nói "voice": "x"', voice: "nu-bac" }) })).arrayBuffer();
+    expect(n.rows[0]).toMatchObject({ kind: "tts", modelRequested: "voice:nu-bac" });
   });
 
   it("nơi ghi hỏng thì lượt gọi AI vẫn trả lời bình thường", async () => {
