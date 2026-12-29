@@ -885,11 +885,12 @@ class StrictCheckBeforeFilming(unittest.TestCase):
 
 class WrongPersonStopsAFrame(unittest.TestCase):
     """27/12/2026: khung vẽ sai người (Grace thành đàn ông có râu) không được quay, không được vào video dựng từ ảnh."""
-    def check(self, key="bai634f-den", cast=("pennington_b7", "grace_b7"), here=True, inspected=(), found=("sai nhân vật: Officer Grace (có râu)",)):
+    def check(self, key="bai634f-den", cast=("pennington_b7", "grace_b7"), here=True, inspected=(), found=("sai nhân vật: Officer Grace (có râu)",), swapped=()):
         asked = []
         film = {"shots": [{"who": list(cast)}] * 4}
         with mock.patch.object(worker.soat, "inspect", lambda k, p: list(inspected)), mock.patch.object(worker.soat, "action_due", lambda k, e: False), \
              mock.patch.object(worker.soat, "wrong_people", lambda path, portraits: asked.append(portraits) or list(found)), \
+             mock.patch.object(worker.soat, "swapped_clothes", lambda path, portraits: list(swapped)), \
              mock.patch.object(worker.os.path, "exists", lambda p: here), mock.patch("doi_canh.find", lambda code: ("p", {}, film) if code == "bai634f" else None):
             return worker.soat_anh(key), asked
 
@@ -897,6 +898,11 @@ class WrongPersonStopsAFrame(unittest.TestCase):
         (problems, action), asked = self.check()
         self.assertEqual((problems, action), (["sai nhân vật: Officer Grace (có râu)"], None))
         self.assertEqual([[n, p.rpartition("/")[2]] for n, p in asked[0]], [["Mrs. Pennington", "pennington_b7.png"], ["Officer Grace", "grace_b7.png"]])
+
+    def test_the_right_people_in_each_others_clothes_are_a_fault_too(self):                       # bai620c-F, 29/12/2026
+        fault = "mặc nhầm áo của nhau: Nina mặc áo của Officer Grace (yellow hoodie)"
+        self.assertEqual(self.check(found=(), swapped=(fault,))[0], ([fault], None))
+        self.assertEqual(self.check(found=())[0], ([], None))
 
     def test_animals_have_no_portrait_to_compare(self):
         _, asked = self.check(cast=("tilly_b8", "pepper_b8"))

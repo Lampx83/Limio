@@ -1061,6 +1061,63 @@ class TheActionQuestion(unittest.TestCase):
                 self.assertFalse(soat.action_due(key, entry), (key, entry))
 
 
+class SwappedClothesTest(unittest.TestCase):
+    """29/12/2026: hai người mặc nhầm áo của nhau (bai614a-P, bai620c-F/T/P, bai642e-P). Câu hỏi sai người chỉ so mặt và tóc, cả hai đều có mặt nên lọt."""
+    NINA = {"hair": "brown, updo", "age": "adult", "top": "white shirt", "bottom": "blue skirt"}
+    GRACE = {"hair": "blonde, long, braided", "age": "adult", "top": "yellow hoodie", "bottom": "white cargo pants"}
+
+    def setUp(self): soat.dress_of_portrait.cache_clear()
+    tearDown = setUp
+
+    def faults(self, frame, *cast):
+        """cast: (tên, lời đọc chân dung). Chân dung đọc bằng cùng câu hỏi, mỗi tệp một lần."""
+        reads = {name: {"people": [read]} for name, read in cast}; self.asked = []
+        def look(jpeg, question): self.asked.append(jpeg); return reads.get(jpeg) or {"people": frame}
+        with mock.patch.object(soat, "look", look), mock.patch.object(soat, "_jpeg", lambda path, **k: path):
+            return soat.swapped_clothes("khung", [(name, name) for name, _ in cast])
+
+    def person(self, hair, top, bottom="blue pants", age="adult"): return {"hair": hair, "age": age, "top": top, "bottom": bottom}
+
+    def test_two_people_in_each_others_clothes(self):                                                            # bai620c-F, lời đọc thật
+        got = self.faults([self.person("dark brown, in a bun", "yellow hoodie", "dark blue pants"), self.person("blonde, in a braid", "white shirt", "blue skirt")],
+                          ("Nina", self.NINA), ("Officer Grace", self.GRACE))
+        self.assertEqual(len(got), 2)
+        self.assertTrue(all(g.startswith(soat.SWAPPED) for g in got)); self.assertIn("Nina", got[0]); self.assertIn("Officer Grace", got[0])
+
+    def test_everybody_in_their_own_clothes(self):                                                               # bai620c-den
+        self.assertEqual(self.faults([self.person("brown, updo", "white shirt", "blue skirt"), self.person("blonde, braid", "yellow shirt")],
+                                     ("Nina", self.NINA), ("Officer Grace", self.GRACE)), [])
+
+    def test_one_person_takes_the_dress_the_other_keeps_a_part_of_it(self):                                      # bai642e-P
+        got = self.faults([self.person("grey, curly", "white cardigan", "red skirt", "old"), self.person("purple, styled", "red dress", "red dress", "old")],
+                          ("Dr. Amara", self.person("grey and curly", "red dress", "red dress")), ("Mrs. Pennington", self.person("purple, bouffant", "white blazer over a dark shirt")))
+        self.assertIn("Mrs. Pennington", " ".join(got))
+
+    def test_a_shade_read_in_other_words_is_the_same_colour(self):
+        for a, b in (("maroon blazer", "burgundy jacket"), ("mustard vest", "yellow vest"), ("teal polo", "turquoise shirt"), ("teal polo", "green shirt"), ("lavender jacket", "purple coat"),
+                     ("navy sweater", "dark blue sweater"), ("coral shirt", "orange shirt"), ("coral shirt", "red shirt"), ("cream blouse", "white blouse")):
+            self.assertEqual(self.faults([self.person("purple", a), self.person("blonde", "black coat")], ("P", self.person("purple", b)), ("G", self.person("blonde", "black coat, " + a))), [], (a, b))
+
+    def test_clothes_of_nobody_in_the_scene_are_not_a_swap(self):                                                # áo khoác thêm, đồ hoá trang trong cảnh
+        self.assertEqual(self.faults([self.person("brown", "green raincoat"), self.person("blonde", "yellow hoodie")], ("Nina", self.NINA), ("Officer Grace", self.GRACE)), [])
+
+    def test_two_people_with_the_same_hair_are_left_alone(self):
+        self.assertEqual(self.faults([self.person("brown", "yellow hoodie"), self.person("brown", "white shirt")], ("Nina", self.NINA), ("Dani", {**self.GRACE, "hair": "brown, ponytail"})), [])
+
+    def test_the_same_hair_but_a_child_and_an_adult_can_be_told_apart(self):
+        rosie = self.person("brown, curly", "green dress", "green dress", "child")
+        got = self.faults([self.person("brown, curly", "white shirt", age="child"), self.person("brown, bun", "green dress")], ("Nina", self.NINA), ("Rosie", rosie))
+        self.assertEqual(len(got), 2)
+
+    def test_a_scene_with_one_person_is_not_asked(self):
+        self.assertEqual(self.faults([], ("Nina", self.NINA)), []); self.assertEqual(self.asked, [])
+
+    def test_each_portrait_is_read_only_once(self):
+        cast = ("Nina", self.NINA), ("Officer Grace", self.GRACE)
+        self.faults([], *cast); self.assertEqual(sorted(self.asked), ["Nina", "Officer Grace", "khung"])
+        self.faults([], *cast); self.assertEqual(self.asked, ["khung"])
+
+
 class AWrongActionIsRedrawnOnce(unittest.TestCase):
     def test_it_asks_for_a_new_seed_without_using_up_an_attempt(self):
         state, seeds = {"bai999z-T": {"tries": 3, "fails": 4}}, {}

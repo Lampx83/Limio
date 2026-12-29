@@ -18,7 +18,7 @@ Lời nhắc không ngoặc kép CHƯA đủ chặn phụ đề: clip bai601a-c3
 chặn thật vẫn là soát rồi sinh lại.
 Soát bằng máy không bắt được mọi lỗi hình (dáng, ngón tay, trang phục).
 """
-import base64, collections, json, os, re, subprocess, time, urllib.request
+import base64, collections, functools, json, os, re, subprocess, time, urllib.request
 
 from book1 import HEADS
 import books
@@ -795,6 +795,51 @@ def wrong_people(path, portraits):
         if p.get("portrait_beard") is True and p.get("frame_beard") is False: why.append("không râu, mẫu có râu")     # chiều kia: râu lún phún hay bị đọc thành có râu
         if other_hair(p.get("portrait_hair"), p.get("frame_hair")): why.append(f"tóc {p['frame_hair']}, mẫu {p['portrait_hair']}")
         if why: faults.append(f"{WRONG_PERSON}: {portraits[n - 1][0]} ({'; '.join(why)})")
+    return faults
+
+
+# 29/12/2026: hai người mặc nhầm áo của nhau (bai620c, bai614a-P, bai642e-P). ASK_PEOPLE chỉ so mặt và tóc nên cả hai đều «có mặt». Cho Qwen xem khung kèm chân dung thì nó
+# tả theo chân dung (bỏ sót bai620c-F); cho xem riêng từng tấm thì tả đúng cả, nên đọc riêng rồi so màu ở đây.
+SWAPPED = "mặc nhầm áo của nhau"
+ASK_DRESS = ('List every main person near the viewer (not background passers-by, animals or toys). Look at the real pixels of each person separately, first the hair, then the clothes on the same body. '
+             'Return JSON only: {"people":[{"side":"left / middle / right","hair":"<colour and style>","glasses":<true or false>,"beard":<true or false>,"age":"child / adult / old",'
+             '"top":"<colour and kind of the upper clothes>","bottom":"<colour and kind of the lower clothes>"}]}')
+TINTS = {"red": "red maroon burgundy crimson coral", "orange": "orange coral rust peach", "yellow": "yellow mustard gold golden", "green": "green olive teal turquoise", "blue": "blue navy teal turquoise",
+         "purple": "purple lavender violet magenta", "pink": "pink magenta coral", "brown": "brown", "beige": "beige cream tan khaki ivory", "white": "white cream ivory", "grey": "grey gray silver charcoal", "black": "black charcoal"}
+
+
+def tints(text):
+    """Các họ màu trong lời tả áo; một chữ có thể thuộc hai họ (teal vừa xanh lá vừa xanh dương)."""
+    words = set(re.findall(r"[a-z]+", str(text).lower()))
+    return {name for name, shades in TINTS.items() if words & set(shades.split())}
+
+
+def same_head(portrait, frame):
+    """Người trong khung có thể là người trên chân dung không: 0 là không, càng cao càng giống (cùng chữ màu tóc, cùng lứa tuổi)."""
+    if other_hair(portrait.get("hair"), frame.get("hair")) or (portrait.get("age") == "child") != (frame.get("age") == "child"): return 0
+    first = [next((w for w in re.findall(r"[a-z]+", str(p.get("hair")).lower()) if w in HAIR), None) for p in (portrait, frame)]
+    return 2 if first[0] and HAIR.get(first[0]) is HAIR.get(first[1]) else 1
+
+
+@functools.lru_cache(maxsize=None)
+def dress_of_portrait(path):
+    people = [p for p in look(_jpeg(path, width=640), ASK_DRESS).get("people") or [] if isinstance(p, dict)]
+    return people[0] if len(people) == 1 else None
+
+
+def swapped_clothes(path, portraits):
+    """Lỗi tráo áo của một khung: người nhận ra được nhờ tóc và lứa tuổi mà áo trên lại là màu áo của người khác trong cùng cảnh, không phải màu áo mình."""
+    if len(portraits) < 2: return []
+    cast = [(name, d) for name, p in portraits if (d := dress_of_portrait(p))]
+    faults = []
+    for f in look(_jpeg(path, width=1024), ASK_DRESS).get("people") or []:
+        if not isinstance(f, dict): continue
+        score = [same_head(d, f) for _, d in cast]
+        if not score or not max(score) or score.count(max(score)) > 1: continue          # không biết chắc là ai
+        me = score.index(max(score)); wears = tints(f.get("top"))
+        if wears & tints(cast[me][1].get("top")): continue
+        owner = next((name for i, (name, d) in enumerate(cast) if i != me and wears & tints(d.get("top"))), None)
+        if owner: faults.append(f"{SWAPPED}: {cast[me][0]} mặc áo của {owner} ({f.get('top')})")
     return faults
 
 

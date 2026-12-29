@@ -818,7 +818,7 @@ def soat_anh(key):
     if not problems and soat.action_due(key, verdicts.get(key)):
         why = soat.wrong_action(key, path_of(key))
         if why is not None: wrong = f"{soat.ACTION}: {why}"; problems = [wrong]
-    if not problems and (people := portraits(key)) is not None: problems = soat.wrong_people(path_of(key), people)
+    if not problems and (people := portraits(key)) is not None: problems = soat.wrong_people(path_of(key), people) or soat.swapped_clothes(path_of(key), people)
     return problems, wrong
 
 
