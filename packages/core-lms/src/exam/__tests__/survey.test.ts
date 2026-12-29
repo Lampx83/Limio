@@ -15,6 +15,7 @@ import {
   gradeStuckSubmittedAttempts,
   isPassageVisibleInPhase,
   loadSurveyExport,
+  publishExam,
   saveAnswer,
   shareExamLink,
   startExamAttempt,
@@ -186,6 +187,20 @@ describe("đề Khảo sát — trọn luồng", () => {
     expect(exam).toMatchObject({ shuffleQuestions: false, shuffleOptions: false, showResultsAfterSubmit: false, proctoringLevel: "none" });
     const q = await prisma.examQuestion.findUniqueOrThrow({ where: { id: s.q.both.questionId } });
     expect(q.points).toBe(0);
+  });
+
+  it("publish được dù mọi câu 0 điểm; đề thường 0 điểm vẫn bị chặn", async () => {
+    const s = await setup("publish");
+    await publishExam(s.ownerId, s.examId);
+    expect((await prisma.exam.findUniqueOrThrow({ where: { id: s.examId } })).status).toBe("published");
+
+    const { examId } = await createExam(s.ownerId, s.courseId, { title: "Đề thường", durationMin: 30 });
+    const { questionId } = await createExamQuestion(s.ownerId, examId, { type: "essay", prompt: "x", config: {} });
+    await prisma.examQuestion.update({ where: { id: questionId }, data: { points: 0 } });
+    await expect(publishExam(s.ownerId, examId)).rejects.toMatchObject({
+      code: "exam_not_publishable",
+      details: { errors: ["total points must be > 0"] },
+    });
   });
 
   it("mã câu không được trùng trong cùng phiếu", async () => {

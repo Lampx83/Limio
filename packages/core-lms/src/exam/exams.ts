@@ -499,7 +499,8 @@ export async function publishExam(
       return sum + c * pp;
     }, 0);
     totalPoints = standalonePoints + randomPoints;
-    if (totalPoints <= 0) errors.push("total points must be > 0");
+    // Phiếu Khảo sát không chấm: mọi câu bị ép 0 điểm (xem createExamQuestion).
+    if (exam.purpose !== "survey" && totalPoints <= 0) errors.push("total points must be > 0");
   }
 
   // LANG G5a — đề thi thử: giờ từng phần là thứ quyết định thời lượng, nên bắt
