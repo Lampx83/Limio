@@ -19,7 +19,7 @@ export interface LoginResult {
 /**
  * Verify credentials against the password AuthProvider.
  * Returns the user info on success, null on failure (wrong email, wrong password,
- * or no password provider linked — e.g. Google-only user).
+ * no password provider linked — e.g. Google-only user — or sign-in locked).
  */
 export async function loginCredentials(
   rawInput: unknown,
@@ -33,7 +33,7 @@ export async function loginCredentials(
     where: { email },
     include: { authProviders: true },
   });
-  if (!user || !user.passwordHash) return null;
+  if (!user || !user.passwordHash || user.signInLockedAt) return null;
 
   const hasPasswordProvider = user.authProviders.some((p) => p.provider === "password");
   if (!hasPasswordProvider) return null;

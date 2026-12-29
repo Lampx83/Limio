@@ -5,8 +5,9 @@
  *   - charlie@feedbackme.dev (Learner mới, chưa enroll)
  *   - admin@feedbackme.dev   (Admin — full platform access)
  *
- * alice/bob/charlie password: password1234 (intentionally public demo creds,
- * no elevated privilege — fine to hardcode).
+ * alice/bob/charlie password: password1234 (public — repo is public). Vì vậy ở
+ * production (NODE_ENV=production) script KHÔNG tạo và không đặt lại mật khẩu ba
+ * tài khoản này; nếu đã có từ trước thì khoá đăng nhập (xem publicDemoAccounts.ts).
  *
  * admin@feedbackme.dev password: DEMO_ADMIN_PASSWORD env var. This account
  * has real Admin role, so its password must never live in tracked source
@@ -22,6 +23,7 @@
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "./generated/client";
 import { RoleName } from "@feedbackme/shared-types";
+import { PUBLIC_DEMO_EMAILS, lockPublicDemoAccounts } from "./publicDemoAccounts";
 import { seedDefaultSectionId } from "./seedHelpers";
 
 const prisma = new PrismaClient();
@@ -205,6 +207,17 @@ async function main() {
   // Roles must already exist — ensure them defensively.
   for (const name of Object.values(RoleName)) {
     await prisma.role.upsert({ where: { name }, update: {}, create: { name } });
+  }
+
+  // Tài khoản có mật khẩu công khai chỉ được sống trên máy phát triển.
+  if (process.env.NODE_ENV === "production") {
+    const isPublic = (email: string) => (PUBLIC_DEMO_EMAILS as readonly string[]).includes(email);
+    for (const u of USERS.filter((x) => !isPublic(x.email))) await ensureUser(u);
+    for (const r of await lockPublicDemoAccounts(prisma)) {
+      const owns = r.owns ? ` ${JSON.stringify(r.owns)}` : "";
+      console.log(`${r.outcome === "in_use" ? "::warning::CHƯA KHOÁ, đang có dữ liệu đứng tên:" : r.outcome} ${r.email}${owns}`);
+    }
+    return;
   }
 
   const ids: Record<string, string> = {};

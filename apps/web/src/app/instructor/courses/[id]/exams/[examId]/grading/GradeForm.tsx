@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Bot } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
 import { aiSuggestErrorText } from "@/lib/aiErrorText";
+import SuspectedInstructionNotice from "@/components/SuspectedInstructionNotice";
 
 interface Props {
   answerId: string;
@@ -18,9 +19,10 @@ interface Props {
   /**
    * Đề xuất AI đã lưu cho bài này (chấm hàng loạt hoặc nút "Gợi ý chấm" lần trước). Chưa phải điểm: chỉ điền sẵn ô
    * điểm/phản hồi của bài chờ chấm để giảng viên xem lại rồi mới bấm lưu. `stale` = chấm theo rubric đã được sửa
-   * sau đó nên không điền sẵn.
+   * sau đó nên không điền sẵn. `suspectedInstruction` = bài có câu nhắn người chấm: cũng không điền sẵn, để giảng
+   * viên tự đọc và cho điểm.
    */
-  aiSuggestion?: { score: number; reasoning: string; stale: boolean } | null;
+  aiSuggestion?: { score: number; reasoning: string; stale: boolean; suspectedInstruction?: string | null } | null;
 }
 
 export default function GradeForm({
@@ -32,7 +34,7 @@ export default function GradeForm({
   graded,
   aiSuggestion,
 }: Props) {
-  const prefill = !graded && aiSuggestion && !aiSuggestion.stale ? aiSuggestion : null;
+  const prefill = !graded && aiSuggestion && !aiSuggestion.stale && !aiSuggestion.suspectedInstruction ? aiSuggestion : null;
   const router = useRouter();
   const [open, setOpen] = useState(defaultOpen ?? false);
   const [score, setScore] = useState<number>(initialScore ?? prefill?.score ?? 0);
@@ -43,11 +45,14 @@ export default function GradeForm({
   const [suggestion, setSuggestion] = useState<string | null>(aiSuggestion?.reasoning ?? null);
   const [staleSuggestion, setStaleSuggestion] = useState(!!aiSuggestion?.stale);
   const [error, setError] = useState<string | null>(null);
+  // Chỉ cho lượt "Gợi ý chấm" vừa bấm; đề xuất đã lưu thì trang đã báo ở trên.
+  const [suspected, setSuspected] = useState<string | null>(null);
 
   async function suggest() {
     setSuggesting(true);
     setSuggestion(null);
     setStaleSuggestion(false);
+    setSuspected(null);
     setError(null);
     const res = await fetch(apiUrl(`/api/exam-answers/${answerId}/suggest-grade`), {
       method: "POST",
@@ -59,6 +64,8 @@ export default function GradeForm({
       setError(aiSuggestErrorText(code) ?? `Gợi ý lỗi: ${code}`);
       return;
     }
+    const flagged = typeof data.suspectedInstruction === "string" ? data.suspectedInstruction : null;
+    setSuspected(flagged && !aiSuggestion?.suspectedInstruction ? flagged : null);
     if (typeof data.suggestedScore === "number") {
       setScore(data.suggestedScore);
     }
@@ -146,6 +153,7 @@ export default function GradeForm({
           {suggesting ? "Đang phân tích…" : <><Bot className="mr-1 inline h-3.5 w-3.5 align-text-bottom" /> Gợi ý chấm</>}
         </button>
       </div>
+      {suspected && <SuspectedInstructionNotice quote={suspected} />}
       {suggestion && (
         <div className="rounded border border-violet-300 bg-violet-50 p-2 text-xs text-violet-900">
           <p className="mb-1 font-medium">

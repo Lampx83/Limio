@@ -233,11 +233,12 @@ jobs:
           docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" \
             run --rm migrate
 
-      - name: Seed demo users
+      - name: Seed admin account, lock public demo accounts
         if: steps.ci-gate.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          # Idempotent: seed-demo-users checks existence before inserting.
+          # Idempotent. Ở production script không tạo alice/bob/charlie (mật khẩu
+          # công khai) mà khoá đăng nhập nếu chúng còn từ trước.
           # Reuses the migrator image (same DATABASE_URL env) but overrides CMD.
           docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" \
             run --rm migrate \

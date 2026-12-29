@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
 import { toast } from "@/lib/toast";
+import SuspectedInstructionNotice from "@/components/SuspectedInstructionNotice";
 import { AI_GRADE_CHAR_BUDGET_TEXT, AI_GRADE_PAGE_LIMIT, estimatePages } from "@feedbackme/shared-types";
 
 type Unread = { what: string; why: string };
@@ -34,6 +35,8 @@ export type SavedAiSuggestion = {
   truncated: { sentChars: number; totalChars: number } | null;
   /** `stale` = học viên đã nộp lại sau khi AI đọc — không điền sẵn. */
   state: "fresh" | "stale";
+  /** Câu trong bài nghi là lời nhắn cho người chấm — không điền sẵn, không chốt hàng loạt. */
+  suspectedInstruction?: string | null;
 };
 
 export default function GradeForm({
@@ -64,7 +67,7 @@ export default function GradeForm({
   const router = useRouter();
   // Điền sẵn từ gợi ý AI chỉ khi bài CHƯA chấm và gợi ý còn mới. Mốc "chưa lưu" tính theo phần điền sẵn: điền sẵn rồi
   // để nguyên thì chuyển bài không bị hỏi "chưa lưu" (vẫn chưa ghi gì vào DB — chỉ "Chấm điểm" mới ghi).
-  const seed = !isGraded && aiSuggestion?.state === "fresh" ? aiSuggestion : null;
+  const seed = !isGraded && aiSuggestion?.state === "fresh" && !aiSuggestion.suspectedInstruction ? aiSuggestion : null;
   const baseScore = initialScore ?? seed?.score ?? null;
   const baseFeedback = initialFeedback ?? seed?.feedback ?? "";
   const [score, setScore] = useState(baseScore !== null ? String(baseScore) : "");
@@ -86,6 +89,7 @@ export default function GradeForm({
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiNote, setAiNote] = useState<string | null>(null);
   const [aiUnread, setAiUnread] = useState<Unread | null>(null);
+  const [aiSuspected, setAiSuspected] = useState<string | null>(null);
   const [aiTruncated, setAiTruncated] = useState<{ sentChars: number; totalChars: number } | null>(null);
 
   async function suggestWithAi() {
@@ -94,6 +98,7 @@ export default function GradeForm({
     setAiNote(null);
     setAiUnread(null);
     setAiTruncated(null);
+    setAiSuspected(null);
     try {
       const res = await fetch(apiUrl(`/api/submissions/${submissionId}/suggest-grade`), {
         method: "POST",
@@ -114,12 +119,14 @@ export default function GradeForm({
         read?: string[];
         unread?: Unread | null;
         truncated?: { sentChars: number; totalChars: number };
+        suspectedInstruction?: string | null;
       };
       setScore(String(suggestion.score));
       setFeedback(suggestion.feedback);
       setScoreError(null);
       setAiUnread(suggestion.unread ?? null);
       setAiTruncated(suggestion.truncated ?? null);
+      setAiSuspected(suggestion.suspectedInstruction ?? null);
       setAiNote(
         (suggestion.read?.length ? `AI đã đọc: ${suggestion.read.join(", ")}. ` : "") +
         (suggestion.hadRubric ? "" : "⚠ Chưa có rubric — hãy nhập ở ô Rubric chấm điểm phía trên để AI chấm sát hơn. ") +
@@ -193,13 +200,16 @@ export default function GradeForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-3" noValidate>
+      {aiSuggestion?.suspectedInstruction && !isGraded && (
+        <SuspectedInstructionNotice quote={aiSuggestion.suspectedInstruction} />
+      )}
       {aiSuggestion && !isGraded && (
         <div className="rounded-lg border border-violet-200 bg-violet-50 p-3 text-xs text-violet-900">
           <p className="font-medium">
             ✨ Gợi ý của AI (chưa chốt): {aiSuggestion.score}/{maxScore}
             {aiSuggestion.state === "stale" && " — bài đã được nộp lại sau khi AI đọc, không điền sẵn"}
           </p>
-          {aiSuggestion.state === "fresh" && (
+          {seed && (
             <p className="mt-1">Điểm và nhận xét bên dưới được điền sẵn từ gợi ý này. Bạn xem lại và bấm &ldquo;Chấm điểm&rdquo; thì mới lưu.</p>
           )}
           <p className="mt-1">AI: {aiSuggestion.rationale}</p>
@@ -261,6 +271,11 @@ export default function GradeForm({
           <p role="alert" className="banner-danger mt-1.5 text-sm">
             {aiError}
           </p>
+        )}
+        {aiSuspected && !aiSuggestion?.suspectedInstruction && (
+          <div className="mt-1.5">
+            <SuspectedInstructionNotice quote={aiSuspected} />
+          </div>
         )}
         {aiTruncated && (
           <p role="status" className="banner-warning mt-1.5 text-xs">

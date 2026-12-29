@@ -18,6 +18,7 @@ import OralAiBatchPanel from "./OralAiBatchPanel";
 import RegradeAllButton from "./RegradeAllButton";
 import EssayRubricPanel from "./EssayRubricPanel";
 import EssayAiBatchPanel from "./EssayAiBatchPanel";
+import SuspectedInstructionNotice from "@/components/SuspectedInstructionNotice";
 import EssayApplyCheckbox from "./EssayApplyCheckbox";
 import SafeHtml from "@/components/SafeHtml";
 import { plainToRichHtml } from "@/lib/richText";
@@ -202,7 +203,7 @@ export default async function GradingInboxPage(
   const readyAnswerIds = pending
     .filter((a) => {
       const sg = suggestions.get(a.id);
-      return !!sg && !sg.stale;
+      return !!sg && !sg.stale && !sg.suspectedInstruction;
     })
     .map((a) => a.id);
 
@@ -423,6 +424,11 @@ function AnswerCard({
       <p className="mb-3 whitespace-pre-wrap rounded border border-default px-3 py-2 text-sm">
         {text || <em className="text-faint">(học viên không trả lời)</em>}
       </p>
+      {suggestion?.suspectedInstruction && item.manualScore === null && (
+        <div className="mb-3">
+          <SuspectedInstructionNotice quote={suggestion.suspectedInstruction} />
+        </div>
+      )}
       {suggestion && item.manualScore === null && (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded border border-violet-200 bg-violet-50 px-3 py-2 text-xs text-violet-900">
           <span>
@@ -430,7 +436,7 @@ function AnswerCard({
             {suggestion.stale && " · chấm theo rubric cũ (rubric đã sửa — nên chấm lại)"}
             {!suggestion.hadRubric && !suggestion.stale && " · chấm khi chưa có rubric"}
           </span>
-          {!suggestion.stale && <EssayApplyCheckbox answerId={item.id} />}
+          {!suggestion.stale && !suggestion.suspectedInstruction && <EssayApplyCheckbox answerId={item.id} />}
         </div>
       )}
       {/* key theo đề xuất: GradeForm giữ điểm/phản hồi trong state, nên khi lô AI chạy xong và trang tự làm mới thì
@@ -445,7 +451,12 @@ function AnswerCard({
         graded={item.manualScore !== null}
         aiSuggestion={
           suggestion && item.manualScore === null
-            ? { score: suggestion.suggestedScore, reasoning: suggestion.reasoning, stale: suggestion.stale }
+            ? {
+                score: suggestion.suggestedScore,
+                reasoning: suggestion.reasoning,
+                stale: suggestion.stale,
+                suspectedInstruction: suggestion.suspectedInstruction,
+              }
             : null
         }
       />

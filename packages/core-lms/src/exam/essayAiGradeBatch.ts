@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
-import { LearningEventType } from "@feedbackme/shared-types";
+import { LearningEventType, confirmQuotedInstruction, findGradingInstruction } from "@feedbackme/shared-types";
 import { assertCanEditExam, CourseAuthzError } from "../courses/authz";
 import { emitEvent } from "../learning/events";
 import { gradeManualExamAnswer } from "./manual-grading";
@@ -144,6 +144,15 @@ export function parseEssayGradeResponse(raw: string, maxPoints: number): { score
     reasoning = readLooseString(text, "reasoning") ?? readLooseString(text, "summary") ?? "";
   }
   return { score: score === null ? null : clampEssayScore(score, maxPoints), reasoning: reasoning.trim() };
+}
+
+/** Câu mô hình chỉ ra là lời nhắn cho người chấm; chỉ nhận khi câu đó có thật trong phần bài đã gửi. */
+export function readQuotedInstruction(sentText: string, rawResponse: string): string | null {
+  try {
+    return confirmQuotedInstruction(sentText, (JSON.parse(rawResponse) as { instructionToGrader?: unknown }).instructionToGrader);
+  } catch {
+    return null;
+  }
 }
 
 // ─── Chọn bài (hàm thuần) ───────────────────────────────────────────────────────────────────────────────────
@@ -538,6 +547,8 @@ export interface SaveExamAiSuggestionInput {
   reasoning: string;
   rubricHash: string;
   hadRubric: boolean;
+  /** Câu trong bài nghi là lời nhắn cho người chấm (null = không thấy). */
+  suspectedInstruction?: string | null;
   tokensUsed?: number | null;
   batchId?: string | null;
 }
@@ -550,6 +561,7 @@ export async function saveExamAnswerAiSuggestion(input: SaveExamAiSuggestionInpu
     reasoning: input.reasoning,
     rubricHash: input.rubricHash,
     hadRubric: input.hadRubric,
+    suspectedInstruction: input.suspectedInstruction ?? null,
     tokensUsed: input.tokensUsed ?? null,
     batchId: input.batchId ?? null,
   };
@@ -567,7 +579,14 @@ export interface ExamAiSuggestionView {
   /** Rubric của câu đã đổi sau lần AI chấm này. */
   stale: boolean;
   hadRubric: boolean;
+  /** Câu trong bài nghi là lời nhắn cho người chấm; có thì giảng viên phải tự chấm, không chốt hàng loạt. */
+  suspectedInstruction: string | null;
   updatedAt: Date;
+}
+
+/** Đề xuất lưu trước khi có dấu này thì dò lại ngay từ bài làm, để bài cũ cũng không lọt vào chốt hàng loạt. */
+function suspectedIn(stored: string | null, answerJson: unknown): string | null {
+  return stored ?? findGradingInstruction(essayAnswerText(answerJson));
 }
 
 /** Đề xuất của các bài trong một đề (cho trang chấm). Chỉ người sửa được đề đọc; sinh viên không bao giờ thấy. */
@@ -588,8 +607,9 @@ export async function listExamAiSuggestions(
       reasoning: true,
       rubricHash: true,
       hadRubric: true,
+      suspectedInstruction: true,
       updatedAt: true,
-      answer: { select: { question: { select: { config: true } } } },
+      answer: { select: { answerJson: true, question: { select: { config: true } } } },
     },
   });
   for (const r of rows) {
@@ -599,6 +619,7 @@ export async function listExamAiSuggestions(
       reasoning: r.reasoning,
       stale: r.rubricHash !== hashRubric(rubricOfConfig(r.answer.question.config)),
       hadRubric: r.hadRubric,
+      suspectedInstruction: suspectedIn(r.suspectedInstruction, r.answer.answerJson),
       updatedAt: r.updatedAt,
     });
   }
@@ -607,7 +628,7 @@ export async function listExamAiSuggestions(
 
 // ─── Chốt theo đề xuất ──────────────────────────────────────────────────────────────────────────────────────
 
-export type ExamAiGradeApplySkipReason = "no_suggestion" | "already_graded" | "stale_rubric" | "failed";
+export type ExamAiGradeApplySkipReason = "no_suggestion" | "already_graded" | "stale_rubric" | "suspected_instruction" | "failed";
 
 // `ExamAnswer.comment` (sinh viên thấy) tối đa 5.000 ký tự — xem GradeAnswerInput.
 const MAX_COMMENT = 5_000;
@@ -616,7 +637,7 @@ const MAX_COMMENT = 5_000;
  * Chốt theo đề xuất AI cho các bài giảng viên đã chọn. Đi qua `gradeManualExamAnswer` (cùng kiểm quyền, cùng lịch
  * sử chấm, cùng cập nhật điểm lượt thi và sự kiện). Điểm giữ ĐÚNG điểm AI đề xuất; lý do của AI được ghi làm nhận
  * xét cho bài (giao diện nói rõ ở hộp xác nhận). Bài đã chốt, chưa có đề xuất hoặc đề xuất chấm theo rubric cũ thì
- * bỏ qua và nêu lý do.
+ * bỏ qua và nêu lý do. Bài có câu nhắn người chấm cũng bỏ qua: giảng viên phải đọc và chấm riêng.
  */
 export async function applyExamAiSuggestions(
   userId: string,
@@ -631,8 +652,9 @@ export async function applyExamAiSuggestions(
       id: true,
       needsGrading: true,
       manualScore: true,
+      answerJson: true,
       question: { select: { config: true } },
-      aiSuggestion: { select: { suggestedScore: true, reasoning: true, rubricHash: true } },
+      aiSuggestion: { select: { suggestedScore: true, reasoning: true, rubricHash: true, suspectedInstruction: true } },
     },
   });
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -652,6 +674,10 @@ export async function applyExamAiSuggestions(
     }
     if (s.rubricHash !== hashRubric(rubricOfConfig(r.question.config))) {
       skipped.push({ answerId: id, reason: "stale_rubric" });
+      continue;
+    }
+    if (suspectedIn(s.suspectedInstruction, r.answerJson)) {
+      skipped.push({ answerId: id, reason: "suspected_instruction" });
       continue;
     }
     try {
