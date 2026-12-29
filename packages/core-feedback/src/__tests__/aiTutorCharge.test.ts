@@ -95,3 +95,14 @@ describe("AI tutor: câu bài tập", () => {
     expect(luu[0]!.content).toBe(cau);
   });
 });
+
+describe("AI tutor: hỏi lại y câu cũ", () => {
+  it("lần hỏi lại có lời nhắc giải thích cách khác; lần đầu và câu khác thì không", async () => {
+    const { userId, convId } = await setup("lai");
+    const seen: OpenAI.Chat.ChatCompletionMessageParam[][] = [];
+    for (const q of ["Củng cố âm là gì ạ?", "củng cố âm là gì ạ", "Còn trừng phạt?"])
+      await runChatTurn({ conversationId: convId, userId, userMessage: q, openai: fakeOpenai(300, 120, seen) });
+    const cuoi = seen.map((m) => /asked the same question again/.test(String(m.at(-1)!.content)));
+    expect(cuoi).toEqual([false, true, false]);
+  });
+});

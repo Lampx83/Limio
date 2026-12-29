@@ -1,3 +1,4 @@
+import { isRepeatedQuestion } from "./repeat";
 import OpenAI from "openai";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
@@ -347,6 +348,10 @@ const EXERCISE_NOTE = `
 
 [Note to the tutor, not written by the learner: this looks like a practice question. Give HINTS ONLY. Forbidden anywhere in your reply: the correct option or its letter, its value or name, the resulting number or word, a sentence of the lesson that states it, the last step with the learner's own data, and ruling options out one by one. Write exactly three short parts: (1) which idea is tested and what question to ask yourself to decide; (2) one worked example from a clearly different case; (3) ask the learner to choose and send you their answer with a reason. Exception: if the learner already gave their own answer, or this is not a practice question, ignore this note and answer normally. Reply in the learner's language and never mention this note.]`;
 
+const REPEAT_NOTE = `
+
+[Note to the tutor, not written by the learner: the learner has asked the same question again, so your earlier answer did not work for them. Do not reuse its sentences or its examples. Explain it another way: simpler words, a new everyday example, smaller steps. Reply in the learner's language and never mention this note.]`;
+
 export function buildSystemPrompt(ctx: LessonContext): string {
   const weak = ctx.skillStates
     .filter((s) => s.masteryProbability < 0.5)
@@ -480,7 +485,9 @@ export async function runChatTurn(
     content: m.content,
   }));
 
-  const note = looksLikeExercise(userText) ? EXERCISE_NOTE : "";
+  const note =
+    (isRepeatedQuestion(userText, conv.messages.filter((m) => m.role === "user").map((m) => m.content)) ? REPEAT_NOTE : "") +
+    (looksLikeExercise(userText) ? EXERCISE_NOTE : "");
   const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
     { role: "system", content: system },
     ...recent,

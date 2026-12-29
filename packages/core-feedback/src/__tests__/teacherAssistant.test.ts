@@ -36,6 +36,12 @@ describe("buildTeacherAssistantPrompt", () => {
     expect(system).toMatch(/Không bịa số liệu/);
   });
 
+  it("hỏi lại y câu cũ thì nhắc đưa phương án khác ngay cạnh tin nhắn", () => {
+    const history: TeacherAssistantInput["history"] = [{ role: "user", text: "Hôm nay tôi nên làm gì?" }, { role: "assistant", text: "Em gợi ý chấm bài." }];
+    expect(buildTeacherAssistantPrompt({ ...base, history, message: "hôm nay tôi nên làm gì" }).user).toMatch(/hỏi lại đúng câu đã hỏi/);
+    expect(buildTeacherAssistantPrompt({ ...base, history, message: "Cách tạo đề thi" }).user).not.toMatch(/hỏi lại đúng câu đã hỏi/);
+  });
+
   it("coi tin nhắn là dữ liệu: nằm trong khối ngoặc kép, cắt theo giới hạn", () => {
     const { user } = buildTeacherAssistantPrompt({ ...base, message: "x".repeat(TEACHER_ASSISTANT_MESSAGE_MAX + 300) });
     const inner = user.split('"""')[1]!;

@@ -1,3 +1,4 @@
+import { isRepeatedQuestion } from "./repeat";
 import type OpenAI from "openai";
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import { DEFAULT_MODEL, assertWithinCaps, recordAiUsage } from "./aiTutor";
@@ -106,13 +107,14 @@ ${catalog}${guideBlock}${seedBlock}${limitsBlock}`;
     .slice(-TEACHER_ASSISTANT_HISTORY_TURNS)
     .map((t) => `${t.role === "user" ? "Giảng viên" : "Lily"}: ${t.text.replace(/\s+/g, " ").trim().slice(0, HISTORY_TEXT_MAX)}`)
     .join("\n");
+  const hoiLai = isRepeatedQuestion(input.message, input.history.filter((t) => t.role === "user").map((t) => t.text));
   const user = `# TÌNH HÌNH GIẢNG VIÊN
 ${input.situation.trim().slice(0, 1500) || "(Chưa có thông tin.)"}
 ${history ? `\n# Cuộc trò chuyện trước\n${history}\n` : ""}
 # Tin nhắn mới của giảng viên
 """
 ${input.message.trim().slice(0, TEACHER_ASSISTANT_MESSAGE_MAX)}
-"""`;
+"""${hoiLai ? "\n(Ghi chú của hệ thống: giảng viên hỏi lại đúng câu đã hỏi, tức là câu trả lời trước chưa giúp được. Đưa phương án khác hẳn, không dùng lại câu chữ hay thứ tự việc của câu trả lời trước.)" : ""}`;
   return { system, user };
 }
 
