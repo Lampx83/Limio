@@ -62,9 +62,14 @@ describe("buildDataQualityReport", () => {
     await prisma.aiCallLog.createMany({
       data: [row, { ...row, latencyMs: 300 }, { ...row, modelServed: null, userId: null, fallback: true }, { ...row, modelServed: null, status: "error", errorCode: "http_503" }],
     });
+    // Đọc thành tiếng và chuyển chữ không trả tên mô hình; không phải dữ liệu thiếu.
+    await prisma.aiCallLog.create({ data: { ...row, feature: "practice.voice", kind: "tts", modelRequested: null, modelServed: null } });
     const r = await buildDataQualityReport(NOW);
-    expect(r.aiCalls).toMatchObject({ total: 4, missingUser: 1, missingModelRequested: 0, okWithoutModelServed: 1, errors: 1, fallbacks: 1 });
-    expect(r.aiCalls.byFeature).toEqual([{ feature: "oral_exam.turn", kind: "chat", count: 4, errors: 1, medianLatencyMs: 100 }]);
+    expect(r.aiCalls).toMatchObject({ total: 5, missingUser: 1, missingModelRequested: 0, okWithoutModelServed: 1, errors: 1, fallbacks: 1 });
+    expect(r.aiCalls.byFeature).toEqual([
+      { feature: "oral_exam.turn", kind: "chat", count: 4, errors: 1, medianLatencyMs: 100 },
+      { feature: "practice.voice", kind: "tts", count: 1, errors: 0, medianLatencyMs: 100 },
+    ]);
     expect(r.aiCalls.byError).toEqual([{ errorCode: "http_503", count: 1 }]);
   });
 

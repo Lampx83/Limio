@@ -28,7 +28,7 @@ Tắt nhanh: để trống biến rồi `$COMPOSE up -d web`. Khi tắt: không 
 | `feature` | Tính năng, xem mục 3 |
 | `kind` | `chat`, `embedding` (tìm theo nghĩa), `stt` (tiếng thành chữ), `tts` (đọc thành tiếng), `other` |
 | `provider` | `self_hosted` hoặc `openai` |
-| `modelRequested`, `modelServed` | Mô hình đã xin và mô hình máy chủ báo đã trả lời. `stt` và `tts` không báo mô hình đã trả lời nên `modelServed` trống |
+| `modelRequested`, `modelServed` | Mô hình đã xin và mô hình máy chủ báo đã trả lời. `stt` và `tts` không báo mô hình đã trả lời nên `modelServed` trống. Dịch vụ đọc của NEU không có tham số mô hình nên `modelRequested` ghi giọng, dạng `voice:<tên giọng>`. `dq-check` chỉ đếm thiếu mô hình ở `chat` và `embedding` |
 | `promptVersion` | Phiên bản lời đề, mới có ở vấn đáp |
 | `fallback` | `true` = tầng dự phòng đã chạy thay tầng chính. Trống = tính năng không có tầng dự phòng, hoặc tầng chính đã chạy |
 | `tokensInput`, `tokensOutput` | Theo máy chủ báo. Trống = không báo |

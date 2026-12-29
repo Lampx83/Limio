@@ -52,7 +52,13 @@ function kindOf(pathname: string): AiCallKind {
 }
 
 function requestedModel(body: unknown): string | null {
-  if (typeof body === "string") return /"model"\s*:\s*"([^"\\]{1,120})"/.exec(body)?.[1] ?? null;
+  if (typeof body === "string") {
+    const model = /"model"\s*:\s*"([^"\\]{1,120})"/.exec(body)?.[1];
+    if (model) return model;
+    // Dịch vụ đọc của NEU không có tham số mô hình: giọng là thứ duy nhất phân biệt các lượt đọc.
+    const voice = /"voice"\s*:\s*"([^"\\]{1,100})"/.exec(body)?.[1];
+    return voice ? `voice:${voice}` : null;
+  }
   if (typeof FormData !== "undefined" && body instanceof FormData) {
     const m = body.get("model");
     return typeof m === "string" ? m.slice(0, 120) : null;
