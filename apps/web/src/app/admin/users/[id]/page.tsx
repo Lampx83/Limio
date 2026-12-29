@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@feedbackme/db";
@@ -17,6 +18,7 @@ export default async function AdminUserDetailPage(
     params: Promise<{ id: string }>;
   }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const params = await props.params;
   const user = await prisma.user.findUnique({
     where: { id: params.id },

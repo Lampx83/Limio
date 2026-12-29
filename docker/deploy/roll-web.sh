@@ -11,7 +11,8 @@
 # Trong lúc hai bản cùng chạy, một trang vừa lấy từ bản này có thể xin tệp tĩnh ở bản kia.
 #
 # Cần: ENV_FILE, COMPOSE_FILE. Tuỳ chọn: WEB_REPLICAS (3), READY_TIMEOUT (giây, 180),
-# SETTLE (giây chờ web-proxy tra lại tên "web", 5 — phải lớn hơn "refresh" trong Caddyfile).
+# SETTLE (giây chờ web-proxy tra lại tên "web", 5 — phải lớn hơn "refresh" trong Caddyfile),
+# WEB_LOG_DIR (nơi giữ nhật ký bản cũ, mặc định ~/feedbackme-logs).
 set -euo pipefail
 
 : "${ENV_FILE:?}" "${COMPOSE_FILE:?}"
@@ -27,6 +28,16 @@ HEALTH="http://127.0.0.1:3000$(read_env NEXT_PUBLIC_BASE_PATH)/api/health"
 probe() {
   docker exec "$1" node -e 'fetch(process.argv[1], { signal: AbortSignal.timeout(4000) }).then((r) => process.exit(r.ok ? 0 : 3), () => process.exit(1))' "$HEALTH" >/dev/null 2>&1
 }
+
+# Gỡ container là mất luôn nhật ký của nó, nên lưu lại trước (mỗi bản vài chục KB) để còn tra lỗi của các ngày trước.
+# Lưu hỏng thì chỉ cảnh báo, không làm đứt deploy.
+save_logs() (
+  local dir="${WEB_LOG_DIR:-$HOME/feedbackme-logs}" id
+  umask 077 # nhật ký có thể chứa thông tin người dùng
+  mkdir -p "$dir" && for id in "$@"; do
+    docker logs "$id" 2>&1 | gzip > "$dir/web-$(date +%Y%m%d-%H%M%S)-${id:0:12}.log.gz" || return 1
+  done
+)
 
 give_up() { # $1 = bản hỏng, $2 = lý do
   echo "::error::bản web mới ${1:0:12} $2 — gỡ bản mới, giữ bản cũ" >&2
@@ -69,6 +80,8 @@ if [ -n "$old" ]; then
   # SIGTERM: Next ngừng nhận kết nối mới và trả nốt yêu cầu đang dở (tối đa 30s).
   # shellcheck disable=SC2086
   docker stop -t 30 $old >/dev/null
+  # shellcheck disable=SC2086
+  save_logs $old || echo "::warning::không lưu được nhật ký bản web cũ" >&2
   # shellcheck disable=SC2086
   docker rm $old >/dev/null
   echo "đã gỡ $count bản web cũ"

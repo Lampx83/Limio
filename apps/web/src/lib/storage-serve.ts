@@ -36,6 +36,16 @@ export async function resolveKey(
   };
 }
 
+/** SVG có thể chứa mã. Dùng làm ảnh (<img>) thì trình duyệt không chạy, nhưng mở thẳng địa chỉ tệp thì có, ngay trên tên miền của mình. */
+const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+
+/** Gắn tiêu đề an toàn cho tệp do người dùng tải lên: không cho đoán kiểu tệp, SVG mở thẳng thì không chạy mã. */
+export function hardenUploadResponse<T extends Response>(res: T): T {
+  res.headers.set("x-content-type-options", "nosniff");
+  if (res.headers.get("content-type")?.startsWith("image/svg+xml")) res.headers.set("content-security-policy", SVG_CSP);
+  return res;
+}
+
 function readableToWeb(stream: Readable): ReadableStream<Uint8Array> {
   if (typeof (Readable as unknown as { toWeb?: unknown }).toWeb === "function") {
     return (Readable as unknown as {

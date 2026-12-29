@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import Link from "next/link";
 import { listProductions } from "@/lib/courseFactory/production";
 import DateTime from "@/components/ui/DateTime";
@@ -8,6 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Tạo khoá mới" };
 
 export default async function Page() {
+  if (!(await viewerIsAdmin())) return null;
   const productions = await listProductions();
   return (
     <div className="mx-auto max-w-3xl space-y-5">

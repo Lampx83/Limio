@@ -2,6 +2,7 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { submissionKeyFromFilename } from "@/lib/storage-keys";
 import {
+  hardenUploadResponse,
   isSafeFilename,
   resolveKey,
   streamStorageWithRange,
@@ -60,18 +61,18 @@ export async function GET(req: Request, props: { params: Promise<{ file: string 
   // Local FS → stream with Range. S3 → stream từng đoạn (Range) để trình xem
   // PDF trong iframe của màn hình chấm mở được ngay, không đợi tải cả file.
   if (resolved.absPath) {
-    return streamWithRange(resolved.absPath, mime, req);
+    return hardenUploadResponse(await streamWithRange(resolved.absPath, mime, req));
   }
   const streamed = await streamStorageWithRange(key!, mime, req);
-  if (streamed) return streamed;
+  if (streamed) return hardenUploadResponse(streamed);
   // Còn lại (file chỉ ở fallback local): buffer.
   const buf = await resolved.get();
-  return new NextResponse(new Uint8Array(buf), {
+  return hardenUploadResponse(new NextResponse(new Uint8Array(buf), {
     headers: {
       "content-type": mime,
       "content-length": String(buf.length),
       "accept-ranges": "bytes",
       "cache-control": "public, max-age=604800, immutable",
     },
-  });
+  }));
 }

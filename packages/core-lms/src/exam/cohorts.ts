@@ -248,10 +248,10 @@ export async function deleteCohortExamClass(
   await db.cohortExamClass.delete({ where: { id: examClassId } });
 }
 
-async function assertCanEditCohort(
+export async function assertCanEditCohort(
   actorUserId: string,
   cohortId: string,
-  db: PrismaClient,
+  db: PrismaClient = prisma,
 ): Promise<{ id: string; courseId: string }> {
   const c = await db.courseSection.findUnique({
     where: { id: cohortId },

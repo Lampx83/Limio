@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import { prisma } from "@feedbackme/db";
 import { getEmailUsageStats, listTemplatesForScope } from "@feedbackme/core-lms";
 import EmailUsage from "./EmailUsage";
@@ -10,6 +11,7 @@ export default async function AdminEmailsPage(
     searchParams: Promise<{ scope?: string }>;
   }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const searchParams = await props.searchParams;
   const scopeParam = (searchParams.scope ?? "global").trim();
 
