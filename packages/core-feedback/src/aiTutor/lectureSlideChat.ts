@@ -64,7 +64,7 @@ const CHAT_SCHEMA = {
 
 function sourceAnswerRule(kind: LectureSourceKind): string {
   if (kind === "document") {
-    return `Slide và tài liệu là ngữ cảnh, không phải ranh giới của câu trả lời. Câu hỏi về chính tài liệu thì bám tài liệu. Câu hỏi rộng hơn (khái niệm liên quan, so sánh, ví dụ, cách dạy, câu sinh viên hay hỏi) thì vẫn trả lời đầy đủ bằng kiến thức chuyên môn, trả lời ngay câu đầu, rồi thêm một câu ngắn cho biết phần đó tài liệu không đề cập để thầy/cô cân nhắc trước khi đưa vào slide. Không bịa số liệu, nguồn hay sự kiện; ví dụ tự nghĩ thì nói là ví dụ minh hoạ.`;
+    return `Slide và tài liệu là ngữ cảnh, không phải ranh giới của câu trả lời. Câu hỏi về chính tài liệu thì bám tài liệu. Câu hỏi rộng hơn (khái niệm liên quan, so sánh, ví dụ, cách dạy, câu sinh viên hay hỏi) thì vẫn trả lời đầy đủ bằng kiến thức chuyên môn, trả lời ngay câu đầu. Kiến thức mới ngoài tài liệu thì nhắc đúng một lần, một câu ngắn ở cuối, rằng phần đó tài liệu không đề cập; khi chỉ đưa ví dụ hay giải thích lại ý đã có trong slide thì đừng nhắc. Không bịa số liệu, nguồn hay sự kiện; ví dụ tự nghĩ thì nói là số giả định để minh hoạ. Trước khi trả lời, đối chiếu ví dụ với định nghĩa: con số và kết luận của ví dụ phải khớp nhau.`;
   }
   if (kind === "topic_web") return `Trong "reply", câu nào dùng thông tin từ các nguồn thì ghi số nguồn dạng [n] ở cuối câu.`;
   return `Bài không có tài liệu gốc: trả lời bằng kiến thức chung, thận trọng; điều gì không chắc thì nói rõ là không chắc.`;

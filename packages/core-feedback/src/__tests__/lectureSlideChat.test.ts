@@ -73,6 +73,8 @@ describe("buildSlideChatPrompt", () => {
     expect(system).toContain("CÂU HOÀN CHỈNH");
     expect(system).toMatch(/emoji/i);
     expect(system).toMatch(/không được vượt/);
+    expect(system).toMatch(/ví dụ phải khớp nhau/);
+    expect(system).toMatch(/nhắc đúng một lần/);
   });
 
   it("cắt tin nhắn quá dài", () => {
