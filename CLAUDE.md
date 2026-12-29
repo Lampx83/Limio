@@ -282,7 +282,7 @@ COMPOSE="docker compose --env-file $ENV -f docker-compose.prod.yml"
 $COMPOSE build --pull            # build images
 $COMPOSE run --rm migrate        # áp migration (one-shot)
 $COMPOSE up -d postgres redis web cron
-$COMPOSE logs -f web             # tail log
+$COMPOSE logs -f web             # tail log (nhật ký các bản đã gỡ: ~/feedbackme-logs)
 $COMPOSE down                    # dừng stack (giữ volume)
 ```
 
@@ -304,7 +304,7 @@ feedbackme-restore.sh <backup-dir> [--db-only|--uploads-only] --yes
 
 | Thành phần | Cách bảo vệ | Vì sao |
 |---|---|---|
-| Postgres | `pg_dump -Fc` mỗi lần chạy, giữ 14 bản daily / 8 weekly | Dump ~2 MB, rẻ |
+| Postgres | `pg_dump -Fc` mỗi lần chạy, đẩy lên NAS2; máy chủ chỉ giữ bản mới nhất, NAS2 giữ nhiều bản | Dump ~100 MB (12/2026) |
 | Uploads | **Mirror** tại `feedbackme-backup-data/uploads-mirror`, không tar | ~9 GB video bất biến; nén hằng tuần tốn ~70 GB đĩa mà không an toàn hơn. Mirror chỉ thêm, không xoá — nên lỡ xoá trên volume thật cũng không lan sang bản sao |
 
 **Mọi artefact đều được kiểm chứng ngay sau khi tạo**, và verify thất bại là lỗi cứng chứ không phải cảnh báo:
@@ -312,7 +312,7 @@ feedbackme-restore.sh <backup-dir> [--db-only|--uploads-only] --yes
 - ghi lại số dòng vào `rowcounts.txt` để lần sau bị cắt cụt là thấy ngay
 - bản weekly đối chiếu mirror với DB: mọi video `ContentItem` phải có file thật
 
-**Chưa có bản sao ngoài máy.** NAS `172.17.18.18` không kết nối được (ScoreUp cũng hỏng bước này từ 05/07/2026, thất bại lặng lẽ 90 lần). Script vẫn chạy xong và ghi `offsite=UNREACHABLE` vào manifest + log. Đến khi NAS thông, backup và bản gốc nằm chung một ổ đĩa — hỏng ổ là mất cả hai.
+**Bản sao ngoài máy nằm ở NAS2** (từ 22/11/2026, S3 cổng 9302; NAS1 chỉ nhận bản sao từ NAS2). `MANIFEST.txt` phải ghi `offsite=ok`; script chỉ bỏ bản cũ trên máy sau khi đã khớp mã băm với NAS2. Bản sao thứ ba lên R2 (`feedbackme-nas-to-r2.sh`) **đang dừng** vì kho đã ~87 GB, vượt trần 30 GB miễn phí. Khôi phục thử gần nhất: 29/12/2026, bản 98 MB vào DB tạm mất 31 giây, số dòng khớp.
 
 Kiểm tra định kỳ bằng cách restore vào DB tạm rồi so số dòng (không đụng prod):
 
