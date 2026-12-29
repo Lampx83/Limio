@@ -1,6 +1,7 @@
 """Chạy: python3 -m unittest test_soat (trong thư mục film). Soát khung, clip và quyết định sinh lại; không gọi mạng."""
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -1360,6 +1361,33 @@ class CutHead(unittest.TestCase):
              mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None), \
              mock.patch.object(soat, "head_cut_in_clip", return_value=True):
             self.assertEqual(soat.inspect("bai623f-c2", "out/clips/bai623f-c2.mp4"), [soat.HEADLESS])
+
+    def end(self, key, heard, seconds=10.0):
+        with mock.patch.object(soat, "duration", return_value=seconds): return soat.used_end(key, heard, "x.mp4")
+
+    def test_only_the_part_that_goes_into_the_video_is_judged(self):
+        """bai627a-c3 (29/12/2026): câu nói hết ở giây 3,7, mất đầu từ khoảng giây 7; video chỉ lấy tới 1,5 giây sau câu nói mà máy vẫn bắt quay lại ba lần."""
+        self.assertEqual(self.end("bai627a-c3", {"ok": True, "at": [1.6, 3.7]}), 5.2)
+        self.assertEqual(self.end("bai627a-c3", {"ok": True, "at": [0.5, 1.5]}), 4.0)       # câu ngắn: video lấy thêm cho đủ 4 giây
+        self.assertEqual(self.end("bai627a-c3", {"ok": True, "at": [7.0, 9.4]}), 10.0)
+
+    def test_the_whole_clip_is_judged_when_all_of_it_is_used(self):
+        self.assertIsNone(self.end("bai002a-c1", {"ok": True, "at": [1.6, 3.7]}))           # phim Book 1 dùng nguyên clip
+        for heard in ({"ok": False, "at": [1.6, 3.7]}, {"ok": True}): self.assertIsNone(self.end("bai627a-c3", heard))
+
+    def test_the_used_part_matches_what_the_video_builder_cuts(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "video")); import build_anh
+        for at in ([1.6, 3.7], [0.5, 1.5], [7.0, 9.4], [0.0, 2.0]):
+            heard = {"ok": True, "at": at}; self.assertAlmostEqual(self.end("bai627a-c3", heard), build_anh.cut_of(heard, 10.0)[1], places=3)
+
+    def test_inspect_passes_the_used_end_on(self):
+        with mock.patch.object(soat, "listen", return_value={"ok": True, "at": [1.6, 3.7]}), mock.patch.object(soat, "clip_faults", return_value=[]), \
+             mock.patch.object(soat, "duration", return_value=10.0), \
+             mock.patch.object(soat, "extra_in_clip", return_value=None), mock.patch.object(soat, "late_speech", return_value=None), \
+             mock.patch.object(soat, "cap_off_in_clip", return_value=False), mock.patch.object(soat, "wrong_speaker", return_value=None), \
+             mock.patch.object(soat, "head_cut_in_clip", return_value=False) as asked:
+            soat.inspect("bai627a-c3", "x.mp4")
+        self.assertEqual(asked.call_args.args, ("x.mp4", 5.2))
 
 
 class StrangersInFront(unittest.TestCase):
