@@ -228,6 +228,8 @@ export const LearningEventType = {
   // A6.4 — chấm điểm buổi vấn đáp: AI đề xuất, rồi GV duyệt/sửa.
   ExamOralEvaluationGenerated: "exam.oral_evaluation.generated",
   ExamOralEvaluationGraded: "exam.oral_evaluation.graded",
+  // Giảng viên nhìn thấy điểm AI trên màn hình chấm (docs/du-lieu-nghien-cuu.md).
+  ExamOralEvaluationAiScoreViewed: "exam.oral_evaluation.ai_score_viewed",
   // Admin bật/tắt vấn đáp AI bản cũ (docs/tieu-chi/limio-van-dap.md). Payload chỉ mang cờ bật/tắt.
   ExamOralLegacySwitched: "exam.oral_legacy.switched",
 
@@ -847,6 +849,16 @@ export interface ExamOralEvaluationGeneratedPayload {
   examId: string;
   attemptId: string;
   aiSuggestedScore: number | null;
+  /** Ba trường dưới chỉ có khi máy bật RESEARCH_LOG_ENABLED. */
+  modelRequested?: string;
+  modelServed?: string | null;
+  promptVersion?: string;
+}
+
+export interface ExamOralEvaluationAiScoreViewedPayload {
+  examId: string;
+  attemptId: string;
+  aiSuggestedScore: number;
 }
 
 export interface ExamOralLegacySwitchedPayload {
@@ -961,7 +973,21 @@ export interface ExamOralEvaluationGradedPayload {
   attemptId: string;
   instructorScore: number;
   status: "approved" | "overridden";
+  /** Các trường dưới chỉ có khi máy bật RESEARCH_LOG_ENABLED — xem docs/du-lieu-nghien-cuu.md. */
+  scoreSource?: OralScoreSource;
+  aiScoreAtDecision?: number | null;
+  previousScore?: number | null;
+  aiScoreShownAt?: string | null;
+  aiScoreUsedAt?: string | null;
+  /** ai_summary = trùng nguyên văn tóm tắt của AI; other = khác, kể cả sửa từ tóm tắt; none = không ghi chú. */
+  notesSource?: "ai_summary" | "other" | "none";
+  /** Cùng một lần bấm chốt hàng loạt thì cùng mã. */
+  batchId?: string;
 }
+
+/** used_ai = bấm "Dùng điểm AI" và giữ nguyên; edited_ai = bấm rồi sửa; typed = tự nhập; bulk_ai = chốt hàng loạt. */
+export const ORAL_SCORE_SOURCES = ["used_ai", "edited_ai", "typed", "bulk_ai"] as const;
+export type OralScoreSource = (typeof ORAL_SCORE_SOURCES)[number];
 
 export interface ExamPublishedPayload {
   examId: string;

@@ -7,12 +7,15 @@ import { DEFAULT_EXAMINER_MODEL, type ChatComputeFn } from "./chat";
 // A6.4 — AI đề xuất điểm sau khi buổi vấn đáp kết thúc; GV duyệt/sửa (xem
 // submitOralEvaluation ở core-lms — GV mới là bên chốt điểm cuối cùng).
 
+/** Tăng số khi đổi lời đề chấm (test promptVersion.test.ts nhắc khi quên). */
+export const ORAL_GRADING_PROMPT_VERSION = "oral-grading-1";
+
 interface RubricBreakdownItem {
   topic: string;
   note: string;
 }
 
-function buildGradingPrompt(params: {
+export function buildGradingPrompt(params: {
   /** null khi đề vấn đáp không gắn khoá học (đề độc lập). */
   courseTitle: string | null;
   examTitle: string;
@@ -129,6 +132,8 @@ export async function generateOralExamEvaluation(
   attemptId: string,
   computeChat: ChatComputeFn,
   db: PrismaClient = prisma,
+  /** measure = ghi thêm mô hình và phiên bản lời đề vào sự kiện. */
+  opts: { measure?: boolean } = {},
 ): Promise<GenerateEvaluationResult> {
   const attempt = await db.examAttempt.findUnique({
     where: { id: attemptId },
@@ -207,7 +212,16 @@ export async function generateOralExamEvaluation(
       userId: actorUserId,
       courseId: attempt.exam.courseId,
       eventType: LearningEventType.ExamOralEvaluationGenerated,
-      payload: { examId: attempt.exam.id, attemptId, aiSuggestedScore: parsed.score },
+      payload: {
+        examId: attempt.exam.id,
+        attemptId,
+        aiSuggestedScore: parsed.score,
+        ...(opts.measure && {
+          modelRequested: DEFAULT_EXAMINER_MODEL,
+          modelServed: chatResult.model ?? null,
+          promptVersion: ORAL_GRADING_PROMPT_VERSION,
+        }),
+      },
     },
   });
 

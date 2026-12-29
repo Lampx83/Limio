@@ -10,26 +10,10 @@
  *   activity.first_recorded  LearningEvent(userId, occurredAt) — tra từng user,
  *                            trên tập ứng viên bị chặn (xem loadActivityRows).
  */
+import { EXCLUDED_EMAIL_PATTERNS } from "@feedbackme/core-lms";
 import { Prisma, prisma } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import type { GrowthEventSource, GrowthEventType, RawRow, TouchSource } from "./events";
-
-/**
- * Tài khoản KHÔNG phải người dùng thật. `User` không có cờ test/disabled/soft-
- * delete (xoá user = xoá dòng, cascade), nên lọc theo email của tài khoản seed /
- * demo / tên miền dành riêng (RFC 2606, 6761).
- */
-export const EXCLUDED_EMAIL_PATTERNS = [
-  "%@feedbackme.dev", // seed-*.ts, bộ test
-  "%@demo-english.limio.vn", // seed-demo-english-center.ts
-  "%@example.com",
-  "%@example.org",
-  "%@example.net",
-  "%.test",
-  "%.invalid",
-  "%.local",
-  "%.localhost",
-];
 
 /** Loại sự kiện học tập tính là "hoạt động đầu tiên": `lesson.*` và `quiz.*`. */
 export const ACTIVITY_EVENT_TYPES: string[] = Object.values(LearningEventType).filter(

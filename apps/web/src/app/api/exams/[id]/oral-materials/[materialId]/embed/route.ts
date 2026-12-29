@@ -41,7 +41,7 @@ export async function POST(
 
   let ai: Awaited<ReturnType<typeof getOralExamTextAi>>;
   try {
-    ai = await getOralExamTextAi();
+    ai = await getOralExamTextAi({ feature: "oral_exam.embed_material", userId, refType: "oral_material", refId: params.materialId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {
       return NextResponse.json({ error: "openai_not_configured" }, { status: 503 });

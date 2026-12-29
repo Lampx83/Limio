@@ -1,6 +1,8 @@
 import OpenAI from "openai";
 import { getIntegrationSecret, IntegrationError } from "@feedbackme/core-lms";
 import { createChatRoutingFetch, isSelfHostedChat } from "@feedbackme/core-feedback";
+import { withAiCallLog, type AiCallContext } from "./aiCallLog";
+import { isResearchLogEnabled, saveAiCall } from "./aiCallStore";
 import { createResilientFetch } from "./openaiResilience";
 
 function intFromEnv(name: string, fallback: number): number {
@@ -27,13 +29,22 @@ function sharedFetch(): typeof fetch {
 }
 
 /**
+ * `fetch` có ghi nhật ký từng lượt gọi AI (`AiCallLog`), cho đường không đi qua SDK OpenAI (embeddings, NEU TTS, máy
+ * chuyển chữ nội bộ). Tắt RESEARCH_LOG_ENABLED ⇒ trả nguyên fetch gốc, không thêm một lớp nào.
+ */
+export function loggedFetch(ctx: AiCallContext, base: typeof fetch = fetch): typeof fetch {
+  return isResearchLogEnabled() ? withAiCallLog(base, ctx, saveAiCall) : base;
+}
+
+/**
  * MỌI chỗ trong apps/web cần OpenAI phải tạo client qua đây (không
  * `new OpenAI(...)` trực tiếp) để được giới hạn đồng thời + retry 429.
  * `maxRetries: 0` vì việc retry đã do lớp fetch làm — để SDK retry nữa sẽ
  * nhân đôi số lần thử và bỏ qua semaphore.
+ * `ctx` bắt buộc: thiếu tên tính năng thì lượt gọi vô hình khi đo (docs/du-lieu-nghien-cuu.md).
  */
-export function createOpenaiClient(apiKey: string): OpenAI {
-  return new OpenAI({ apiKey, maxRetries: 0, timeout: 120_000, fetch: sharedFetch() });
+export function createOpenaiClient(apiKey: string, ctx: AiCallContext): OpenAI {
+  return new OpenAI({ apiKey, maxRetries: 0, timeout: 120_000, fetch: loggedFetch(ctx, sharedFetch()) });
 }
 
 /** Phản hồi chuẩn cho route JSON khi OpenAI quá tải (route SSE tự `send("error")`). */
@@ -59,7 +70,7 @@ export async function getChatOnlyApiKey(): Promise<string> {
  * `needsOpenaiKey` khi caller còn dùng Whisper/TTS/embeddings — những thứ đó
  * vẫn là OpenAI nên cần key thật.
  */
-export async function getOpenaiClient(opts: { needsOpenaiKey?: boolean } = {}): Promise<OpenAI> {
+export async function getOpenaiClient(opts: AiCallContext & { needsOpenaiKey?: boolean }): Promise<OpenAI> {
   let key: string;
   try {
     key = opts.needsOpenaiKey ? await getIntegrationSecret("openai") : await getChatOnlyApiKey();
@@ -69,5 +80,5 @@ export async function getOpenaiClient(opts: { needsOpenaiKey?: boolean } = {}): 
     }
     throw e;
   }
-  return createOpenaiClient(key);
+  return createOpenaiClient(key, opts);
 }

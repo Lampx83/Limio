@@ -2,13 +2,16 @@ import { prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { AiTutorError } from "../aiTutor/errors";
 import { assertWithinCaps, recordAiUsage } from "../aiTutor/aiTutor";
-import { DEFAULT_EXAMINER_MODEL, type ChatComputeFn, type ChatMessage } from "./chat";
+import { DEFAULT_EXAMINER_MODEL, type ChatComputeFn, type ChatComputeResult, type ChatMessage } from "./chat";
 import { DEFAULT_EMBEDDING_MODEL, type EmbedComputeFn } from "./embeddings";
 import { searchMaterialChunks, searchMaterialChunksByKeyword } from "./materialEmbeddings";
 
 // Buổi vấn đáp KHÔNG giới hạn số câu hỏi — chỉ kết thúc khi hết giờ (ExamAttempt.durationSec) hoặc sinh viên bấm
 // kết thúc (forceEnd). Trước đây có trần cứng 8 câu; đã bỏ theo yêu cầu vì con số đó giáo viên không thấy, không đổi
 // được và làm buổi vấn đáp dừng bất ngờ khi còn thời gian.
+
+/** Tăng số khi đổi lời đề giám khảo (test promptVersion.test.ts nhắc khi quên). */
+export const ORAL_EXAMINER_PROMPT_VERSION = "oral-examiner-1";
 
 const CONTEXT_CHUNK_COUNT = 3;
 
@@ -270,21 +273,23 @@ async function generateClosing(params: {
   language: OralLanguage;
   computeChat: ChatComputeFn;
   onDelta?: (delta: string) => void;
-}): Promise<{ content: string; inputTokens: number; outputTokens: number }> {
+}): Promise<ChatComputeResult & { canned: boolean }> {
   let inputTokens = 0;
   let outputTokens = 0;
+  let model: string | undefined;
   for (const retry of [false, true]) {
     const r = await params.computeChat([...params.messages, closingDirective(params.summary, retry, params.language)]);
     inputTokens += r.inputTokens;
     outputTokens += r.outputTokens;
+    model = r.model ?? model;
     if (isValidClosing(r.content)) {
       params.onDelta?.(r.content);
-      return { content: r.content, inputTokens, outputTokens };
+      return { content: r.content, inputTokens, outputTokens, model, canned: false };
     }
   }
   const fallback = FALLBACK_CLOSING[params.language];
   params.onDelta?.(fallback);
-  return { content: fallback, inputTokens, outputTokens };
+  return { content: fallback, inputTokens, outputTokens, model, canned: true };
 }
 
 /** Số ký tự đầu được giữ lại chờ quyết định lọc — đủ chứa "Rất chính xác, Nguyễn Văn An!". */
@@ -411,6 +416,8 @@ export interface RunOralExamTurnInput {
    * vào nhánh "isClosing" có sẵn, không cần message hợp lệ đi kèm.
    */
   forceEnd?: boolean;
+  /** Có = ghi số đo của lượt (cách trả lời, mô hình, độ trễ…); vắng = để trống mọi cột đo. */
+  measure?: { inputMode: "spoken" | "typed" };
 }
 
 export interface RunOralExamTurnResult {
@@ -510,7 +517,7 @@ export async function runOralExamTurn(
   const trimmedAnswer = input.studentMessage?.trim() ?? null;
   if (trimmedAnswer) {
     await db.oralExamTurn.create({
-      data: { attemptId: attempt.id, role: "student", content: trimmedAnswer },
+      data: { attemptId: attempt.id, role: "student", content: trimmedAnswer, inputMode: input.measure?.inputMode },
     });
   }
 
@@ -559,7 +566,8 @@ export async function runOralExamTurn(
   const filterOpener = attempt.exam.oralFeedbackMode === "exam" && (phase === "first" || phase === "topic_intro" || phase === "normal");
   const streamFilter = filterOpener ? makeOpenerFilter(input.onDelta) : null;
 
-  let chatResult;
+  const aiStartedAt = Date.now();
+  let chatResult: ChatComputeResult & { canned?: boolean };
   try {
     if (phase === "closing") {
       chatResult = await generateClosing({
@@ -581,6 +589,7 @@ export async function runOralExamTurn(
   }
   if (filterOpener) chatResult = { ...chatResult, content: stripEvaluativeOpener(chatResult.content) };
 
+  const latencyMs = Date.now() - aiStartedAt;
   await db.oralExamTurn.create({
     data: {
       attemptId: attempt.id,
@@ -588,6 +597,13 @@ export async function runOralExamTurn(
       content: chatResult.content,
       tokensInput: chatResult.inputTokens,
       tokensOutput: chatResult.outputTokens,
+      ...(input.measure && {
+        modelRequested: input.model ?? DEFAULT_EXAMINER_MODEL,
+        modelServed: chatResult.model ?? null,
+        fallback: chatResult.canned ?? false,
+        latencyMs,
+        promptVersion: ORAL_EXAMINER_PROMPT_VERSION,
+      }),
     },
   });
 

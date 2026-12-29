@@ -17,7 +17,7 @@ export async function postOwnSentence(
 ): Promise<NextResponse> {
   const { userId, courseId, itemId, sentence, feedbackLanguage } = args;
   try {
-    const saved = await saveOwnSentence({ userId, courseId, itemId, sentence, feedbackLanguage }, { openai: () => getOpenaiClient() });
+    const saved = await saveOwnSentence({ userId, courseId, itemId, sentence, feedbackLanguage }, { openai: () => getOpenaiClient({ feature: "idioms.own_sentence", userId }) });
     return NextResponse.json({ own: publicOwnSentence(courseId, itemId, saved), reused: saved.reused }, { headers: HEADERS });
   } catch (e) {
     // So theo tên thay vì instanceof: lớp lỗi có thể khác nhau qua ranh giới bundle.

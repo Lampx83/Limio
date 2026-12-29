@@ -6,6 +6,8 @@ import {
   DEFAULT_EMBEDDING_MODEL,
 } from "@feedbackme/core-feedback";
 
+import { loggedFetch } from "@/lib/openaiClient";
+
 export const runtime = "nodejs";
 // BẮT BUỘC: GET handler không đụng dynamic API sẽ bị Next prerender tĩnh lúc build (không có env, không có
 // DB) rồi phục vụ kết quả đóng băng — route không bao giờ chạy thật. Các route cron khác cũng làm vậy.
@@ -31,7 +33,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  const compute = getEmbedCompute();
+  const compute = getEmbedCompute(loggedFetch({ feature: "oral_exam.embed_material", userId: null }));
   if (!compute) {
     return NextResponse.json({ ok: true, skipped: "embedding_not_configured" });
   }

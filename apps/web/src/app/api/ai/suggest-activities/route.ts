@@ -75,7 +75,7 @@ export async function POST(req: Request) {
 
   let openai;
   try {
-    openai = await getOpenaiClient();
+    openai = await getOpenaiClient({ feature: "authoring.suggest_activities", userId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {
       return NextResponse.json(

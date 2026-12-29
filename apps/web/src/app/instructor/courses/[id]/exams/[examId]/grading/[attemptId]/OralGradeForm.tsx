@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bot } from "lucide-react";
 import { apiUrl } from "@/lib/apiUrl";
@@ -21,6 +21,11 @@ interface Props {
   instructorNotes: string;
   /** true khi GV đã chốt điểm (status approved/overridden) — chấm lại thay vì chấm mới. */
   graded: boolean;
+  /**
+   * true = để trống ô điểm, giảng viên tự nhập hoặc bấm "Dùng điểm AI", và ghi lại cách ra điểm
+   * (docs/du-lieu-nghien-cuu.md). Ô điền sẵn điểm AI khiến không biết giảng viên có tự chấm hay không.
+   */
+  measure: boolean;
 }
 
 const GENERATE_ERROR: Record<string, string> = {
@@ -37,10 +42,11 @@ export default function OralGradeForm({
   instructorScore,
   instructorNotes,
   graded,
+  measure,
 }: Props) {
   const router = useRouter();
   const [open, setOpen] = useState(!graded);
-  const [score, setScore] = useState<number>(instructorScore ?? aiSuggestedScore ?? 0);
+  const [score, setScore] = useState(String(instructorScore ?? (measure ? "" : (aiSuggestedScore ?? 0))));
   const [notes, setNotes] = useState(instructorNotes);
   const [suggestedScore, setSuggestedScore] = useState(aiSuggestedScore);
   const [summary, setSummary] = useState(aiSummary);
@@ -48,6 +54,31 @@ export default function OralGradeForm({
   const [suggesting, setSuggesting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const shownAt = useRef<string | null>(null);
+  const aiUsed = useRef<{ score: number; at: string } | null>(null);
+
+  useEffect(() => {
+    if (!measure || !open || suggestedScore === null) return;
+    shownAt.current = new Date().toISOString();
+    // Chỉ để đo: hỏng thì bỏ qua, không làm phiền người đang chấm.
+    fetch(apiUrl(`/api/exams/${examId}/oral-attempt/${attemptId}/evaluation/viewed`), { method: "POST" }).catch(() => {});
+  }, [measure, open, suggestedScore, examId, attemptId]);
+
+  function applyAiScore() {
+    if (suggestedScore === null) return;
+    aiUsed.current = { score: suggestedScore, at: new Date().toISOString() };
+    setScore(String(suggestedScore));
+  }
+
+  function decision() {
+    const used = aiUsed.current;
+    return {
+      source: !used ? "typed" : used.score === Number(score) ? "used_ai" : "edited_ai",
+      aiScoreShownAt: shownAt.current,
+      aiScoreUsedAt: used?.at ?? null,
+    };
+  }
 
   async function suggest() {
     setSuggesting(true);
@@ -65,7 +96,7 @@ export default function OralGradeForm({
     }
     if (typeof data.aiSuggestedScore === "number") {
       setSuggestedScore(data.aiSuggestedScore);
-      setScore(data.aiSuggestedScore);
+      if (!measure) setScore(String(data.aiSuggestedScore));
     }
     if (typeof data.aiSummary === "string") {
       setSummary(data.aiSummary);
@@ -94,7 +125,8 @@ export default function OralGradeForm({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (score < 0 || score > 100) {
+    const value = Number(score);
+    if (score.trim() === "" || !(value >= 0 && value <= 100)) {
       setError("Điểm phải trong khoảng 0 — 100.");
       return;
     }
@@ -103,7 +135,7 @@ export default function OralGradeForm({
     const res = await fetch(apiUrl(`/api/exams/${examId}/oral-attempt/${attemptId}/evaluation`), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ score, notes: notes || undefined }),
+      body: JSON.stringify({ score: value, notes: notes || undefined, ...(measure && { decision: decision() }) }),
     });
     setSaving(false);
     if (!res.ok) {
@@ -169,15 +201,25 @@ export default function OralGradeForm({
               type="number"
               min={0}
               max={100}
-              step={1}
+              step="any"
               value={score}
-              onChange={(e) => setScore(Number(e.target.value))}
+              onChange={(e) => setScore(e.target.value)}
               className="w-20 rounded border border-default px-2 py-1.5 text-center text-lg font-bold"
               required
             />
             <span className="text-sm text-faint">/ 100</span>
           </span>
         </label>
+        {measure && suggestedScore !== null && (
+          <button
+            type="button"
+            onClick={applyAiScore}
+            className="mt-2 inline-flex items-center gap-1.5 rounded border border-violet-300 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-800 hover:bg-violet-100"
+          >
+            <Bot className="h-3.5 w-3.5" />
+            Dùng điểm AI ({suggestedScore})
+          </button>
+        )}
         <label className="mt-4 block">
           <span className="block text-sm font-semibold">Ghi chú cho sinh viên (tuỳ chọn)</span>
           <textarea

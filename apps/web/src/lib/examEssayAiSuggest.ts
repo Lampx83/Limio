@@ -40,8 +40,8 @@ const SYSTEM_PROMPT =
   "reasoning là nhận xét ngắn gọn dưới 120 từ, tiếng Việt, viết để có thể đưa thẳng cho người học đọc " +
   "(không nhắc tới việc chấm bằng AI).";
 
-async function defaultChat(): Promise<ExamEssayChatFn> {
-  const openai = await getOpenaiClient(); // ném Error("openai_not_configured") nếu thiếu khoá
+async function defaultChat(userId: string, answerId: string): Promise<ExamEssayChatFn> {
+  const openai = await getOpenaiClient({ feature: "exam_essay.suggest_grade", userId, refType: "exam_answer", refId: answerId }); // ném Error("openai_not_configured") nếu thiếu khoá
   return async (messages) => {
     // Trần đầu ra đủ chứa JSON điểm + lý do: trần thấp từng làm JSON bị cắt và điểm mất (sự cố chấm vấn đáp 28/11/2026).
     const completion = await openai.chat.completions.create({
@@ -88,7 +88,7 @@ export async function suggestForExamAnswer(
   const maxPoints = answer.question.points;
 
   // Lấy máy chủ chat TRƯỚC khi kiểm hạn mức để thiếu cấu hình báo đúng lỗi, rồi kiểm trần hệ thống + ví của người bấm.
-  const chat = opts.chat ?? (await defaultChat());
+  const chat = opts.chat ?? (await defaultChat(userId, answerId));
   // Gọi thẳng LLM nên phải tự kiểm hạn mức và tự ghi sổ (nếu không, token tiêu không hiện trong AiUsageLog).
   await assertWithinCaps(userId, prisma, "generator");
 

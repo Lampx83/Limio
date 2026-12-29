@@ -36,7 +36,7 @@ export type AssignmentAiSuggestResult =
  */
 export async function suggestForSubmission(userId: string, submissionId: string): Promise<AssignmentAiSuggestResult> {
   const ctx = await getSubmissionGradingContext(userId, submissionId);
-  const openai = await getOpenaiClient(); // ném Error("openai_not_configured") nếu thiếu khoá
+  const openai = await getOpenaiClient({ feature: "assignment.suggest_grade", userId, refType: "submission", refId: submissionId }); // ném Error("openai_not_configured") nếu thiếu khoá
   const row = await prisma.assignmentSubmission.findUnique({ where: { id: submissionId }, select: { updatedAt: true } });
   const submissionUpdatedAt = row?.updatedAt ?? new Date();
 
@@ -50,7 +50,7 @@ export async function suggestForSubmission(userId: string, submissionId: string)
           return null;
         },
         // Whisper vẫn là OpenAI (chat thì đã sang LLM tự host) nên cần key thật — lấy chậm, chỉ khi phải chuyển chữ.
-        transcribe: async () => openAiTranscriber(await getOpenaiClient({ needsOpenaiKey: true })),
+        transcribe: async () => openAiTranscriber(await getOpenaiClient({ needsOpenaiKey: true, feature: "assignment.suggest_grade", userId, refType: "submission", refId: submissionId })),
       });
       return r ? { ok: true, ...r } : { ok: false, reason: "silent" };
     } catch (e) {

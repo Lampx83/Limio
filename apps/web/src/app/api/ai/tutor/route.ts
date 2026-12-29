@@ -75,7 +75,7 @@ export async function POST(req: Request) {
     conversationId = conv.id;
   }
 
-  const openai = createOpenaiClient(openaiKey);
+  const openai = createOpenaiClient(openaiKey, { feature: "ai_tutor.chat", userId });
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({

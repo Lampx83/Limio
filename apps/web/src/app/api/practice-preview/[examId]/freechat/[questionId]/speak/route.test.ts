@@ -34,12 +34,12 @@ describe("POST /api/practice-preview/[examId]/freechat/[questionId]/speak", () =
   });
   it("không có ?frame: đọc lời mở đầu từ cấu hình", async () => {
     await call();
-    expect(speak).toHaveBeenCalledWith("What would you take?", "en");
+    expect(speak).toHaveBeenCalledWith("What would you take?", "en", expect.objectContaining({ feature: "practice_preview.freechat" }));
   });
   it("?frame=0: đọc mẫu câu từ cấu hình, chỗ trống thành quãng nghỉ", async () => {
     const res = await call("?frame=0");
     expect(res.status).toBe(200);
-    expect(speak).toHaveBeenCalledWith("I would take, because, .", "en");
+    expect(speak).toHaveBeenCalledWith("I would take, because, .", "en", expect.objectContaining({ feature: "practice_preview.freechat" }));
   });
   it("?frame sai (không phải số, ngoài khoảng, phiếu không có scaffold) → 404, không đọc", async () => {
     for (const q of ["?frame=abc", "?frame=-1", "?frame=2", "?frame=99"]) expect((await call(q)).status).toBe(404);

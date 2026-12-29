@@ -31,7 +31,7 @@ export async function POST(
     if (upload instanceof NextResponse) return upload;
     const stt = await transcribePreviewVoice(
       { userId, language: ctx.language, audio: { buffer: upload.buffer, mimeType: upload.mimeType } },
-      { openai: () => getOpenaiClient({ needsOpenaiKey: true }), transcribe: await resolveTranscriber(() => getOpenaiClient({ needsOpenaiKey: true })), normalizeText: simplifyChineseTranscript },
+      { openai: () => getOpenaiClient({ needsOpenaiKey: true, feature: "practice_preview.voice", userId }), transcribe: await resolveTranscriber((fallback) => getOpenaiClient({ needsOpenaiKey: true, feature: "practice_preview.voice", userId, fallback }), { feature: "practice_preview.voice", userId }), normalizeText: simplifyChineseTranscript },
     );
     return NextResponse.json({ text: stt.text, durationSec: stt.durationSec });
   } catch (e) {

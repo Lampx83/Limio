@@ -29,8 +29,8 @@ export async function POST(_req: Request, props: { params: Promise<{ id: string 
   try {
     const r = await requestSpeakingFeedback(userId, params.id, {
       // Lấy khách hàng AI CHẬM: bản cũ/lỗi điều kiện không đòi cấu hình AI.
-      openai: () => getOpenaiClient({ needsOpenaiKey: true }), // còn dùng Whisper khi chưa có dịch vụ phân tích tiếng nói hoặc dịch vụ lỗi
-      transcribe: await resolveTranscriber(() => getOpenaiClient({ needsOpenaiKey: true })),
+      openai: () => getOpenaiClient({ needsOpenaiKey: true, feature: "assignment.speaking_feedback", userId }), // còn dùng Whisper khi chưa có dịch vụ phân tích tiếng nói hoặc dịch vụ lỗi
+      transcribe: await resolveTranscriber((fallback) => getOpenaiClient({ needsOpenaiKey: true, feature: "assignment.speaking_feedback", userId, fallback }), { feature: "assignment.speaking_feedback", userId }),
       loadAudio: (url) => loadSubmissionAudio(url, userId),
     });
     return NextResponse.json(r, { status: r.reused ? 200 : 201 });

@@ -21,6 +21,8 @@ export interface NeuTtsConfig {
   /** Key của consumer trên Kong, gửi trong header `x-api-key` (key-auth của Kong). */
   apiKey: string;
   voice?: string;
+  /** Để tầng ngoài gắn nhật ký lượt gọi hoặc để thử. */
+  fetchImpl?: typeof fetch;
 }
 
 export class NeuTtsError extends Error {
@@ -49,7 +51,7 @@ export function neuTextToSpeech(config: NeuTtsConfig): TextToSpeechFn {
     for (const segment of segments) {
       let res: Response;
       try {
-        res = await fetch(url, {
+        res = await (config.fetchImpl ?? fetch)(url, {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-api-key": config.apiKey },
           body: JSON.stringify({ text: segment, voice, normalize: true }),

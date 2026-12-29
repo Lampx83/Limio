@@ -13,7 +13,7 @@ vi.mock("@feedbackme/core-feedback", async () => {
   const actual = await vi.importActual<typeof import("@feedbackme/core-feedback")>("@feedbackme/core-feedback");
   return { ...actual, transcribeRolePlayTurn: transcribe };
 });
-vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn(async () => ({})) }));
+vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn(async () => ({})), loggedFetch: () => fetch }));
 
 import { PracticeFeedbackError } from "@feedbackme/core-feedback";
 import { ExamError } from "@feedbackme/core-lms";

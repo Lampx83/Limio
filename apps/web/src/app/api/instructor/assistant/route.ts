@@ -70,7 +70,7 @@ export async function POST(req: Request) {
 
   let openai;
   try {
-    openai = await getOpenaiClient();
+    openai = await getOpenaiClient({ feature: "instructor_assistant.chat", userId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {
       await record("error", { errorCode: "openai_not_configured" });

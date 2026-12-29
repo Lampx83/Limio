@@ -5,6 +5,7 @@ import { ExamError, getOralEvaluation } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { formatDateTime } from "@/lib/datetime";
 import { apiUrl } from "@/lib/apiUrl";
+import { isResearchLogEnabled } from "@/lib/aiCallStore";
 import OralGradeForm from "./OralGradeForm";
 import OralRubricEditor from "../OralRubricEditor";
 
@@ -137,6 +138,7 @@ export default async function OralGradingDetailPage(
               view.evaluation?.status === "approved" ||
               view.evaluation?.status === "overridden"
             }
+            measure={isResearchLogEnabled()}
           />
         </div>
       </div>

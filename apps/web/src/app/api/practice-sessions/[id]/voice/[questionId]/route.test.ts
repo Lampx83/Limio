@@ -18,7 +18,7 @@ const put = vi.hoisted(() => vi.fn());
 const del = vi.hoisted(() => vi.fn());
 const storageFor = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/storage", () => ({ storageFor }));
-vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn(async () => ({})) }));
+vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn(async () => ({})), loggedFetch: () => fetch }));
 
 import { AiTutorError, PracticeFeedbackError } from "@feedbackme/core-feedback";
 import { ExamError } from "@feedbackme/core-lms";

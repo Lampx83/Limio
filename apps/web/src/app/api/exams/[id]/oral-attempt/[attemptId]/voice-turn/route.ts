@@ -1,5 +1,5 @@
 import { isOpenaiOverloaded } from "@/lib/openaiResilience";
-import { createOpenaiClient, openaiBusyResponse } from "@/lib/openaiClient";
+import { createOpenaiClient, openaiBusyResponse, loggedFetch } from "@/lib/openaiClient";
 import { NextResponse } from "next/server";
 import {
   AiTutorError,
@@ -8,10 +8,12 @@ import {
   openAiSpeechToText,
   isTtsProviderError,
   OpenAiVoiceError,
+  ORAL_EXAMINER_PROMPT_VERSION,
   runOralExamTurn,
 } from "@feedbackme/core-feedback";
 import { getIntegrationSecret, IntegrationError } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
+import { isResearchLogEnabled } from "@/lib/aiCallStore";
 import { requireUserId } from "@/lib/session";
 import { resolveTextToSpeech } from "@/lib/speechProvider";
 
@@ -70,7 +72,7 @@ export async function POST(
   if (!openaiKey) {
     return NextResponse.json({ error: "openai_not_configured" }, { status: 503 });
   }
-  const openai = createOpenaiClient(openaiKey);
+  const openai = createOpenaiClient(openaiKey, { feature: "oral_exam.turn", userId, refType: "exam_attempt", refId: params.attemptId, promptVersion: ORAL_EXAMINER_PROMPT_VERSION });
 
   let studentTranscript: string | null = null;
   if (audioFile instanceof File) {
@@ -98,10 +100,11 @@ export async function POST(
     turnResult = await runOralExamTurn({
       attemptId: params.attemptId,
       studentUserId: userId,
+      ...(isResearchLogEnabled() && { measure: { inputMode: "spoken" as const } }),
       studentMessage: studentTranscript,
       forceEnd,
       computeChat: openAiChatCompute(openai),
-      computeEmbed: getEmbedCompute(),
+      computeEmbed: getEmbedCompute(loggedFetch({ feature: "oral_exam.turn", userId, refType: "exam_attempt", refId: params.attemptId, promptVersion: ORAL_EXAMINER_PROMPT_VERSION })),
     });
   } catch (e) {
     if (isOpenaiOverloaded(e)) return openaiBusyResponse();
@@ -114,7 +117,7 @@ export async function POST(
   let audioChunks: string[] = [];
   let contentType = "audio/mpeg";
   try {
-    const tts = await (await resolveTextToSpeech(openai, attempt.exam.language))(turnResult.assistantContent);
+    const tts = await (await resolveTextToSpeech(openai, attempt.exam.language, { feature: "oral_exam.turn", userId, refType: "exam_attempt", refId: params.attemptId, promptVersion: ORAL_EXAMINER_PROMPT_VERSION }))(turnResult.assistantContent);
     audioChunks = tts.audioChunks.map((b) => b.toString("base64"));
     contentType = tts.contentType;
   } catch (e) {

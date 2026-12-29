@@ -1,5 +1,6 @@
 import type OpenAI from "openai";
-import { createOpenaiClient, getChatOnlyApiKey } from "@/lib/openaiClient";
+import type { AiCallContext } from "@/lib/aiCallLog";
+import { createOpenaiClient, getChatOnlyApiKey, loggedFetch } from "@/lib/openaiClient";
 import { embedMaterial, getEmbedCompute, type EmbedComputeFn } from "@feedbackme/core-feedback";
 import { IntegrationError } from "@feedbackme/core-lms";
 
@@ -11,7 +12,7 @@ import { IntegrationError } from "@feedbackme/core-lms";
  * "openai_not_configured" (không có gì để hỏi). Giọng nói (Whisper/TTS) KHÔNG đi qua đây — luôn cần key
  * OpenAI thật.
  */
-export async function getOralExamTextAi(): Promise<{
+export async function getOralExamTextAi(ctx: AiCallContext): Promise<{
   openai: OpenAI;
   computeEmbed: EmbedComputeFn | null;
 }> {
@@ -24,7 +25,7 @@ export async function getOralExamTextAi(): Promise<{
     }
     throw e;
   }
-  return { openai: createOpenaiClient(key), computeEmbed: getEmbedCompute() };
+  return { openai: createOpenaiClient(key, ctx), computeEmbed: getEmbedCompute(loggedFetch(ctx)) };
 }
 
 /**
@@ -39,7 +40,7 @@ export async function getOralExamTextAi(): Promise<{
  */
 export async function tryEmbedMaterial(userId: string, materialId: string): Promise<boolean> {
   try {
-    const { computeEmbed } = await getOralExamTextAi();
+    const { computeEmbed } = await getOralExamTextAi({ feature: "oral_exam.embed_material", userId, refType: "oral_material", refId: materialId });
     const r = await embedMaterial(userId, materialId, computeEmbed);
     return !r.skipped;
   } catch {

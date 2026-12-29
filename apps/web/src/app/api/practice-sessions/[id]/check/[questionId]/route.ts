@@ -77,7 +77,7 @@ async function essayFeedback(
       questionId,
       {
         // Lấy khách hàng AI chậm: bản cũ (cùng đầu vào) không đòi cấu hình AI.
-        openai: () => getOpenaiClient(),
+        openai: () => getOpenaiClient({ feature: "practice.essay_feedback", userId }),
       },
       { feedbackLanguage },
     );

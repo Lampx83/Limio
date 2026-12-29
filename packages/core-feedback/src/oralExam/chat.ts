@@ -13,6 +13,8 @@ export interface ChatComputeResult {
   content: string;
   inputTokens: number;
   outputTokens: number;
+  /** Mô hình máy chủ báo đã trả lời; thiếu = máy chủ không báo. */
+  model?: string;
 }
 
 /** Nhận lịch sử hội thoại (system + turns), trả về nội dung + token dùng. */
@@ -45,6 +47,7 @@ export function openAiChatCompute(
     let content = "";
     let inputTokens = 0;
     let outputTokens = 0;
+    let served: string | undefined;
     const stream = await openai.chat.completions.create({
       model,
       messages,
@@ -54,6 +57,7 @@ export function openAiChatCompute(
       max_tokens: opts.maxTokens ?? EXAMINER_MAX_OUTPUT_TOKENS,
     });
     for await (const chunk of stream) {
+      served ??= chunk.model || undefined;
       const delta = chunk.choices[0]?.delta?.content ?? "";
       if (delta) {
         content += delta;
@@ -64,6 +68,6 @@ export function openAiChatCompute(
         outputTokens = chunk.usage.completion_tokens ?? 0;
       }
     }
-    return { content, inputTokens, outputTokens };
+    return { content, inputTokens, outputTokens, model: served };
   };
 }

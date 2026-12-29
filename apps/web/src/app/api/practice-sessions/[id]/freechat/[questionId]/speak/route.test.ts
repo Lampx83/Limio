@@ -35,7 +35,7 @@ describe("POST /api/practice-sessions/[id]/freechat/[questionId]/speak", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ speech: { audioChunks: ["QUJD"], contentType: "audio/mpeg" } });
     expect(opening).toHaveBeenCalledWith({ userId: "u1", sessionId: "s1", questionId: "q1" });
-    expect(speak).toHaveBeenCalledWith("What would you take?", "en");
+    expect(speak).toHaveBeenCalledWith("What would you take?", "en", expect.objectContaining({ feature: "practice.freechat" }));
   });
 
   it("đọc lỗi → 200 với speech null (vẫn có chữ)", async () => {
@@ -62,7 +62,7 @@ describe("POST /api/practice-sessions/[id]/freechat/[questionId]/speak", () => {
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual({ speech: { audioChunks: ["QUJD"], contentType: "audio/mpeg" } });
       expect(frame).toHaveBeenCalledWith({ userId: "u1", sessionId: "s1", questionId: "q1", frame: 1 });
-      expect(speak).toHaveBeenCalledWith("I prefer, because, .", "en");
+      expect(speak).toHaveBeenCalledWith("I prefer, because, .", "en", expect.objectContaining({ feature: "practice.freechat" }));
       expect(opening).not.toHaveBeenCalled();
     });
     it("chỉ số không phải số nguyên nhỏ (chữ, âm, thập phân, quá dài, rỗng) → 404, không đọc", async () => {

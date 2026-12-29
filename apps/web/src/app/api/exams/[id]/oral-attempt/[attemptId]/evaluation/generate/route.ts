@@ -3,10 +3,12 @@ import { NextResponse } from "next/server";
 import {
   AiTutorError,
   GRADING_MAX_OUTPUT_TOKENS,
+  ORAL_GRADING_PROMPT_VERSION,
   generateOralExamEvaluation,
   openAiChatCompute,
 } from "@feedbackme/core-feedback";
 import { IntegrationError, getOralEvaluation } from "@feedbackme/core-lms";
+import { isResearchLogEnabled } from "@/lib/aiCallStore";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 
@@ -48,8 +50,10 @@ export async function POST(
   }
 
   try {
-    const openai = createOpenaiClient(openaiKey);
-    const r = await generateOralExamEvaluation(userId, params.attemptId, openAiChatCompute(openai, undefined, { maxTokens: GRADING_MAX_OUTPUT_TOKENS }));
+    const openai = createOpenaiClient(openaiKey, { feature: "oral_exam.grade", userId, refType: "exam_attempt", refId: params.attemptId, promptVersion: ORAL_GRADING_PROMPT_VERSION });
+    const r = await generateOralExamEvaluation(userId, params.attemptId, openAiChatCompute(openai, undefined, { maxTokens: GRADING_MAX_OUTPUT_TOKENS }), undefined, {
+      measure: isResearchLogEnabled(),
+    });
     return NextResponse.json(r);
   } catch (e) {
     if (e instanceof AiTutorError) {

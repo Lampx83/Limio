@@ -35,7 +35,7 @@ export async function POST(_req: Request, props: { params: Promise<{ draftId: st
 
   let openai;
   try {
-    openai = await getOpenaiClient();
+    openai = await getOpenaiClient({ feature: "lesson_writer.write", userId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {
       return NextResponse.json({ error: "openai_not_configured" }, { status: 503 });

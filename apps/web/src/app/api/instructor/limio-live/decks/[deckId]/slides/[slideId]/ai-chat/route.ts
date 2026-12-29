@@ -53,7 +53,7 @@ export async function POST(
 
   let openai;
   try {
-    openai = await getOpenaiClient();
+    openai = await getOpenaiClient({ feature: "live.slide_chat", userId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") return json({ error: "openai_not_configured" }, 503);
     throw e;
