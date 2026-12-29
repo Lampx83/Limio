@@ -16,6 +16,7 @@ import {
 import { ATTRIBUTION_COOKIE } from "@/lib/growth/attribution";
 import { recordAcquisitionTouch } from "@/lib/growth/touchStore";
 import { throttledLogin } from "@/lib/loginThrottle";
+import { isSessionLocked } from "@/lib/sessionLock";
 import { clientIp } from "@/lib/rate-limit";
 
 /** Sai mật khẩu quá nhiều lần — `code` tới client qua kết quả `signIn()`. */
@@ -189,6 +190,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.userId = user.id;
         token.isEmailVerified = (user as { isEmailVerified?: boolean }).isEmailVerified ?? false;
       }
+      // null = NextAuth xoá cookie phiên: tài khoản bị khoá thì phiên đang mở cũng hết hiệu lực.
+      if (token.userId && (await isSessionLocked(token.userId as string))) return null;
       if (token.userId) touchLastAccess(token.userId as string);
       const shouldRefreshRoles = Boolean(user) || trigger === "update" || token.roles === undefined;
       if (shouldRefreshRoles && token.userId) {

@@ -9,6 +9,7 @@ import {
   type DbClient,
 } from "./tokens";
 import { buildResetUrl } from "./email";
+import { isSignInLocked } from "./signInLock";
 import { sendTemplatedEmail } from "../email/templates";
 
 export const ResetRequestInput = z.object({
@@ -36,9 +37,9 @@ export async function requestPasswordReset(
 
   const user = await db.user.findUnique({
     where: { email: parsed.data.email },
-    select: { id: true, email: true, displayName: true, organizationId: true },
+    select: { id: true, email: true, displayName: true, organizationId: true, signInLockedAt: true },
   });
-  if (!user) return;
+  if (!user || user.signInLockedAt) return;
 
   const issued = await issueToken(user.id, "password_reset", db);
   const url = buildResetUrl(baseUrl, issued.raw);
@@ -64,7 +65,7 @@ export async function resetPassword(
   if (!parsed.success) throw new ResetError("validation_failed");
 
   const token = await findValidToken(parsed.data.token, "password_reset", db);
-  if (!token) throw new ResetError("invalid_or_expired_token");
+  if (!token || (await isSignInLocked(token.userId, db))) throw new ResetError("invalid_or_expired_token");
 
   const won = await consumeToken(token.id, db);
   if (!won) throw new ResetError("invalid_or_expired_token");

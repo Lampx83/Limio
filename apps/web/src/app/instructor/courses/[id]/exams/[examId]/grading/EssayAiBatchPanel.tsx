@@ -65,6 +65,7 @@ const APPLY_SKIP_TEXT: Record<string, string> = {
   no_suggestion: "chưa có đề xuất",
   already_graded: "đã được chốt",
   stale_rubric: "đề xuất chấm theo rubric cũ",
+  suspected_instruction: "có câu nhắn người chấm, cần chấm riêng",
   failed: "không chốt được",
 };
 

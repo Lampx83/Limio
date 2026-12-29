@@ -60,6 +60,7 @@ export async function runAiGradeBatch(batchId: string): Promise<AiGradeBatchJobR
         readSources: r.read,
         unread: r.unread,
         truncated: s.truncated ?? null,
+        suspectedInstruction: s.suspectedInstruction,
         tokensUsed: s.tokensUsed,
         basedOnSubmissionUpdatedAt: r.submissionUpdatedAt,
       });

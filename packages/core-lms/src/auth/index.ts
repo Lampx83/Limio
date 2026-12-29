@@ -1,6 +1,7 @@
 export * from "./tokens";
 export * from "./register";
 export * from "./login";
+export * from "./signInLock";
 export * from "./verify";
 export * from "./reset";
 export * from "./password";

@@ -1,6 +1,7 @@
 import { prisma } from "@feedbackme/db";
 import { extractMaterialText, getSubmissionGradingContext } from "@feedbackme/core-lms";
 import {
+  ASSIGNMENT_GRADING_PROMPT_VERSION,
   MAX_AUDIO_BYTES,
   SpeakingFeedbackError,
   ensureTranscriptForGrading,
@@ -36,7 +37,7 @@ export type AssignmentAiSuggestResult =
  */
 export async function suggestForSubmission(userId: string, submissionId: string): Promise<AssignmentAiSuggestResult> {
   const ctx = await getSubmissionGradingContext(userId, submissionId);
-  const openai = await getOpenaiClient({ feature: "assignment.suggest_grade", userId, refType: "submission", refId: submissionId }); // ném Error("openai_not_configured") nếu thiếu khoá
+  const openai = await getOpenaiClient({ feature: "assignment.suggest_grade", userId, refType: "submission", refId: submissionId, promptVersion: ASSIGNMENT_GRADING_PROMPT_VERSION }); // ném Error("openai_not_configured") nếu thiếu khoá
   const row = await prisma.assignmentSubmission.findUnique({ where: { id: submissionId }, select: { updatedAt: true } });
   const submissionUpdatedAt = row?.updatedAt ?? new Date();
 

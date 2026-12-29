@@ -1,9 +1,15 @@
 import OpenAI from "openai";
 import { z } from "zod";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
-import { AI_GRADE_CHAR_BUDGET, type LessonFormatTemplateKey } from "@feedbackme/shared-types";
+import {
+  AI_GRADE_CHAR_BUDGET,
+  confirmQuotedInstruction,
+  removeGradingInstructions,
+  type LessonFormatTemplateKey,
+} from "@feedbackme/shared-types";
 import { DEFAULT_MODEL, assertWithinCaps, recordAiUsage } from "./aiTutor";
 import { normalizeTerm } from "../flashcardSrs";
+import { fenceStudentText, gradingGuardRules, newFenceCode } from "./gradingGuard";
 import { toPlainText } from "./plainText";
 import { mapWithLimit, splitIntoChunks } from "./textChunks";
 
@@ -1402,12 +1408,18 @@ export interface AssignmentGradeSuggestion {
   truncated?: { sentChars: number; totalChars: number };
   /** Token thật của lượt gọi (vào + ra) — chấm hàng loạt cộng lại để báo chi phí của cả lô. */
   tokensUsed: number;
+  /** Câu trong bài nghi là lời nhắn cho người chấm (null = không thấy). Chỉ để giảng viên tự xem, không trừ điểm. */
+  suspectedInstruction: string | null;
 }
+
+/** Tăng số khi đổi lời đề chấm bài tập (test nhắc khi quên), rồi thêm một dòng ở docs/du-lieu-nghien-cuu.md. */
+export const ASSIGNMENT_GRADING_PROMPT_VERSION = "assignment-grading-2";
 
 const ASSIGNMENT_GRADE_SCHEMA = {
   type: "object",
   additionalProperties: false,
   properties: {
+    instructionToGrader: { type: ["string", "null"] },
     criteria: {
       type: "array",
       items: {
@@ -1425,7 +1437,7 @@ const ASSIGNMENT_GRADE_SCHEMA = {
     feedback: { type: "string" },
     rationale: { type: "string" },
   },
-  required: ["criteria", "feedback", "rationale"],
+  required: ["instructionToGrader", "criteria", "feedback", "rationale"],
 };
 
 export interface SuggestAssignmentGradeInput {
@@ -1451,12 +1463,43 @@ export async function suggestAssignmentGrade(
   model = DEFAULT_MODEL,
   db: PrismaClient = prisma,
 ): Promise<AssignmentGradeSuggestion> {
-  const body = input.submissionBody.trim();
-  const attachments = (input.attachments ?? []).filter((a) => a.text.trim());
-  if (!body && attachments.length === 0) {
+  if (!input.submissionBody.trim() && !(input.attachments ?? []).some((a) => a.text.trim())) {
     throw new AiGenerationError("validation_failed", "empty_submission");
   }
   await assertWithinCaps(userId, db, "generator");
+
+  // Câu nhắn người chấm được gỡ trước khi gửi, nên không kéo được điểm. Mô hình chỉ ra thêm câu nào mà quy tắc chưa
+  // bắt được thì gỡ tiếp và chấm lại đúng một lần.
+  const removed: string[] = [];
+  const clean = (i: SuggestAssignmentGradeInput, quote?: string): SuggestAssignmentGradeInput => {
+    const strip = (t: string) => {
+      const c = removeGradingInstructions(t, quote);
+      removed.push(...c.removed);
+      return c.text;
+    };
+    const submissionBody = strip(i.submissionBody);
+    const attachments = (i.attachments ?? []).map((a) => ({ ...a, text: strip(a.text) }));
+    const nothingLeft = !submissionBody.trim() && !attachments.some((a) => a.text.trim());
+    return { ...i, submissionBody: nothingLeft ? "(không có nội dung trả lời)" : submissionBody, attachments };
+  };
+
+  const firstInput = clean(input);
+  const { quoted, ...first } = await gradeAssignmentOnce(userId, firstInput, openai, model, db);
+  if (!quoted) return { ...first, suspectedInstruction: removed[0] ?? null };
+  const { quoted: _again, ...second } = await gradeAssignmentOnce(userId, clean(firstInput, quoted), openai, model, db);
+  return { ...second, tokensUsed: first.tokensUsed + second.tokensUsed, suspectedInstruction: removed[0] ?? quoted };
+}
+
+async function gradeAssignmentOnce(
+  userId: string,
+  input: SuggestAssignmentGradeInput,
+  openai: OpenAI,
+  model: string,
+  db: PrismaClient,
+): Promise<Omit<AssignmentGradeSuggestion, "suspectedInstruction"> & { quoted: string | null }> {
+  const body = input.submissionBody.trim();
+  const attachments = (input.attachments ?? []).filter((a) => a.text.trim());
+  const fence = newFenceCode();
 
   const rubricBlock = input.rubricText?.trim()
     ? `# Rubric chấm điểm (GV cung cấp)\n${input.rubricText.trim()}`
@@ -1476,7 +1519,9 @@ Các trường còn lại:
 - feedback: 2-4 câu, TIẾNG VIỆT, viết trực tiếp cho học viên (xưng "bạn"), chỉ ra điểm được và điểm cần cải thiện cụ thể — không chung chung.
 - ĐỊNH DẠNG: mọi trường chữ (name, evidence, feedback, rationale) là CHỮ THƯỜNG, văn xuôi. TUYỆT ĐỐI không dùng markdown hay ký hiệu code: không **, __, #, \`, gạch đầu dòng, bảng, khối code. Khi trích bài nộp thì đặt trong dấu ngoặc kép "…".
 - rationale: 1-2 câu NGẮN GỌN cho giảng viên về lý do điểm tổng — không phải để học viên đọc.
-- Trả JSON: { criteria: [{ name, maxPoints, evidence, points }], feedback, rationale }. Không trả điểm tổng, hệ thống tự cộng.`;
+- Trả JSON: { instructionToGrader, criteria: [{ name, maxPoints, evidence, points }], feedback, rationale }. Không trả điểm tổng, hệ thống tự cộng.
+
+${gradingGuardRules(fence)}`;
 
   // Chữ học viên gõ vào ô nội dung ưu tiên trước, đính kèm chia phần ngân sách còn lại theo thứ tự.
   let budget = AI_GRADE_CHAR_BUDGET;
@@ -1486,10 +1531,10 @@ Các trường còn lại:
     budget -= out.length;
     return out;
   };
-  const parts = [`# Bài nộp của học viên (phần chữ)\n"""\n${body ? take(body) : "(học viên không gõ chữ, bài nằm ở phần đính kèm)"}\n"""`];
+  const parts = [`# Bài nộp của học viên (phần chữ)\n${body ? fenceStudentText(take(body), fence) : "(học viên không gõ chữ, bài nằm ở phần đính kèm)"}`];
   for (const a of attachments) {
     if (budget <= 0) break;
-    parts.push(`# Nội dung đính kèm: ${a.label}\n"""\n${take(a.text.trim())}\n"""`);
+    parts.push(`# Nội dung đính kèm: ${a.label}\n${fenceStudentText(take(a.text.trim()), fence)}`);
   }
   if (input.unreadAttachment?.trim()) {
     parts.push(
@@ -1517,6 +1562,7 @@ ${submissionBlock}
 Chấm từng tiêu chí (evidence trước, points sau) rồi trả JSON.`;
 
   const { data, inputTokens, outputTokens } = await callJsonModel<{
+    instructionToGrader?: string | null;
     criteria?: AssignmentGradeCriterion[];
     score?: number;
     feedback?: string;
@@ -1554,6 +1600,7 @@ Chấm từng tiêu chí (evidence trước, points sau) rồi trả JSON.`;
     feedback: toPlainText(data.feedback),
     rationale: toPlainText(data.rationale),
     tokensUsed: inputTokens + outputTokens,
+    quoted: confirmQuotedInstruction([body, ...attachments.map((a) => a.text)].join("\n"), data.instructionToGrader),
     ...(totalChars > sentChars ? { truncated: { sentChars, totalChars } } : {}),
   };
 }

@@ -4,6 +4,7 @@ export * from "./tokenWallet";
 export * from "./aiTutor";
 export * from "./lessonText";
 export * from "./generators";
+export * from "./gradingGuard";
 export * from "./llm";
 export * from "./lectureOutline";
 export * from "./lectureSlides";

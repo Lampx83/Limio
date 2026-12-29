@@ -60,6 +60,9 @@ model User {
   // Lần cuối user truy cập hệ thống (có phiên đăng nhập hợp lệ). Ghi có
   // throttle ở auth.ts jwt callback nên chỉ chính xác trong ~5 phút.
   lastAccessAt                DateTime?
+  // Khoá đăng nhập: không đăng nhập, không đặt lại mật khẩu được, phiên đang mở bị huỷ trong khoảng một phút. Tài khoản và
+  // dữ liệu còn nguyên; đặt lại null là mở. Null = bình thường.
+  signInLockedAt              DateTime?
   createdAt                   DateTime  @default(now())
   updatedAt                   DateTime  @updatedAt
 
@@ -2063,6 +2066,8 @@ model AssignmentAiGradeSuggestion {
   unread       Json?
   /// { sentChars, totalChars } khi bài dài hơn ngân sách AI.
   truncated    Json?
+  /// Câu trong bài nghi là lời nhắn cho người chấm. Có thì bài không được chốt hàng loạt; không bao giờ trừ điểm.
+  suspectedInstruction String? @db.Text
   tokensUsed   Int?
   /// `AssignmentSubmission.updatedAt` lúc gợi ý; bài sửa sau mốc này thì gợi ý đã cũ.
   basedOnSubmissionUpdatedAt DateTime
@@ -2181,6 +2186,8 @@ model ExamAnswerAiSuggestion {
   /// Băm rubric lúc AI chấm; khác băm rubric hiện tại thì đề xuất đã cũ.
   rubricHash     String
   hadRubric      Boolean  @default(false)
+  /// Câu trong bài nghi là lời nhắn cho người chấm. Có thì bài không được chốt hàng loạt; không bao giờ trừ điểm.
+  suspectedInstruction String? @db.Text
   tokensUsed     Int?
   batchId        String?
   createdAt      DateTime @default(now())
