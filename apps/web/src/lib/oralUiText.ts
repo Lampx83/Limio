@@ -46,6 +46,8 @@ export interface OralUiText {
   placeholderWaiting: string;
   /** Câu hệ thống gửi thay SV khi hết giờ mà ô nhập còn trống — đi vào bản ghi buổi thi. */
   expiredAnswer: string;
+  /** Báo cho SV khi giảng viên cộng giờ giữa buổi. */
+  extended: (min: number) => string;
   errorPrefix: (code: string) => string;
   previewNoOpenAi: string;
   errors: Record<string, string>;
@@ -128,6 +130,7 @@ const vi: OralUiText = {
   placeholderAiSpeaking: "AI đang nói — bạn có thể gõ sẵn câu trả lời…",
   placeholderWaiting: "Đợi câu hỏi từ AI giám khảo…",
   expiredAnswer: "(Đã hết giờ, không kịp trả lời.)",
+  extended: (min) => `Thầy/cô đã cộng thêm ${min} phút`,
   errorPrefix: (code) => `Lỗi: ${code}`,
   previewNoOpenAi:
     "Hệ thống chưa cấu hình khoá OpenAI nên AI chưa hỏi được — thêm khoá ở phần tích hợp của quản trị rồi thử lại.",
@@ -239,6 +242,7 @@ const en: OralUiText = {
   placeholderAiSpeaking: "The AI is speaking — you can start typing your answer…",
   placeholderWaiting: "Waiting for the examiner’s question…",
   expiredAnswer: "(Time is up; no time to answer.)",
+  extended: (min) => `Your teacher added ${min} minutes`,
   errorPrefix: (code) => `Error: ${code}`,
   previewNoOpenAi:
     "No OpenAI key is configured, so the AI can’t ask questions yet — add a key in the admin integrations page and try again.",

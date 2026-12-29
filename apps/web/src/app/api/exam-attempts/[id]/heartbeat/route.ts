@@ -143,3 +143,25 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
     ...(section ? { section } : {}),
   });
 }
+
+/**
+ * Đọc hạn làm bài hiện tại, không qua giới hạn nhịp của POST. Phòng vấn đáp gọi đúng lúc đồng hồ
+ * về 0 để không kết thúc nhầm khi giảng viên vừa cộng giờ.
+ */
+export async function GET(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  const subject = await requireExamSubject(params.id);
+  if (!subject)
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const cur = await prisma.examAttempt.findUnique({
+    where: { id: params.id },
+    select: { status: true, durationSec: true, userId: true, candidateId: true },
+  });
+  const mine =
+    cur !== null &&
+    (subject.kind === "user"
+      ? cur.userId === subject.userId
+      : cur.candidateId === subject.candidateId);
+  if (!mine) return NextResponse.json({ error: "not_found" }, { status: 404 });
+  return NextResponse.json({ ok: true, status: cur.status, durationSec: cur.durationSec });
+}

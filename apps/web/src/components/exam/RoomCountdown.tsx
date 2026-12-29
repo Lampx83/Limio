@@ -42,6 +42,11 @@ export default function RoomCountdown({
   const warned = useRef(new Set<number>());
 
   useEffect(() => {
+    // Hạn mới (giảng viên cộng giờ): bỏ dòng báo cũ, các mốc đã qua theo hạn cũ được báo lại.
+    const left = compute();
+    setRemainingSec(left);
+    setToast(null);
+    for (const mark of warned.current) if (mark < left) warned.current.delete(mark);
     let toastTimer: ReturnType<typeof setTimeout> | null = null;
     const t = setInterval(() => {
       const r = Math.max(0, Math.floor((deadlineEpoch - (Date.now() + clockSkewMs)) / 1000));

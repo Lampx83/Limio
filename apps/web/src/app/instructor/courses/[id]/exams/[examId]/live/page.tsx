@@ -98,6 +98,13 @@ export default async function ExamLiveDashboardPage(
         a.lastHeartbeatAt?.getTime() ?? a.submittedAt?.getTime() ?? a.startedAt.getTime(),
     }));
 
+    // Thời lượng thật của mỗi lượt đặt lúc mở buổi (tab "Tổ chức thi"), đè lên mặc định của đề.
+    const oralRun = await prisma.examSession.findFirst({
+      where: { examId: exam.id },
+      orderBy: [{ opensAt: "asc" }, { createdAt: "asc" }],
+      select: { durationOverrideMin: true },
+    });
+
     return (
       <main>
         <Link
@@ -117,7 +124,7 @@ export default async function ExamLiveDashboardPage(
             </p>
           </div>
           <span className="rounded bg-slate-100 px-2 py-1 text-xs text-slate-700">
-            Thời lượng: {exam.durationMin} phút
+            Thời lượng: {oralRun?.durationOverrideMin ?? exam.durationMin} phút
           </span>
         </div>
         <OralLiveDashboard courseId={params.id} examId={exam.id} initial={initial} />

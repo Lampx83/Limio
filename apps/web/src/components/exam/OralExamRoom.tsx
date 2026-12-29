@@ -11,6 +11,7 @@ import SafeHtml from "@/components/SafeHtml";
 import FullscreenGate from "./FullscreenGate";
 import InRoomConfirm from "./InRoomConfirm";
 import RoomCountdown from "./RoomCountdown";
+import { useOralClock } from "./useOralClock";
 import { useVisualViewport } from "@/hooks/useVisualViewport";
 import { useStoredFlag } from "@/hooks/useStoredFlag";
 import TabBlurWarning from "./TabBlurWarning";
@@ -65,7 +66,7 @@ export default function OralExamRoom({
   examTitle,
   courseTitle,
   startedAt,
-  durationSec,
+  durationSec: initialDurationSec,
   serverNow,
   initialTurns,
   submittedUrl,
@@ -112,6 +113,19 @@ export default function OralExamRoom({
   const liveRef = useRef({ turns, ended, input, streaming });
   liveRef.current = { turns, ended, input, streaming };
 
+  // Được cộng giờ sau khi đồng hồ cũ đã về 0 (vd mất mạng đúng lúc đó): mở lại phòng thi.
+  const expiredRef = useRef(false);
+  const clock = useOralClock({
+    attemptId,
+    initialDurationSec,
+    disabled: preview,
+    onExtended: () => {
+      if (!expiredRef.current) return;
+      expiredRef.current = false;
+      setIsEnding(false);
+    },
+  });
+  const durationSec = clock.durationSec;
   const clockSkewMs = useMemo(
     () => new Date(serverNow).getTime() - Date.now(),
     [serverNow],
@@ -271,33 +285,16 @@ export default function OralExamRoom({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started]);
 
-  // A6.5 — Heartbeat cho dashboard giám thị realtime (cùng endpoint/nhịp thi
-  // viết đang dùng — generic theo attemptId, không cần sửa gì bên đó).
-  useEffect(() => {
-    if (preview) return; // bản thử không có lượt thi để báo nhịp
-    let cancelled = false;
-    const ping = () => {
-      fetch(apiUrl(`/api/exam-attempts/${attemptId}/heartbeat`), {
-        method: "POST",
-      }).catch(() => undefined);
-    };
-    ping();
-    const t = setInterval(() => {
-      if (!cancelled) ping();
-    }, 10_000);
-    return () => {
-      cancelled = true;
-      clearInterval(t);
-    };
-  }, [attemptId, preview]);
-
   // Hết giờ giữa chừng: gửi nốt câu trả lời đang gõ dở (hoặc một câu báo hết giờ) để buổi thi được đóng
   // đúng qua runOralExamTurn, thay vì treo mãi ở in_progress. Chỉ làm khi đã có ít nhất 1 câu hỏi và chưa
   // đang chờ 1 lượt khác chạy (turns rỗng/đang streaming nghĩa là lượt mở màn còn đang chạy/lỗi — không có
   // gì hợp lệ để gửi kèm).
-  const handleExpire = () => {
+  const handleExpire = async () => {
+    // Giảng viên có thể vừa cộng giờ ở vài giây cuối, chưa tới nhịp tim kế tiếp.
+    if (await clock.refresh()) return;
     const live = liveRef.current;
     if (!live.ended && !live.streaming && live.turns.length > 0) {
+      expiredRef.current = true;
       setIsEnding(true);
       const finalMessage = live.input.trim() || t.expiredAnswer;
       setInput("");
@@ -512,6 +509,15 @@ export default function OralExamRoom({
             {avatarIsHidden ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
             <span className="hidden sm:inline">{avatarIsHidden ? t.showExaminerShort : t.hideExaminerShort}</span>
           </button>
+          {clock.addedMinutes !== null && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="pointer-events-none fixed left-1/2 top-28 z-[55] w-max max-w-[90vw] -translate-x-1/2 rounded-full bg-emerald-700 px-4 py-2 text-sm font-semibold text-white shadow-lg"
+            >
+              {t.extended(clock.addedMinutes)}
+            </div>
+          )}
           <RoomCountdown
             deadlineEpoch={deadlineEpoch}
             clockSkewMs={clockSkewMs}

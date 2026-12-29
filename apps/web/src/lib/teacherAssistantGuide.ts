@@ -501,6 +501,17 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "van-dap-cong-gio",
+    title: "Cộng giờ cho buổi vấn đáp AI đang thi",
+    keywords: ["cộng giờ", "thêm giờ", "gia hạn vấn đáp", "thêm thời gian", "hết giờ vấn đáp", "live vấn đáp"],
+    destinationIds: ["oral_exams"],
+    body: `Đang thi mà sinh viên cần thêm giờ thì mở đề vấn đáp rồi bấm "Live" ở đầu trang. Trên thẻ của từng sinh viên đang thi có "Cộng giờ:" với "+2p", "+5p", "+10p"; đầu trang có "Cộng giờ cho cả lớp đang thi (n)" với "+2 phút", "+5 phút", "+10 phút". Mỗi lần bấm đều hỏi xác nhận và cộng được nhiều lần. Đồng hồ của sinh viên tự tăng trong khoảng 10 giây, không phải tải lại trang. Lượt đã nộp hoặc đã hết giờ thì không cộng được và không mở lại được. Sinh viên vào thi sau dùng "Thời lượng mỗi lượt thi" đặt ở tab "Tổ chức thi".`,
+    useCases: [
+      `Giữa buổi vấn đáp mạng phòng máy chập chờn, thầy/cô mở trang Live và cộng thêm năm phút cho cả lớp đang thi.`,
+      `Một sinh viên bị hỏng micro phải đổi máy, thầy/cô cộng giờ riêng cho em ấy trên thẻ ở trang Live.`,
+    ],
+  },
+  {
     id: "dau-truong",
     title: "Đấu trường",
     keywords: ["đấu trường", "tournament", "cuộc thi", "xếp hạng", "thi đua", "nhiệm vụ", "nộp muộn", "đội"],

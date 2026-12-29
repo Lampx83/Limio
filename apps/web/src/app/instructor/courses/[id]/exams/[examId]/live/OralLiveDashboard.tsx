@@ -3,6 +3,8 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
+import { ORAL_EXTENSION_MINUTES } from "@feedbackme/shared-types";
+import { apiUrl } from "@/lib/apiUrl";
 
 export type OralAttemptLive = {
   attemptId: string;
@@ -28,6 +30,7 @@ type Event =
   | { type: "attempt.answered"; attemptId: string; questionId: string; at: number }
   | { type: "attempt.incident"; attemptId: string; incidentType: string; incidentCount: number; at: number }
   | { type: "attempt.status"; attemptId: string; status: OralAttemptLive["status"]; at: number }
+  | { type: "attempt.extended"; attemptId: string; newExpiresAt: number }
   | { type: "ping" };
 
 const STATUS_LABEL: Record<OralAttemptLive["status"], string> = {
@@ -47,6 +50,14 @@ const STATUS_TONE: Record<OralAttemptLive["status"], string> = {
 
 const NowContext = createContext(0);
 const useNow = () => useContext(NowContext);
+
+const EXTEND_ERRORS: Record<string, string> = {
+  attempt_not_in_progress: "sinh viên đã nộp hoặc đã hết giờ.",
+  forbidden: "bạn không có quyền sửa đề này.",
+};
+
+/** `attemptId` null = mọi sinh viên đang thi. */
+type Extend = (minutes: number, target: { attemptId: string; name: string } | null) => void;
 
 function normalize(a: WireAttempt): OralAttemptLive {
   const { answeredQuestionIds, ...rest } = a;
@@ -71,6 +82,8 @@ export default function OralLiveDashboard({
   const [filter, setFilter] = useState<Filter>("all");
   const [now, setNow] = useState(() => Date.now());
   const esRef = useRef<EventSource | null>(null);
+  const [extending, setExtending] = useState(false);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1_000);
@@ -99,6 +112,9 @@ export default function OralLiveDashboard({
         }
         const cur = prev[ev.attemptId];
         if (!cur) return prev;
+        if (ev.type === "attempt.extended") {
+          return { ...prev, [ev.attemptId]: { ...cur, expiresAt: ev.newExpiresAt } };
+        }
         if (ev.type === "attempt.heartbeat") {
           return { ...prev, [ev.attemptId]: { ...cur, lastSeenAt: ev.at } };
         }
@@ -152,6 +168,47 @@ export default function OralLiveDashboard({
     };
   }, [attempts, now]);
 
+  const extend: Extend = async (minutes, target) => {
+    const who = target ? target.name : `${counts.inProgress} sinh viên đang thi`;
+    if (!window.confirm(`Cộng ${minutes} phút cho ${who}?`)) return;
+    setExtending(true);
+    setNotice(null);
+    try {
+      const res = await fetch(apiUrl(`/api/exams/${examId}/oral-extend`), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(target ? { attemptId: target.attemptId, minutes } : { all: true, minutes }),
+      });
+      const json = (await res.json().catch(() => null)) as {
+        error?: string;
+        extended?: { attemptId: string; expiresAt: number }[];
+      } | null;
+      if (!res.ok || !json?.extended) {
+        const code = json?.error ?? `HTTP ${res.status}`;
+        setNotice({ ok: false, text: `Không cộng được: ${EXTEND_ERRORS[code] ?? code}` });
+        return;
+      }
+      const extended = json.extended;
+      // Cập nhật ngay, không chờ luồng Live (Redis có thể chậm hoặc đang nối lại).
+      setAttempts((prev) => {
+        const next = { ...prev };
+        for (const e of extended) {
+          const cur = next[e.attemptId];
+          if (cur) next[e.attemptId] = { ...cur, expiresAt: e.expiresAt };
+        }
+        return next;
+      });
+      setNotice({
+        ok: true,
+        text: `Đã cộng ${minutes} phút cho ${target ? target.name : `${extended.length} sinh viên`}.`,
+      });
+    } catch {
+      setNotice({ ok: false, text: "Không cộng được: mất kết nối, hãy thử lại." });
+    } finally {
+      setExtending(false);
+    }
+  };
+
   return (
     <NowContext.Provider value={now}>
       <div className="mt-6">
@@ -171,6 +228,28 @@ export default function OralLiveDashboard({
           </Pill>
         </div>
 
+        {counts.inProgress > 0 && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span>Cộng giờ cho cả lớp đang thi ({counts.inProgress})</span>
+            {ORAL_EXTENSION_MINUTES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                disabled={extending}
+                onClick={() => extend(m, null)}
+                className="rounded-full border border-default bg-white px-3 py-1 text-xs font-medium hover:bg-slate-50 disabled:opacity-50"
+              >
+                +{m} phút
+              </button>
+            ))}
+          </div>
+        )}
+        {notice && (
+          <p role="status" className={`mt-2 text-sm ${notice.ok ? "text-emerald-700" : "text-red-700"}`}>
+            {notice.text}
+          </p>
+        )}
+
         {list.length === 0 ? (
           <p className="mt-6 rounded border border-dashed border-default px-4 py-6 text-center text-sm text-faint">
             Chưa có sinh viên nào trong bộ lọc này.
@@ -178,7 +257,14 @@ export default function OralLiveDashboard({
         ) : (
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((a) => (
-              <AttemptCard key={a.attemptId} a={a} courseId={courseId} examId={examId} />
+              <AttemptCard
+                key={a.attemptId}
+                a={a}
+                courseId={courseId}
+                examId={examId}
+                extending={extending}
+                onExtend={extend}
+              />
             ))}
           </ul>
         )}
@@ -191,10 +277,14 @@ function AttemptCard({
   a,
   courseId,
   examId,
+  extending,
+  onExtend,
 }: {
   a: OralAttemptLive;
   courseId: string;
   examId: string;
+  extending: boolean;
+  onExtend: Extend;
 }) {
   const now = useNow();
   const stale = a.status === "in_progress" && now - a.lastSeenAt > 60_000;
@@ -236,6 +326,23 @@ function AttemptCard({
         <p className="mt-2 flex items-center gap-1 text-xs text-amber-700">
           <AlertTriangle size={12} /> {a.incidentCount} cảnh báo (rời tab/thoát fullscreen…)
         </p>
+      )}
+
+      {a.status === "in_progress" && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-default pt-2 text-xs text-faint">
+          <span className="mr-0.5">Cộng giờ:</span>
+          {ORAL_EXTENSION_MINUTES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              disabled={extending}
+              onClick={() => onExtend(m, { attemptId: a.attemptId, name: a.userName ?? "sinh viên này" })}
+              className="rounded border border-default bg-white px-2 py-0.5 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            >
+              +{m}p
+            </button>
+          ))}
+        </div>
       )}
 
       {a.status !== "in_progress" && (

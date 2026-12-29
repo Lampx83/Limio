@@ -800,6 +800,11 @@ Cần quyền `ai_oral.access`. Menu → "Phòng vấn đáp" (`/instructor/oral
    "Chọn tất cả" rồi bấm "Xuất Word" (một người), "Xuất n file Word (.zip)" (nhiều người), không tick ai thì nút là
    "Xuất tất cả file Word (.zip)". File nén có một thư mục chứa file từng người, tên file "Tên học viên - ngày thi -
    Tên đề.docx". Trang chấm từng lượt cũng có "Xuất Word".
+   **Cộng giờ khi đang thi** (nút "Live"): trên mỗi thẻ sinh viên "Đang thi" có hàng "Cộng giờ:" với "+2p",
+   "+5p", "+10p"; đầu trang có "Cộng giờ cho cả lớp đang thi (n)" với "+2 phút", "+5 phút", "+10 phút". Đều hỏi xác
+   nhận, cộng được nhiều lần. Đồng hồ của sinh viên tự tăng trong khoảng 10 giây, không phải tải lại trang, kèm dòng
+   "Thầy/cô đã cộng thêm n phút". Lượt đã nộp hoặc hết giờ thì không cộng và không mở lại được; người vào thi sau
+   dùng "Thời lượng mỗi lượt thi" của buổi. Nhãn "Thời lượng" trên trang này là thời lượng của buổi.
 7. Giọng nói: giảng viên chỉ chọn "Trả lời bằng: Giọng nói"; chọn giọng đọc (NEU TTS) thuộc phần quản trị, giảng
    viên không chỉnh. Giao diện học viên theo ngôn ngữ của đề (vi/en; tiếng Trung dùng giao diện tiếng Việt).
 
