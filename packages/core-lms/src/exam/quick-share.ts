@@ -51,6 +51,8 @@ async function shareExamLinkImpl(
      * Bỏ trống/null = không phân lần. Bị bỏ qua với đề không phải Khảo sát.
      */
     surveyPhase?: "pre" | "post" | null;
+    /** Đề Khảo sát: người có tài khoản nhưng chưa ghi danh khoá cũng làm được. */
+    surveyOpenToAll?: boolean;
   } = {},
   db: PrismaClient = prisma,
 ): Promise<{
@@ -109,6 +111,7 @@ async function shareExamLinkImpl(
     opts = { ...opts, surveyPhase: null };
   }
   const surveyPhase = isSurvey ? (opts.surveyPhase ?? null) : null;
+  const surveyOpenToAll = isSurvey && opts.surveyOpenToAll === true;
   if (exam._count.questions === 0) {
     throw new ExamError("validation_failed", {
       reason: "no_questions",
@@ -186,6 +189,7 @@ async function shareExamLinkImpl(
         revealAnswers: opts.revealAnswers ?? null,
         purpose: opts.purpose ?? null,
         surveyPhase,
+        surveyOpenToAll,
       },
     });
     return {
@@ -226,6 +230,7 @@ async function shareExamLinkImpl(
           revealAnswers: opts.revealAnswers ?? null,
           purpose: opts.purpose ?? null,
           surveyPhase,
+          surveyOpenToAll,
         },
         select: { id: true },
       });

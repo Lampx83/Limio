@@ -55,6 +55,7 @@ export default async function ExamRunPage(
       status: true,
       durationOverrideMin: true,
       surveyPhase: true,
+      surveyOpenToAll: true,
     },
   });
   if (!run) notFound();
@@ -144,6 +145,10 @@ export default async function ExamRunPage(
           </h2>
           <p className="mt-1 text-body">
             <b>{submittedCount}</b> sinh viên đã nộp phiếu · <b>{inProgressCount}</b> đang làm.
+          </p>
+          <p className="mt-1 text-body">
+            Ai làm được:{" "}
+            {run.surveyOpenToAll ? "mọi người có tài khoản Limio, không cần ghi danh khoá" : "chỉ học viên của khoá"}.
           </p>
           <p className="mt-1 text-caption text-faint">
             Phiếu không chấm điểm. Tải câu trả lời ra Excel để phân tích: mỗi lượt nộp một dòng, mỗi câu một cột theo

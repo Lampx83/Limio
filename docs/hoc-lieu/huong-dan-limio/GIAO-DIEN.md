@@ -243,7 +243,8 @@ Lịch sử thi →"). Đi từ đề sang (nút Tổ chức thi) thì hiện "�
    **Phiếu khảo sát** cũng mở ở đây: danh sách đề ghi "[Khảo sát]" trước tên; chọn phiếu thì ô hiện đáp án
    biến mất, thay bằng **"Lần đo"** (Lần trước / Lần sau, thêm "Không phân lần" nếu phiếu không có phần gắn
    lần đo). Mở xong hiện "Đã mở phiếu khảo sát — lần trước." (hoặc lần sau). Sinh viên quét QR phải đăng nhập
-   và đã ghi danh khoá; mỗi người làm một lần cho mỗi lần đo; nộp xong chỉ thấy "Đã ghi nhận phiếu của bạn".
+   và đã ghi danh khoá, trừ khi tích ô **"Cho cả người chưa ghi danh khoá làm phiếu"** (mặc định tắt; phiếu đang mở
+   thì bấm "Mở" lại với cùng lần đo và cùng kiểu hẹn giờ để đổi, mã QR giữ nguyên); mỗi người làm một lần cho mỗi lần đo; nộp xong chỉ thấy "Đã ghi nhận phiếu của bạn".
    "Xem kết quả" của phiếu chỉ đếm số đã nộp / đang làm và có hai nút **"Xuất câu trả lời (Excel)"** (ca này)
    và **"Xuất mọi lần đo của phiếu"**: mỗi lượt nộp một dòng, mỗi câu một cột theo mã câu, lựa chọn ghi số thứ
    tự, kèm sheet "Từ điển câu hỏi".

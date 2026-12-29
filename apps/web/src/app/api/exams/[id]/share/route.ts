@@ -9,7 +9,7 @@ export const runtime = "nodejs";
  * "Mở buổi thi" — publish đề, dựng ca + phòng mặc định, sinh mã dự thi, trả link.
  * Gọi lại trên buổi đã mở thì trả đúng mã cũ.
  *
- * Body: { timingMode?, durationMin?, opensAt?, closesAt?, revealAnswers?, purpose?, surveyPhase? }
+ * Body: { timingMode?, durationMin?, opensAt?, closesAt?, revealAnswers?, purpose?, surveyPhase?, surveyOpenToAll? }
  *
  * Thời lượng và giờ thuộc BUỔI THI, không thuộc gói đề.
  */
@@ -27,6 +27,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
     revealAnswers?: unknown;
     purpose?: unknown;
     surveyPhase?: unknown;
+    surveyOpenToAll?: unknown;
   } | null;
   const timingMode =
     body?.timingMode === "scheduled" ? ("scheduled" as const) : ("manual" as const);
@@ -64,6 +65,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
       revealAnswers,
       purpose,
       surveyPhase,
+      surveyOpenToAll: body?.surveyOpenToAll === true,
     });
     return NextResponse.json(r);
   } catch (e) {

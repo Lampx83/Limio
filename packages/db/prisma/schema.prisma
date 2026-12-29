@@ -5453,6 +5453,9 @@ model ExamSession {
   // Đề Khảo sát: ca này là lần đo trước hay sau; quyết định phần nào của phiếu được hiện.
   // NULL = không phân lần.
   surveyPhase         SurveyPhase?
+  // Đề Khảo sát: true = ai có tài khoản Limio cũng làm được, không cần ghi danh khoá.
+  // Thuộc CA chứ không thuộc đề: phiếu của nhóm khác vẫn giữ mặc định chỉ học viên khoá.
+  surveyOpenToAll     Boolean               @default(false)
   // A5.8.6.5 Q2 — IP/CIDR allowlist to bypass open-mode rate-limit (labs).
   // Empty array = no allowlist; non-empty = only these IPs/CIDRs pass.
   ipAllowlist         String[]              @default([])

@@ -203,6 +203,39 @@ describe("đề Khảo sát — trọn luồng", () => {
     });
   });
 
+  it("mở cho mọi tài khoản: người ngoài khoá làm và nộp được, giữ mã khi đổi lựa chọn", async () => {
+    const s = await setup("open");
+    const outsider = await registerUser(
+      { email: "sv-out-open@e.com", password: "password1234", displayName: "Ngoài" },
+      BASE,
+    );
+    const closed = await shareExamLink(s.ownerId, s.examId, { surveyPhase: "post" });
+    await expect(claimByAccount(closed.code, outsider.userId)).rejects.toMatchObject({ code: "not_enrolled" });
+
+    const run = await shareExamLink(s.ownerId, s.examId, { surveyPhase: "post", surveyOpenToAll: true });
+    expect(run.code).toBe(closed.code);
+    const a = await claimByAccount(run.code, outsider.userId);
+    const subject = { kind: "candidate" as const, candidateId: a.candidateId, attemptId: a.attemptId, examId: s.examId, sessionToken: a.sessionToken };
+    await saveAnswer(subject, a.attemptId, s.q.both.questionId, { answerJson: { value: 40 }, sessionToken: a.sessionToken });
+    expect(await submitExamAttempt(subject, a.attemptId)).toMatchObject({ status: "submitted" });
+    expect(await prisma.enrollment.count({ where: { userId: outsider.userId } })).toBe(0);
+    const out = await loadSurveyExport(s.ownerId, s.examId);
+    expect(out.rows).toMatchObject([{ email: "sv-out-open@e.com", className: "" }]);
+    // Mỗi người vẫn chỉ một lượt; vào bằng tên tự khai vẫn bị chặn.
+    await expect(claimByAccount(run.code, outsider.userId)).rejects.toMatchObject({ code: "attempt_already_submitted" });
+    await expect(
+      claimByOpenCode(run.code, { displayName: "Ai đó", email: "x@e.com", phone: "0900000000" }),
+    ).rejects.toMatchObject({ code: "forbidden" });
+
+    // Bỏ tích thì trở lại chỉ học viên khoá.
+    await shareExamLink(s.ownerId, s.examId, { surveyPhase: "post" });
+    const other = await registerUser(
+      { email: "sv-out2-open@e.com", password: "password1234", displayName: "Ngoài 2" },
+      BASE,
+    );
+    await expect(claimByAccount(run.code, other.userId)).rejects.toMatchObject({ code: "not_enrolled" });
+  });
+
   it("mã câu không được trùng trong cùng phiếu", async () => {
     const s = await setup("dup");
     await expect(

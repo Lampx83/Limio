@@ -71,6 +71,7 @@ Phương án thay thế (không đề xuất): làm một mô hình "Phiếu kh�
 - Trang "Link thi nhanh" liệt kê cả đề Khảo sát, có nhãn "Khảo sát" để phân biệt.
 - Khi mở đề Khảo sát, form hỏi **"Lần đo: Lần trước / Lần sau / Không phân lần"** (bắt buộc chọn nếu đề có phần gắn lần đo), ẩn ô chính sách hiện đáp án (Khảo sát luôn là không bao giờ). Mã QR và đường dẫn hiện như hiện nay.
 - Ca Khảo sát **chỉ cho người đã đăng nhập** vào làm: người chưa đăng nhập quét QR được đưa tới trang đăng nhập rồi quay lại đúng phiếu; không có lối vào bằng tên tự khai. Người đăng nhập nhưng **chưa ghi danh vào khoá** của đề bị từ chối với thông báo rõ ("Bạn chưa ghi danh vào khoá … Liên hệ giảng viên").
+- **Mở cho người ngoài khoá (29/12/2026):** ô "Cho cả người chưa ghi danh khoá làm phiếu" (`ExamSession.surveyOpenToAll`, mặc định tắt, theo từng ca). **Given** ca bật ô này **When** người có tài khoản nhưng chưa ghi danh quét QR **Then** làm và nộp được, không bị ghi danh vào khoá; khi xuất, cột "Lớp" để trống. Vẫn bắt buộc đăng nhập. Mở lại ca đang mở thì áp lựa chọn mới và giữ mã.
 - Mở lại cùng đề với cùng lần đo dùng lại ca đang mở như hiện nay; khác lần đo thì tạo ca mới.
 - Mỗi sinh viên làm **một lượt** cho mỗi lần đo của mỗi đề; quét lại QR sau khi đã nộp thì thấy "Bạn đã nộp phiếu này".
 

@@ -86,6 +86,7 @@ export default function QuickExamForm({
     purpose === "field_test" ? "never" : "immediately",
   );
   const [surveyPhase, setSurveyPhase] = useState<"" | "pre" | "post" | "none">("");
+  const [surveyOpenToAll, setSurveyOpenToAll] = useState(false);
   const isSurvey = !!paper?.survey;
   const [advanced, setAdvanced] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
@@ -131,7 +132,10 @@ export default function QuickExamForm({
           durationMin,
           // Phiếu Khảo sát: máy chủ luôn đặt "không hiện"; mục đích là của đề.
           ...(isSurvey
-            ? { surveyPhase: surveyPhase === "pre" || surveyPhase === "post" ? surveyPhase : null }
+            ? {
+                surveyPhase: surveyPhase === "pre" || surveyPhase === "post" ? surveyPhase : null,
+                surveyOpenToAll,
+              }
             : {
                 revealAnswers: reveal,
                 // Mục đích thuộc BUỔI THI: cùng một gói đề, mở từ trang thử nghiệm
@@ -330,8 +334,26 @@ export default function QuickExamForm({
             {!paper?.hasPhases && <option value="none">Không phân lần</option>}
           </select>
           <span className="mt-1 block text-caption text-faint">
-            Phiếu chỉ hiện các phần dùng cho lần đo này. Mỗi sinh viên làm một lần cho mỗi lần đo; sinh viên phải
-            đăng nhập và đã ghi danh khoá. Phiếu không chấm và không hiện điểm.
+            Phiếu chỉ hiện các phần dùng cho lần đo này. Mỗi người làm một lần cho mỗi lần đo và phải đăng nhập.
+            Phiếu không chấm và không hiện điểm.
+          </span>
+        </label>
+      )}
+
+      {isSurvey && (
+        <label className="flex items-start gap-2">
+          <input
+            type="checkbox"
+            checked={surveyOpenToAll}
+            onChange={(e) => setSurveyOpenToAll(e.target.checked)}
+            className="mt-1"
+          />
+          <span>
+            <span className="block text-sm font-medium">Cho cả người chưa ghi danh khoá làm phiếu</span>
+            <span className="mt-1 block text-caption text-faint">
+              Ai có mã và tài khoản Limio đều làm được. Bỏ trống thì chỉ học viên của khoá làm được. Nếu phiếu này đang
+              mở, bấm Mở lại với cùng lần đo sẽ đổi lựa chọn và giữ nguyên mã QR.
+            </span>
           </span>
         </label>
       )}
