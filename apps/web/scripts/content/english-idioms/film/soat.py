@@ -1041,6 +1041,15 @@ def zoom_of(path):
     return None if value == "?" else float(value)
 
 
+def used_end(key, heard, path):
+    """Giây cuối của phần clip thật sự vào video Book 2+ (cùng cách cắt với video/build_anh.py cut_of); None khi dùng cả clip.
+    LTX hay tiến máy quay ở cuối clip, sau câu nói: phần đó bị cắt bỏ nên không đáng quay lại (bai627a-c3, 29/12/2026)."""
+    number = re.match(r"bai(\d+)", key)
+    if not number or int(number.group(1)) <= 600 or not heard.get("ok") or not heard.get("at"): return None
+    start, end = max(0.0, heard["at"][0] - 1.0), heard["at"][1] + 1.5
+    return round(min(duration(path), max(end, start + 4.0)), 3)
+
+
 def head_cut_in_clip(path, d=None):
     """Nửa sau clip có người chính mất mặt vì mép khung. Máy quay tiến sát: một thời điểm là đủ. Máy quay đứng yên: người vẫn có thể tự trôi sát ống kính
     (bai634a-c3, phông đo 0,91), nhưng máy đọc ảnh hay chê nhầm một khung, nên phải thấy ở cả hai thời điểm cuối."""
@@ -1069,7 +1078,7 @@ def inspect(key, path):
     problems = [] if heard["ok"] else [f"nghe không đúng câu thoại: «{heard.get('heard', '')[:120]}»"]
     problems += clip_faults(path)
     if grown := extra_in_clip(key, path): problems.append(grown)
-    if head_cut_in_clip(path): problems.append(HEADLESS)
+    if head_cut_in_clip(path, used_end(key, heard, path)): problems.append(HEADLESS)
     if late := late_speech(path): problems.append(late)
     if cap_off_in_clip(key, path): problems.append("ông Arthur đầu trần, thiếu mũ lưỡi trai")
     if heard.get("lead", 0) >= loi.STRAY: problems.append(f"{BABBLE}: «{heard.get('heard', '')[:120]}»")
