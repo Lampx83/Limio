@@ -39,7 +39,7 @@ async function setup(slug: string) {
 }
 
 describe("AI tutor — trừ ví token", () => {
-  it("mỗi lượt hỏi trừ đúng số token đã dùng khỏi hạn mức tháng và ghi sổ", async () => {
+  it("mỗi lượt hỏi trừ số token của lượt hỏi khỏi hạn mức tháng và ghi sổ", async () => {
     const { userId, convId } = await setup("c1");
     const before = await ensureMonthlyGrant(userId);
 
@@ -51,13 +51,16 @@ describe("AI tutor — trừ ví token", () => {
     });
 
     const after = await prisma.aiTokenBalance.findUniqueOrThrow({ where: { userId } });
-    expect(after.monthlyRemaining).toBe(before.monthlyRemaining - 420);
+    // 420 token thật, trừ phần chữ của bài và mục lục hệ thống tự gửi kèm (ở đây chỉ có mục lục một bài, nên gần như trọn vẹn).
+    const tru = before.monthlyRemaining - after.monthlyRemaining;
+    expect(tru).toBeGreaterThan(400);
+    expect(tru).toBeLessThanOrEqual(420);
 
     const ledger = await prisma.aiTokenLedger.findMany({
       where: { userId, kind: "consumption" },
     });
     expect(ledger).toHaveLength(1);
-    expect(ledger[0]?.amount).toBe(-420);
+    expect(ledger[0]?.amount).toBe(-tru);
   });
 
   it("vẫn chỉ ghi MỘT dòng AiUsageLog cho lượt hỏi (không đếm đôi)", async () => {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildSystemPrompt,
+  looksLikeExercise,
   resolveTutorFallbackLanguage,
   tutorLanguageRule,
   type LessonContext,
@@ -16,6 +17,7 @@ function ctx(over: Partial<LessonContext> = {}): LessonContext {
     courseLanguage: "en",
     uiLocale: "vi",
     contextText: "The present perfect connects the past with the present.",
+    outline: "- Unit 1\n  - Present perfect (current lesson)\n  - Reported speech",
     skillStates: [
       { skillCode: "lesson.l1", skillName: "Present perfect", masteryProbability: 0.2 },
       { skillCode: "lesson.l0", skillName: "Past simple", masteryProbability: 0.9 },
@@ -67,7 +69,54 @@ describe("buildSystemPrompt — ngôn ngữ trả lời", () => {
   it("vẫn mang ngữ cảnh bài học và tình trạng skill", () => {
     const p = buildSystemPrompt(ctx());
     expect(p).toContain('Course: "English for IT"');
-    expect(p).toContain("Weak: Present perfect (20%)");
+    expect(p).toContain("weak: Present perfect (20%)");
     expect(p).toContain("Mastered: Past simple");
+  });
+
+  it("nội dung bài là ngữ cảnh, không phải ranh giới: không còn lệnh kéo người học về bài", () => {
+    const p = buildSystemPrompt(ctx());
+    expect(p).not.toMatch(/steer them back|do not stay generic/i);
+    expect(p).toMatch(/context, not a boundary/i);
+    expect(p).toMatch(/do NOT state the final answer/);
+  });
+
+  it("có mục lục khoá để chỉ đúng bài khác; bài không có chữ thì nói rõ là không có", () => {
+    expect(buildSystemPrompt(ctx())).toContain("Reported speech");
+    expect(buildSystemPrompt(ctx({ contextText: "", outline: "" }))).toContain("(this lesson has no text content)");
+  });
+});
+
+describe("nhận ra bài tập để không đưa đáp án", () => {
+  it("câu trắc nghiệm, điền chỗ trống, bài tính có số liệu cho sẵn", () => {
+    for (const q of [
+      "Tỉ lệ tối thiểu là bao nhiêu? A. 3:1 B. 4.5:1 C. 7:1 D. 21:1. Chọn đáp án giúp em",
+      "Which of the following is a supervised method?",
+      "A column has mean = 5 and std = 2. After standardization, what does the value x = 9 become?",
+      "Điền vào chỗ trống: 我 ___ 去学校",
+      "Đáp án câu 3 là gì ạ?",
+      "Giải hộ em bài này với",
+      "选词填空：来得及 / 来不及",
+    ])
+      expect(looksLikeExercise(q), q).toBe(true);
+  });
+
+  it("câu hỏi khái niệm, xin ví dụ, hỏi ý kiến thì không", () => {
+    for (const q of [
+      "Thuyết hành vi khác thuyết kiến tạo ở chỗ nào?",
+      "Why can z-scores be negative but min-max values can't?",
+      "Tại sao #767676 thì đạt mà #aaaaaa lại trượt?",
+      "cho em thêm ví dụ khác",
+      "Tóm tắt bài này giúp em trong 5 ý",
+      "Phương án A và phương án B khác nhau thế nào?",
+      "",
+    ])
+      expect(looksLikeExercise(q), q).toBe(false);
+  });
+
+  it("là bài tập thì lời dặn nhắc lại ngay trước quy tắc ngôn ngữ cuối; không phải thì không nhắc", () => {
+    const p = buildSystemPrompt(ctx(), { exercise: true });
+    expect(p).toMatch(/LOOKS LIKE A PRACTICE QUESTION/);
+    expect(p.lastIndexOf("LANGUAGE RULE")).toBeGreaterThan(p.indexOf("LOOKS LIKE A PRACTICE QUESTION"));
+    expect(buildSystemPrompt(ctx())).not.toMatch(/LOOKS LIKE A PRACTICE QUESTION/);
   });
 });
