@@ -10,6 +10,8 @@ import { AiGenerationError, callJsonModel } from "./generators";
  * của giảng viên do phía web truyền vào (core-feedback không đọc dữ liệu LMS); mô hình chỉ được trả lại MÃ điểm đến.
  */
 
+/** Đổi lời đề thì đổi số này (nhật ký lượt gọi AI). */
+export const TEACHER_ASSISTANT_PROMPT_VERSION = "lily-2";
 export const TEACHER_ASSISTANT_HISTORY_TURNS = 6;
 export const TEACHER_ASSISTANT_MESSAGE_MAX = 500;
 const HISTORY_TEXT_MAX = 1200;

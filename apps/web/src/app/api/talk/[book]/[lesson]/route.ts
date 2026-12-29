@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loadTalkRoom, talkTurn, transcribeLearnerSpeech } from "@feedbackme/core-feedback";
+import { TALK_PROMPT_VERSION, loadTalkRoom, talkTurn, transcribeLearnerSpeech } from "@feedbackme/core-feedback";
 import { prisma } from "@feedbackme/db";
 import { mapKnownError } from "@/lib/apiHelpers";
 import { findBook } from "@/lib/books";
@@ -48,7 +48,7 @@ export async function POST(req: Request, props: Params) {
 
   try {
     const room = await loadTalkRoom({ userId, courseId: course.id, room: talkRoomKey(def), theme: def.theme, terms: def.terms });
-    const openai = () => getOpenaiClient({ feature: "idioms.talk", userId });
+    const openai = () => getOpenaiClient({ feature: "idioms.talk", userId, promptVersion: TALK_PROMPT_VERSION });
     if (!(req.headers.get("content-type") ?? "").includes("multipart/form-data")) {
       const body = (await req.json().catch(() => null)) as { history?: unknown } | null;
       const turn = await talkTurn(room, { history: body?.history, heard: null, feedbackLanguage: "en" }, { openai });

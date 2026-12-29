@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPreviewFreeChatContext } from "@feedbackme/core-lms";
-import { PracticeFeedbackError, generateFreeChatReply, parseFreeChat } from "@feedbackme/core-feedback";
+import { FREECHAT_PROMPT_VERSION, PracticeFeedbackError, generateFreeChatReply, parseFreeChat } from "@feedbackme/core-feedback";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 import { getOpenaiClient } from "@/lib/openaiClient";
@@ -33,7 +33,7 @@ export async function POST(
     if (!cfg) throw new PracticeFeedbackError("not_essay");
     const r = await generateFreeChatReply(
       { userId, cfg, language: ctx.language, levelBand: ctx.levelBand, history: body.history ?? [], message: body.message },
-      { openai: () => getOpenaiClient({ feature: "practice_preview.freechat", userId }) },
+      { openai: () => getOpenaiClient({ feature: "practice_preview.freechat", userId, promptVersion: FREECHAT_PROMPT_VERSION }) },
     );
     const speech = await speakPartnerLine(r.reply, ctx.language, { feature: "practice_preview.freechat", userId });
     return NextResponse.json({ reply: r.reply, turn: r.turn, maxTurns: r.maxTurns, speech });

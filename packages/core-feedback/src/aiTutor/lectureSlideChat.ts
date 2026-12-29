@@ -14,6 +14,8 @@ import { slideLanguageRule } from "./lectureLanguage";
 
 export const SLIDE_CHAT_KINDS = ["answer", "clarify", "propose"] as const;
 export type SlideChatKind = (typeof SLIDE_CHAT_KINDS)[number];
+/** Đổi lời đề thì đổi số này (nhật ký lượt gọi AI). */
+export const SLIDE_CHAT_PROMPT_VERSION = "slide-chat-2";
 export const SLIDE_CHAT_MESSAGE_MAX = 500;
 /** Số lượt gần nhất gửi kèm làm ngữ cảnh (một lượt = một tin của giảng viên hoặc của AI). */
 export const SLIDE_CHAT_HISTORY_TURNS = 6;

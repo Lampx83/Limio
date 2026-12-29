@@ -11,6 +11,8 @@ import { PracticeFeedbackError } from "./analysis";
  * Máy chủ KHÔNG lưu hội thoại: trình duyệt giữ lịch sử và gửi lại mỗi lượt; chữ cả hai bên chỉ được lưu như câu trả lời khi kết thúc.
  */
 
+/** Đổi lời đề thì đổi số này (nhật ký lượt gọi AI). */
+export const FREECHAT_PROMPT_VERSION = "freechat-2";
 export const FREECHAT_MAX_MESSAGE_CHARS = 300;
 export const FREECHAT_DEFAULT_TURNS = 8;
 export const FREECHAT_MIN_TURNS = 4;

@@ -1,4 +1,4 @@
-import { AiGenerationError, AiTutorError, generateTeacherAssistantReply, getTokenBudget } from "@feedbackme/core-feedback";
+import { AiGenerationError, AiTutorError, generateTeacherAssistantReply, getTokenBudget, TEACHER_ASSISTANT_PROMPT_VERSION } from "@feedbackme/core-feedback";
 import { LearningEventType, type AssistantQuestionAskedPayload } from "@feedbackme/shared-types";
 import { plansEnabled } from "@feedbackme/core-lms";
 import { requireInstructor } from "@/lib/session";
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
 
   let openai;
   try {
-    openai = await getOpenaiClient({ feature: "instructor_assistant.chat", userId });
+    openai = await getOpenaiClient({ feature: "instructor_assistant.chat", userId, promptVersion: TEACHER_ASSISTANT_PROMPT_VERSION });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {
       await record("error", { errorCode: "openai_not_configured" });

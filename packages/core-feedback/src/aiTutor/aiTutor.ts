@@ -398,6 +398,8 @@ ${languageRule}`;
 }
 
 /** Tham số gọi mô hình của trợ giảng. 800 token cũ hay cắt cụt câu trả lời tiếng Việt có ví dụ. */
+/** Đổi lời đề hay ngữ cảnh gửi kèm thì đổi số này: nhật ký lượt gọi dùng nó để tách trước và sau. */
+export const TUTOR_PROMPT_VERSION = "tutor-2";
 export const TUTOR_TEMPERATURE = 0.3;
 export const TUTOR_MAX_TOKENS = 1_500;
 
