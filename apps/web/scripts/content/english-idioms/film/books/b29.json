@@ -3226,7 +3226,7 @@
       "pennington_b29"
      ],
      "ref": null,
-     "img": "in a bright grocery store aisle, the tall woman with a sky blue tweed blazer holds a soft, grey, crumbly toy loaf while the woman with a purple button-down blouse looks concerned.; exactly two people",
+     "img": "in a bright grocery store aisle, the tall woman with a sky blue tweed blazer holds a loaf of bread that is burned completely black, with thin gray smoke rising from it, while the woman with a purple button-down blouse looks concerned.; exactly two people",
      "before": "the tall woman with a sky blue tweed blazer squeezes the toy loaf and grey crumbs fall out.",
      "voice": "a shrill gossipy older American woman",
      "en": "It is cooked until black and ruined.",
@@ -3235,11 +3235,11 @@
     {
      "who": [],
      "ref": "F",
-     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people and nobody else: the woman with a purple button-down blouse holds the grey toy loaf and shows the blackened side to the tall woman with a sky blue tweed blazer.; exactly two people",
-     "before": "the woman with a purple button-down blouse gently taps the black side of the toy loaf.",
+     "img": "in a bright grocery store aisle, the same scene as the reference picture with the same two people in the same clothes and nobody else: the tall woman with a sky blue tweed blazer still holds the loaf of bread that is burned completely black, and the woman with a purple button-down blouse stands next to her and points at the black loaf with one finger.; exactly two people",
+     "before": "the woman with a purple button-down blouse leans closer and looks at the black loaf.",
      "voice": "a careful slightly anxious American woman",
-     "en": "The toy bread burned to a crisp.",
-     "after": "the tall woman with a sky blue tweed blazer giggles and shakes her head."
+     "en": "The bread burned to a crisp.",
+     "after": "the tall woman with a sky blue tweed blazer shakes her head at the black loaf."
     },
     {
      "who": [
