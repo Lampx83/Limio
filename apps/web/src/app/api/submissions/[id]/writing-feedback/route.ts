@@ -25,7 +25,7 @@ export async function POST(_req: Request, props: { params: Promise<{ id: string 
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   try {
     // Lấy khách hàng AI CHẬM: bản cũ/lỗi điều kiện không đòi cấu hình AI.
-    const r = await requestWritingFeedback(userId, params.id, () => getOpenaiClient());
+    const r = await requestWritingFeedback(userId, params.id, () => getOpenaiClient({ feature: "assignment.writing_feedback", userId }));
     return NextResponse.json(r, { status: r.reused ? 200 : 201 });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {

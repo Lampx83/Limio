@@ -43,7 +43,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
   const body = parsed.data;
   try {
     await authorizeMeetingNotes(userId, params.id);
-    const openai = await noteOpenaiOrNull();
+    const openai = await noteOpenaiOrNull(userId);
     if (body.action === "draft_all") {
       return NextResponse.json(await draftAllMeetingNotes({ actorUserId: userId, meetingId: params.id, openai, regenerate: body.regenerate }));
     }

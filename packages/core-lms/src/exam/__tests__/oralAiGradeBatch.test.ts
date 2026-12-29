@@ -254,6 +254,15 @@ describe("applyOralAiSuggestions — chốt theo đề xuất (AC4, AC5)", () =>
     expect((await prisma.examAttempt.findUniqueOrThrow({ where: { id: a } })).status).toBe("graded");
     const graded = await prisma.learningEvent.findMany({ where: { eventType: LearningEventType.ExamOralEvaluationGraded, userId: s.ownerId } });
     expect(graded.length).toBeGreaterThanOrEqual(1);
+    expect(graded[0]!.payload).not.toHaveProperty("scoreSource"); // không bật đo thì sự kiện như cũ
+  });
+
+  it("bật đo thì điểm chốt hàng loạt mang nguồn bulk_ai", async () => {
+    const s = await setup(1);
+    await prisma.oralExamEvaluation.create({ data: { attemptId: s.attempts[0]!, aiSuggestedScore: 70, aiSummary: "x" } });
+    await applyOralAiSuggestions(s.ownerId, s.examId, s.attempts, { measure: true });
+    const e = await prisma.learningEvent.findFirstOrThrow({ where: { eventType: LearningEventType.ExamOralEvaluationGraded, userId: s.ownerId } });
+    expect(e.payload).toMatchObject({ scoreSource: "bulk_ai", aiScoreAtDecision: 70, previousScore: null });
   });
 
   it("người ngoài bị từ chối; lượt của đề khác không chốt được", async () => {

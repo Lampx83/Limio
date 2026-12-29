@@ -3,8 +3,10 @@ import { getOralExamTextAi } from "@/lib/oralExamEmbed";
 import {
   AiTutorError,
   openAiChatCompute,
+  ORAL_EXAMINER_PROMPT_VERSION,
   runOralExamTurn,
 } from "@feedbackme/core-feedback";
+import { isResearchLogEnabled } from "@/lib/aiCallStore";
 import { requireUserId } from "@/lib/session";
 import { recordAnswered, recordStatus } from "@/lib/exam-live-bus";
 
@@ -36,7 +38,7 @@ export async function POST(
 
   let ai: Awaited<ReturnType<typeof getOralExamTextAi>>;
   try {
-    ai = await getOralExamTextAi();
+    ai = await getOralExamTextAi({ feature: "oral_exam.turn", userId, refType: "exam_attempt", refId: params.attemptId, promptVersion: ORAL_EXAMINER_PROMPT_VERSION });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") {
       return new Response(
@@ -64,6 +66,7 @@ export async function POST(
         const result = await runOralExamTurn({
           attemptId: params.attemptId,
           studentUserId: userId,
+          ...(isResearchLogEnabled() && { measure: { inputMode: "typed" as const } }),
           studentMessage,
           forceEnd,
           computeChat: openAiChatCompute(ai.openai),

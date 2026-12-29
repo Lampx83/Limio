@@ -1,5 +1,5 @@
 import { isOpenaiOverloaded } from "@/lib/openaiResilience";
-import { createOpenaiClient, openaiBusyResponse } from "@/lib/openaiClient";
+import { createOpenaiClient, openaiBusyResponse, loggedFetch } from "@/lib/openaiClient";
 import { NextResponse } from "next/server";
 import {
   AiTutorError,
@@ -84,7 +84,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
     throw e;
   });
   if (!openaiKey) return NextResponse.json({ error: "openai_not_configured" }, { status: 503 });
-  const openai = createOpenaiClient(openaiKey);
+  const openai = createOpenaiClient(openaiKey, { feature: "oral_preview.turn", userId, refType: "exam", refId: params.id });
 
   let studentTranscript: string | null = null;
   if (audioFile instanceof File) {
@@ -112,7 +112,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
       forceEnd,
       topicId,
       computeChat: openAiChatCompute(openai),
-      computeEmbed: getEmbedCompute(),
+      computeEmbed: getEmbedCompute(loggedFetch({ feature: "oral_preview.turn", userId, refType: "exam", refId: params.id })),
     });
   } catch (e) {
     if (isOpenaiOverloaded(e)) return openaiBusyResponse();
@@ -125,7 +125,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
   let audioChunks: string[] = [];
   let contentType = "audio/mpeg";
   try {
-    const tts = await (await resolveTextToSpeech(openai, exam.language))(turnResult.assistantContent);
+    const tts = await (await resolveTextToSpeech(openai, exam.language, { feature: "oral_preview.turn", userId, refType: "exam", refId: params.id }))(turnResult.assistantContent);
     audioChunks = tts.audioChunks.map((b) => b.toString("base64"));
     contentType = tts.contentType;
   } catch (e) {

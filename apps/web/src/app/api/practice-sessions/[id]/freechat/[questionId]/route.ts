@@ -32,9 +32,9 @@ export async function POST(
     const r = await runFreeChatTurn(
       { userId, sessionId: params.id, questionId: params.questionId, history: body.history ?? [], message: body.message },
       // Lấy khách hàng AI chậm: thiếu cấu hình chỉ lộ khi thật sự cần gọi mô hình.
-      { openai: () => getOpenaiClient() },
+      { openai: () => getOpenaiClient({ feature: "practice.freechat", userId }) },
     );
-    const speech = await speakPartnerLine(r.reply, r.language);
+    const speech = await speakPartnerLine(r.reply, r.language, { feature: "practice.freechat", userId });
     return NextResponse.json({ reply: r.reply, turn: r.turn, maxTurns: r.maxTurns, speech });
   } catch (e) {
     const practice = mapPracticeAnswerError(e);

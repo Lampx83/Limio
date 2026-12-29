@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   // "Soạn lại mạch" cần AI. "Giữ ý" dùng AI chỉ để viết thêm slide tương tác: AI chưa cấu hình thì vẫn nhập được (M18).
   let openai: Awaited<ReturnType<typeof getOpenaiClient>> | null = null;
   try {
-    openai = await getOpenaiClient();
+    openai = await getOpenaiClient({ feature: "live.import_pptx", userId });
   } catch (e) {
     if ((e as Error).message !== "openai_not_configured") throw e;
     if (mode === "restructure") return NextResponse.json({ error: "openai_not_configured" }, { status: 503 });

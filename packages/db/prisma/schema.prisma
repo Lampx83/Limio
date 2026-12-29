@@ -110,6 +110,7 @@ model User {
   h5pAttempts                    H5pAttempt[]
   aiConversations                AiConversation[]
   aiUsageLogs                    AiUsageLog[]
+  aiCallLogs AiCallLog[]
   aiTokenLedger                  AiTokenLedger[]
   aiTokenBalance                 AiTokenBalance?
   createdAccessCodes             CourseAccessCode[]        @relation("CourseAccessCodeCreator")
@@ -2949,6 +2950,51 @@ model AiUsageLog {
   @@index([dayKey])
 }
 
+/// Nhật ký TỪNG lượt gọi AI, kể cả lượt lỗi (docs/du-lieu-nghien-cuu.md). Không có nội dung hội thoại: chỉ mã, số đếm,
+/// tên mô hình, thời gian. Khác AiUsageLog ở trên (số gộp theo ngày, dùng cho hạn mức và ví) — bảng đó giữ nguyên nghĩa.
+/// Không tự xoá theo thời gian. Người dùng xoá tài khoản thì dòng còn lại nhưng mất liên kết (SetNull).
+model AiCallLog {
+  id             BigInt   @id @default(autoincrement())
+  occurredAt     DateTime @default(now())
+  userId         String?
+  /// vd oral_exam.turn, ai_tutor.chat — xem docs/du-lieu-nghien-cuu.md
+  feature        String
+  /// chat | embedding | stt | tts | other
+  kind           String
+  /// self_hosted | openai
+  provider       String
+  modelRequested String?
+  modelServed    String?
+  promptVersion  String?
+  /// true = tầng dự phòng đã phải chạy thay tầng chính; null = tính năng không có tầng dự phòng.
+  fallback       Boolean?
+  tokensInput    Int?
+  tokensOutput   Int?
+  latencyMs      Int
+  /// ok | error | aborted
+  status         String
+  httpStatus     Int?
+  errorCode      String?
+  /// Bản ghi gốc, vd refType = exam_attempt.
+  refType        String?
+  refId          String?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([occurredAt])
+  @@index([feature, occurredAt])
+  @@index([refType, refId])
+}
+
+/// Kết quả kiểm tra sức khoẻ dữ liệu hằng ngày: chỉ số gộp, không có danh tính. SIM đọc bảng này.
+model DataQualityReport {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  report    Json
+
+  @@index([createdAt])
+}
+
 // =====================================================================
 // Ví token AI (P0 của cơ chế hạn mức tháng + mua thêm).
 //
@@ -4397,6 +4443,18 @@ model OralExamTurn {
   tokensInput  Int?
   tokensOutput Int?
   createdAt    DateTime         @default(now())
+
+  // Đo lường (docs/du-lieu-nghien-cuu.md). Null = lượt trước 29/12/2026 hoặc máy không bật RESEARCH_LOG_ENABLED,
+  // KHÔNG có nghĩa là "không". Lượt gọi AI hỏng không sinh ra dòng nào ở đây — xem AiCallLog theo refId = attemptId.
+  /// Chỉ lượt sinh viên: spoken (nói, máy chuyển thành chữ) | typed (gõ).
+  inputMode      String?
+  /// Chỉ lượt giám khảo: mô hình đã xin và mô hình máy chủ báo đã trả lời.
+  modelRequested String?
+  modelServed    String?
+  /// true = câu kết soạn sẵn thay cho lời AI (AI hỏi tiếp dù đã hết giờ cả hai lần).
+  fallback       Boolean?
+  latencyMs      Int?
+  promptVersion  String?
 
   attempt ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
 

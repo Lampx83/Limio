@@ -33,7 +33,7 @@ export async function POST(
     if (buffer.length > MAX_BYTES) return NextResponse.json({ error: "file_too_large", details: { maxBytes: MAX_BYTES } }, { status: 413, headers: HEADERS });
     const result = await readAloudExample(
       { userId, contentItemId: params.contentId, itemId: params.itemId, audio: { buffer, mimeType } },
-      { openai: () => getOpenaiClient({ needsOpenaiKey: true }), transcribe: await resolveTranscriber(() => getOpenaiClient({ needsOpenaiKey: true })) },
+      { openai: () => getOpenaiClient({ needsOpenaiKey: true, feature: "practice.read_aloud", userId }), transcribe: await resolveTranscriber((fallback) => getOpenaiClient({ needsOpenaiKey: true, feature: "practice.read_aloud", userId, fallback }), { feature: "practice.read_aloud", userId }) },
     );
     return NextResponse.json(result, { headers: HEADERS });
   } catch (e) {

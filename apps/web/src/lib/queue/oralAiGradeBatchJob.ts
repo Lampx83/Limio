@@ -6,8 +6,9 @@ import {
   loadOralAiGradeBatchForRunner,
   recordOralAiGradeBatchProgress,
 } from "@feedbackme/core-lms";
-import { AiTutorError, GRADING_MAX_OUTPUT_TOKENS, generateOralExamEvaluation, openAiChatCompute } from "@feedbackme/core-feedback";
+import { AiTutorError, GRADING_MAX_OUTPUT_TOKENS, ORAL_GRADING_PROMPT_VERSION, generateOralExamEvaluation, openAiChatCompute } from "@feedbackme/core-feedback";
 import { createOpenaiClient, getChatOnlyApiKey } from "../openaiClient";
+import { isResearchLogEnabled } from "../aiCallStore";
 import { getOralAiGradeBatchQueue, QUEUE_NAMES } from "./index";
 
 /**
@@ -28,14 +29,14 @@ type ChatFn = ReturnType<typeof openAiChatCompute>;
 export async function runOralAiGradeBatch(
   batchId: string,
   // Tiêm được để test không cần khoá AI thật.
-  getChat: () => Promise<ChatFn> = defaultChat,
+  getChat: (userId: string, batchId: string) => Promise<ChatFn> = defaultChat,
 ): Promise<OralAiGradeBatchJobResult> {
   const first = await loadOralAiGradeBatchForRunner(batchId);
   if (!first || first.status !== "running") return { batchId, status: first?.status ?? "missing" };
 
   let chat: ChatFn;
   try {
-    chat = await getChat();
+    chat = await getChat(first.startedById, batchId);
   } catch (e) {
     // Thiếu khoá AI: mọi lượt còn lại cũng lỗi y hệt — dừng cả lô.
     if (isKeyMissing(e)) {
@@ -62,7 +63,7 @@ export async function runOralAiGradeBatch(
     }
 
     try {
-      const r = await generateOralExamEvaluation(first.startedById, attemptId, chat);
+      const r = await generateOralExamEvaluation(first.startedById, attemptId, chat, undefined, { measure: isResearchLogEnabled() });
       if (r.aiSuggestedScore == null) {
         // AI trả sai khuôn nên không có điểm đọc được: không phải đề xuất — để giảng viên chạy lại.
         await recordOralAiGradeBatchProgress(batchId, { kind: "failed", attemptId, code: "score_unreadable" });
@@ -83,8 +84,9 @@ export async function runOralAiGradeBatch(
   return { batchId, status: "completed" };
 }
 
-async function defaultChat(): Promise<ChatFn> {
-  return openAiChatCompute(createOpenaiClient(await getChatOnlyApiKey()), undefined, { maxTokens: GRADING_MAX_OUTPUT_TOKENS });
+async function defaultChat(userId: string, batchId: string): Promise<ChatFn> {
+  const ctx = { feature: "oral_exam.grade", userId, refType: "oral_grade_batch", refId: batchId, promptVersion: ORAL_GRADING_PROMPT_VERSION };
+  return openAiChatCompute(createOpenaiClient(await getChatOnlyApiKey(), ctx), undefined, { maxTokens: GRADING_MAX_OUTPUT_TOKENS });
 }
 
 function isKeyMissing(e: unknown): boolean {

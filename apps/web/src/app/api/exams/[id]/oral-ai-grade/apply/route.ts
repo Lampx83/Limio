@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { applyOralAiSuggestions } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
 import { readJson } from "@/lib/apiHelpers";
+import { isResearchLogEnabled } from "@/lib/aiCallStore";
 import { recordStatus } from "@/lib/exam-live-bus";
 import { mapOralAiGradeBatchError } from "@/lib/oralAiGradeBatchApi";
 
@@ -24,7 +25,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
     return NextResponse.json({ error: "validation_failed", details: "attemptIds" }, { status: 400 });
   }
   try {
-    const r = await applyOralAiSuggestions(userId, params.id, ids);
+    const r = await applyOralAiSuggestions(userId, params.id, ids, { measure: isResearchLogEnabled() });
     // Giống route chốt từng lượt — best effort, dashboard giám thị thường không còn mở.
     for (const id of r.applied) await recordStatus(id, "graded").catch(() => undefined);
     return NextResponse.json(r);

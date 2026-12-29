@@ -340,6 +340,8 @@ export async function applyOralAiSuggestions(
   userId: string,
   examId: string,
   attemptIds: string[],
+  /** measure = ghi nguồn điểm `bulk_ai` vào sự kiện chốt. */
+  opts: { measure?: boolean } = {},
   db: PrismaClient = prisma,
 ): Promise<{ applied: string[]; skipped: { attemptId: string; reason: OralAiGradeApplySkipReason }[] }> {
   await authorize(userId, examId, db);
@@ -364,7 +366,7 @@ export async function applyOralAiSuggestions(
     }
     try {
       const notes = ev.aiSummary?.trim().slice(0, MAX_NOTES);
-      await submitOralEvaluation(userId, id, { score: ev.aiSuggestedScore, ...(notes ? { notes } : {}) }, db);
+      await submitOralEvaluation(userId, id, { score: ev.aiSuggestedScore, ...(notes ? { notes } : {}), ...(opts.measure ? { decision: { source: "bulk_ai" } } : {}) }, db);
       applied.push(id);
     } catch {
       skipped.push({ attemptId: id, reason: "failed" });

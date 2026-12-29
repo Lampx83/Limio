@@ -127,6 +127,8 @@ x-web-env: &web-env
   GROWTH_ATTRIBUTION_ENABLED: ${GROWTH_ATTRIBUTION_ENABLED:-}
   GROWTH_EVENTS_SECRET: ${GROWTH_EVENTS_SECRET:-}
   GROWTH_ANON_SECRET: ${GROWTH_ANON_SECRET:-}
+  # Dữ liệu đo lường (docs/du-lieu-nghien-cuu.md): chỉ "true" mới ghi. Mặc định TẮT; chỉ bật ở limio.vn.
+  RESEARCH_LOG_ENABLED: ${RESEARCH_LOG_ENABLED:-}
 
 services:
   postgres:

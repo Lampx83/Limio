@@ -70,7 +70,7 @@ export async function POST(req: Request, props: { params: Promise<{ deckId: stri
 
   let openai;
   try {
-    openai = await getOpenaiClient();
+    openai = await getOpenaiClient({ feature: "live.outline_revise", userId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") return NextResponse.json({ error: "openai_not_configured" }, { status: 503 });
     throw e;

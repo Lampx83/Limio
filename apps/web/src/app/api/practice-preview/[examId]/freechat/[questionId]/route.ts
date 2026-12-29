@@ -33,9 +33,9 @@ export async function POST(
     if (!cfg) throw new PracticeFeedbackError("not_essay");
     const r = await generateFreeChatReply(
       { userId, cfg, language: ctx.language, levelBand: ctx.levelBand, history: body.history ?? [], message: body.message },
-      { openai: () => getOpenaiClient() },
+      { openai: () => getOpenaiClient({ feature: "practice_preview.freechat", userId }) },
     );
-    const speech = await speakPartnerLine(r.reply, ctx.language);
+    const speech = await speakPartnerLine(r.reply, ctx.language, { feature: "practice_preview.freechat", userId });
     return NextResponse.json({ reply: r.reply, turn: r.turn, maxTurns: r.maxTurns, speech });
   } catch (e) {
     const practice = mapPracticeAnswerError(e);

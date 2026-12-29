@@ -63,7 +63,7 @@ export async function runLane(lane: Lane, tools: Tools, keepGoing: () => boolean
 export function startProducer(): void {
   const storage = !!process.env.S3_BUCKET;
   const painter = storage ? vidgenPainter() : null;
-  const tools: Tools = { openai: getOpenaiClient, painter, sleep };
+  const tools: Tools = { openai: (userId) => getOpenaiClient({ feature: "course_factory.produce", userId }), painter, sleep };
   const lanes = lanesFor({ storage, painter: !!painter });
   const on = lanes.flatMap((l) => l.items);
   if (storage && !painter) console.error("[san-xuat] TẮT máy vẽ: không đọc được tệp khoá ở VIDGEN_KEY_FILE");

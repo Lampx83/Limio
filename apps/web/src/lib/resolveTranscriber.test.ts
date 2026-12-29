@@ -22,6 +22,7 @@ vi.mock("@feedbackme/core-lms", () => {
 
 import { resolveTranscriber } from "./speechProvider";
 
+const ctx = { feature: "practice.voice", userId: "u1" };
 const audio = { buffer: Buffer.from([1, 2, 3]), mimeType: "audio/webm" };
 const SERVICE_OK = {
   version: "1",
@@ -58,12 +59,12 @@ describe("resolveTranscriber", () => {
   });
 
   it("chưa cấu hình dịch vụ → undefined (nơi gọi dùng Whisper cũ nguyên vẹn)", async () => {
-    expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }))).toBeUndefined();
+    expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }), ctx)).toBeUndefined();
   });
 
   it("có địa chỉ nhưng thiếu khoá API → undefined và cảnh báo (không gọi dịch vụ không khoá)", async () => {
     secrets.set("speech_analysis.base_url", "http://gpu/speech");
-    expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }))).toBeUndefined();
+    expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }), ctx)).toBeUndefined();
     expect(warn).toHaveBeenCalledOnce();
   });
 
@@ -74,7 +75,7 @@ describe("resolveTranscriber", () => {
     vi.stubGlobal("fetch", fetchMock);
     const t = (await resolveTranscriber(async () => {
       throw new Error("openai_not_configured");
-    }))!;
+    }, ctx))!;
     const r = await t(audio, { language: "en" });
     expect(r.text).toBe("from the service");
     expect(r.speechSegments).toEqual([{ start: 0.2, end: 4.5 }]);
@@ -91,7 +92,7 @@ describe("resolveTranscriber", () => {
     secrets.set("speech_analysis.api_key", "SECRET-KEY");
     vi.stubGlobal("fetch", vi.fn(async () => respond()));
     const calls = { n: 0 };
-    const t = (await resolveTranscriber(async () => fakeOpenai(calls)))!;
+    const t = (await resolveTranscriber(async () => fakeOpenai(calls), ctx))!;
     const r = await t(audio, {});
     expect(r.text).toBe("from whisper api");
     expect(calls.n).toBe(1);
@@ -104,7 +105,7 @@ describe("resolveTranscriber", () => {
     secrets.set("speech_analysis.base_url", "http://gpu/speech");
     secrets.set("speech_analysis.api_key", "k");
     vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("fetch failed"); }));
-    const t = (await resolveTranscriber(async () => { throw new Error("openai_not_configured"); }))!;
+    const t = (await resolveTranscriber(async () => { throw new Error("openai_not_configured"); }, ctx))!;
     await expect(t(audio, {})).rejects.toThrow("openai_not_configured");
   });
 
@@ -113,13 +114,13 @@ describe("resolveTranscriber", () => {
 
     it("chưa đặt biến → như cũ: không cấu hình gì thì undefined", async () => {
       vi.stubEnv("SELF_HOSTED_STT_URL", "");
-      expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }))).toBeUndefined();
+      expect(await resolveTranscriber(async () => fakeOpenai({ n: 0 }), ctx)).toBeUndefined();
     });
 
     it("đặt biến nhưng máy không với tới → rơi về Whisper qua OpenAI, ghi lý do", async () => {
       vi.stubEnv("SELF_HOSTED_STT_URL", "http://127.0.0.1:9");
       const calls = { n: 0 };
-      const t = await resolveTranscriber(async () => fakeOpenai(calls));
+      const t = await resolveTranscriber(async () => fakeOpenai(calls), ctx);
       expect(t).toBeTypeOf("function");
       const r = await t!(audio, { language: "en" });
       expect(r.text).toBe("from whisper api");

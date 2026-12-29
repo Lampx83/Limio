@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { prisma, type OralExamEvaluation, type OralExamTurn, type PrismaClient } from "@feedbackme/db";
-import { LearningEventType } from "@feedbackme/shared-types";
+import { LearningEventType, ORAL_SCORE_SOURCES } from "@feedbackme/shared-types";
 import { assertCanEditExam } from "../courses/authz";
 import { emitEvent } from "../learning/events";
 import { ExamError } from "./types";
@@ -16,7 +16,7 @@ async function loadOralAttemptForGrading(attemptId: string, db: PrismaClient) {
       id: true,
       status: true,
       exam: { select: { id: true, kind: true, courseId: true, createdById: true } },
-      oralEvaluation: { select: { aiSuggestedScore: true } },
+      oralEvaluation: { select: { aiSuggestedScore: true, instructorScore: true } },
     },
   });
   if (!attempt) throw new ExamError("attempt_not_found");
@@ -57,6 +57,14 @@ export async function getOralEvaluation(
 const SubmitOralEvaluationInput = z.object({
   score: z.number().min(0).max(100),
   notes: z.string().max(5_000).trim().optional(),
+  /** Cách ra điểm, để đo. Vắng = sự kiện không mang trường đo nào. */
+  decision: z
+    .object({
+      source: z.enum(ORAL_SCORE_SOURCES),
+      aiScoreShownAt: z.string().datetime().nullish(),
+      aiScoreUsedAt: z.string().datetime().nullish(),
+    })
+    .optional(),
 });
 
 /**
@@ -74,7 +82,7 @@ export async function submitOralEvaluation(
   await assertCanEditExam(actorUserId, attempt.exam, db);
   const parsed = SubmitOralEvaluationInput.safeParse(rawInput);
   if (!parsed.success) throw new ExamError("validation_failed", parsed.error.flatten());
-  const { score, notes } = parsed.data;
+  const { score, notes, decision } = parsed.data;
 
   const aiScore = attempt.oralEvaluation?.aiSuggestedScore ?? null;
   const status = aiScore !== null && score === aiScore ? "approved" : "overridden";
@@ -107,8 +115,41 @@ export async function submitOralEvaluation(
   await emitEvent(
     actorUserId,
     LearningEventType.ExamOralEvaluationGraded,
-    { examId: attempt.exam.id, attemptId, instructorScore: score, status },
+    {
+      examId: attempt.exam.id,
+      attemptId,
+      instructorScore: score,
+      status,
+      ...(decision && {
+        scoreSource: decision.source,
+        aiScoreAtDecision: aiScore,
+        previousScore: attempt.oralEvaluation?.instructorScore ?? null,
+        aiScoreShownAt: decision.aiScoreShownAt ?? null,
+        aiScoreUsedAt: decision.aiScoreUsedAt ?? null,
+      }),
+    },
     { courseId: attempt.exam.courseId },
+    db,
+  );
+}
+
+/**
+ * Ghi lần đầu một giảng viên thấy một điểm AI trên màn hình chấm. AI chấm lại ra điểm khác thì tính là lần thấy mới.
+ */
+export async function recordOralAiScoreViewed(
+  actorUserId: string,
+  attemptId: string,
+  db: PrismaClient = prisma,
+): Promise<void> {
+  const attempt = await loadOralAttemptForGrading(attemptId, db);
+  await assertCanEditExam(actorUserId, attempt.exam, db);
+  const aiSuggestedScore = attempt.oralEvaluation?.aiSuggestedScore ?? null;
+  if (aiSuggestedScore === null) return;
+  await emitEvent(
+    actorUserId,
+    LearningEventType.ExamOralEvaluationAiScoreViewed,
+    { examId: attempt.exam.id, attemptId, aiSuggestedScore },
+    { courseId: attempt.exam.courseId, eventKey: `oral-ai-viewed:${attemptId}:${actorUserId}:${aiSuggestedScore}` },
     db,
   );
 }

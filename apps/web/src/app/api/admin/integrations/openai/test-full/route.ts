@@ -52,8 +52,8 @@ export async function POST(req: Request) {
 
   const selfHosted = isSelfHostedChat();
   const results = await runAiCapabilityChecks({
-    chat: chatKey ? (createOpenaiClient(chatKey) as unknown as AiCapabilityClient) : null,
-    openai: openaiKey ? (createOpenaiClient(openaiKey) as unknown as AiCapabilityClient) : null,
+    chat: chatKey ? (createOpenaiClient(chatKey, { feature: "admin.ai_check", userId }) as unknown as AiCapabilityClient) : null,
+    openai: openaiKey ? (createOpenaiClient(openaiKey, { feature: "admin.ai_check", userId }) as unknown as AiCapabilityClient) : null,
     embed: isEmbeddingConfigured()
       ? {
           // Đi đúng đường production (embedTexts: xin 1536 chiều, header seckey). `signal` bị bỏ qua vì embedTexts

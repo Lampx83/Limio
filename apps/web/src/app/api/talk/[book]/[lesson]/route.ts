@@ -48,7 +48,7 @@ export async function POST(req: Request, props: Params) {
 
   try {
     const room = await loadTalkRoom({ userId, courseId: course.id, room: talkRoomKey(def), theme: def.theme, terms: def.terms });
-    const openai = () => getOpenaiClient();
+    const openai = () => getOpenaiClient({ feature: "idioms.talk", userId });
     if (!(req.headers.get("content-type") ?? "").includes("multipart/form-data")) {
       const body = (await req.json().catch(() => null)) as { history?: unknown } | null;
       const turn = await talkTurn(room, { history: body?.history, heard: null, feedbackLanguage: "en" }, { openai });
@@ -62,10 +62,10 @@ export async function POST(req: Request, props: Params) {
     const mimeType = file.type.split(";")[0]!.trim().toLowerCase();
     if (!VOICE_MIME_TO_EXT[mimeType]) return fail("unsupported_media_type", 415);
 
-    const stt = () => getOpenaiClient({ needsOpenaiKey: true });
+    const stt = (fallback?: boolean) => getOpenaiClient({ needsOpenaiKey: true, feature: "idioms.talk", userId, fallback });
     const heard = await transcribeLearnerSpeech(
       { userId, language: "en", audio: { buffer: Buffer.from(await file.arrayBuffer()), mimeType } },
-      { openai: stt, transcribe: await resolveTranscriber(stt) },
+      { openai: () => stt(), transcribe: await resolveTranscriber(stt, { feature: "idioms.talk", userId }) },
     );
     const turn = await talkTurn(
       room,

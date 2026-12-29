@@ -41,7 +41,7 @@ export async function POST(
     const stt = await transcribePracticeVoice(
       { userId, sessionId, questionId, audio: { buffer, mimeType } },
       // Lấy khách hàng AI chậm: thiếu cấu hình chỉ lộ khi thật sự cần gọi Whisper.
-      { openai: () => getOpenaiClient({ needsOpenaiKey: true }), transcribe: await resolveTranscriber(() => getOpenaiClient({ needsOpenaiKey: true })), normalizeText: simplifyChineseTranscript },
+      { openai: () => getOpenaiClient({ needsOpenaiKey: true, feature: "practice.voice", userId }), transcribe: await resolveTranscriber((fallback) => getOpenaiClient({ needsOpenaiKey: true, feature: "practice.voice", userId, fallback }), { feature: "practice.voice", userId }), normalizeText: simplifyChineseTranscript },
     );
 
     const filename = `${questionId}-${randomBytes(4).toString("hex")}.${ext}`;

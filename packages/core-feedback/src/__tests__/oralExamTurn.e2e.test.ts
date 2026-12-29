@@ -18,7 +18,7 @@ import {
 import { DEFAULT_MODEL, assertWithinCaps } from "../aiTutor/aiTutor";
 import { AiTutorError } from "../aiTutor/errors";
 import { embedMaterial } from "../oralExam/materialEmbeddings";
-import { runOralExamTurn } from "../oralExam/examinerChat";
+import { ORAL_EXAMINER_PROMPT_VERSION, runOralExamTurn } from "../oralExam/examinerChat";
 import type { ChatComputeFn } from "../oralExam/chat";
 import type { EmbedComputeFn } from "../oralExam/embeddings";
 
@@ -83,6 +83,37 @@ async function setup(slug: string, durationMin = 60) {
   const { attemptId } = await startOralExamAttempt(learner.userId, examId);
   return { ownerId: owner.userId, examId, learnerId: learner.userId, attemptId, materialId };
 }
+
+describe("số đo của lượt vấn đáp (docs/du-lieu-nghien-cuu.md)", () => {
+  const served = (content: string): ChatComputeFn => async () => ({ content, inputTokens: 1, outputTokens: 2, model: "qwen-that" });
+
+  it("ghi cách trả lời ở lượt sinh viên; mô hình, độ trễ, phiên bản lời đề ở lượt giám khảo", async () => {
+    const s = await setup("m1");
+    const base = { attemptId: s.attemptId, studentUserId: s.learnerId, computeEmbed: fakeEmbed(), computeChat: served("Câu hỏi?") };
+    await runOralExamTurn({ ...base, studentMessage: null, measure: { inputMode: "typed" } });
+    await runOralExamTurn({ ...base, studentMessage: "Em nói ạ", measure: { inputMode: "spoken" } });
+    const [q1, a, q2] = await prisma.oralExamTurn.findMany({ where: { attemptId: s.attemptId }, orderBy: { createdAt: "asc" } });
+    expect(q1).toMatchObject({ role: "examiner", inputMode: null, modelRequested: DEFAULT_MODEL, modelServed: "qwen-that", fallback: false, promptVersion: ORAL_EXAMINER_PROMPT_VERSION });
+    expect(a).toMatchObject({ role: "student", inputMode: "spoken", modelRequested: null, latencyMs: null });
+    expect(q2!.latencyMs).toBeGreaterThanOrEqual(0);
+  });
+
+  it("câu kết soạn sẵn thay lời AI thì fallback = true", async () => {
+    const s = await setup("m2");
+    const base = { attemptId: s.attemptId, studentUserId: s.learnerId, computeEmbed: fakeEmbed(), computeChat: served("Em hãy nêu thêm ví dụ?"), measure: { inputMode: "typed" as const } };
+    await runOralExamTurn({ ...base, studentMessage: null });
+    await runOralExamTurn({ ...base, studentMessage: "xong", forceEnd: true });
+    const last = await prisma.oralExamTurn.findFirst({ where: { attemptId: s.attemptId }, orderBy: { createdAt: "desc" } });
+    expect(last).toMatchObject({ role: "examiner", fallback: true });
+  });
+
+  it("không bật đo thì mọi cột đo để trống", async () => {
+    const s = await setup("m3");
+    await runOralExamTurn({ attemptId: s.attemptId, studentUserId: s.learnerId, studentMessage: null, computeChat: served("Câu hỏi?"), computeEmbed: fakeEmbed() });
+    const t = await prisma.oralExamTurn.findFirst({ where: { attemptId: s.attemptId } });
+    expect(t).toMatchObject({ inputMode: null, modelRequested: null, modelServed: null, fallback: null, latencyMs: null, promptVersion: null });
+  });
+});
 
 describe("runOralExamTurn (A6.3)", () => {
   it("asks an opening question on the first call", async () => {

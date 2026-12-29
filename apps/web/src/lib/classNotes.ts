@@ -9,9 +9,9 @@ export function noteDto(n: MeetingStudentNote) {
 }
 
 /** Mô hình để soạn nháp; chưa cấu hình thì null và core-feedback tự dùng mẫu có sẵn (C4.13). */
-export async function noteOpenaiOrNull(): Promise<OpenAI | null> {
+export async function noteOpenaiOrNull(userId: string): Promise<OpenAI | null> {
   try {
-    return await getOpenaiClient();
+    return await getOpenaiClient({ feature: "class_notes.draft", userId });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") return null;
     throw e;

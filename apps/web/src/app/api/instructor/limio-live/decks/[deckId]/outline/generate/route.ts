@@ -113,7 +113,7 @@ export async function POST(req: Request, props: { params: Promise<{ deckId: stri
   let openai: Awaited<ReturnType<typeof getOpenaiClient>> | null = null;
   if (needsAi) {
     try {
-      openai = await getOpenaiClient();
+      openai = await getOpenaiClient({ feature: "live.slides", userId });
     } catch (e) {
       if ((e as Error).message === "openai_not_configured") return json({ error: "openai_not_configured" }, 503);
       throw e;

@@ -11,6 +11,7 @@ import {
   ExamError,
   getOralEvaluation,
   publishExam,
+  recordOralAiScoreViewed,
   startOralExamAttempt,
   submitOralEvaluation,
 } from "../";
@@ -153,6 +154,57 @@ describe("submitOralEvaluation (A6.4)", () => {
     } catch (e) {
       expect(e).toBeInstanceOf(ExamError);
     }
+  });
+});
+
+describe("cách giảng viên ra điểm (docs/du-lieu-nghien-cuu.md)", () => {
+  const graded = (attemptId: string) =>
+    prisma.learningEvent.findMany({
+      where: { eventType: LearningEventType.ExamOralEvaluationGraded, payload: { path: ["attemptId"], equals: attemptId } },
+      orderBy: { id: "asc" },
+    });
+
+  it("ghi nguồn điểm, điểm AI lúc chốt và điểm trước đó; sửa lại không làm mất lần trước", async () => {
+    const s = await setup("d1");
+    await prisma.oralExamEvaluation.create({ data: { attemptId: s.attemptId, aiSuggestedScore: 80, aiSummary: "x" } });
+    const shownAt = "2026-12-29T08:00:00.000Z";
+    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 80, decision: { source: "used_ai", aiScoreShownAt: shownAt, aiScoreUsedAt: shownAt } });
+    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 72, decision: { source: "typed" } });
+    const [a, b] = await graded(s.attemptId);
+    expect(a!.payload).toMatchObject({ instructorScore: 80, status: "approved", scoreSource: "used_ai", aiScoreAtDecision: 80, previousScore: null, aiScoreShownAt: shownAt, aiScoreUsedAt: shownAt });
+    expect(b!.payload).toMatchObject({ instructorScore: 72, status: "overridden", scoreSource: "typed", aiScoreAtDecision: 80, previousScore: 80, aiScoreShownAt: null });
+  });
+
+  it("không gửi cách ra điểm thì sự kiện giữ nguyên như cũ", async () => {
+    const s = await setup("d2");
+    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 60 });
+    const [e] = await graded(s.attemptId);
+    expect(Object.keys(e!.payload as object).sort()).toEqual(["attemptId", "examId", "instructorScore", "status"]);
+  });
+
+  it("từ chối nguồn điểm lạ", async () => {
+    const s = await setup("d3");
+    await expect(submitOralEvaluation(s.ownerId, s.attemptId, { score: 60, decision: { source: "khac" } })).rejects.toMatchObject({ code: "validation_failed" });
+  });
+
+  it("thấy điểm AI: một lần cho mỗi điểm AI, mỗi người chấm; chưa có điểm thì không ghi", async () => {
+    const s = await setup("d4");
+    const views = () => prisma.learningEvent.findMany({ where: { eventType: LearningEventType.ExamOralEvaluationAiScoreViewed } });
+    await recordOralAiScoreViewed(s.ownerId, s.attemptId);
+    expect(await views()).toHaveLength(0);
+    await prisma.oralExamEvaluation.create({ data: { attemptId: s.attemptId, aiSuggestedScore: 80, aiSummary: "x" } });
+    await recordOralAiScoreViewed(s.ownerId, s.attemptId);
+    await recordOralAiScoreViewed(s.ownerId, s.attemptId);
+    expect((await views()).map((v) => v.payload)).toEqual([{ examId: s.examId, attemptId: s.attemptId, aiSuggestedScore: 80 }]);
+    await prisma.oralExamEvaluation.update({ where: { attemptId: s.attemptId }, data: { aiSuggestedScore: 65 } });
+    await recordOralAiScoreViewed(s.ownerId, s.attemptId);
+    expect(await views()).toHaveLength(2);
+  });
+
+  it("người ngoài khoá không ghi được lượt thấy điểm", async () => {
+    const s = await setup("d5");
+    const outsider = await registerUser({ email: "oev-x-d5@e.com", password: "password1234", displayName: "X" }, BASE);
+    await expect(recordOralAiScoreViewed(outsider.userId, s.attemptId)).rejects.toThrow(CourseAuthzError);
   });
 });
 

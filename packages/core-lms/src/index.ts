@@ -35,3 +35,4 @@ export * from "./certification/index";
 export * from "./storage/index";
 export * from "./plans";
 export * from "./narration/index";
+export * from "./research/index";

@@ -27,9 +27,9 @@ export async function POST(
     const frameParam = new URL(req.url).searchParams.get("frame");
     if (frameParam !== null) {
       if (!/^\d{1,2}$/.test(frameParam)) throw new PracticeFeedbackError("not_found");
-      return NextResponse.json({ speech: await speakPartnerLine(frameTextOf(cfg, Number(frameParam)), ctx.language) });
+      return NextResponse.json({ speech: await speakPartnerLine(frameTextOf(cfg, Number(frameParam)), ctx.language, { feature: "practice_preview.freechat", userId }) });
     }
-    return NextResponse.json({ speech: await speakPartnerLine(cfg.opening, ctx.language) });
+    return NextResponse.json({ speech: await speakPartnerLine(cfg.opening, ctx.language, { feature: "practice_preview.freechat", userId }) });
   } catch (e) {
     const practice = mapPracticeAnswerError(e);
     if (practice) return practice;

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getOralEvaluation, submitOralEvaluation } from "@feedbackme/core-lms";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError, readJson } from "@/lib/apiHelpers";
+import { isResearchLogEnabled } from "@/lib/aiCallStore";
 import { recordStatus } from "@/lib/exam-live-bus";
 
 export const runtime = "nodejs";
@@ -26,7 +27,8 @@ export async function PATCH(req: Request, props: { params: Promise<{ attemptId: 
   const params = await props.params;
   const userId = await requireUserId();
   if (!userId) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const body = await readJson(req);
+  const body = (await readJson(req)) as Record<string, unknown> | null;
+  if (body && !isResearchLogEnabled()) delete body.decision;
   try {
     await submitOralEvaluation(userId, params.attemptId, body);
     // Best-effort — dashboard giám thị thường không còn mở lúc chấm bài xong.

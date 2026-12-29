@@ -25,10 +25,10 @@ export async function POST(
     if (frameParam !== null) {
       if (!/^\d{1,2}$/.test(frameParam)) throw new PracticeFeedbackError("not_found");
       const { text, language } = await getFreeChatFrame({ userId, sessionId: params.id, questionId: params.questionId, frame: Number(frameParam) });
-      return NextResponse.json({ speech: await speakPartnerLine(text, language) });
+      return NextResponse.json({ speech: await speakPartnerLine(text, language, { feature: "practice.freechat", userId }) });
     }
     const { opening, language } = await getFreeChatOpening({ userId, sessionId: params.id, questionId: params.questionId });
-    return NextResponse.json({ speech: await speakPartnerLine(opening, language) });
+    return NextResponse.json({ speech: await speakPartnerLine(opening, language, { feature: "practice.freechat", userId }) });
   } catch (e) {
     const practice = mapPracticeAnswerError(e);
     if (practice) return practice;

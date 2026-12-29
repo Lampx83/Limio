@@ -24,7 +24,7 @@ import type { Painter } from "./vidgen";
 import { checkPicture, chooseScene, writeQuestions, writeReading, writeTerms } from "./writer";
 
 export type Job = NonNullable<Awaited<ReturnType<typeof claimJob>>>;
-export type Tools = { openai: () => Promise<OpenAI>; painter: Painter | null; sleep: (ms: number) => Promise<unknown> };
+export type Tools = { openai: (userId: string) => Promise<OpenAI>; painter: Painter | null; sleep: (ms: number) => Promise<unknown> };
 
 const PICTURE_WAIT_MS = 3 * 60 * 60_000;
 
@@ -54,7 +54,7 @@ async function requireReading(lessonId: string) {
   return reading;
 }
 
-const askAs = async (userId: string, tools: Tools) => productionAsk(userId, await tools.openai());
+const askAs = async (userId: string, tools: Tools) => productionAsk(userId, await tools.openai(userId));
 
 export async function makeReading(job: Job, tools: Tools): Promise<void> {
   const lesson = await lessonOf(job);

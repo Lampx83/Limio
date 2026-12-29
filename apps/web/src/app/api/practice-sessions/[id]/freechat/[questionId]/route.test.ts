@@ -7,7 +7,7 @@ vi.mock("@feedbackme/core-feedback", async () => {
   const actual = await vi.importActual<typeof import("@feedbackme/core-feedback")>("@feedbackme/core-feedback");
   return { ...actual, runFreeChatTurn: run };
 });
-vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn(async () => ({})) }));
+vi.mock("@/lib/openaiClient", () => ({ getOpenaiClient: vi.fn(async () => ({})), loggedFetch: () => fetch }));
 const speak = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/freeChatSpeech", () => ({ speakPartnerLine: speak }));
 
@@ -39,7 +39,7 @@ describe("POST /api/practice-sessions/[id]/freechat/[questionId]", () => {
     const res = await call({ history: hist, message: "Hello" });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ reply: "Why that?", turn: 1, maxTurns: 8, speech: { audioChunks: ["QUJD"], contentType: "audio/mpeg" } });
-    expect(speak).toHaveBeenCalledWith("Why that?", "en");
+    expect(speak).toHaveBeenCalledWith("Why that?", "en", expect.objectContaining({ feature: "practice.freechat" }));
     expect(run).toHaveBeenCalledWith(
       { userId: "u1", sessionId: "s1", questionId: "q1", history: hist, message: "Hello" },
       expect.objectContaining({ openai: expect.any(Function) }),

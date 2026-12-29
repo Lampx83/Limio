@@ -23,9 +23,12 @@ vi.mock("@feedbackme/core-feedback", () => ({
 vi.mock("@/lib/openaiClient", () => ({
   createOpenaiClient: mocks.createOpenaiClient,
   getChatOnlyApiKey: mocks.getChatOnlyApiKey,
+  loggedFetch: () => fetch,
 }));
 
 import { getOralExamTextAi, tryEmbedMaterial } from "./oralExamEmbed";
+
+const ctx = { feature: "oral_exam.turn", userId: "u1" };
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -36,25 +39,25 @@ beforeEach(() => {
 
 describe("getOralExamTextAi", () => {
   it("đã cấu hình embeddings: có hàm embeddings (đường vector), chat không cần OpenAI key", async () => {
-    const r = await getOralExamTextAi();
-    expect(mocks.createOpenaiClient).toHaveBeenCalledWith("self-hosted-llm");
+    const r = await getOralExamTextAi(ctx);
+    expect(mocks.createOpenaiClient).toHaveBeenCalledWith("self-hosted-llm", ctx);
     expect(r.computeEmbed).toBe("EMBED_FN");
   });
 
   it("chưa đặt EMBED_BASE_URL: computeEmbed = null ⇒ lõi vấn đáp tìm theo từ khoá", async () => {
     mocks.getEmbedCompute.mockReturnValue(null);
-    const r = await getOralExamTextAi();
+    const r = await getOralExamTextAi(ctx);
     expect(r.computeEmbed).toBeNull();
   });
 
   it("chưa đặt LLM_BASE_URL (chat): ném openai_not_configured", async () => {
     mocks.getChatOnlyApiKey.mockRejectedValue(new mocks.IntegrationError("key_not_found"));
-    await expect(getOralExamTextAi()).rejects.toThrow("openai_not_configured");
+    await expect(getOralExamTextAi(ctx)).rejects.toThrow("openai_not_configured");
   });
 
   it("lỗi khác (vd thiếu master key) không bị nuốt thành openai_not_configured", async () => {
     mocks.getChatOnlyApiKey.mockRejectedValue(new mocks.IntegrationError("master_key_missing"));
-    await expect(getOralExamTextAi()).rejects.toMatchObject({ code: "master_key_missing" });
+    await expect(getOralExamTextAi(ctx)).rejects.toMatchObject({ code: "master_key_missing" });
   });
 });
 
