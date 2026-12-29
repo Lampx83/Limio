@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { assertCanEditExam, CourseAuthzError } from "../courses/authz";
@@ -353,6 +354,7 @@ export async function applyOralAiSuggestions(
   const applied: string[] = [];
   const skipped: { attemptId: string; reason: OralAiGradeApplySkipReason }[] = [];
 
+  const batchId = randomUUID();
   for (const id of attemptIds) {
     const r = byId.get(id);
     const ev = r?.oralEvaluation;
@@ -366,7 +368,7 @@ export async function applyOralAiSuggestions(
     }
     try {
       const notes = ev.aiSummary?.trim().slice(0, MAX_NOTES);
-      await submitOralEvaluation(userId, id, { score: ev.aiSuggestedScore, ...(notes ? { notes } : {}), ...(opts.measure ? { decision: { source: "bulk_ai" } } : {}) }, db);
+      await submitOralEvaluation(userId, id, { score: ev.aiSuggestedScore, ...(notes ? { notes } : {}), ...(opts.measure ? { decision: { source: "bulk_ai", batchId } } : {}) }, db);
       applied.push(id);
     } catch {
       skipped.push({ attemptId: id, reason: "failed" });

@@ -258,11 +258,12 @@ describe("applyOralAiSuggestions — chốt theo đề xuất (AC4, AC5)", () =>
   });
 
   it("bật đo thì điểm chốt hàng loạt mang nguồn bulk_ai", async () => {
-    const s = await setup(1);
-    await prisma.oralExamEvaluation.create({ data: { attemptId: s.attempts[0]!, aiSuggestedScore: 70, aiSummary: "x" } });
+    const s = await setup(2);
+    for (const attemptId of s.attempts) await prisma.oralExamEvaluation.create({ data: { attemptId, aiSuggestedScore: 70, aiSummary: "x" } });
     await applyOralAiSuggestions(s.ownerId, s.examId, s.attempts, { measure: true });
-    const e = await prisma.learningEvent.findFirstOrThrow({ where: { eventType: LearningEventType.ExamOralEvaluationGraded, userId: s.ownerId } });
-    expect(e.payload).toMatchObject({ scoreSource: "bulk_ai", aiScoreAtDecision: 70, previousScore: null });
+    const [a, b] = (await prisma.learningEvent.findMany({ where: { eventType: LearningEventType.ExamOralEvaluationGraded, userId: s.ownerId } })).map((e) => e.payload as Record<string, unknown>);
+    expect(a).toMatchObject({ scoreSource: "bulk_ai", aiScoreAtDecision: 70, previousScore: null, notesSource: "ai_summary", batchId: expect.stringMatching(/^[0-9a-f-]{36}$/) });
+    expect(b!.batchId).toBe(a!.batchId); // cùng một lần bấm thì cùng mã đợt
   });
 
   it("người ngoài bị từ chối; lượt của đề khác không chốt được", async () => {

@@ -62,6 +62,8 @@ Trống nghĩa là không đo, không phải là "không". Mọi lượt trướ
 | `scoreSource` | `used_ai` = bấm "Dùng điểm AI" và giữ nguyên; `edited_ai` = bấm rồi sửa; `typed` = tự nhập; `bulk_ai` = nút chốt hàng loạt theo điểm AI |
 | `aiScoreAtDecision` | Điểm AI lúc chốt |
 | `previousScore` | Điểm giảng viên trước lần chốt này |
+| `notesSource` | `ai_summary` = ghi chú trùng nguyên văn tóm tắt của AI; `other` = khác, kể cả sửa từ tóm tắt; `none` = không ghi chú |
+| `batchId` | Mã của một lần bấm chốt hàng loạt; chỉ có khi `scoreSource` là `bulk_ai` |
 | `aiScoreShownAt`, `aiScoreUsedAt` | Giờ thấy điểm AI trên mẫu chấm và giờ bấm nút, theo đồng hồ trình duyệt |
 
 `status` giữ nghĩa cũ: `approved` khi hai điểm bằng nhau, `overridden` khi khác. `approved` không có nghĩa là giảng viên đã tự chấm độc lập.

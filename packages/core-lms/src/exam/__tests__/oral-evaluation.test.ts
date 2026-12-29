@@ -168,11 +168,11 @@ describe("cách giảng viên ra điểm (docs/du-lieu-nghien-cuu.md)", () => {
     const s = await setup("d1");
     await prisma.oralExamEvaluation.create({ data: { attemptId: s.attemptId, aiSuggestedScore: 80, aiSummary: "x" } });
     const shownAt = "2026-12-29T08:00:00.000Z";
-    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 80, decision: { source: "used_ai", aiScoreShownAt: shownAt, aiScoreUsedAt: shownAt } });
-    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 72, decision: { source: "typed" } });
+    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 80, notes: " x ", decision: { source: "used_ai", aiScoreShownAt: shownAt, aiScoreUsedAt: shownAt } });
+    await submitOralEvaluation(s.ownerId, s.attemptId, { score: 72, notes: "Em cần nêu ví dụ", decision: { source: "typed" } });
     const [a, b] = await graded(s.attemptId);
-    expect(a!.payload).toMatchObject({ instructorScore: 80, status: "approved", scoreSource: "used_ai", aiScoreAtDecision: 80, previousScore: null, aiScoreShownAt: shownAt, aiScoreUsedAt: shownAt });
-    expect(b!.payload).toMatchObject({ instructorScore: 72, status: "overridden", scoreSource: "typed", aiScoreAtDecision: 80, previousScore: 80, aiScoreShownAt: null });
+    expect(a!.payload).toMatchObject({ instructorScore: 80, status: "approved", scoreSource: "used_ai", aiScoreAtDecision: 80, previousScore: null, aiScoreShownAt: shownAt, aiScoreUsedAt: shownAt, notesSource: "ai_summary" });
+    expect(b!.payload).toMatchObject({ instructorScore: 72, status: "overridden", scoreSource: "typed", aiScoreAtDecision: 80, previousScore: 80, aiScoreShownAt: null, notesSource: "other" });
   });
 
   it("không gửi cách ra điểm thì sự kiện giữ nguyên như cũ", async () => {

@@ -979,6 +979,10 @@ export interface ExamOralEvaluationGradedPayload {
   previousScore?: number | null;
   aiScoreShownAt?: string | null;
   aiScoreUsedAt?: string | null;
+  /** ai_summary = trùng nguyên văn tóm tắt của AI; other = khác, kể cả sửa từ tóm tắt; none = không ghi chú. */
+  notesSource?: "ai_summary" | "other" | "none";
+  /** Cùng một lần bấm chốt hàng loạt thì cùng mã. */
+  batchId?: string;
 }
 
 /** used_ai = bấm "Dùng điểm AI" và giữ nguyên; edited_ai = bấm rồi sửa; typed = tự nhập; bulk_ai = chốt hàng loạt. */

@@ -16,7 +16,7 @@ async function loadOralAttemptForGrading(attemptId: string, db: PrismaClient) {
       id: true,
       status: true,
       exam: { select: { id: true, kind: true, courseId: true, createdById: true } },
-      oralEvaluation: { select: { aiSuggestedScore: true, instructorScore: true } },
+      oralEvaluation: { select: { aiSuggestedScore: true, aiSummary: true, instructorScore: true } },
     },
   });
   if (!attempt) throw new ExamError("attempt_not_found");
@@ -54,18 +54,27 @@ export async function getOralEvaluation(
   return { evaluation, turns };
 }
 
+const MAX_NOTES = 5_000;
+
 const SubmitOralEvaluationInput = z.object({
   score: z.number().min(0).max(100),
-  notes: z.string().max(5_000).trim().optional(),
+  notes: z.string().max(MAX_NOTES).trim().optional(),
   /** Cách ra điểm, để đo. Vắng = sự kiện không mang trường đo nào. */
   decision: z
     .object({
       source: z.enum(ORAL_SCORE_SOURCES),
       aiScoreShownAt: z.string().datetime().nullish(),
       aiScoreUsedAt: z.string().datetime().nullish(),
+      batchId: z.string().uuid().optional(),
     })
     .optional(),
 });
+
+/** So với bản tóm tắt đã cắt đúng như chốt hàng loạt cắt, để tóm tắt dài không thành "other". */
+function notesSource(notes: string | undefined, aiSummary: string | null | undefined): "ai_summary" | "other" | "none" {
+  if (!notes) return "none";
+  return notes === aiSummary?.trim().slice(0, MAX_NOTES).trim() ? "ai_summary" : "other";
+}
 
 /**
  * GV chốt điểm cuối cùng — trùng với điểm AI đề xuất thì status="approved",
@@ -126,6 +135,8 @@ export async function submitOralEvaluation(
         previousScore: attempt.oralEvaluation?.instructorScore ?? null,
         aiScoreShownAt: decision.aiScoreShownAt ?? null,
         aiScoreUsedAt: decision.aiScoreUsedAt ?? null,
+        notesSource: notesSource(notes, attempt.oralEvaluation?.aiSummary),
+        ...(decision.batchId && { batchId: decision.batchId }),
       }),
     },
     { courseId: attempt.exam.courseId },
