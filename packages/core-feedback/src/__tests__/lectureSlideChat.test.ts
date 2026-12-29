@@ -56,6 +56,13 @@ describe("buildSlideChatPrompt", () => {
     expect(system).toMatch(/tài liệu không đề cập/i);
   });
 
+  it("câu hỏi ngoài tài liệu vẫn được trả lời đủ; clarify chỉ dành cho việc sửa slide", () => {
+    const { system } = buildSlideChatPrompt(base);
+    expect(system).toMatch(/vẫn trả lời đầy đủ bằng kiến thức chuyên môn/);
+    expect(system).toMatch(/không dùng "clarify" cho câu hỏi/i);
+    expect(system).toMatch(/giải thích theo cách khác/);
+  });
+
   it("bài từ mô tả chủ đề: kiến thức chung, cấm số liệu; bài có nguồn: ghi số nguồn", () => {
     expect(buildSlideChatPrompt({ ...base, sourceKind: "topic" }).system).toMatch(/KHÔNG đưa con số cụ thể/);
     expect(buildSlideChatPrompt({ ...base, sourceKind: "topic_web" }).system).toMatch(/\[n\]/);
@@ -66,6 +73,8 @@ describe("buildSlideChatPrompt", () => {
     expect(system).toContain("CÂU HOÀN CHỈNH");
     expect(system).toMatch(/emoji/i);
     expect(system).toMatch(/không được vượt/);
+    expect(system).toMatch(/ví dụ phải khớp nhau/);
+    expect(system).toMatch(/nhắc đúng một lần/);
   });
 
   it("cắt tin nhắn quá dài", () => {

@@ -150,6 +150,15 @@ describe("buildFreeChatMessages", () => {
 
 describe("buildFreeChatMessages — dẫn cụm chưa dùng và recast", () => {
   const cfg = parseFreeChat(CFG)!;
+  it("học viên hỏi nghĩa một từ hay cách nói một câu thì giúp ngay, và được nói chuyện bên lề một lượt", () => {
+    const cfg = parseFreeChat({ freechat: { scenario: "You are packing for a trip.", opening: "What will you take?" } })!;
+    const sys = buildFreeChatMessages(cfg, [], "What does pack mean?", { language: "en", levelBand: null })[0]!.content;
+    expect(sys).toMatch(/asks what a word or phrase means, or how to say something/);
+    expect(sys).toMatch(/ask which word/);
+    expect(sys).toMatch(/answer it like a real person/);
+    expect(sys).not.toMatch(/talk about something else/);
+  });
+
   it("luôn dặn recast (dùng lại dạng đúng, không chỉ lỗi, không nói 'nên nói')", () => {
     const sys = buildFreeChatMessages(cfg, [], "I take phone.", { language: "en", levelBand: null })[0]!.content;
     expect(sys).toMatch(/quietly use the correct form/);

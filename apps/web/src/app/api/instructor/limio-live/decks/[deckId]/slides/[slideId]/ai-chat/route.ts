@@ -1,4 +1,4 @@
-import { AiGenerationError, AiTutorError, generateSlideChat, getTokenBudget } from "@feedbackme/core-feedback";
+import { AiGenerationError, AiTutorError, generateSlideChat, getTokenBudget, SLIDE_CHAT_PROMPT_VERSION } from "@feedbackme/core-feedback";
 import { deckAccessWhere } from "@feedbackme/core-lms";
 import { prisma } from "@feedbackme/db";
 import { requireFeature } from "@/lib/session";
@@ -53,7 +53,7 @@ export async function POST(
 
   let openai;
   try {
-    openai = await getOpenaiClient({ feature: "live.slide_chat", userId });
+    openai = await getOpenaiClient({ feature: "live.slide_chat", userId, promptVersion: SLIDE_CHAT_PROMPT_VERSION });
   } catch (e) {
     if ((e as Error).message === "openai_not_configured") return json({ error: "openai_not_configured" }, 503);
     throw e;
