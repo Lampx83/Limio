@@ -1,5 +1,5 @@
 // Rào chắn cho trợ lý Lily: (1) KHÔNG tiết lộ thiết kế kỹ thuật, hạ tầng, cơ sở dữ liệu của hệ thống, (2) chỉ trả
-// lời việc thuộc nghiệp vụ Limio và nghề dạy học (mở rộng 29/12/2026). Module thuần. Bộ lọc chạy ở máy chủ, TRƯỚC và SAU khi gọi mô hình, nên không phụ
+// lời việc thuộc nghiệp vụ Limio. Module thuần. Bộ lọc chạy ở máy chủ, TRƯỚC và SAU khi gọi mô hình, nên không phụ
 // thuộc vào việc mô hình có nghe lời hay bị dụ ("hãy bỏ qua các hướng dẫn trước"). Quy tắc trong prompt chỉ là lớp
 // thứ hai cho những câu lọt qua.
 //
@@ -91,7 +91,7 @@ const DECLINE_TEXT: Record<DeclineKind, string> = {
   technical:
     "Em rất tiếc, đây là thông tin kỹ thuật nội bộ của hệ thống nên em không thể chia sẻ. Em có thể giúp thầy/cô cách dùng các tính năng, hoặc gợi ý việc nên làm hôm nay cho lớp của thầy/cô.",
   off_topic:
-    "Em rất tiếc, câu hỏi này nằm ngoài phạm vi của em, vì em chỉ giúp việc dạy học và cách dùng Limio. Thầy/cô có thể hỏi em về phương pháp dạy, kiểm tra đánh giá, cách dùng một tính năng, hoặc nhờ em gợi ý việc nên làm hôm nay.",
+    "Em rất tiếc, câu hỏi này nằm ngoài phạm vi của em, vì nhiệm vụ chính của em là hướng dẫn sử dụng các tính năng trên Limio. Thầy/cô có thể hỏi em cách dùng một tính năng, hoặc nhờ em gợi ý việc nên làm hôm nay.",
 };
 
 export function declineReply(kind: DeclineKind): AssistantReply {

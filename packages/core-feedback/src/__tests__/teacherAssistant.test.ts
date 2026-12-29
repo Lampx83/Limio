@@ -85,8 +85,8 @@ describe("hướng dẫn cách dùng và trò chuyện thân thiện", () => {
     const { system } = buildTeacherAssistantPrompt(base);
     expect(system).toMatch(/theo đúng tài liệu/);
     expect(system).toMatch(/Không bịa tính năng, nút hay bước làm/);
-    expect(system).toMatch(/PHẠM VI:/);
-    expect(system).toMatch(/Ngoài phạm vi/);
+    expect(system).toMatch(/PHẠM VI: chỉ trả lời/);
+    expect(system).toMatch(/Câu hỏi ngoài phạm vi/);
     expect(system).toMatch(/chào hỏi, cảm ơn, khích lệ rất ngắn/);
   });
 });
@@ -140,14 +140,9 @@ describe("tình huống dùng tính năng", () => {
 describe("phạm vi nghiệp vụ và bảo mật", () => {
   const { system } = buildTeacherAssistantPrompt(base);
 
-  it("trả lời nghiệp vụ Limio và nghề dạy học; ngoài phạm vi thì đặt inScope = false", () => {
-    expect(system).toMatch(/"inScope": true nếu câu hỏi thuộc nghiệp vụ Limio hoặc nghề dạy học/);
+  it("chỉ trả lời nghiệp vụ Limio, ngoài phạm vi thì đặt inScope = false", () => {
+    expect(system).toMatch(/"inScope": true nếu câu hỏi thuộc nghiệp vụ Limio/);
     expect(system).toMatch(/đặt inScope là false/);
-  });
-
-  it("nghề dạy học không cần gắn với một tính năng: phương pháp, đánh giá, nội dung môn đang dạy, soạn lời nhắn", () => {
-    for (const k of [/thang Bloom/, /rubric/, /lời nhắn/, /kiến thức của môn thầy\/cô dạy/]) expect(system).toMatch(k);
-    expect(system).not.toMatch(/ý tưởng sư phạm chỉ khi gắn được với một tính năng/);
   });
 
   it("được nhờ soạn thì đưa ra bản dùng được ngay, và không lặp lại nguyên văn câu trước", () => {
