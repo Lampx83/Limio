@@ -120,6 +120,39 @@ export default function ExamMetaForm({
 
   const isLocked = (k: keyof InitialValues) => lockedFields?.includes(k) ?? false;
 
+  const [optionStatus, setOptionStatus] = useState<"idle" | "saving" | "ok" | "error">("idle");
+
+  /**
+   * Ô tích ở mục "Tuỳ chọn": sửa đề thì lưu NGAY khi bấm. Trước đây chỉ nút cuối
+   * trang mới lưu, nên bỏ tích "Trộn…" rồi bấm "Thi thử" hay chuyển tab là mất
+   * thay đổi mà không báo gì, và đề vẫn trộn.
+   */
+  async function toggleOption(
+    key: "shuffleQuestions" | "shuffleOptions" | "showResultsAfterSubmit",
+    checked: boolean,
+  ) {
+    setV((cur) => ({ ...cur, [key]: checked }));
+    // Đề đang lưu là Khảo sát thì máy chủ ép tắt cả ba ô: đợi lưu cùng "Mục đích" mới.
+    if (mode !== "edit" || initial.purpose === "survey") return;
+    setOptionStatus("saving");
+    const ok = await fetch(apiUrl(`/api/exams/${examId}`), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ [key]: checked }),
+    }).then(
+      (res) => res.ok,
+      () => false,
+    );
+    if (!ok) {
+      setV((cur) => ({ ...cur, [key]: !checked }));
+      setOptionStatus("error");
+      return;
+    }
+    setOptionStatus("ok");
+    // Bỏ bản trang đã nhớ đệm, để bấm Quay lại không hiện giá trị cũ.
+    router.refresh();
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("saving");
@@ -502,21 +535,33 @@ export default function ExamMetaForm({
                   <Checkbox
                     label="Trộn thứ tự câu hỏi"
                     checked={v.shuffleQuestions}
-                    disabled={isLocked("shuffleQuestions")}
-                    onChange={(b) => setV({ ...v, shuffleQuestions: b })}
+                    disabled={isLocked("shuffleQuestions") || optionStatus === "saving"}
+                    onChange={(b) => void toggleOption("shuffleQuestions", b)}
                   />
                   <Checkbox
                     label="Trộn thứ tự đáp án (MCQ / MULTI)"
                     checked={v.shuffleOptions}
-                    disabled={isLocked("shuffleOptions")}
-                    onChange={(b) => setV({ ...v, shuffleOptions: b })}
+                    disabled={isLocked("shuffleOptions") || optionStatus === "saving"}
+                    onChange={(b) => void toggleOption("shuffleOptions", b)}
                   />
                   <Checkbox
                     label="Hiện chi tiết kết quả cho thí sinh"
                     checked={v.showResultsAfterSubmit}
-                    disabled={isLocked("showResultsAfterSubmit")}
-                    onChange={(b) => setV({ ...v, showResultsAfterSubmit: b })}
+                    disabled={isLocked("showResultsAfterSubmit") || optionStatus === "saving"}
+                    onChange={(b) => void toggleOption("showResultsAfterSubmit", b)}
                   />
+                  {optionStatus !== "idle" && (
+                    <p
+                      role="status"
+                      className={`text-caption ${optionStatus === "error" ? "text-red-700" : "text-faint"}`}
+                    >
+                      {optionStatus === "saving"
+                        ? "Đang lưu…"
+                        : optionStatus === "ok"
+                          ? "Đã lưu. Áp dụng cho lượt thi bắt đầu từ lúc này."
+                          : "Chưa lưu được, ô đã trở lại như cũ. Thầy/cô thử lại giúp."}
+                    </p>
+                  )}
                 </fieldset>
               </>
             )}
@@ -537,9 +582,7 @@ export default function ExamMetaForm({
         >
           {status === "saving"
             ? "Đang lưu…"
-            : mode === "create"
-              ? "Lưu và tiếp tục"
-              : "Tiếp tục"}
+            : "Lưu và tiếp tục"}
         </button>
       </div>
     </form>

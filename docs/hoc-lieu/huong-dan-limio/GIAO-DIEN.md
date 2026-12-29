@@ -220,6 +220,9 @@ gồm nhiều ca" — đã lỗi thời, đừng lặp lại.)
   (Nhỏ nhất, Lớn nhất, Bước, nhãn hai đầu), Trả lời ngắn, Trả lời dài; không có đáp án đúng và không có ô điểm.
   Mỗi câu có ô **"Mã câu"** (vd TT01) làm tiêu đề cột khi xuất, sinh viên không thấy; mã trùng trong phiếu bị
   từ chối.
+- **Trang sửa đề viết, mục "Tuỳ chọn"**: ba ô "Trộn thứ tự câu hỏi", "Trộn thứ tự đáp án (MCQ / MULTI)", "Hiện chi tiết
+  kết quả cho thí sinh" lưu ngay khi bấm (hiện "Đã lưu"), chỉ áp dụng cho lượt thi bắt đầu sau đó. Các ô khác của
+  trang lưu bằng nút "Lưu và tiếp tục" ở cuối.
 - **"Thi thử"** (mới): đề viết có nút "Thi thử" cho giảng viên (`…/exams/<id>/thi-thu`) — bản thử, không tạo
   lượt thi, không ảnh hưởng điểm hay kết quả. Nộp xong hiện "Đã nộp bản thử" cùng "Thi thử lại" và "Quay lại
   đề thi".
