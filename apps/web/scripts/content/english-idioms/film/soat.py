@@ -814,6 +814,9 @@ def tints(text):
     return {name for name, shades in TINTS.items() if words & set(shades.split())}
 
 
+STYLES = {"búi": r"\bbun\b|updo|bouffant", "buộc": r"pony|\btied\b(?! up in a bun)", "tết": r"braid", "xoăn": r"curl", "ngắn": r"short"}
+
+
 def same_head(portrait, frame):
     """Người trong khung giống người trên chân dung tới đâu nhờ mặt mũi; None là không thể (khác nam nữ, da sáng với da sẫm). Màu tóc nặng nhất; lớn bé và sắc da hay bị đọc lệch nên nhẹ hơn."""
     kinds, skins = ([str(p.get(k)).lower() for p in (portrait, frame)] for k in ("kind", "skin"))
@@ -822,7 +825,8 @@ def same_head(portrait, frame):
     old = {"grey", "gray", "white", "silver"}                                             # tóc xám và tóc trắng đọc lẫn nhau, coi như một
     same = first[0] and (HAIR.get(first[0]) is HAIR.get(first[1]) or old >= set(first))
     hair = 4 if same else 0 if other_hair(portrait.get("hair"), frame.get("hair")) else 2
-    return hair + 2 * (kinds[0] == kinds[1]) + (skins[0] == skins[1])
+    style = [{n for n, words in STYLES.items() if re.search(words, str(p.get("hair")).lower())} for p in (portrait, frame)]
+    return hair + 2 * (kinds[0] == kinds[1]) + (skins[0] == skins[1]) + bool(style[0] & style[1])
 
 
 @functools.lru_cache(maxsize=None)
@@ -841,7 +845,7 @@ def own_clothes(portrait, frame):
 
 def swapped_clothes(path, portraits):
     """Lỗi tráo áo của một khung: người nhận ra được nhờ mặt mũi mà áo lại là áo của người khác trong cùng cảnh, không phải áo mình.
-    Ghép cả nhóm người trong khung với chân dung cùng lúc; có cách ghép nào hợp áo cả nhóm mà mặt mũi kém không đáng kể thì thôi. Chủ áo phải không còn mặc áo ấy (hoặc hai người mặc y hệt nhau)."""
+    Ghép cả nhóm người trong khung với chân dung cùng lúc; có cách ghép nào hợp áo cả nhóm mà mặt mũi kém không đáng kể thì thôi. Chủ áo còn mặc áo ấy thì chỉ báo khi hai người cùng loại (hai cô, hai bé gái): khác loại thường chỉ là trùng màu."""
     if len(portraits) < 2: return []
     cast = [(name, d) for name, p in portraits if (d := dress_of_portrait(p))]
     ask = lambda: [f for f in look(_jpeg(path, width=1024), ASK_DRESS).get("people") or [] if isinstance(f, dict)]
@@ -858,7 +862,7 @@ def swapped_clothes(path, portraits):
         for i, (name, d) in enumerate(cast):
             if i == c or not own_clothes(d, people[f]): continue
             owner = next((people[g] for g, k in who.items() if k == i), None)
-            if owner is None or not own_clothes(d, owner) or str(owner.get("top")).split(" with ")[0] == people[f].get("top"): faults.append(f"{SWAPPED}: {cast[c][0]} mặc áo của {name} ({people[f].get('top')})"); break
+            if owner is None or not own_clothes(d, owner) or owner.get("kind") == people[f].get("kind"): faults.append(f"{SWAPPED}: {cast[c][0]} mặc áo của {name} ({people[f].get('top')})"); break
     return faults
 
 

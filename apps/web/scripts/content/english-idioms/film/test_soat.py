@@ -1161,6 +1161,15 @@ class SwappedClothesTest(unittest.TestCase):
         with mock.patch.object(soat, "look", lambda j, q: {"people": replies[j] if j in replies else frame.pop(0)}), mock.patch.object(soat, "_jpeg", lambda path, **k: path):
             self.assertEqual(len(soat.swapped_clothes("khung", [("Nina", "Nina"), ("Officer Grace", "Officer Grace")])), 2)
 
+    def test_the_hair_style_helps_when_the_ages_are_read_the_wrong_way(self):                                    # bai644f-den
+        dani, nina = self.person("brown and tied", "green jacket", kind="girl"), self.person("brown and styled in a bun", "yellow sweater vest over a green shirt")
+        self.assertEqual(self.faults([self.person("brown, tied back in a ponytail", "green zip-up jacket"), self.person("brown, styled in a bun", "yellow knitted sweater vest over a green collared shirt", kind="girl")], ("Coach Dani", dani), ("Nina", nina)), [])
+
+    def test_two_girls_in_the_same_dress_while_one_of_them_has_her_own_coat(self):                               # bai638b-P: Tilly mặc váy của Rosie, Rosie vẫn mặc váy mình
+        tilly, rosie = self.person("white, ponytail", "brown jacket", kind="girl"), self.person("brown curly", "teal dress", kind="girl")
+        got = self.faults([self.person("brown curly", "teal top", kind="girl"), self.person("white, ponytail", "teal dress", kind="girl")], ("Tilly", tilly), ("Rosie", rosie))
+        self.assertEqual(len(got), 1); self.assertIn("Tilly", got[0])
+
     def test_a_scene_with_one_person_is_not_asked(self):
         self.assertEqual(self.faults([], ("Nina", self.NINA)), []); self.assertEqual(self.asked, [])
 
