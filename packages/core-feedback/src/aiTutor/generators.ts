@@ -60,41 +60,44 @@ export async function callJsonModel<T>(
   schemaDef: Record<string, unknown>,
   maxTokens = 2000,
 ): Promise<{ data: T; inputTokens: number; outputTokens: number }> {
+  let inputTokens = 0;
+  let outputTokens = 0;
   try {
-    const res = await openai.chat.completions.create({
-      model,
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt },
-      ],
-      response_format: {
-        type: "json_schema",
-        json_schema: {
-          name: schemaName,
-          strict: true,
-          schema: schemaDef,
+    for (let attempt = 1; ; attempt++) {
+      const res = await openai.chat.completions.create({
+        model,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        response_format: {
+          type: "json_schema",
+          json_schema: {
+            name: schemaName,
+            strict: true,
+            schema: schemaDef,
+          },
         },
-      },
-      temperature: 0.3,
-      max_tokens: maxTokens,
-    });
-    const content = res.choices[0]?.message?.content ?? "";
-    // Hết `max_tokens` giữa chừng: JSON chắc chắn cụt. Báo riêng (details =
-    // AI_TRUNCATED) để UI nói "văn bản dài quá" thay vì "AI không đọc được".
-    if (res.choices[0]?.finish_reason === "length") {
-      throw new AiGenerationError("json_parse_failed", AI_TRUNCATED);
+        temperature: 0.3,
+        max_tokens: maxTokens,
+      });
+      const content = res.choices[0]?.message?.content ?? "";
+      inputTokens += res.usage?.prompt_tokens ?? 0;
+      outputTokens += res.usage?.completion_tokens ?? 0;
+      const truncated = res.choices[0]?.finish_reason === "length";
+      if (!truncated) {
+        try {
+          return { data: JSON.parse(content) as T, inputTokens, outputTokens };
+        } catch {
+          // rơi xuống dưới
+        }
+      }
+      // Mô hình tự host thỉnh thoảng in khoảng trắng mãi giữa JSON: ngẫu nhiên, gọi lại là được. Chỉ một lần.
+      if (attempt === 1 && /\s{200}/.test(content)) continue;
+      // Hết `max_tokens` giữa chừng: JSON chắc chắn cụt. Báo riêng (details =
+      // AI_TRUNCATED) để UI nói "văn bản dài quá" thay vì "AI không đọc được".
+      throw new AiGenerationError("json_parse_failed", truncated ? AI_TRUNCATED : content.slice(0, 200));
     }
-    let data: T;
-    try {
-      data = JSON.parse(content);
-    } catch {
-      throw new AiGenerationError("json_parse_failed", content.slice(0, 200));
-    }
-    return {
-      data,
-      inputTokens: res.usage?.prompt_tokens ?? 0,
-      outputTokens: res.usage?.completion_tokens ?? 0,
-    };
   } catch (e) {
     if (e instanceof AiGenerationError) throw e;
     throw new AiGenerationError("openai_error", (e as Error).message);
