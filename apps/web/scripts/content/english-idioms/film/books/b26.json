@@ -2358,7 +2358,7 @@
       "grace_b26"
      ],
      "ref": null,
-     "img": "at the neighborhood diner, on the left the elegant woman with short gray curls and red glasses wears her red lab coat, and on the right the policewoman with one long blonde braid wears her yellow reflective vest; they stand behind the counter and hold one stack of papers together, and the policewoman in a yellow reflective vest looks tired but determined, and the elegant woman in a red lab coat stands close by and smiles; exactly two people",
+     "img": "at the neighborhood diner, behind the counter, the policewoman in a yellow reflective vest, with one long blonde braid, hugs a stack of papers with both arms and looks tired but determined, and next to her the elegant woman in a red lab coat, with short gray curls and red glasses, has empty hands and smiles at her; exactly two people",
      "before": "the policewoman in a yellow reflective vest rubs her eyes and holds on to the papers.",
      "voice": "a firm friendly American policewoman",
      "en": "She keeps going even when she is tired.",
@@ -2367,7 +2367,7 @@
     {
      "who": [],
      "ref": "F",
-     "img": "at the neighborhood diner, the same scene as the reference picture with the same two people in the same clothes and nobody else: the policewoman with the blonde braid in a yellow reflective vest stands behind the counter and proudly holds a tall neat stack of finished papers against her chest with both arms, while the elegant woman with short gray curls in a red lab coat claps her hands and smiles at her; exactly two people",
+     "img": "at the neighborhood diner, the same policewoman and the same doctor as in the reference picture, in the same clothes, and nobody else: the policewoman in a yellow reflective vest, with light skin and one long blonde braid, proudly holds a tall neat stack of papers against her chest with both arms, while the elegant woman in a red lab coat, with dark skin and short gray curls, claps her hands and smiles at her; exactly two people",
      "before": "the policewoman in a yellow reflective vest puts the last paper on her stack.",
      "voice": "a calm kind American woman doctor",
      "en": "You are a tough cookie today.",
