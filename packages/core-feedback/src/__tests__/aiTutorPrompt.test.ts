@@ -112,11 +112,4 @@ describe("nhận ra bài tập để không đưa đáp án", () => {
     ])
       expect(looksLikeExercise(q), q).toBe(false);
   });
-
-  it("là bài tập thì lời dặn nhắc lại ngay trước quy tắc ngôn ngữ cuối; không phải thì không nhắc", () => {
-    const p = buildSystemPrompt(ctx(), { exercise: true });
-    expect(p).toMatch(/LOOKS LIKE A PRACTICE QUESTION/);
-    expect(p.lastIndexOf("LANGUAGE RULE")).toBeGreaterThan(p.indexOf("LOOKS LIKE A PRACTICE QUESTION"));
-    expect(buildSystemPrompt(ctx())).not.toMatch(/LOOKS LIKE A PRACTICE QUESTION/);
-  });
 });

@@ -4,18 +4,20 @@ import { prisma } from "@feedbackme/db";
 import { getOrCreateConversation, runChatTurn } from "../aiTutor/aiTutor";
 import { ensureMonthlyGrant } from "../aiTutor/tokenWallet";
 
-function fakeOpenai(promptTokens: number, completionTokens: number) {
+function fakeOpenai(promptTokens: number, completionTokens: number, seen?: OpenAI.Chat.ChatCompletionMessageParam[][]) {
   return {
     chat: {
       completions: {
-        create: async () =>
-          (async function* () {
+        create: async (body: { messages: OpenAI.Chat.ChatCompletionMessageParam[] }) => {
+          seen?.push(body.messages);
+          return (async function* () {
             yield { choices: [{ delta: { content: "Trả lời." } }] };
             yield {
               choices: [],
               usage: { prompt_tokens: promptTokens, completion_tokens: completionTokens },
             };
-          })(),
+          })();
+        },
       },
     },
   } as unknown as OpenAI;
@@ -75,5 +77,21 @@ describe("AI tutor — trừ ví token", () => {
     expect(logs).toHaveLength(1);
     expect(logs[0]?.turns).toBe(1);
     expect(logs[0]!.tokensInput + logs[0]!.tokensOutput).toBe(150);
+  });
+});
+
+describe("AI tutor: câu bài tập", () => {
+  it("lời nhắc 'chỉ gợi ý' đi kèm câu hỏi khi gọi mô hình, không lưu vào hội thoại; câu thường thì không kèm", async () => {
+    const { userId, convId } = await setup("bt");
+    const seen: OpenAI.Chat.ChatCompletionMessageParam[][] = [];
+    const cau = "Đây là gì? A. Củng cố dương B. Củng cố âm C. Trừng phạt. Đáp án nào đúng ạ?";
+    await runChatTurn({ conversationId: convId, userId, userMessage: cau, openai: fakeOpenai(300, 120, seen) });
+    await runChatTurn({ conversationId: convId, userId, userMessage: "Củng cố âm là gì ạ?", openai: fakeOpenai(300, 120, seen) });
+
+    expect(String(seen[0]!.at(-1)!.content)).toMatch(/HINTS ONLY/);
+    expect(seen[0]!.at(-1)!.role).toBe("user");
+    expect(JSON.stringify(seen[1])).not.toMatch(/HINTS ONLY/);
+    const luu = await prisma.aiMessage.findMany({ where: { conversationId: convId, role: "user" }, orderBy: { createdAt: "asc" } });
+    expect(luu[0]!.content).toBe(cau);
   });
 });
