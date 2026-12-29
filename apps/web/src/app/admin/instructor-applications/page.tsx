@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import { listInstructorApplications } from "@feedbackme/core-lms";
 import ApplicationsClient from "./ApplicationsClient";
 import AdminSectionTabs from "../_components/AdminSectionTabs";
@@ -5,6 +6,7 @@ import AdminSectionTabs from "../_components/AdminSectionTabs";
 export const dynamic = "force-dynamic";
 
 export default async function InstructorApplicationsPage() {
+  if (!(await viewerIsAdmin())) return null;
   const [pending, reviewed] = await Promise.all([
     listInstructorApplications("pending"),
     listInstructorApplications("all").then((rows) => rows.filter((r) => r.status !== "pending").slice(0, 30)),

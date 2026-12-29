@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import Link from "next/link";
 import { Suspense } from "react";
 import { prisma, type Prisma } from "@feedbackme/db";
@@ -76,6 +77,7 @@ export default async function InstructorActivityPage(
     searchParams: Promise<SearchParams>;
   }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const searchParams = await props.searchParams;
   // Mọi tài khoản có quyền giảng viên (mọi scope).
   const roleRows = await prisma.userRole.findMany({
