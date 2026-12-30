@@ -11,6 +11,7 @@ export * from "./languageSkills";
 export * from "./library";
 export * from "./flashcards";
 export * from "./aiGrading";
+export * from "./gradingInstruction";
 export * from "./liveIllustrations";
 export * from "./deckLanguage";
 export * from "./goals";

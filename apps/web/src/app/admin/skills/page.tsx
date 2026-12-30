@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import Link from "next/link";
 import { listSkillsWithStats } from "@feedbackme/core-lms";
 import SkillsManager from "./SkillsManager";
@@ -10,6 +11,7 @@ export default async function AdminSkillsPage(
     searchParams: Promise<{ auto?: string }>;
   }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const searchParams = await props.searchParams;
   // B1.5 — one auto tag exists per lesson; showing them by default would bury
   // the taxonomy an admin actually authored.

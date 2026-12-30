@@ -1,8 +1,10 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import UsersBrowser from "./UsersBrowser";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminUsersPage() {
+export default async function AdminUsersPage() {
+  if (!(await viewerIsAdmin())) return null;
   return (
     <main>
       <header className="mb-6">

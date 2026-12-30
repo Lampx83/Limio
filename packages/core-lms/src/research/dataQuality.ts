@@ -108,8 +108,8 @@ export async function buildDataQualityReport(now = new Date(), db: PrismaClient 
   >`
     SELECT count(*)::int AS total,
            count(*) FILTER (WHERE a."userId" IS NULL)::int AS no_user,
-           count(*) FILTER (WHERE a."modelRequested" IS NULL)::int AS no_req,
-           count(*) FILTER (WHERE a."status" = 'ok' AND a."modelServed" IS NULL)::int AS no_served,
+           count(*) FILTER (WHERE a."kind" IN ('chat', 'embedding') AND a."modelRequested" IS NULL)::int AS no_req,
+           count(*) FILTER (WHERE a."kind" IN ('chat', 'embedding') AND a."status" = 'ok' AND a."modelServed" IS NULL)::int AS no_served,
            count(*) FILTER (WHERE a."status" = 'error')::int AS errors,
            count(*) FILTER (WHERE a."status" = 'aborted')::int AS aborted,
            count(*) FILTER (WHERE a."fallback")::int AS fallbacks,

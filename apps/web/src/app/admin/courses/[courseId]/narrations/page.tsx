@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@feedbackme/db";
@@ -6,6 +7,7 @@ import NarrationsManager from "./NarrationsManager";
 export const dynamic = "force-dynamic";
 
 export default async function CourseNarrationsPage(props: { params: Promise<{ courseId: string }> }) {
+  if (!(await viewerIsAdmin())) return null;
   const params = await props.params;
   const course = await prisma.course.findUnique({
     where: { id: params.courseId },

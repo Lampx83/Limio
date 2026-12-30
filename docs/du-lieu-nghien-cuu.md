@@ -28,8 +28,8 @@ Tắt nhanh: để trống biến rồi `$COMPOSE up -d web`. Khi tắt: không 
 | `feature` | Tính năng, xem mục 3 |
 | `kind` | `chat`, `embedding` (tìm theo nghĩa), `stt` (tiếng thành chữ), `tts` (đọc thành tiếng), `other` |
 | `provider` | `self_hosted` hoặc `openai` |
-| `modelRequested`, `modelServed` | Mô hình đã xin và mô hình máy chủ báo đã trả lời. `stt` và `tts` không báo mô hình đã trả lời nên `modelServed` trống |
-| `promptVersion` | Phiên bản lời đề, mới có ở vấn đáp |
+| `modelRequested`, `modelServed` | Mô hình đã xin và mô hình máy chủ báo đã trả lời. `stt` và `tts` không báo mô hình đã trả lời nên `modelServed` trống. Dịch vụ đọc của NEU không có tham số mô hình nên `modelRequested` ghi giọng, dạng `voice:<tên giọng>`. `dq-check` chỉ đếm thiếu mô hình ở `chat` và `embedding` |
+| `promptVersion` | Phiên bản lời đề. Có ở vấn đáp, chấm câu tự luận trong bài thi và chấm bài tập; tính năng khác để trống |
 | `fallback` | `true` = tầng dự phòng đã chạy thay tầng chính. Trống = tính năng không có tầng dự phòng, hoặc tầng chính đã chạy |
 | `tokensInput`, `tokensOutput` | Theo máy chủ báo. Trống = không báo |
 | `latencyMs` | Từ lúc gọi tới khi nhận hết phản hồi, gồm cả chờ hàng đợi và thử lại |
@@ -145,5 +145,9 @@ Nên xem: `learningEvents.silentTypes` (loại thường có từ 5 sự kiện 
 |---|---|---|
 | `oral-examiner-1` | 29/12/2026 | Bản đang chạy khi bắt đầu đánh số |
 | `oral-grading-1` | 29/12/2026 | Bản đang chạy khi bắt đầu đánh số |
+| `essay-grading-2` | 29/12/2026 | Chấm câu tự luận trong bài thi. Câu nhắn người chấm được gỡ trước khi gửi bài cho AI; bài làm nằm giữa hai dấu có mã đổi mỗi lần; AI chỉ ra thêm câu nhắn thì gỡ và chấm lại một lần (hai lượt gọi). Đề xuất trước đó không ghi phiên bản |
+| `assignment-grading-2` | 29/12/2026 | Chấm bài tập, thay đổi như trên |
 
-Đổi lời đề thì tăng số và thêm dòng ở đây; `promptVersion.test.ts` đỏ khi quên.
+Câu bị nghi là lời nhắn người chấm nằm ở `suspectedInstruction` của `ExamAnswerAiSuggestion` và `AssignmentAiGradeSuggestion`. Có chữ = bài không vào chốt hàng loạt, giảng viên tự xem và cho điểm. Trống ở đề xuất cũ nghĩa là lúc đó chưa đo, không phải là không có.
+
+Đổi lời đề thì tăng số và thêm dòng ở đây; `promptVersion.test.ts`, `gradingPromptVersion.test.ts` và `examEssayAiSuggest.test.ts` đỏ khi quên.

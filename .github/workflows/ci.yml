@@ -127,6 +127,9 @@ jobs:
       - name: Cổng deploy
         run: bash scripts/test-deploy-gate.sh
 
+      - name: Giữ nhật ký web khi deploy
+        run: bash scripts/test-roll-web-logs.sh
+
   docker-build:
     name: Verify Docker image builds
     runs-on: ubuntu-latest

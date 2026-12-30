@@ -1178,20 +1178,22 @@
       press.rigid = turn.rigid;
     }
     if (!turn) return;
-    const progress = core.dragProgress(Math.max(0, press.forward ? -dx : dx), pageW);
+    press.moved = Math.max(0, press.forward ? -dx : dx);
+    const progress = core.dragProgress(press.moved, pageW);
     press.last.push([performance.now(), progress]);
     if (press.last.length > 4) press.last.shift();
-    pose(press.forward ? progress : 1 - progress);
+    pose(core.dragPose(press.forward, press.moved, pageW, single));
   });
   function release(event) {
     if (!press || event.pointerId !== press.id) return;
-    const { forward, last, onBook, x, rigid } = press;
+    const { forward, last, onBook, x, rigid, moved } = press;
     press = null;
     if (forward !== null && turn) {
       const progress = forward ? turn.t : 1 - turn.t;
       const [first, end] = [last[0], last[last.length - 1]];
       const velocity = first && end && end[0] > first[0] && performance.now() - end[0] < 90 ? ((end[1] - first[1]) * 1.5 * pageW) / (end[0] - first[0]) : 0;
-      const done = core.settle(progress, velocity);
+      // chuột trên sách mở hai trang: kéo quá nửa mới lật; ngón tay thì vuốt ngắn là lật
+      const done = event.pointerType === "mouse" && !single ? core.settle(progress, velocity) : core.swiped(moved, velocity, pageW);
       const target = forward ? done : 1 - done;
       if (done) rustle(rigid);
       animate(target, () => land(target));

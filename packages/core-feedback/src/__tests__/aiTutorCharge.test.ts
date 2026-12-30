@@ -4,18 +4,20 @@ import { prisma } from "@feedbackme/db";
 import { getOrCreateConversation, runChatTurn } from "../aiTutor/aiTutor";
 import { ensureMonthlyGrant } from "../aiTutor/tokenWallet";
 
-function fakeOpenai(promptTokens: number, completionTokens: number) {
+function fakeOpenai(promptTokens: number, completionTokens: number, seen?: OpenAI.Chat.ChatCompletionMessageParam[][]) {
   return {
     chat: {
       completions: {
-        create: async () =>
-          (async function* () {
+        create: async (body: { messages: OpenAI.Chat.ChatCompletionMessageParam[] }) => {
+          seen?.push(body.messages);
+          return (async function* () {
             yield { choices: [{ delta: { content: "Trả lời." } }] };
             yield {
               choices: [],
               usage: { prompt_tokens: promptTokens, completion_tokens: completionTokens },
             };
-          })(),
+          })();
+        },
       },
     },
   } as unknown as OpenAI;
@@ -39,7 +41,7 @@ async function setup(slug: string) {
 }
 
 describe("AI tutor — trừ ví token", () => {
-  it("mỗi lượt hỏi trừ đúng số token đã dùng khỏi hạn mức tháng và ghi sổ", async () => {
+  it("mỗi lượt hỏi trừ số token của lượt hỏi khỏi hạn mức tháng và ghi sổ", async () => {
     const { userId, convId } = await setup("c1");
     const before = await ensureMonthlyGrant(userId);
 
@@ -51,13 +53,16 @@ describe("AI tutor — trừ ví token", () => {
     });
 
     const after = await prisma.aiTokenBalance.findUniqueOrThrow({ where: { userId } });
-    expect(after.monthlyRemaining).toBe(before.monthlyRemaining - 420);
+    // 420 token thật, trừ phần chữ của bài và mục lục hệ thống tự gửi kèm (ở đây chỉ có mục lục một bài, nên gần như trọn vẹn).
+    const tru = before.monthlyRemaining - after.monthlyRemaining;
+    expect(tru).toBeGreaterThan(400);
+    expect(tru).toBeLessThanOrEqual(420);
 
     const ledger = await prisma.aiTokenLedger.findMany({
       where: { userId, kind: "consumption" },
     });
     expect(ledger).toHaveLength(1);
-    expect(ledger[0]?.amount).toBe(-420);
+    expect(ledger[0]?.amount).toBe(-tru);
   });
 
   it("vẫn chỉ ghi MỘT dòng AiUsageLog cho lượt hỏi (không đếm đôi)", async () => {
@@ -72,5 +77,32 @@ describe("AI tutor — trừ ví token", () => {
     expect(logs).toHaveLength(1);
     expect(logs[0]?.turns).toBe(1);
     expect(logs[0]!.tokensInput + logs[0]!.tokensOutput).toBe(150);
+  });
+});
+
+describe("AI tutor: câu bài tập", () => {
+  it("lời nhắc 'chỉ gợi ý' đi kèm câu hỏi khi gọi mô hình, không lưu vào hội thoại; câu thường thì không kèm", async () => {
+    const { userId, convId } = await setup("bt");
+    const seen: OpenAI.Chat.ChatCompletionMessageParam[][] = [];
+    const cau = "Đây là gì? A. Củng cố dương B. Củng cố âm C. Trừng phạt. Đáp án nào đúng ạ?";
+    await runChatTurn({ conversationId: convId, userId, userMessage: cau, openai: fakeOpenai(300, 120, seen) });
+    await runChatTurn({ conversationId: convId, userId, userMessage: "Củng cố âm là gì ạ?", openai: fakeOpenai(300, 120, seen) });
+
+    expect(String(seen[0]!.at(-1)!.content)).toMatch(/HINTS ONLY/);
+    expect(seen[0]!.at(-1)!.role).toBe("user");
+    expect(JSON.stringify(seen[1])).not.toMatch(/HINTS ONLY/);
+    const luu = await prisma.aiMessage.findMany({ where: { conversationId: convId, role: "user" }, orderBy: { createdAt: "asc" } });
+    expect(luu[0]!.content).toBe(cau);
+  });
+});
+
+describe("AI tutor: hỏi lại y câu cũ", () => {
+  it("lần hỏi lại có lời nhắc giải thích cách khác; lần đầu và câu khác thì không", async () => {
+    const { userId, convId } = await setup("lai");
+    const seen: OpenAI.Chat.ChatCompletionMessageParam[][] = [];
+    for (const q of ["Củng cố âm là gì ạ?", "củng cố âm là gì ạ", "Còn trừng phạt?"])
+      await runChatTurn({ conversationId: convId, userId, userMessage: q, openai: fakeOpenai(300, 120, seen) });
+    const cuoi = seen.map((m) => /asked the same question again/.test(String(m.at(-1)!.content)));
+    expect(cuoi).toEqual([false, true, false]);
   });
 });

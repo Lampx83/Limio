@@ -46,6 +46,7 @@ const APPLY_SKIP_LABEL: Record<string, string> = {
   stale: "bài đã được nộp lại sau gợi ý",
   already_graded: "đã được chấm",
   score_exceeds_max: "điểm gợi ý vượt thang",
+  suspected_instruction: "có câu nhắn người chấm, cần chấm riêng",
   failed: "lỗi khi lưu",
 };
 
@@ -143,7 +144,10 @@ export default function RosterTable({
   const eligibleIds = useMemo(
     () =>
       sorted
-        .filter((r) => r.submission && r.submission.status === "submitted" && suggestions[r.submission.id]?.state === "fresh")
+        .filter((r) => {
+          const sg = r.submission ? suggestions[r.submission.id] : undefined;
+          return r.submission?.status === "submitted" && sg?.state === "fresh" && !sg.suspectedInstruction;
+        })
         .map((r) => r.submission!.id),
     [sorted, suggestions],
   );
@@ -351,6 +355,10 @@ export default function RosterTable({
                         ) : sug.state === "stale" ? (
                           <span className="text-warning-700" title="Học viên đã nộp lại sau khi AI đọc">
                             {sug.score}/{maxScore} · đã cũ
+                          </span>
+                        ) : sug.suspectedInstruction ? (
+                          <span className="text-warning-700" title={`Bài có câu giống lời nhắn cho người chấm: “${sug.suspectedInstruction}”`}>
+                            {sug.score}/{maxScore} · cần chấm riêng
                           </span>
                         ) : (
                           <span className="font-medium text-violet-700">✨ {sug.score}/{maxScore}</span>

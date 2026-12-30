@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle, Megaphone, MessageSquare, Timer, WifiOff } from "lucide-react";
+import { createNetworkLossReporter } from "@/lib/examNetworkLoss";
 import { apiUrl } from "@/lib/apiUrl";
 import {
   diffDraftAgainstServer,
@@ -526,17 +527,18 @@ export default function ExamPlayer(props: Props) {
 
   // A7.7.3 — incident logging (tab blur, paste, fullscreen exit).
   const logIncident = useCallback(
-    async (type: string, payload?: Record<string, unknown>) => {
-      if (props.preview) return;
+    async (type: string, payload?: Record<string, unknown>): Promise<boolean> => {
+      if (props.preview) return true;
       try {
         await fetch(apiUrl(`/api/exam-attempts/${props.attemptId}/incidents`), {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ type, payload }),
         });
+        return true;
       } catch {
-        // Best-effort. Network loss is itself an incident; we already flag it
-        // via the explicit `network_lost` channel.
+        // Không gửi được thì thôi, riêng mất mạng được giữ lại để gửi sau (createNetworkLossReporter).
+        return false;
       }
     },
     [props.attemptId, props.preview],
@@ -560,7 +562,9 @@ export default function ExamPlayer(props: Props) {
       if (text.length < PASTE_MIN_CHARS) return;
       logIncident("paste", { pastedLength: text.length });
     };
-    const onOffline = () => logIncident("network_lost");
+    const networkLoss = createNetworkLossReporter((loss) => logIncident("network_lost", loss));
+    const onOffline = () => networkLoss.lost();
+    const onOnline = () => void networkLoss.restored();
     // Thoát toàn màn hình: CHỜ XEM có quay lại không rồi mới ghi nhận.
     //
     // Sinh viên phản ánh đúng: một cửa sổ chat nổi trên màn hình (Zalo,
@@ -610,11 +614,13 @@ export default function ExamPlayer(props: Props) {
     };
     window.addEventListener("paste", onPaste, true);
     window.addEventListener("offline", onOffline);
+    window.addEventListener("online", onOnline);
     document.addEventListener("fullscreenchange", onFullscreenExit);
     return () => {
       if (pending) clearTimeout(pending);
       window.removeEventListener("paste", onPaste, true);
       window.removeEventListener("offline", onOffline);
+      window.removeEventListener("online", onOnline);
       document.removeEventListener("fullscreenchange", onFullscreenExit);
     };
   }, [logIncident]);

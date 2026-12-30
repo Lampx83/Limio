@@ -545,6 +545,17 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "giang-vien-cua-khoa",
+    title: "Mời đồng nghiệp hoặc trợ giảng cùng dạy một khoá",
+    keywords: ["đồng nghiệp", "cùng dạy", "dạy cùng", "dạy chung", "mời giảng viên", "thêm giảng viên", "thêm trợ giảng", "đồng giảng viên của khoá", "co-teacher", "co-instructor", "colleague", "invite a teacher", "teaching assistant", "share my course", "gỡ giảng viên", "chủ khoá"],
+    destinationIds: ["my_courses"],
+    body: `Limio CÓ cho nhiều người cùng dạy một khoá. Trong khoá, vào tab "Tổng quan", bấm "Sửa" rồi kéo xuống mục "Giảng viên": nhập email của người cần mời, chọn vai trò và bấm "Thêm". Có ba vai trò: "Đồng giảng viên" sửa được nội dung như chủ khoá; "GV không chỉnh sửa" chấm bài và can thiệp lúc thi nhưng không sửa nội dung; "Trợ giảng" chỉ chấm bài. Người chưa có tài khoản sẽ được tạo tài khoản và nhận email đặt mật khẩu; người đã có tài khoản thấy khoá ở lần đăng nhập tiếp theo. Chỉ chủ khoá thêm hoặc gỡ được người khác ở trang này. Nút "Gỡ" hiện số lớp và buổi sắp tới người đó đang phụ trách, và cho chọn người nhận bàn giao. Mời cùng soạn riêng một bài trình chiếu thì dùng nút "Đồng giảng viên" trên trình sửa của bài đó.`,
+    useCases: [
+      `Hai thầy/cô cùng dạy một học phần, chủ khoá thêm người kia làm Đồng giảng viên để cả hai cùng sửa bài học và đề thi.`,
+      `Lớp đông vào mùa chấm bài, thầy/cô thêm một Trợ giảng để người đó chỉ chấm bài mà không đổi được nội dung khoá.`,
+    ],
+  },
+  {
     id: "ma-kich-hoat-va-bao-cao",
     title: "Mã kích hoạt và Báo cáo nhà xuất bản",
     keywords: ["mã kích hoạt", "mã sách", "in mã", "lô mã", "nhà xuất bản", "sách điện tử", "bán khoá", "doanh thu", "đối soát", "báo cáo", "bao nhiêu người mua", "kích hoạt", "người xem báo cáo"],

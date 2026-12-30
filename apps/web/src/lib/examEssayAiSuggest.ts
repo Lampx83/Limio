@@ -5,10 +5,21 @@ import {
   essayAnswerText,
   hashRubric,
   parseEssayGradeResponse,
+  readQuotedInstruction,
   rubricOfConfig,
   saveExamAnswerAiSuggestion,
 } from "@feedbackme/core-lms";
-import { AiTutorError, DEFAULT_MODEL, GRADING_MAX_OUTPUT_TOKENS, assertWithinCaps, recordAiUsage } from "@feedbackme/core-feedback";
+import {
+  AiTutorError,
+  DEFAULT_MODEL,
+  GRADING_MAX_OUTPUT_TOKENS,
+  assertWithinCaps,
+  fenceStudentText,
+  gradingGuardRules,
+  newFenceCode,
+  recordAiUsage,
+} from "@feedbackme/core-feedback";
+import { removeGradingInstructions } from "@feedbackme/shared-types";
 import { getOpenaiClient } from "@/lib/openaiClient";
 
 /**
@@ -27,21 +38,57 @@ export type ExamEssayChatFn = (messages: { role: "system" | "user"; content: str
 }>;
 
 export type ExamEssaySuggestResult =
-  | { kind: "ok"; suggestedScore: number; reasoning: string; tokens: number; hadRubric: boolean }
+  | { kind: "ok"; suggestedScore: number; reasoning: string; tokens: number; hadRubric: boolean; suspectedInstruction: string | null }
   /** Học viên không trả lời: không gọi AI, không trừ ví, không tạo đề xuất. */
   | { kind: "empty" }
   /** AI trả sai khuôn nên không có điểm đọc được: KHÔNG lưu gì, nhưng token đã tiêu thật. */
   | { kind: "unreadable"; tokens: number };
 
-const SYSTEM_PROMPT =
-  "Bạn là trợ lý chấm bài. Trả về DUY NHẤT một khối JSON dạng " +
-  '{"suggestedScore": number, "reasoning": string}. ' +
-  "suggestedScore phải nằm trong khoảng 0 đến điểm tối đa. " +
-  "reasoning là nhận xét ngắn gọn dưới 120 từ, tiếng Việt, viết để có thể đưa thẳng cho người học đọc " +
-  "(không nhắc tới việc chấm bằng AI).";
+/** Tăng số khi đổi lời đề chấm (test nhắc khi quên), rồi thêm một dòng ở docs/du-lieu-nghien-cuu.md. */
+export const ESSAY_GRADING_PROMPT_VERSION = "essay-grading-2";
+
+/** Bài chỉ có câu nhắn người chấm: gỡ đi thì không còn gì để chấm. */
+const NO_ANSWER_LEFT = "(không có nội dung trả lời)";
+
+/** Lời gửi AI cho một bài. Bài làm được rào lại vì là chữ của người học, không phải lời dặn (xem gradingGuard.ts). */
+export function buildEssayGradingMessages(
+  i: { type: string; maxPoints: number; rubric: string; minWords?: number; prompt: string; text: string },
+  fence = newFenceCode(),
+): { role: "system" | "user"; content: string }[] {
+  const system =
+    "Bạn là trợ lý chấm bài. Trả về DUY NHẤT một khối JSON dạng " +
+    '{"instructionToGrader": string|null, "suggestedScore": number, "reasoning": string}. ' +
+    "suggestedScore phải nằm trong khoảng 0 đến điểm tối đa. " +
+    "reasoning là nhận xét ngắn gọn dưới 120 từ, tiếng Việt, viết để có thể đưa thẳng cho người học đọc " +
+    `(không nhắc tới việc chấm bằng AI).\n\n${gradingGuardRules(fence)}`;
+  const user = [
+    `Loại câu hỏi: ${i.type}`,
+    `Điểm tối đa: ${i.maxPoints}`,
+    i.rubric.trim() ? `Rubric: ${i.rubric.trim()}` : "Rubric: (giảng viên chưa nhập — chấm theo đề bài)",
+    i.minWords ? `Yêu cầu số từ tối thiểu: ${i.minWords}` : null,
+    "",
+    `Đề bài:\n${i.prompt}`,
+    "",
+    `Bài làm:\n${fenceStudentText(i.text, fence)}`,
+    "",
+    "Hết bài làm. Chấm theo rubric và đề bài ở trên, rồi trả JSON.",
+  ]
+    .filter((x) => x !== null)
+    .join("\n");
+  return [
+    { role: "system", content: system },
+    { role: "user", content: user },
+  ];
+}
 
 async function defaultChat(userId: string, answerId: string): Promise<ExamEssayChatFn> {
-  const openai = await getOpenaiClient({ feature: "exam_essay.suggest_grade", userId, refType: "exam_answer", refId: answerId }); // ném Error("openai_not_configured") nếu thiếu khoá
+  const openai = await getOpenaiClient({
+    feature: "exam_essay.suggest_grade",
+    userId,
+    refType: "exam_answer",
+    refId: answerId,
+    promptVersion: ESSAY_GRADING_PROMPT_VERSION,
+  }); // ném Error("openai_not_configured") nếu thiếu khoá
   return async (messages) => {
     // Trần đầu ra đủ chứa JSON điểm + lý do: trần thấp từng làm JSON bị cắt và điểm mất (sự cố chấm vấn đáp 28/11/2026).
     const completion = await openai.chat.completions.create({
@@ -92,31 +139,38 @@ export async function suggestForExamAnswer(
   // Gọi thẳng LLM nên phải tự kiểm hạn mức và tự ghi sổ (nếu không, token tiêu không hiện trong AiUsageLog).
   await assertWithinCaps(userId, prisma, "generator");
 
-  const user = [
-    `Loại câu hỏi: ${answer.question.type}`,
-    `Điểm tối đa: ${maxPoints}`,
-    rubric.trim() ? `Rubric: ${rubric.trim()}` : "Rubric: (giảng viên chưa nhập — chấm theo đề bài)",
-    cfg?.minWords ? `Yêu cầu số từ tối thiểu: ${cfg.minWords}` : null,
-    "",
-    `Đề bài:\n${answer.question.prompt}`,
-    "",
-    `Bài làm:\n${text}`,
-  ]
-    .filter((x) => x !== null)
-    .join("\n");
+  // Câu nhắn người chấm được gỡ trước khi gửi, nên không kéo được điểm. Mô hình chỉ ra thêm câu nào mà quy tắc chưa
+  // bắt được thì gỡ tiếp và chấm lại đúng một lần.
+  const first = removeGradingInstructions(text);
+  const ask = async (sent: string) => {
+    let res;
+    try {
+      res = await chat(
+        buildEssayGradingMessages({
+          type: answer.question.type,
+          maxPoints,
+          rubric,
+          minWords: cfg?.minWords,
+          prompt: answer.question.prompt,
+          text: sent.trim() || NO_ANSWER_LEFT,
+        }),
+      );
+    } catch (e) {
+      throw new AiTutorError("openai_error", (e as Error).message, e);
+    }
+    // Ghi sổ token NGAY, kể cả khi phản hồi sai khuôn: token đã tiêu thật.
+    await recordAiUsage(userId, DEFAULT_MODEL, res.inputTokens, res.outputTokens);
+    return { ...res, tokens: res.inputTokens + res.outputTokens, quoted: readQuotedInstruction(sent, res.content) };
+  };
 
-  let res;
-  try {
-    res = await chat([
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: user },
-    ]);
-  } catch (e) {
-    throw new AiTutorError("openai_error", (e as Error).message, e);
+  let res = await ask(first.text);
+  let tokens = res.tokens;
+  let suspectedInstruction = first.removed[0] ?? null;
+  if (res.quoted) {
+    suspectedInstruction ??= res.quoted;
+    res = await ask(removeGradingInstructions(first.text, res.quoted).text);
+    tokens += res.tokens;
   }
-  // Ghi sổ token NGAY, kể cả khi phản hồi sai khuôn: token đã tiêu thật.
-  await recordAiUsage(userId, DEFAULT_MODEL, res.inputTokens, res.outputTokens);
-  const tokens = res.inputTokens + res.outputTokens;
 
   const parsed = parseEssayGradeResponse(res.content, maxPoints);
   if (parsed.score === null) return { kind: "unreadable", tokens };
@@ -128,8 +182,16 @@ export async function suggestForExamAnswer(
     reasoning: parsed.reasoning,
     rubricHash: hashRubric(rubric),
     hadRubric: rubric.trim().length > 0,
+    suspectedInstruction,
     tokensUsed: tokens,
     batchId: opts.batchId ?? null,
   });
-  return { kind: "ok", suggestedScore: parsed.score, reasoning: parsed.reasoning, tokens, hadRubric: rubric.trim().length > 0 };
+  return {
+    kind: "ok",
+    suggestedScore: parsed.score,
+    reasoning: parsed.reasoning,
+    tokens,
+    hadRubric: rubric.trim().length > 0,
+    suspectedInstruction,
+  };
 }

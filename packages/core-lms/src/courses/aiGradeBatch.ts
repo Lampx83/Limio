@@ -1,5 +1,5 @@
 import { Prisma, prisma, type PrismaClient } from "@feedbackme/db";
-import { LearningEventType } from "@feedbackme/shared-types";
+import { LearningEventType, findGradingInstruction } from "@feedbackme/shared-types";
 import { emitEvent } from "../learning/events";
 import { assertCanGradeAssignment, gradeSubmission, loadAssignmentCourse } from "./assignments";
 
@@ -378,6 +378,8 @@ export interface AiGradeSuggestionInput {
   readSources?: string[] | null;
   unread?: { what: string; why: string } | null;
   truncated?: { sentChars: number; totalChars: number } | null;
+  /** Câu trong bài nghi là lời nhắn cho người chấm (null = không thấy). */
+  suspectedInstruction?: string | null;
   tokensUsed?: number | null;
   /** `updatedAt` của bài nộp LÚC ĐỌC (trước khi gọi AI), để biết gợi ý còn mới không. */
   basedOnSubmissionUpdatedAt: Date;
@@ -401,6 +403,7 @@ export async function saveAiGradeSuggestion(
     readSources: (s.readSources ?? undefined) as Prisma.InputJsonValue | undefined,
     unread: (s.unread ?? Prisma.JsonNull) as Prisma.InputJsonValue,
     truncated: (s.truncated ?? Prisma.JsonNull) as Prisma.InputJsonValue,
+    suspectedInstruction: s.suspectedInstruction ?? null,
     tokensUsed: s.tokensUsed ?? null,
     basedOnSubmissionUpdatedAt: s.basedOnSubmissionUpdatedAt,
     batchId,
@@ -423,6 +426,8 @@ export interface AiGradeSuggestionView {
   truncated: { sentChars: number; totalChars: number } | null;
   /** `stale` = học viên đã sửa/nộp lại sau khi AI đọc. */
   state: "fresh" | "stale";
+  /** Câu trong bài nghi là lời nhắn cho người chấm; có thì giảng viên phải tự chấm, không chốt hàng loạt. */
+  suspectedInstruction: string | null;
   createdAt: Date;
 }
 
@@ -435,7 +440,7 @@ export async function listAiGradeSuggestions(
   await authorize(userId, assignmentId, db);
   const rows = await db.assignmentAiGradeSuggestion.findMany({
     where: { assignmentId },
-    include: { submission: { select: { updatedAt: true } } },
+    include: { submission: { select: { updatedAt: true, body: true } } },
   });
   const out: Record<string, AiGradeSuggestionView> = {};
   for (const r of rows) {
@@ -449,17 +454,20 @@ export async function listAiGradeSuggestions(
       unread: r.unread as AiGradeSuggestionView["unread"],
       truncated: r.truncated as AiGradeSuggestionView["truncated"],
       state: isSuggestionFresh(r.basedOnSubmissionUpdatedAt, r.submission.updatedAt) ? "fresh" : "stale",
+      // Gợi ý lưu trước khi có dấu này thì dò lại từ phần chữ của bài nộp.
+      suspectedInstruction: r.suspectedInstruction ?? findGradingInstruction(r.submission.body),
       createdAt: r.createdAt,
     };
   }
   return out;
 }
 
-export type AiGradeApplySkipReason = "no_suggestion" | "stale" | "already_graded" | "score_exceeds_max" | "failed";
+export type AiGradeApplySkipReason = "no_suggestion" | "stale" | "already_graded" | "score_exceeds_max" | "suspected_instruction" | "failed";
 
 /**
  * Chốt theo gợi ý cho các bài giảng viên đã chọn. Đi qua `gradeSubmission` (cùng kiểm quyền, cùng sự kiện), không
  * ghi thẳng DB. Bài đã chấm, chưa có gợi ý, hoặc gợi ý đã cũ thì bỏ qua và nói rõ vì sao.
+ * Bài có câu nhắn người chấm cũng bỏ qua: giảng viên phải đọc và chấm riêng.
  */
 export async function applyAiGradeSuggestions(
   userId: string,
@@ -470,7 +478,7 @@ export async function applyAiGradeSuggestions(
   const scope = await authorize(userId, assignmentId, db);
   const rows = await db.assignmentSubmission.findMany({
     where: { id: { in: submissionIds }, assignmentId },
-    select: { id: true, status: true, updatedAt: true, aiGradeSuggestion: true },
+    select: { id: true, status: true, updatedAt: true, body: true, aiGradeSuggestion: true },
   });
   const byId = new Map(rows.map((r) => [r.id, r]));
   const applied: string[] = [];
@@ -494,6 +502,10 @@ export async function applyAiGradeSuggestions(
     }
     if (sug.score < 0 || sug.score > scope.maxScore) {
       skipped.push({ submissionId: id, reason: "score_exceeds_max" });
+      continue;
+    }
+    if (sug.suspectedInstruction ?? findGradingInstruction(r.body)) {
+      skipped.push({ submissionId: id, reason: "suspected_instruction" });
       continue;
     }
     try {

@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import OrgKindSelect from "@/components/OrgKindSelect";
 import SpaceSettingsSection from "@/components/space/SpaceSettingsSection";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export default async function AdminOrgDetailPage(
     params: Promise<{ id: string }>;
   }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const params = await props.params;
   const org = await prisma.organization.findUnique({
     where: { id: params.id },

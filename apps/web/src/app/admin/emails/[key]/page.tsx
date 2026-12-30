@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@feedbackme/db";
@@ -12,6 +13,7 @@ export default async function AdminEmailEditPage(
     searchParams: Promise<{ scope?: string }>;
   }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const searchParams = await props.searchParams;
   const params = await props.params;
   const key = decodeURIComponent(params.key);

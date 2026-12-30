@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getActiveCourses, getTicked } from "@/lib/activeCourse";
@@ -18,6 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Tạo khoá" };
 
 export default async function Page(props: { params: Promise<{ courseId: string }> }) {
+  if (!(await viewerIsAdmin())) return null;
   const params = await props.params;
   const production = await getProduction(params.courseId);
   if (!production) notFound();

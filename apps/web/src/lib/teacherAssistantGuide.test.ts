@@ -118,6 +118,11 @@ describe("selectGuides", () => {
     expect(first("Tớ có thể gửi Rubric bằng cách kèm file không?")).toBe("rubric");
   });
 
+  it("mời đồng nghiệp cùng dạy một khoá: có hướng dẫn, cả khi hỏi bằng tiếng Anh", () => {
+    for (const q of ["Làm sao mời đồng nghiệp cùng dạy khoá của tôi?", "Thêm trợ giảng vào khoá thế nào?", "How do I invite a colleague to teach my course with me?"])
+      expect(selectGuides(q).map((g) => g.id), q).toContain("giang-vien-cua-khoa");
+  });
+
   it("từ khoá ngắn chỉ khớp nguyên từ, không khớp giữa từ khác", () => {
     // "xp" không được khớp trong "expert"; "vote" không khớp trong "devoted".
     expect(selectGuides("an expert and devoted teacher")).toEqual([]);

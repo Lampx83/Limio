@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import {
   getPaymentEnabled,
   getRegisterEnabled,
@@ -30,6 +31,7 @@ const MODE_HINTS: Record<(typeof VIRTUAL_LECTURER_MODES)[number], string> = {
 export const revalidate = 30;
 
 export default async function AdminSettingsPage() {
+  if (!(await viewerIsAdmin())) return null;
   const [paymentEnabled, registerEnabled, footer, bank, signatureUrl, signatureMeta, virtualLecturer, legacyOral, integrations, xmasMode] =
     await Promise.all([
       getPaymentEnabled(),

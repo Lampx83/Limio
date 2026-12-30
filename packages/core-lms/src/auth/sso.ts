@@ -45,6 +45,7 @@ export async function loginOrLinkSso(
     include: { user: true },
   });
   if (link) {
+    if (link.user.signInLockedAt) return null;
     return {
       id: link.user.id,
       email: link.user.email,
@@ -57,6 +58,7 @@ export async function loginOrLinkSso(
   const existing = await db.user.findUnique({ where: { email } });
 
   if (existing) {
+    if (existing.signInLockedAt) return null;
     // Link new provider to existing account.
     await db.authProvider.create({
       data: {

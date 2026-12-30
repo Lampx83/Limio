@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { runFreeChatTurn } from "@feedbackme/core-feedback";
+import { FREECHAT_PROMPT_VERSION, runFreeChatTurn } from "@feedbackme/core-feedback";
 import { requireUserId } from "@/lib/session";
 import { mapKnownError } from "@/lib/apiHelpers";
 import { getOpenaiClient } from "@/lib/openaiClient";
@@ -32,7 +32,7 @@ export async function POST(
     const r = await runFreeChatTurn(
       { userId, sessionId: params.id, questionId: params.questionId, history: body.history ?? [], message: body.message },
       // Lấy khách hàng AI chậm: thiếu cấu hình chỉ lộ khi thật sự cần gọi mô hình.
-      { openai: () => getOpenaiClient({ feature: "practice.freechat", userId }) },
+      { openai: () => getOpenaiClient({ feature: "practice.freechat", userId, promptVersion: FREECHAT_PROMPT_VERSION }) },
     );
     const speech = await speakPartnerLine(r.reply, r.language, { feature: "practice.freechat", userId });
     return NextResponse.json({ reply: r.reply, turn: r.turn, maxTurns: r.maxTurns, speech });

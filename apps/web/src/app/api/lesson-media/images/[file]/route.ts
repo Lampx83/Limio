@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guardedLessonMedia } from "@/lib/lessonMediaGuard";
 import { lessonImageKeyFromFilename } from "@/lib/storage-keys";
-import { isSafeFilename, resolveKey } from "@/lib/storage-serve";
+import { hardenUploadResponse, isSafeFilename, resolveKey } from "@/lib/storage-serve";
 
 export const runtime = "nodejs";
 
@@ -30,11 +30,11 @@ export const GET = guardedLessonMedia(async function GET(
   const ext = (file.split(".").pop() ?? "").toLowerCase();
   const contentType = CONTENT_TYPE_BY_EXT[ext] ?? "application/octet-stream";
 
-  return new NextResponse(new Uint8Array(buf), {
+  return hardenUploadResponse(new NextResponse(new Uint8Array(buf), {
     headers: {
       "content-type": contentType,
       "content-length": String(buf.length),
       "cache-control": "public, max-age=604800, immutable",
     },
-  });
+  }));
 });

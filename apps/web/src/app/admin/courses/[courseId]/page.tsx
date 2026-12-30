@@ -1,3 +1,4 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -26,6 +27,7 @@ const STATUS = {
 export default async function AdminCourseDetailPage(
   props: { params: Promise<{ courseId: string }>; searchParams: Promise<{ xem?: string; b?: string; l?: string }> }
 ) {
+  if (!(await viewerIsAdmin())) return null;
   const searchParams = await props.searchParams;
   const params = await props.params;
   if (!(await requireAdmin())) redirect("/signin?callbackUrl=/admin/courses");

@@ -4,6 +4,7 @@ import {
   AiTutorError,
   getOrCreateConversation,
   runChatTurn,
+  TUTOR_PROMPT_VERSION,
 } from "@feedbackme/core-feedback";
 import {
   IntegrationError,
@@ -75,7 +76,7 @@ export async function POST(req: Request) {
     conversationId = conv.id;
   }
 
-  const openai = createOpenaiClient(openaiKey, { feature: "ai_tutor.chat", userId });
+  const openai = createOpenaiClient(openaiKey, { feature: "ai_tutor.chat", userId, promptVersion: TUTOR_PROMPT_VERSION });
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({

@@ -1,8 +1,10 @@
+import { viewerIsAdmin } from "@/lib/adminPage";
 import OrgsBrowser from "./OrgsBrowser";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminOrgsPage() {
+export default async function AdminOrgsPage() {
+  if (!(await viewerIsAdmin())) return null;
   return (
     <main>
       <header className="mb-6">

@@ -22,7 +22,12 @@ export async function POST(_req: Request, props: { params: Promise<{ id: string 
     if (r.kind === "unreadable") {
       return NextResponse.json({ error: "score_unreadable" }, { status: 502 });
     }
-    return NextResponse.json({ suggestedScore: r.suggestedScore, reasoning: r.reasoning, hadRubric: r.hadRubric });
+    return NextResponse.json({
+      suggestedScore: r.suggestedScore,
+      reasoning: r.reasoning,
+      hadRubric: r.hadRubric,
+      suspectedInstruction: r.suspectedInstruction,
+    });
   } catch (e) {
     const m = mapExamAiGradeError(e);
     if (m) return m;
