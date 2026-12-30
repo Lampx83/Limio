@@ -18,6 +18,7 @@ import {
   emitArgsForSubject,
   type ExamSubject,
 } from "./subject";
+import { placementRetakeAllowed } from "../courses/placement/gate";
 import { ExamError } from "./types";
 
 /**
@@ -217,7 +218,8 @@ export async function startExamAttempt(
     }
     // LANG G5c — thi thử: lượt mới chỉ khi có chủ ý (retake); còn lại báo "đã nộp" để
     // chuyển sang kết quả. Mọi đề khác giữ nguyên một lượt.
-    if (!(exam.mockMode && opts.retake)) {
+    // Đề kiểm tra đầu vào: làm lại chỉ khi người dạy đã mở một lượt.
+    if (!(exam.mockMode && opts.retake) || (await placementRetakeAllowed(userId, examId, db)) === false) {
       throw new ExamError("attempt_already_submitted");
     }
   }

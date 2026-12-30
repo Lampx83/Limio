@@ -27,6 +27,7 @@ export default function ExamPreRoom({
   audioRule,
   retake,
   attemptNo,
+  placement = false,
 }: {
   slug: string;
   examId: string;
@@ -38,6 +39,8 @@ export default function ExamPreRoom({
   retake: boolean;
   /** Đây là lượt thứ mấy của học viên (1 = lần đầu). */
   attemptNo: number;
+  /** Đề này là bài kiểm tra đầu vào của khoá. */
+  placement?: boolean;
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -79,7 +82,7 @@ export default function ExamPreRoom({
       if (!res.ok || !j?.attemptId) {
         setError(
           j?.error === "mock_disabled"
-            ? "Giảng viên đã tạm tắt thi thử cho đề này."
+            ? "Giảng viên đã tạm đóng bài này."
             : "Không bắt đầu được. Vui lòng thử lại.",
         );
         setBusy(false);
@@ -99,7 +102,7 @@ export default function ExamPreRoom({
       </Link>
       <h1 className="mt-4 text-2xl font-semibold">{title}</h1>
       <p className="mt-1 text-sm text-faint">
-        {attemptNo > 1 ? `Lượt thi thử thứ ${attemptNo}` : "Thi thử"} · {sections.length} phần · {total} phút
+        {placement ? "Kiểm tra đầu vào" : attemptNo > 1 ? `Lượt thi thử thứ ${attemptNo}` : "Thi thử"} · {sections.length} phần · {total} phút
       </p>
 
       <section className="mt-6 rounded border border-default bg-white p-5">
@@ -121,13 +124,17 @@ export default function ExamPreRoom({
       </section>
 
       <section className="mt-4 rounded border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900">
-        <h2 className="mb-2 text-base font-semibold">Quy tắc phòng thi</h2>
+        <h2 className="mb-2 text-base font-semibold">{placement ? "Trước khi bắt đầu" : "Quy tắc phòng thi"}</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Đồng hồ bắt đầu chạy NGAY khi bạn bấm “Tôi đã sẵn sàng”. Rời khỏi trang, đồng hồ vẫn chạy.</li>
           <li>Làm lần lượt từng phần. Hết giờ phần thì tự sang phần kế; nộp phần sớm cũng không quay lại được.</li>
           <li>Thời gian còn lại của một phần không được cộng sang phần sau.</li>
           {audioRule && <li>{audioRule}</li>}
-          <li>Đáp án chỉ hiện sau khi nộp xong. Thi thử không cộng điểm XP.</li>
+          <li>
+            {placement
+              ? "Kết quả chỉ dùng để gợi ý bài học hợp với bạn. Câu nào không nghe được thì cứ bỏ qua, đoán bừa sẽ làm gợi ý kém chính xác."
+              : "Đáp án chỉ hiện sau khi nộp xong. Thi thử không cộng điểm XP."}
+          </li>
         </ul>
       </section>
 

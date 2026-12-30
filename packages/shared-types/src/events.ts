@@ -378,6 +378,10 @@ export const LearningEventType = {
   // CENTER K — phân phối chương trình (bài theo buổi cho mọi lớp của khoá). Subject là người quản khoá thao tác; payload chỉ id
   // và số đếm, không mang tên bài hay chủ đề buổi. Không tính là hoạt động học.
   CourseSessionPlanUpdated: "course.session_plan.updated",
+  // Kiểm tra đầu vào — người dạy đặt/gỡ đề đầu vào, cho một học viên làm lại. Payload chỉ mang id.
+  CoursePlacementConfigured: "course.placement.configured",
+  CoursePlacementRemoved: "course.placement.removed",
+  CoursePlacementRetakeGranted: "course.placement.retake_granted",
   // AC1 học liệu bản quyền (docs/tieu-chi/hoc-lieu-nha-xuat-ban-P0.md). Subject là người bật/tắt cờ;
   // payload chỉ mang id và số file, không tính là hoạt động học.
   CourseProtectedMediaEnabled: "course.protected_media.enabled",
@@ -1484,6 +1488,13 @@ export interface TeacherCheckInEditedPayload {
   /** Trường đã đổi: teacherId | checkedInAt | checkedOutAt. Không mang lý do, chỉ độ dài. */
   changed: string[];
   reasonLength: number;
+}
+
+export interface CoursePlacementPayload {
+  courseId: string;
+  examId: string;
+  /** Chỉ ở `retake_granted`. */
+  learnerUserId?: string;
 }
 
 export interface CourseSessionPlanUpdatedPayload {

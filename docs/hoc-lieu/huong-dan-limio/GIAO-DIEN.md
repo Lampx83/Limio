@@ -469,6 +469,12 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
   cột (số ô form đúng ở lần kiểm tra đầu tiên; "Đã xong" hoặc "Đang làm n/n"). Được xem nhiều lớp thì có hàng nút chọn lớp. Bấm tên sinh viên
   mở trang riêng: biểu đồ **"Tiến bộ qua từng bài"** (phần trăm ô form đúng ở lần kiểm tra đầu tiên), đúng sai theo loại thông tin và **"Từng bài"** (hai phiếu, lời nhắc, gợi ý, từng câu trả lời kèm đáp án). Bản ghi âm shadowing
   không nghe được ở đây, chỉ biết đã ghi âm hay chưa. Quyền xem theo lớp như "Tổng hợp điểm danh".
+- **Kiểm tra đầu vào** (mới; chỉ khoá có bài nghe ba giai đoạn, người sửa được khoá): trong khoá, tab "Tổng quan", nút
+  **"Thiết lập kiểm tra đầu vào"**. Trang có ba khối: **"Đề kiểm tra"** (chỉ liệt kê đề thi thử đã xuất bản của khoá), **"Mức điểm"** (điểm tối
+  thiểu của A2 → B1, B1 → B2, B2 → C1; A1 → A2 luôn từ 0; để trống nếu đề không kiểm tra tới), **"Chương học theo trình độ"**; rồi **"Lưu"** hoặc
+  **"Gỡ khỏi khoá"**. Sinh viên thấy thẻ mời ở đầu trang khoá, làm một lần, nhận trình độ và bài nên bắt đầu; bài hợp trình độ có nhãn "Phù hợp
+  với bạn"; mọi bài vẫn mở được. Đề đã chọn không hiện ở khối "Thi thử" và không luyện đề được. Kết quả nằm ở cột **"Đầu vào"** của trang "Kết
+  quả luyện nghe"; trang riêng của từng sinh viên có nút **"Cho làm lại"** (mở đúng một lượt). Đổi mức điểm thì trình độ của người đã làm đổi theo.
 - **Tổng hợp điểm danh cả khoá** (mới, CENTER C2): trong khoá, tab "Lớp học", nút **"Tổng hợp điểm danh"**; hoặc ở bảng "Chuyên cần" của
   trang lớp, liên kết **"Xem theo từng buổi"**. Trang **"Tổng hợp điểm danh"** có bốn số **"Sinh viên"**, **"Buổi"**, **"Chuyên cần"**,
   **"Cần chú ý"**, ô **"Tìm theo tên, email..."** và, khi được xem nhiều lớp, ô chọn lớp có thêm **"Tất cả lớp"**. Chọn một lớp: mỗi sinh viên

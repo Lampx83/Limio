@@ -40,6 +40,7 @@ export async function listMockExamsForLearner(
   const exams = await db.exam.findMany({
     where: { ownerContentItemId: null,
       courseId,
+      placementOf: null, // đề kiểm tra đầu vào có thẻ riêng ở đầu trang khoá
       mockMode: true,
       status: "published",
       kind: "written",

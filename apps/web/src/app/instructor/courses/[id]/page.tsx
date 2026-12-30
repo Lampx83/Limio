@@ -351,6 +351,18 @@ export default async function InstructorCourseEditPage(
             </div>
           )}
 
+          {canEdit && hasListening && (
+            <section className="card flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-h4">Kiểm tra đầu vào</h2>
+                <p className="mt-1 text-sm text-muted">Xếp trình độ sinh viên mới và gợi ý bài nên bắt đầu.</p>
+              </div>
+              <Link href={`/instructor/courses/${course.id}/kiem-tra-dau-vao`} className="btn-secondary btn-sm">
+                Thiết lập kiểm tra đầu vào
+              </Link>
+            </section>
+          )}
+
           {canEdit && (
           <section>
             <CourseMetaForm

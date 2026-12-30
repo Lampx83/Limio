@@ -45,3 +45,4 @@ export * from "./personalizationReadiness";
 export * from "./aiGradeBatch";
 export * from "./qrAttendance";
 export * from "./listening";
+export * from "./placement";

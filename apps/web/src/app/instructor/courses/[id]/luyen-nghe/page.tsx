@@ -4,6 +4,7 @@ import { LISTENING_KIND_LABELS } from "@feedbackme/core-feedback";
 import { CourseAuthzError, ListeningError, canGradeCourse, getListeningOverview, type ListeningCell } from "@feedbackme/core-lms";
 import { auth } from "@/lib/auth";
 import { formatDate } from "@/lib/datetime";
+import { placementText } from "@/lib/placementView";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,7 @@ export default async function ListeningResultsPage(props: { params: Promise<{ id
             <thead className="bg-[rgb(var(--surface-muted))] text-left text-muted">
               <tr className="border-b border-token">
                 <th className="sticky left-0 z-10 bg-[rgb(var(--surface-muted))] px-3 py-2 font-medium">Sinh viên</th>
+                {view.hasPlacement && <th className="whitespace-nowrap px-3 py-2 font-medium">Đầu vào</th>}
                 <th className="whitespace-nowrap px-3 py-2 font-medium">Bài đã xong</th>
                 <th className="whitespace-nowrap px-3 py-2 font-medium">Đúng lần đầu</th>
                 <th className="whitespace-nowrap px-3 py-2 font-medium">Hay sai ở</th>
@@ -71,6 +73,7 @@ export default async function ListeningResultsPage(props: { params: Promise<{ id
                     <Link href={`/instructor/courses/${id}/luyen-nghe/${r.userId}`} className="block w-32 font-medium text-lime-700 hover:underline dark:text-lime-400 sm:w-40">{r.displayName}</Link>
                     <span className="block w-32 truncate text-xs text-muted sm:w-40">{r.email}</span>
                   </td>
+                  {r.placement && <td className="whitespace-nowrap px-3 py-2">{placementText(r.placement)}</td>}
                   <td className="px-3 py-2 tabular-nums">{r.finished}/{view.lessons.length}</td>
                   <td className="whitespace-nowrap px-3 py-2 tabular-nums">{r.first.total > 0 ? `${r.first.correct}/${r.first.total} (${Math.round((r.first.correct / r.first.total) * 100)}%)` : "–"}</td>
                   <td className="min-w-[8rem] px-3 py-2">{r.weakest ? LISTENING_KIND_LABELS[r.weakest] : "–"}</td>

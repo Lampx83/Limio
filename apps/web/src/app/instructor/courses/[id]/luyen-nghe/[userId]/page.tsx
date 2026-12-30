@@ -8,6 +8,8 @@ import {
 } from "@feedbackme/shared-types";
 import { auth } from "@/lib/auth";
 import { progressPoints } from "@/lib/listeningProgressView";
+import { placementText } from "@/lib/placementView";
+import PlacementRetakeButton from "./PlacementRetakeButton";
 import ProgressChart from "./ProgressChart";
 
 export const dynamic = "force-dynamic";
@@ -92,6 +94,17 @@ export default async function ListeningStudentPage(props: { params: Promise<{ id
       <Link href={`/instructor/courses/${id}/luyen-nghe?lop=${r.sectionId}`} className="text-sm font-medium text-lime-700 hover:underline dark:text-lime-400">← Kết quả luyện nghe</Link>
       <h1 className="mt-3 text-h2">{r.student.displayName}</h1>
       <p className="mt-1 break-words text-body text-muted">{r.student.email}</p>
+      {r.placement && (
+        <section className="mt-6">
+          <h2 className="text-h3">Kiểm tra đầu vào</h2>
+          <p className="mt-1 text-body">{placementText(r.placement)}</p>
+          {r.placement.retakeOpen ? (
+            <p className="mt-1 text-body text-muted">Đã cho làm lại, sinh viên chưa bắt đầu lượt mới.</p>
+          ) : (
+            (r.placement.state === "done" || r.placement.state === "waiting") && <PlacementRetakeButton courseId={id} userId={userId} />
+          )}
+        </section>
+      )}
       {r.first.total > 0 && (
         <section className="mt-6">
           <h2 className="text-h3">Tiến bộ qua từng bài</h2>

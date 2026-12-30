@@ -153,6 +153,17 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "kiem-tra-dau-vao",
+    title: "Kiểm tra đầu vào và gợi ý bài theo trình độ",
+    keywords: ["kiểm tra đầu vào", "placement test", "placement", "xếp trình độ", "trình độ đầu vào", "bài đầu vào", "làm lại bài đầu vào", "gợi ý bài học"],
+    destinationIds: ["my_courses"],
+    body: `Dành cho khoá có bài nghe ba giai đoạn (Pre, While, Post). Trước hết tạo một đề thi thử trong khoá và xuất bản đề. Sau đó mở khoá, ở tab "Tổng quan" bấm "Thiết lập kiểm tra đầu vào". Ở "Đề kiểm tra", chọn đề. Ở "Mức điểm", nhập điểm tối thiểu của từng trình độ; để trống trình độ mà đề không kiểm tra tới. Ở "Chương học theo trình độ", chọn mỗi chương thuộc trình độ nào, rồi bấm "Lưu". Học viên thấy thẻ mời ở đầu trang khoá, làm một lần, nhận trình độ và bài nên bắt đầu. Kết quả chỉ để gợi ý, mọi bài vẫn mở được. Đề đã chọn không hiện ở khối Thi thử và không luyện đề được, để không lộ đáp án. Xem kết quả cả lớp ở cột "Đầu vào" trong "Kết quả luyện nghe"; mở trang của một học viên và bấm "Cho làm lại" để bạn đó làm thêm đúng một lượt. Đổi mức điểm thì trình độ của người đã làm đổi theo.`,
+    useCases: [
+      `Lớp mới có bạn đã khá, có bạn mới bắt đầu, thầy/cô đặt bài kiểm tra đầu vào để mỗi bạn biết nên học từ bài nào.`,
+      `Một học viên bị mất tiếng giữa chừng khi làm bài đầu vào, thầy/cô mở trang của bạn đó và bấm "Cho làm lại".`,
+    ],
+  },
+  {
     id: "diem-danh-qr",
     title: "Điểm danh QR: mở phiên chiếu mã kèm quiz ngắn",
     keywords: ["điểm danh qr", "mã qr", "quét mã", "quét qr", "điểm danh bằng quiz", "mở điểm danh", "đại học", "chưa chia lớp", "chưa xếp lớp"],

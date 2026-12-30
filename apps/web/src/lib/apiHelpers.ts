@@ -23,6 +23,7 @@ import {
   MisconceptionError,
   NoteError,
   OrderRefundError,
+  PlacementError,
   PlanLimitError,
   PortfolioError,
   QrAttendanceError,
@@ -98,6 +99,10 @@ export function mapKnownError(err: unknown): NextResponse | null {
   if (err instanceof ListeningError) {
     const status = err.code === "not_found" ? 404 : err.code === "forbidden" ? 403 : err.code === "validation_failed" ? 400 : 409;
     return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
+  }
+  if (err instanceof PlacementError) {
+    const status = err.code === "not_found" ? 404 : err.code === "nothing_to_retake" ? 409 : 400;
+    return NextResponse.json({ error: err.code }, { status });
   }
   if (err instanceof LessonDeckError) {
     const status = err.code === "not_found" ? 404 : err.code === "forbidden" ? 403 : err.code === "deck_in_use" || err.code === "lesson_has_deck" ? 409 : 400;

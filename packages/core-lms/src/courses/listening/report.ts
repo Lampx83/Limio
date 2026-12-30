@@ -1,6 +1,7 @@
 import { prisma, type PrismaClient } from "@feedbackme/db";
 import type { ListeningAdviceBody, ListeningFormEvidence, ListeningInfoKind, PostChecklist, PreChecklist } from "@feedbackme/shared-types";
 import { viewableSections } from "../attendanceOverview";
+import { placementResultsFor, type PlacementResult } from "../placement/service";
 import { ListeningLessonPayload } from "./schema";
 import { ListeningError, listeningFormEvidence, listeningStepCount, type IdeaVerdict, type ListeningWork } from "./service";
 
@@ -23,7 +24,9 @@ export interface ListeningOverview {
   sections: Array<{ id: string; label: string }>;
   selected: string | null;
   lessons: Array<{ contentItemId: string; title: string }>;
-  rows: Array<{ userId: string; displayName: string; email: string; cells: ListeningCell[]; finished: number; first: { correct: number; total: number }; weakest: ListeningInfoKind | null; lastAt: string | null }>;
+  rows: Array<{ userId: string; displayName: string; email: string; cells: ListeningCell[]; finished: number; first: { correct: number; total: number }; weakest: ListeningInfoKind | null; lastAt: string | null; placement: PlacementResult | null }>;
+  /** Khoá có bài kiểm tra đầu vào. */
+  hasPlacement: boolean;
 }
 
 async function listeningItems(courseId: string, db: PrismaClient) {
@@ -69,6 +72,7 @@ export async function getListeningOverview(actorUserId: string, courseId: string
     where: { contentItemId: { in: items.map((i) => i.id) }, userId: { in: enrolled.map((e) => e.user.id) } },
     select: { userId: true, contentItemId: true, pre: true, post: true, work: true, updatedAt: true },
   });
+  const placements = await placementResultsFor(courseId, enrolled.map((e) => e.user.id), db);
   const of = new Map(progress.map((p) => [`${p.userId}:${p.contentItemId}`, p]));
   // Bài đang ẩn chỉ hiện khi đã có người làm.
   const shown = items.filter((i) => !i.hidden || progress.some((p) => p.contentItemId === i.id));
@@ -77,6 +81,7 @@ export async function getListeningOverview(actorUserId: string, courseId: string
     courseTitle,
     sections,
     selected,
+    hasPlacement: placements !== null,
     lessons: shown.map((i) => ({ contentItemId: i.id, title: i.title })),
     rows: enrolled
       .map(({ user }) => {
@@ -87,7 +92,7 @@ export async function getListeningOverview(actorUserId: string, courseId: string
           return r.cell;
         });
         const last = progress.filter((p) => p.userId === user.id && p.pre).map((p) => p.updatedAt.toISOString()).sort().at(-1);
-        return { userId: user.id, displayName: user.displayName, email: user.email, cells, finished: cells.filter((c) => c.state === "done").length, first: sumFirst(kinds), weakest: weakestKind(kinds), lastAt: last ?? null };
+        return { userId: user.id, displayName: user.displayName, email: user.email, cells, finished: cells.filter((c) => c.state === "done").length, first: sumFirst(kinds), weakest: weakestKind(kinds), lastAt: last ?? null, placement: placements?.get(user.id) ?? null };
       })
       .sort((a, b) => a.displayName.localeCompare(b.displayName, "vi")),
   };
@@ -120,6 +125,7 @@ export interface ListeningStudentReport {
   student: { userId: string; displayName: string; email: string };
   first: { correct: number; total: number };
   byKind: Kinds;
+  placement: PlacementResult | null;
   lessons: ListeningStudentLesson[];
 }
 
@@ -174,5 +180,5 @@ export async function getListeningStudentReport(actorUserId: string, courseId: s
       }),
     }];
   });
-  return { courseId, courseTitle, sectionId: enrollment.sectionId!, student: { userId: enrollment.user.id, displayName: enrollment.user.displayName, email: enrollment.user.email }, first: sumFirst(byKind), byKind, lessons };
+  return { courseId, courseTitle, sectionId: enrollment.sectionId!, student: { userId: enrollment.user.id, displayName: enrollment.user.displayName, email: enrollment.user.email }, first: sumFirst(byKind), byKind, placement: (await placementResultsFor(courseId, [studentUserId], db))?.get(studentUserId) ?? null, lessons };
 }

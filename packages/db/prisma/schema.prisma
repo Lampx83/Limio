@@ -223,6 +223,7 @@ model User {
   certificates              Certificate[]
   examPracticeSessions      ExamPracticeSession[]
   listeningProgress         ListeningProgress[]
+  placementRetakes          CoursePlacementRetake[]
   listeningAdvice           ListeningAdvice[]
   examAiGradeBatches             ExamAiGradeBatch[]
   examSessionsCreated       ExamSession[]          @relation("ExamSessionCreator")
@@ -601,6 +602,7 @@ model Course {
   @@index([status, publishedAt])
   @@index([category, level])
   @@index([inLibrary, status])
+  placement CoursePlacement?
 }
 
 enum CatalogSectionType {
@@ -4327,6 +4329,7 @@ model Exam {
   @@index([status, openAt, closeAt])
   @@index([createdById])
   examAiGradeBatches ExamAiGradeBatch[]
+  placementOf CoursePlacement?
 }
 
 enum ExamKind {
@@ -7369,4 +7372,35 @@ model ListeningAdvice {
 
   @@index([progressId, createdAt])
   @@index([userId, createdAt])
+}
+
+/// Kiểm tra đầu vào của khoá luyện nghe (docs/superpowers/specs/2026-12-30-placement-test-design.md): đề thi thử nào xếp trình độ, và cách xếp.
+/// Trình độ của học viên KHÔNG lưu: tính từ điểm lượt thi mỗi lần đọc.
+model CoursePlacement {
+  id           String   @id @default(uuid())
+  courseId     String   @unique
+  examId       String   @unique
+  /// Điểm thô tối thiểu của từng mức: {"A1-A2": 0, "A2-B1": 15, ...}. Thiếu mức nào là đề không xếp tới mức đó.
+  minScores    Json
+  /// Chương thuộc mức nào: {"<moduleId>": "A1-A2"}.
+  moduleLevels Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  course  Course                  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  exam    Exam                    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  retakes CoursePlacementRetake[]
+}
+
+/// Người dạy cho làm lại: có hiệu lực tới khi học viên bắt đầu một lượt SAU `grantedAt`.
+model CoursePlacementRetake {
+  placementId String
+  userId      String
+  grantedAt   DateTime @default(now())
+
+  placement CoursePlacement @relation(fields: [placementId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([placementId, userId])
+  @@index([userId])
 }

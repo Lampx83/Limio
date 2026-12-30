@@ -19,3 +19,4 @@ export * from "./space";
 export * from "./plans";
 export * from "./oralExtension";
 export * from "./listening";
+export * from "./placement";

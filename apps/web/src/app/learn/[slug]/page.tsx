@@ -8,6 +8,7 @@ import { prisma } from "@feedbackme/db";
 import {
   canEditCourse,
   getCourseProgress,
+  getLearnerPlacement,
   getMyCourseTeam,
   isUserEnrolled,
   listMockExamsForLearner,
@@ -47,6 +48,7 @@ import {
 } from "@/lib/courseHomeView";
 import { courseMetaLine, modulePrefix } from "@/lib/courseLabels";
 import MockExamCard from "@/components/exam/MockExamCard";
+import PlacementCard from "@/components/exam/PlacementCard";
 import PaymentProcessingNotice from "@/components/PaymentProcessingNotice";
 import LearningPathList from "@/components/LearningPathList";
 import { CourseBookLine, CourseFlipbookLink, CourseHeroCover } from "@/components/course/CourseHeroBook";
@@ -149,6 +151,7 @@ export default async function LearnCoursePage(
     teamAssignmentCount,
     lessonVideos,
     dictionary,
+    placement,
   ] = await Promise.all([
     prisma.enrollment.findUniqueOrThrow({
       where: { userId_courseId: { userId: session.user.id, courseId: course.id } },
@@ -178,6 +181,8 @@ export default async function LearnCoursePage(
     loadCourseLessonVideos(course.id).catch(() => new Map<string, LessonVideoInfo>()),
     // Từ điển của khoá (khoá có từ vựng). Lỗi ở đây không được làm hỏng cả trang khoá.
     hasDictionary(course.id).catch(() => false),
+    // Kiểm tra đầu vào. Lỗi ở đây không được làm hỏng cả trang khoá.
+    getLearnerPlacement(session.user.id, course.id).catch(() => null),
   ]);
   const myTeam: CourseTeamState | null =
     teamAssignmentCount > 0
@@ -215,11 +220,22 @@ export default async function LearnCoursePage(
   // Bài để vào học tiếp — chung cho nút "Tiếp tục", dấu "Đang học/Bài tiếp theo" trong danh sách và nút
   // cuối trang trên điện thoại. Không cá nhân hoá, nên lớp đối chứng và khoá tắt cá nhân hoá cũng có
   // nút vào học (B4 AC-2.8).
-  const continuePick = pickContinueLesson(
-    enrollment.lastLessonId,
-    progress.modules.flatMap((m) => m.lessons),
-  );
+  // Chưa vào bài nào mà đã có kết quả đầu vào: bắt đầu từ bài hợp trình độ, khớp với thẻ kiểm tra đầu vào.
+  const placementStart = placement?.lessons.find((l) => !completedSet.has(l.id)) ?? null;
+  const continuePick =
+    !enrollment.lastLessonId && placementStart
+      ? { ...placementStart, kind: "next" as const }
+      : pickContinueLesson(
+          enrollment.lastLessonId,
+          progress.modules.flatMap((m) => m.lessons),
+        );
   const continueLessonId = continuePick?.id;
+  // Người mới chưa vào bài nào và chưa có kết quả đầu vào: nút chính mời làm bài kiểm tra, không mời vào thẳng bài 1.
+  const placementHref =
+    placement && !enrollment.lastLessonId && (placement.state === "todo" || placement.state === "doing")
+      ? `/learn/${params.slug}/exams/${placement.examId}`
+      : null;
+  const placementLabel = t(placement?.state === "doing" ? "learn.placement.resume" : "learn.placement.start");
   // Gia hạn chỉ khi quyền có hạn, thanh toán bật và khoá có gói đang bán.
   const canRenew =
     enrollment.accessExpiresAt !== null &&
@@ -332,13 +348,13 @@ export default async function LearnCoursePage(
 
           {/* Action buttons */}
           <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
-            {continueLessonId && (
+            {(placementHref || continueLessonId) && (
               <Link
-                href={`/learn/${params.slug}/lessons/${continueLessonId}`}
+                href={placementHref ?? `/learn/${params.slug}/lessons/${continueLessonId}`}
                 // Dưới lg thanh CTA ở đáy đã có đúng nút này (kèm tên bài).
                 className="hidden items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-700 shadow-sm transition-all hover:scale-[1.02] lg:inline-flex"
               >
-                {continueButtonText(enrollment.lastLessonId ? "continue" : "start", continueTitle, lang)}
+                {placementHref ? placementLabel : continueButtonText(enrollment.lastLessonId ? "continue" : "start", continueTitle, lang)}
               </Link>
             )}
             <CourseFlipbookLink courseSlug={params.slug} label={t("course.readBook")} />
@@ -362,6 +378,8 @@ export default async function LearnCoursePage(
       {/* Content grid */}
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="space-y-8">
+          {placement && <PlacementCard slug={params.slug} placement={placement} completed={completedSet} lang={lang} />}
+
           {/* B4 — lộ trình cá nhân hoá */}
           {learningPath.steps.length > 0 && (
             <section>
@@ -395,6 +413,7 @@ export default async function LearnCoursePage(
               completedSet={completedSet}
               videos={lessonVideos}
               collapsible
+              fitLessonIds={new Set(placement?.lessons.map((l) => l.id))}
               lang={lang}
               markLessonId={markedLessonId}
               markKind={currentMark}
@@ -619,14 +638,14 @@ export default async function LearnCoursePage(
         </aside>
       </div>
 
-      {continueLessonId && continueLabel && (
+      {(placementHref || (continueLessonId && continueLabel)) && (
         <StickyMobileCTA
           label={t("reader.mainActions")}
-          primary={continueLabel}
-          secondary={continueTitle ?? t("learn.home.ctaSecondary", { pct: progress.courseCompletionPct, xp: xp.xp })}
+          primary={placementHref ? t("learn.placement.title") : continueLabel!}
+          secondary={placementHref ? placementLabel : continueTitle ?? t("learn.home.ctaSecondary", { pct: progress.courseCompletionPct, xp: xp.xp })}
           action={
             <Link
-              href={`/learn/${params.slug}/lessons/${continueLessonId}`}
+              href={placementHref ?? `/learn/${params.slug}/lessons/${continueLessonId}`}
               className="btn-primary"
             >
               {t("learn.home.ctaGo")}
@@ -660,6 +679,7 @@ function ModuleList({
   markLessonId = null,
   markKind = null,
   videos,
+  fitLessonIds,
   lang,
 }: {
   lang?: UiLang;
@@ -673,6 +693,8 @@ function ModuleList({
   markKind?: "current" | "next" | null;
   /** Bài → video (đã lọc khối ẩn). Bài không có trong map thì không có video. */
   videos?: ReadonlyMap<string, LessonVideoInfo>;
+  /** Bài hợp trình độ theo kết quả kiểm tra đầu vào. */
+  fitLessonIds?: ReadonlySet<string>;
 }) {
   const t = tFor(lang);
   const videoBadge = (lessonId: string) => {
@@ -800,6 +822,9 @@ function ModuleList({
                                 </span>
                                 {videoBadge(l.id)}
                               </span>
+                              {fitLessonIds?.has(l.id) && !completed && (
+                                <span className="shrink-0 text-xs text-success-700">{t("learn.placement.fits")}</span>
+                              )}
                               {isMarked && (
                                 <span className="shrink-0 rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-semibold text-white">
                                   {markKind === "current" ? t("learn.home.markCurrent") : t("learn.home.markNext")}

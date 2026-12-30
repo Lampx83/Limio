@@ -9,6 +9,7 @@ import { isUserEnrolled } from "../learning/enroll";
 import { emitEvent } from "../learning/events";
 import { gradeExamAnswer } from "./grading";
 import { toPublicQuestionConfig, withReviewTokens } from "./public-config";
+import { isPlacementExam } from "../courses/placement/gate";
 import { ExamError } from "./types";
 
 /**
@@ -66,7 +67,8 @@ async function loadPracticeExam(userId: string, examId: string, db: PrismaClient
   });
   if (!exam) throw new ExamError("exam_not_found");
   if (!exam.courseId || !(await isUserEnrolled(userId, exam.courseId, db))) throw new ExamError("not_enrolled");
-  if (exam.status !== "published" || exam.kind !== "written" || !exam.mockMode || !exam.allowPractice) {
+  if (exam.status !== "published" || exam.kind !== "written" || !exam.mockMode || !exam.allowPractice || (await isPlacementExam(examId, db))) {
+    // Đề kiểm tra đầu vào không luyện được: luyện đề cho xem đáp án.
     throw new ExamError("practice_disabled");
   }
   return exam;
@@ -855,7 +857,7 @@ export async function getPracticeReviewSummary(userId: string, courseId: string,
   if (!(await isUserEnrolled(userId, courseId, db))) return [];
   // owned-practice-ok: CỐ Ý gồm cả đề có chủ — câu sai ở Bài luyện cũng là "câu luyện nên làm lại".
   const exams = await db.exam.findMany({
-    where: { courseId, status: "published", kind: "written", mockMode: true, allowPractice: true },
+    where: { courseId, status: "published", kind: "written", mockMode: true, allowPractice: true, placementOf: null },
     orderBy: { title: "asc" },
     take: 100,
     select: { id: true, title: true },

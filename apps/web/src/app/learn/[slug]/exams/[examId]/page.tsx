@@ -3,7 +3,9 @@ import { notFound, redirect } from "next/navigation";
 import { prisma } from "@feedbackme/db";
 import {
   ExamError,
+  isPlacementExam,
   isUserEnrolled,
+  placementRetakeAllowed,
   PlanLimitError,
   startExamAttempt,
   startOralExamAttempt,
@@ -103,7 +105,8 @@ export default async function ExamLandingPage(
     });
     const inProgress = attempts.find((a) => a.status === "in_progress");
     if (!inProgress) {
-      if (attempts.length > 0 && !retake) {
+      // Đề kiểm tra đầu vào: `?retake=1` chỉ có tác dụng khi người dạy đã mở một lượt.
+      if (attempts.length > 0 && (!retake || (await placementRetakeAllowed(session.user.id, exam.id)) === false)) {
         redirect(`/learn/${params.slug}/exams/${params.examId}/${attempts[0]!.id}/result`);
       }
       if (!exam.allowMock) {
@@ -145,6 +148,7 @@ export default async function ExamLandingPage(
             audioRule={audioRule}
             retake={retake}
             attemptNo={attempts.length + 1}
+            placement={await isPlacementExam(exam.id)}
           />
         </>
       );

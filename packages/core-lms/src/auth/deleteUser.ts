@@ -151,6 +151,7 @@ export async function deleteUser(
     for (const p of listening) removedFiles.push(...listeningAudioKeys(p.work));
     await tx.feedbackDelivery.deleteMany({ where: { id: { in: listening.flatMap((p) => p.advice.flatMap((x) => (x.feedbackDeliveryId ? [x.feedbackDeliveryId] : []))) } } });
     await tx.listeningProgress.deleteMany({ where: { userId: targetUserId } });
+    await tx.coursePlacementRetake.deleteMany({ where: { userId: targetUserId } });
     // CENTER C4/C6 — mục tiêu học tập, nhận xét sau buổi (kể cả nháp) và tình trạng gửi email: nội dung chữ riêng tư về
     // học viên, không có giá trị thống kê sau khi ẩn danh nên xoá hẳn. Ghi chú của giáo viên trong điểm danh (C2) cũng
     // vậy; trạng thái có mặt/vắng được giữ lại ở dạng ẩn danh cho thống kê chuyên cần.

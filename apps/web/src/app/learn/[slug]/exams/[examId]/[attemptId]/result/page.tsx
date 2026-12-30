@@ -1,10 +1,13 @@
 import { formatScore } from "@/lib/formatScore";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getExamAttemptResult, getExamAttemptReview, getMockAttemptResult } from "@feedbackme/core-lms";
+import { getCourseProgress, getExamAttemptResult, getExamAttemptReview, getLearnerPlacement, getMockAttemptResult } from "@feedbackme/core-lms";
+import { prisma } from "@feedbackme/db";
 import { auth } from "@/lib/auth";
 import AnswerReview from "@/components/exam/AnswerReview";
 import MockSectionResults from "@/components/exam/MockSectionResults";
+import PlacementCard from "@/components/exam/PlacementCard";
+import { getUiLang } from "@/lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +35,23 @@ export default async function ExamResultPage(
 
   // LANG G5d — đề thi thử: kết quả theo phần (null nếu đề thường).
   const sectionResult = await getMockAttemptResult(session.user.id, params.attemptId).catch(() => null);
+
+  // Kiểm tra đầu vào: hiện trình độ và bài nên học thay cho điểm phần trăm và nút "Thi lại".
+  const placementOf = await prisma.coursePlacement.findUnique({ where: { examId: params.examId }, select: { courseId: true } });
+  const placement = placementOf && (await getLearnerPlacement(session.user.id, placementOf.courseId));
+  if (placement && placement.attemptId === params.attemptId) {
+    const progress = await getCourseProgress(session.user.id, placementOf.courseId);
+    const completed = new Set(progress.modules.flatMap((m) => m.lessons.filter((l) => l.completed).map((l) => l.id)));
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-6 lg:px-6">
+        <PlacementCard slug={params.slug} placement={placement} completed={completed} lang={await getUiLang()} heading="h1" />
+        {placement.state === "done" && sectionResult && sectionResult.sections.length > 1 && <MockSectionResults result={sectionResult} />}
+        <Link href={`/learn/${params.slug}`} className="link mt-6 inline-block text-sm">
+          ← Về khoá học
+        </Link>
+      </main>
+    );
+  }
 
   const pending = result.status !== "graded";
   const pct = result.scorePct ?? null;
@@ -68,7 +88,7 @@ export default async function ExamResultPage(
       {review && <AnswerReview questions={review.questions} />}
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        {sectionResult && (
+        {sectionResult && !placementOf && (
           <Link
             href={`/learn/${params.slug}/exams/${params.examId}?retake=1`}
             className="rounded bg-blue-600 px-4 py-1.5 text-sm font-medium text-white"

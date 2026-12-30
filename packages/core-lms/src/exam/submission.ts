@@ -2,6 +2,7 @@ import { prisma, type PrismaClient } from "@feedbackme/db";
 import { cleanScore, cleanScoreOrNull } from "./score-round";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { emitEvent } from "../learning/events";
+import { isPlacementExam } from "../courses/placement/gate";
 import { gradeExamAnswer, type GradeResult } from "./grading";
 import { withReviewTokens } from "./public-config";
 import { assertSubjectOwnsAttempt, type ExamSubject } from "./subject";
@@ -876,7 +877,8 @@ export async function getExamAttemptReview(
   // lượt thi là bằng chứng sở hữu, cùng cơ chế mọi thao tác khác trong bài.
   assertSubjectOwnsAttempt(subject, attempt);
   if (attempt.status !== "graded") throw new ExamError("validation_failed", "not_graded_yet");
-  if (!canRevealAnswers(attempt.session, attempt.exam, new Date())) {
+  // Đề kiểm tra đầu vào không bao giờ cho xem đáp án: cùng một đề dùng cho mọi người mới và cho lượt làm lại.
+  if (!canRevealAnswers(attempt.session, attempt.exam, new Date()) || (await isPlacementExam(attempt.examId, db))) {
     throw new ExamError("validation_failed", "results_hidden");
   }
 
