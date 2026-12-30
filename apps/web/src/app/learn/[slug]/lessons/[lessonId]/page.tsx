@@ -15,6 +15,9 @@ import {
   buildLessonFrame,
   getPracticeBlockSummaries,
   getPracticeCheckProgress,
+  getListeningSteps,
+  getListeningView,
+  ListeningError,
   getPracticeForEmbed,
   getPracticePreview,
   type PracticeEmbed,
@@ -91,6 +94,7 @@ import LessonTasksTab, {
   type TaskItem,
 } from "@/components/lesson/LessonTasksTab";
 import LessonViewBeacon from "@/components/lesson/LessonViewBeacon";
+import ListeningLesson from "@/components/listening/ListeningLesson";
 import LessonCompletionPrompt from "@/components/lesson/LessonCompletionPrompt";
 import { ReaderPrefsMenu } from "@/components/language/ReaderPrefs";
 import { requiredWatchKeys } from "@/lib/watchKeys";
@@ -275,6 +279,9 @@ export default async function LessonPage(
   }
   if (!lesson || lesson.module.course.slug !== params.slug) notFound();
   if (lesson.isHidden) notFound();
+  // Payload của bài nghe ba giai đoạn chứa đáp án và lời thoại, mà LessonContent chạy ở trình duyệt: xoá ngay tại đây để không đường nào phía dưới gửi nhầm.
+  // Khối đọc dữ liệu qua `getListeningView` (đã lọc).
+  for (const c of lesson.contentItems) if (c.type === "listening_lesson") c.payload = {};
 
   // A public course opens every non-hidden lesson to everyone — but only while it
   // is actually published. Without the status check, flipping `publicAccess` on a
@@ -956,6 +963,19 @@ export default async function LessonPage(
     }
   }
 
+  // Bài nghe ba giai đoạn: học viên làm thật, người sửa khoá làm thử (bài làm thử không tính là dữ liệu học). Chiếu lớp và người xem ẩn danh không thấy.
+  const listeningBlocks: Record<string, React.ReactNode> = {};
+  const listeningItems = visibleItems.filter((it) => it.type === "listening_lesson");
+  if (userId && !stageMode && (enrolled || canEdit || asLearnerStaff)) {
+    for (const it of listeningItems) {
+      try {
+        listeningBlocks[it.id] = <ListeningLesson initial={await getListeningView(userId, it.id)} />;
+      } catch (e) {
+        if (!(e instanceof ListeningError)) throw e;
+      }
+    }
+  }
+
   // Bài ngoại ngữ trong khung: lý thuyết ở trên, mỗi khối Bài luyện một tab (docs/tieu-chi/limio-language-y-kien-hoc-vien-giao-dien.md AC5–AC6).
   // Chỉ khi người xem thật sự thấy khối bài luyện, và không ở màn "Từ vựng".
   const practiceIds = new Set(Object.keys(practiceBlocks));
@@ -974,13 +994,16 @@ export default async function LessonPage(
   // Hoàn thành bài theo Bài luyện (docs/tieu-chi/hoan-thanh-bai-theo-bai-luyen.md): học viên đã ghi danh và đang trong khung bài học (nơi khối luyện
   // nhúng được) phải bấm Kiểm tra MỌI câu của các khối luyện hiện trong bài; khi đó điều kiện "cuộn hết trang" không còn áp dụng. Xem như học
   // viên, chiếu lớp, người chưa ghi danh: không tính (không đổi hành vi).
-  const practiceCheck =
+  const practiceBlockCheck =
     practiceForLearner && lessonFrame
       ? await getPracticeCheckProgress(
           userId!,
           visibleItems.filter((it) => it.type === "exam_practice").map((it) => it.id),
         )
       : { total: 0, checked: 0 };
+  // Bài nghe ba giai đoạn cũng là phần phải làm đủ: hai phiếu, và form, shadowing, dictation của mọi hội thoại.
+  const listeningSteps = practiceForLearner ? await getListeningSteps(userId!, listeningItems.map((it) => it.id)) : { total: 0, done: 0 };
+  const practiceCheck = { total: practiceBlockCheck.total + listeningSteps.total, checked: practiceBlockCheck.checked + listeningSteps.done };
   const requirePractice = practiceCheck.total > 0;
   const autoCompleteConfig = {
     ...baseAutoComplete,
@@ -1397,7 +1420,8 @@ export default async function LessonPage(
         <LessonViewTabs slug={params.slug} lessonId={lesson.id} view={lessonView} vocabCount={split.count} preview={previewMode} lang={lang} />
       )}
 
-      {!previewMode && skipSuggestion?.shouldSkip && (
+      {/* Bài nghe ba giai đoạn phải làm đủ (người dùng chốt 29/12/2026) nên không mời bỏ qua dù mức thành thạo cao. */}
+      {!previewMode && listeningItems.length === 0 && skipSuggestion?.shouldSkip && (
         <div className="mt-6">
           <SkipLessonBanner
             lessonId={lesson.id}
@@ -1489,7 +1513,7 @@ export default async function LessonPage(
           courseId={lesson.module.course.id}
           lessonId={lesson.id}
           deckCover={deckCover}
-          blocks={{ ...practiceBlocks, ...examRefBlocks }}
+          blocks={{ ...practiceBlocks, ...examRefBlocks, ...listeningBlocks }}
           numberTranscripts={languageSkin}
           hsk={hskDecor}
           hskLang={hskLang}
@@ -1517,7 +1541,7 @@ export default async function LessonPage(
               items={hskTailItems}
               courseId={lesson.module.course.id}
               lessonId={lesson.id}
-              blocks={{ ...practiceBlocks, ...examRefBlocks }}
+              blocks={{ ...practiceBlocks, ...examRefBlocks, ...listeningBlocks }}
               numberTranscripts={languageSkin}
               hsk={hskDecor}
               hskLang={hskLang}

@@ -165,6 +165,14 @@ export const LearningEventType = {
   // (`turn`). Học viên tự ghi âm nên tính là hoạt động học. Payload chỉ mang id, nguồn, số lượt, mức, phiên bản luật và SỐ ĐO (thời lượng, số từ, chỗ ngừng...) —
   // KHÔNG mang chữ, âm thanh hay từ nào học viên nói. Số đo của các lượt `turn` được gộp lại cho nhận xét cuối buổi.
   ExamPracticeSpeechMeasured: "exam.practice.speech_measured",
+  // A2 Listening Practice — học viên nộp phiếu Pre/Post, kiểm tra form/dictation, ghi âm shadowing, nhận gợi ý chiến lược. Payload chỉ mang id, mã lựa chọn
+  // và số đếm: KHÔNG mang câu trả lời, chữ ở ô "Khác", bản ghi âm hay lời gợi ý. Học viên tự bấm nên tính là hoạt động học.
+  ListeningChecklistSubmitted: "listening.checklist.submitted",
+  ListeningSheetChecked: "listening.sheet.checked",
+  ListeningShadowingDone: "listening.shadowing.done",
+  ListeningAnswerJudged: "listening.answer.judged",
+  ListeningTipGenerated: "listening.tip.generated",
+  ListeningAdviceGenerated: "listening.advice.generated",
   // LANG G6 — góp ý bài viết do AI sinh: sinh ra, giảng viên duyệt, giảng viên từ chối.
   WritingFeedbackGenerated: "writing.feedback.generated",
   WritingFeedbackApproved: "writing.feedback.approved",
@@ -1011,6 +1019,75 @@ export interface ExamSectionEndedPayload extends ExamSectionStartedPayload {
   endedAt: string;
   /** Vì sao phần kết thúc: hết giờ phần hay học viên nộp sớm. */
   reason: "time_up" | "submitted_early";
+}
+
+export interface ListeningChecklistSubmittedPayload {
+  contentItemId: string;
+  lessonId: string;
+  progressId: string;
+  kind: "pre" | "post";
+  /** Mã các lựa chọn (không có chữ ở ô "Khác"). */
+  choices: Record<string, unknown>;
+  resubmitted: boolean;
+}
+
+export interface ListeningSheetCheckedPayload {
+  contentItemId: string;
+  lessonId: string;
+  progressId: string;
+  dialogueId: string;
+  part: "form" | "dictation";
+  attempt: number;
+  revealed: boolean;
+  correct: number;
+  total: number;
+  wrongByKind?: Record<string, number>;
+  /** Chỉ ở form: số ô trả lời bằng ý đang chờ sinh viên tự so với câu mẫu (không tính là sai). */
+  toJudge?: number;
+  /** Chỉ ở form: đã xem lời thoại trước lần kiểm tra đầu, nên kết quả không phản ánh sức nghe. */
+  seenBeforeForm?: boolean;
+}
+
+export interface ListeningAnswerJudgedPayload {
+  contentItemId: string;
+  lessonId: string;
+  progressId: string;
+  dialogueId: string;
+  rowId: string;
+  right: boolean;
+}
+
+export interface ListeningShadowingDonePayload {
+  contentItemId: string;
+  lessonId: string;
+  progressId: string;
+  dialogueId: string;
+  method: "recorded" | "self_reported";
+}
+
+/** Lời nhắc ngay sau phiếu Pre. */
+export interface ListeningTipGeneratedPayload {
+  contentItemId: string;
+  lessonId: string;
+  progressId: string;
+  strategies: string[];
+  rulesVersion: string;
+  variant: "personalized" | "minimal";
+}
+
+export interface ListeningAdviceGeneratedPayload {
+  contentItemId: string;
+  lessonId: string;
+  progressId: string;
+  adviceId: string;
+  strategies: string[];
+  rulesVersion: string;
+  sourceKind: string;
+  level: string;
+  elaboration: string;
+  variant: "personalized" | "minimal";
+  tokensIn: number;
+  tokensOut: number;
 }
 
 export interface ExamPracticeAnsweredPayload {

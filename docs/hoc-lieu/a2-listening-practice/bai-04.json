@@ -1,0 +1,1019 @@
+{
+  "course": {
+    "slug": "a2-listening-practice",
+    "title": "A2 Listening Practice",
+    "description": "Khoá luyện nghe tiếng Anh đưa người học từ A1 lên A2 qua 48 bài. Mỗi bài có ba giai đoạn: chuẩn bị trước khi nghe, nghe và làm bài, rồi nhìn lại cách nghe của mình. Sau mỗi bài, người học nhận gợi ý chiến lược nghe hợp với mình cho bài sau."
+  },
+  "module": {
+    "title": "Giai đoạn 1 (Bài 1–12)",
+    "orderIndex": 0
+  },
+  "lesson": {
+    "title": "Lesson 4: Dates and Prices",
+    "orderIndex": 3,
+    "minutes": 50
+  },
+  "content": {
+    "topic": "Dates and prices",
+    "pre": {
+      "image": "bai-04-anh.png",
+      "imageAlt": "A weekly planner from Monday to Sunday, a ticket and a receipt",
+      "keywords": [
+        {
+          "word": "date",
+          "meaning": "ngày (trong tháng)"
+        },
+        {
+          "word": "time",
+          "meaning": "giờ, thời gian"
+        },
+        {
+          "word": "price",
+          "meaning": "giá tiền"
+        },
+        {
+          "word": "appointment",
+          "meaning": "lịch hẹn"
+        },
+        {
+          "word": "ticket",
+          "meaning": "vé"
+        },
+        {
+          "word": "book",
+          "meaning": "đặt trước"
+        },
+        {
+          "word": "reservation",
+          "meaning": "việc đặt chỗ, đặt phòng"
+        },
+        {
+          "word": "cost",
+          "meaning": "có giá là"
+        },
+        {
+          "word": "pounds",
+          "meaning": "đồng bảng Anh"
+        },
+        {
+          "word": "morning",
+          "meaning": "buổi sáng"
+        },
+        {
+          "word": "afternoon",
+          "meaning": "buổi chiều"
+        },
+        {
+          "word": "evening",
+          "meaning": "buổi tối"
+        },
+        {
+          "word": "Monday",
+          "meaning": "thứ Hai"
+        },
+        {
+          "word": "Tuesday",
+          "meaning": "thứ Ba"
+        },
+        {
+          "word": "Wednesday",
+          "meaning": "thứ Tư"
+        },
+        {
+          "word": "Thursday",
+          "meaning": "thứ Năm"
+        },
+        {
+          "word": "Friday",
+          "meaning": "thứ Sáu"
+        },
+        {
+          "word": "Saturday",
+          "meaning": "thứ Bảy"
+        },
+        {
+          "word": "Sunday",
+          "meaning": "Chủ nhật"
+        },
+        {
+          "word": "the 1st",
+          "meaning": "ngày mùng 1"
+        },
+        {
+          "word": "the 15th",
+          "meaning": "ngày 15"
+        }
+      ],
+      "about": "This lesson is about understanding dates, times and prices.",
+      "questions": [
+        "How do you say dates in English? (e.g. the 12th of October)",
+        "How do you ask for the price?",
+        "How do you give a phone number clearly?"
+      ]
+    },
+    "dialogues": [
+      {
+        "id": "d1",
+        "title": "Post office",
+        "audio": "lesson4_transcript7_post_office.mp3",
+        "form": [
+          {
+            "id": "destination",
+            "label": "Destination",
+            "kind": "thing",
+            "answers": [
+              "Australia"
+            ]
+          },
+          {
+            "id": "price",
+            "label": "Price",
+            "kind": "number",
+            "answers": [
+              "12.75",
+              "12 pounds 75",
+              "twelve pounds seventy-five",
+              "twelve seventy-five"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "arrival",
+            "label": "Arrival date",
+            "kind": "datetime",
+            "answers": [
+              "the 8th of April",
+              "8th April",
+              "8 April",
+              "8 of April",
+              "April 8th",
+              "April 8",
+              "April the 8th",
+              "the eighth of April",
+              "8/4",
+              "08/04",
+              "Monday the 8th of April",
+              "Monday the 8th April"
+            ],
+            "before": "Monday"
+          },
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Oliver Bennett"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "07700 334 556"
+            ]
+          },
+          {
+            "id": "sending",
+            "label": "Sending date",
+            "kind": "datetime",
+            "answers": [
+              "Thursday the 3rd of April",
+              "the 3rd of April",
+              "3rd April",
+              "3 April",
+              "3 of April",
+              "April 3rd",
+              "April 3",
+              "April the 3rd",
+              "the third of April",
+              "3/4",
+              "03/04",
+              "Thursday 3rd April",
+              "Thursday 3 April",
+              "Thursday April 3rd",
+              "Thursday April 3"
+            ]
+          },
+          {
+            "id": "sendtime",
+            "label": "Sending time",
+            "kind": "datetime",
+            "answers": [
+              "5:00 pm",
+              "5:00",
+              "5",
+              "5 pm",
+              "5 o’clock",
+              "five o’clock",
+              "five",
+              "five pm"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Clerk",
+            "text": "Good morning. How can I help you today?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hello. I’d like to send this parcel to Australia, please."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Of course. Let me weigh it for you… It’s quite heavy. The price is twelve pounds seventy-five."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Okay. When will it arrive?"
+          },
+          {
+            "speaker": "Clerk",
+            "text": "It should arrive on Monday the 8th of April."
+          },
+          {
+            "speaker": "Customer",
+            "text": "That’s fine."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Can I have your full name, please?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Oliver Bennett."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "And your phone number?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "07700 334 556."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "Thank you, Oliver. The parcel will leave the post office today, Thursday the 3rd of April, at 5:00 pm. Is there anything else I can help you with?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "No, that’s all. Thank you."
+          },
+          {
+            "speaker": "Clerk",
+            "text": "You’re welcome. Have a good day."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you today?"
+          },
+          {
+            "id": "q2",
+            "text": "When will it arrive?"
+          },
+          {
+            "id": "q3",
+            "text": "Can I have your full name, please?"
+          },
+          {
+            "id": "q4",
+            "text": "And your phone number?"
+          },
+          {
+            "id": "q5",
+            "text": "Is there anything else I can help you with?"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Café",
+        "audio": "lesson4_transcript8_cafe.mp3",
+        "form": [
+          {
+            "id": "coffee",
+            "label": "Large coffee price",
+            "kind": "number",
+            "answers": [
+              "3.40",
+              "3 pounds 40",
+              "three pounds forty",
+              "three forty",
+              "3.4"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "croissant",
+            "label": "Croissant price",
+            "kind": "number",
+            "answers": [
+              "2.20",
+              "2 pounds 20",
+              "two pounds twenty",
+              "two twenty",
+              "2.2"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "total",
+            "label": "Total price",
+            "kind": "number",
+            "answers": [
+              "5.60",
+              "5 pounds 60",
+              "five pounds sixty",
+              "five sixty",
+              "5.6"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "order",
+            "label": "Order for tomorrow (Yes / No)",
+            "kind": "idea",
+            "answers": [
+              "Yes"
+            ]
+          },
+          {
+            "id": "date",
+            "label": "Date",
+            "kind": "datetime",
+            "answers": [
+              "the 14th of July",
+              "14th July",
+              "14 July",
+              "14 of July",
+              "July 14th",
+              "July 14",
+              "July the 14th",
+              "the fourteenth of July",
+              "14/7",
+              "14/07",
+              "Saturday the 14th of July",
+              "Saturday the 14th July"
+            ],
+            "before": "Saturday"
+          },
+          {
+            "id": "time",
+            "label": "Time",
+            "kind": "datetime",
+            "answers": [
+              "8:30 am",
+              "8:30",
+              "eight thirty",
+              "eight thirty am",
+              "8h30",
+              "half past eight",
+              "half past 8"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Barista",
+            "text": "Good morning! What can I get you today?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hi. I’d like a large coffee and a croissant, please."
+          },
+          {
+            "speaker": "Barista",
+            "text": "Sure. A large coffee is three pounds forty, and a croissant is two pounds twenty."
+          },
+          {
+            "speaker": "Customer",
+            "text": "So how much is that altogether?"
+          },
+          {
+            "speaker": "Barista",
+            "text": "That’s five pounds sixty in total."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Okay, here you are."
+          },
+          {
+            "speaker": "Barista",
+            "text": "Thank you. Would you like to order the same thing for tomorrow morning?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, please."
+          },
+          {
+            "speaker": "Barista",
+            "text": "What day and time?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Saturday the 14th of July at 8:30 am."
+          },
+          {
+            "speaker": "Barista",
+            "text": "Saturday the 14th of July at 8:30. Perfect. I’ll have it ready for you."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Thank you very much."
+          },
+          {
+            "speaker": "Barista",
+            "text": "You’re welcome. See you tomorrow at 8:30!"
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What can I get you today?"
+          },
+          {
+            "id": "q2",
+            "text": "So how much is that altogether?"
+          },
+          {
+            "id": "q3",
+            "text": "Would you like to order the same thing for tomorrow morning?"
+          },
+          {
+            "id": "q4",
+            "text": "What day and time?"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "title": "Taxi booking",
+        "audio": "lesson4_transcript9_taxi.mp3",
+        "form": [
+          {
+            "id": "date",
+            "label": "Pickup date",
+            "kind": "datetime",
+            "answers": [
+              "the 9th of September",
+              "9th September",
+              "9 September",
+              "9 of September",
+              "September 9th",
+              "September 9",
+              "September the 9th",
+              "the ninth of September",
+              "9/9",
+              "09/09",
+              "Tuesday the 9th of September",
+              "Tuesday the 9th September"
+            ],
+            "before": "Tuesday"
+          },
+          {
+            "id": "time",
+            "label": "Pickup time",
+            "kind": "datetime",
+            "answers": [
+              "8:15 am",
+              "8:15",
+              "eight fifteen",
+              "eight fifteen am",
+              "8h15",
+              "quarter past eight",
+              "a quarter past eight",
+              "quarter past 8"
+            ]
+          },
+          {
+            "id": "address",
+            "label": "Pickup address",
+            "kind": "spelling",
+            "answers": [
+              "42 Baker Street",
+              "42 Baker St",
+              "forty-two Baker Street",
+              "42 Baker"
+            ]
+          },
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "James Wilson"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "416-555-0192"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Operator",
+            "text": "City Taxi, good evening. How can I help you?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hello. I’d like to book a taxi for tomorrow morning, please."
+          },
+          {
+            "speaker": "Operator",
+            "text": "Of course. What day and time do you need it?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "On Tuesday the 9th of September at 8:15 am."
+          },
+          {
+            "speaker": "Operator",
+            "text": "Tuesday the 9th of September at 8:15. Where would you like to be picked up?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "From 42 Baker Street. Baker is B-A-K-E-R Street."
+          },
+          {
+            "speaker": "Operator",
+            "text": "42 Baker Street. And can I have your name?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "James Wilson."
+          },
+          {
+            "speaker": "Operator",
+            "text": "And your phone number?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "416-555-0192."
+          },
+          {
+            "speaker": "Operator",
+            "text": "Thank you, James. The taxi will be at 42 Baker Street on Tuesday the 9th of September at 8:15 am. Is that correct?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, perfect."
+          },
+          {
+            "speaker": "Operator",
+            "text": "Great. Have a good evening."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you?"
+          },
+          {
+            "id": "q2",
+            "text": "What day and time do you need it?"
+          },
+          {
+            "id": "q3",
+            "text": "Where would you like to be picked up?"
+          },
+          {
+            "id": "q4",
+            "text": "And can I have your name?"
+          },
+          {
+            "id": "q5",
+            "text": "And your phone number?"
+          },
+          {
+            "id": "q6",
+            "text": "Is that correct?"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "title": "Cinema",
+        "audio": "lesson4_transcript10_cinema.mp3",
+        "form": [
+          {
+            "id": "date",
+            "label": "Film date",
+            "kind": "datetime",
+            "answers": [
+              "the 22nd of August",
+              "22nd August",
+              "22 August",
+              "22 of August",
+              "August 22nd",
+              "August 22",
+              "August the 22nd",
+              "the twenty-second of August",
+              "22/8",
+              "22/08",
+              "Sunday the 22nd of August",
+              "Sunday the 22nd August"
+            ],
+            "before": "Sunday"
+          },
+          {
+            "id": "time",
+            "label": "Film time",
+            "kind": "datetime",
+            "answers": [
+              "6:45 pm",
+              "6:45",
+              "six forty-five",
+              "six forty-five pm",
+              "6h45",
+              "quarter to seven",
+              "a quarter to seven",
+              "quarter to 7"
+            ]
+          },
+          {
+            "id": "tickets",
+            "label": "Number of tickets",
+            "kind": "number",
+            "answers": [
+              "2",
+              "two",
+              "2 tickets",
+              "two tickets"
+            ]
+          },
+          {
+            "id": "each",
+            "label": "Price per ticket",
+            "kind": "number",
+            "answers": [
+              "8",
+              "eight"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "total",
+            "label": "Total price",
+            "kind": "number",
+            "answers": [
+              "16",
+              "sixteen"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "screen",
+            "label": "Screen number",
+            "kind": "number",
+            "answers": [
+              "4",
+              "four",
+              "screen 4"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Hello. What can I get for you?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hi. I’d like two tickets for the film on Sunday the 22nd of August at 6:45 pm, please."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Sunday the 22nd at 6:45… Yes, we have seats available."
+          },
+          {
+            "speaker": "Customer",
+            "text": "How much is it?"
+          },
+          {
+            "speaker": "Staff",
+            "text": "It’s eight pounds each, so sixteen pounds for two tickets."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Okay."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Would you like any popcorn or drinks?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "No, thank you. Just the tickets."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Here are your tickets. You’re in Screen 4."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Thank you."
+          },
+          {
+            "speaker": "Staff",
+            "text": "You’re welcome. Enjoy the film on Sunday the 22nd at 6:45!"
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What can I get for you?"
+          },
+          {
+            "id": "q2",
+            "text": "How much is it?"
+          },
+          {
+            "id": "q3",
+            "text": "Would you like any popcorn or drinks?"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "title": "Gym membership",
+        "audio": "lesson4_transcript11_gym.mp3",
+        "form": [
+          {
+            "id": "date",
+            "label": "Start date",
+            "kind": "datetime",
+            "answers": [
+              "the 1st of January",
+              "1st January",
+              "1 January",
+              "1 of January",
+              "January 1st",
+              "January 1",
+              "January the 1st",
+              "the first of January",
+              "1/1",
+              "01/01",
+              "Monday the 1st of January",
+              "Monday the 1st January"
+            ],
+            "before": "Monday"
+          },
+          {
+            "id": "time",
+            "label": "Start time",
+            "kind": "datetime",
+            "answers": [
+              "9:00 am",
+              "9:00",
+              "9",
+              "9 am",
+              "9 o’clock",
+              "nine o’clock",
+              "nine",
+              "nine am"
+            ]
+          },
+          {
+            "id": "fee",
+            "label": "Monthly fee",
+            "kind": "number",
+            "answers": [
+              "35",
+              "thirty-five"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Elena Petrova"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "0912 788 999"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Welcome to FitLife Gym. Are you interested in joining?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, please."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Great. When would you like to start your membership?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "On Monday the 1st of January at 9:00 am."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Monday the 1st of January at 9:00. The monthly fee is thirty-five pounds. Is that okay for you?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, that’s fine."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Perfect. Can I have your full name?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Elena Petrova."
+          },
+          {
+            "speaker": "Staff",
+            "text": "How do you spell Petrova?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "P-E-T-R-O-V-A."
+          },
+          {
+            "speaker": "Staff",
+            "text": "And your phone number?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "0912 788 999."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Thank you, Elena. Your membership starts on Monday the 1st of January at 9:00 am. We’ll see you then!"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Thank you."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Are you interested in joining?"
+          },
+          {
+            "id": "q2",
+            "text": "When would you like to start your membership?"
+          },
+          {
+            "id": "q3",
+            "text": "Is that okay for you?"
+          },
+          {
+            "id": "q4",
+            "text": "Can I have your full name?"
+          },
+          {
+            "id": "q5",
+            "text": "How do you spell Petrova?"
+          },
+          {
+            "id": "q6",
+            "text": "And your phone number?"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "title": "Customer service appointment",
+        "audio": "Llesson 4_transcript_12_customer_service_appointment.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Amira"
+            ],
+            "after": "Hassan"
+          },
+          {
+            "id": "date",
+            "label": "Appointment date",
+            "kind": "datetime",
+            "answers": [
+              "the 23rd of October",
+              "23rd October",
+              "23 October",
+              "23 of October",
+              "October 23rd",
+              "October 23",
+              "October the 23rd",
+              "the twenty-third of October",
+              "23/10",
+              "Thursday the 23rd of October",
+              "Thursday the 23rd October"
+            ],
+            "before": "Thursday"
+          },
+          {
+            "id": "time",
+            "label": "Appointment time",
+            "kind": "datetime",
+            "answers": [
+              "2:15 pm",
+              "2:15",
+              "two fifteen",
+              "two fifteen pm",
+              "2h15",
+              "quarter past two",
+              "a quarter past two",
+              "quarter past 2"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "020 7946 0123"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Hello, this is Tech Support. How can I help you today?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Hi. I’d like to confirm my appointment, please."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Of course. What’s your name?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Amira Hassan. That’s A-M-I-R-A."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Amira Hassan. Yes, I have your appointment here. It’s on Thursday the 23rd of October at 2:15 pm."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Can you also confirm my phone number? It’s 020 7946 0123."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Yes, 020 7946 0123. That’s correct."
+          },
+          {
+            "speaker": "Customer",
+            "text": "Perfect."
+          },
+          {
+            "speaker": "Staff",
+            "text": "We’ll see you on Thursday the 23rd of October at 2:15 pm. Is there anything else I can help you with?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "No, that’s all. Thank you."
+          },
+          {
+            "speaker": "Staff",
+            "text": "You’re welcome. Have a good day."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you today?"
+          },
+          {
+            "id": "q2",
+            "text": "What’s your name?"
+          },
+          {
+            "id": "q3",
+            "text": "Can you also confirm my phone number?"
+          },
+          {
+            "id": "q4",
+            "text": "Is there anything else I can help you with?"
+          }
+        ]
+      }
+    ]
+  }
+}

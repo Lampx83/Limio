@@ -1,0 +1,1010 @@
+{
+  "course": {
+    "slug": "a2-listening-practice",
+    "title": "A2 Listening Practice",
+    "description": "Khoá luyện nghe tiếng Anh đưa người học từ A1 lên A2 qua 48 bài. Mỗi bài có ba giai đoạn: chuẩn bị trước khi nghe, nghe và làm bài, rồi nhìn lại cách nghe của mình. Sau mỗi bài, người học nhận gợi ý chiến lược nghe hợp với mình cho bài sau."
+  },
+  "module": {
+    "title": "Giai đoạn 1 (Bài 1–12)",
+    "orderIndex": 0
+  },
+  "lesson": {
+    "title": "Lesson 9: Daily Routines and Housework",
+    "orderIndex": 8,
+    "minutes": 50
+  },
+  "content": {
+    "topic": "Daily routines and housework",
+    "pre": {
+      "image": "bai-09-anh.png",
+      "imageAlt": "The sun in the morning, a plate with a fork and a knife at noon, and the moon at night",
+      "keywords": [
+        {
+          "word": "get up",
+          "meaning": "thức dậy, ra khỏi giường"
+        },
+        {
+          "word": "have breakfast",
+          "meaning": "ăn sáng"
+        },
+        {
+          "word": "go to work / school",
+          "meaning": "đi làm, đi học"
+        },
+        {
+          "word": "start work",
+          "meaning": "bắt đầu làm việc"
+        },
+        {
+          "word": "finish work",
+          "meaning": "tan làm"
+        },
+        {
+          "word": "have lunch",
+          "meaning": "ăn trưa"
+        },
+        {
+          "word": "cook dinner",
+          "meaning": "nấu bữa tối"
+        },
+        {
+          "word": "do the washing-up",
+          "meaning": "rửa bát"
+        },
+        {
+          "word": "clean",
+          "meaning": "dọn dẹp"
+        },
+        {
+          "word": "go to bed",
+          "meaning": "đi ngủ"
+        },
+        {
+          "word": "usually",
+          "meaning": "thường"
+        },
+        {
+          "word": "always",
+          "meaning": "luôn luôn"
+        },
+        {
+          "word": "sometimes",
+          "meaning": "thỉnh thoảng"
+        },
+        {
+          "word": "never",
+          "meaning": "không bao giờ"
+        }
+      ],
+      "about": "This lesson is about a typical day and simple housework.",
+      "questions": [
+        "What time do you usually get up?",
+        "Who does the housework in your family?"
+      ]
+    },
+    "dialogues": [
+      {
+        "id": "d1",
+        "title": "A typical weekday",
+        "audio": "transcript1_typical_weekday.mp3",
+        "form": [
+          {
+            "id": "up",
+            "label": "Gets up",
+            "kind": "datetime",
+            "answers": [
+              "6:15 am",
+              "6:15",
+              "six fifteen",
+              "six fifteen am",
+              "6h15",
+              "quarter past six",
+              "a quarter past six",
+              "quarter past 6"
+            ]
+          },
+          {
+            "id": "breakfast",
+            "label": "Has breakfast",
+            "kind": "datetime",
+            "answers": [
+              "6:45 am",
+              "6:45",
+              "six forty-five",
+              "six forty-five am",
+              "6h45",
+              "quarter to seven",
+              "a quarter to seven",
+              "quarter to 7"
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "Leaves home",
+            "kind": "datetime",
+            "answers": [
+              "7:20 am",
+              "7:20",
+              "seven twenty",
+              "seven twenty am",
+              "7h20",
+              "twenty past seven",
+              "20 past 7"
+            ]
+          },
+          {
+            "id": "work",
+            "label": "Starts work",
+            "kind": "datetime",
+            "answers": [
+              "8:00 am",
+              "8:00",
+              "8",
+              "8 am",
+              "8 o’clock",
+              "eight o’clock",
+              "eight",
+              "eight am"
+            ]
+          },
+          {
+            "id": "dinner",
+            "label": "Has dinner",
+            "kind": "datetime",
+            "answers": [
+              "7:00 pm",
+              "7:00",
+              "7",
+              "7 pm",
+              "7 o’clock",
+              "seven o’clock",
+              "seven",
+              "seven pm"
+            ]
+          },
+          {
+            "id": "bed",
+            "label": "Goes to bed",
+            "kind": "datetime",
+            "answers": [
+              "10:30 pm",
+              "10:30",
+              "ten thirty",
+              "ten thirty pm",
+              "10h30",
+              "half past ten",
+              "half past 10"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Interviewer",
+            "text": "Can you describe a typical weekday for me?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "Sure. I usually get up at 6:15 every morning."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "Do you have breakfast at home?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "Yes, I always have breakfast. I usually eat it at about 6:45."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "What time do you leave for work?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "I leave home at 7:20. It takes me about 40 minutes to get to the office."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "When do you start work?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "I start work at 8:00. We usually have a short meeting first."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "What time do you have dinner?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "I usually have dinner at home around 7:00."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "And what time do you go to bed?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "I go to bed at about 10:30. I try to sleep early on weekdays."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Can you describe a typical weekday for me?"
+          },
+          {
+            "id": "q2",
+            "text": "Do you have breakfast at home?"
+          },
+          {
+            "id": "q3",
+            "text": "What time do you leave for work?"
+          },
+          {
+            "id": "q4",
+            "text": "When do you start work?"
+          },
+          {
+            "id": "q5",
+            "text": "What time do you have dinner?"
+          },
+          {
+            "id": "q6",
+            "text": "And what time do you go to bed?"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Morning routine",
+        "audio": "transcript2_morning_routine.mp3",
+        "form": [
+          {
+            "id": "up",
+            "label": "Wakes up",
+            "kind": "datetime",
+            "answers": [
+              "6:30 am",
+              "6:30",
+              "six thirty",
+              "six thirty am",
+              "6h30",
+              "half past six",
+              "half past 6"
+            ]
+          },
+          {
+            "id": "first",
+            "label": "First thing he does",
+            "kind": "idea",
+            "answers": [
+              "He checks his phone."
+            ],
+            "keywords": [
+              [
+                "phone"
+              ]
+            ]
+          },
+          {
+            "id": "shower",
+            "label": "Has shower",
+            "kind": "datetime",
+            "answers": [
+              "before breakfast"
+            ],
+            "keywords": [
+              [
+                "before"
+              ]
+            ]
+          },
+          {
+            "id": "breakfast",
+            "label": "Eats breakfast",
+            "kind": "datetime",
+            "answers": [
+              "7:00 am",
+              "7:00",
+              "7",
+              "7 am",
+              "7 o’clock",
+              "seven o’clock",
+              "seven",
+              "seven am"
+            ]
+          },
+          {
+            "id": "leave",
+            "label": "Leaves the house",
+            "kind": "datetime",
+            "answers": [
+              "7:40 am",
+              "7:40",
+              "seven forty",
+              "seven forty am",
+              "7h40",
+              "twenty to eight",
+              "20 to 8"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Friend",
+            "text": "What do you do in the morning?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "I wake up at 6:30. The first thing I do is check my phone."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Do you have a shower in the morning?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Yes, I always have a shower before breakfast."
+          },
+          {
+            "speaker": "Friend",
+            "text": "What time do you eat breakfast?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "I usually eat breakfast at 7:00. I have bread and coffee."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Do you cook breakfast yourself?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Sometimes. On busy days I just have something quick."
+          },
+          {
+            "speaker": "Friend",
+            "text": "What time do you leave the house?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "I leave at 7:40. I don’t like being late for work."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What do you do in the morning?"
+          },
+          {
+            "id": "q2",
+            "text": "Do you have a shower in the morning?"
+          },
+          {
+            "id": "q3",
+            "text": "What time do you eat breakfast?"
+          },
+          {
+            "id": "q4",
+            "text": "Do you cook breakfast yourself?"
+          },
+          {
+            "id": "q5",
+            "text": "What time do you leave the house?"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "title": "Simple housework",
+        "audio": "transcript3_simple_housework.mp3",
+        "form": [
+          {
+            "id": "clean",
+            "label": "Who cleans the house",
+            "kind": "person",
+            "answers": [
+              "Sarah and her mother"
+            ],
+            "keywords": [
+              [
+                "mother",
+                "mum",
+                "mom"
+              ]
+            ]
+          },
+          {
+            "id": "when",
+            "label": "When they clean",
+            "kind": "datetime",
+            "answers": [
+              "every Saturday morning"
+            ],
+            "keywords": [
+              [
+                "saturday*"
+              ]
+            ]
+          },
+          {
+            "id": "cook",
+            "label": "Who cooks dinner",
+            "kind": "person",
+            "answers": [
+              "her mother"
+            ],
+            "keywords": [
+              [
+                "mother",
+                "mum",
+                "mom"
+              ]
+            ]
+          },
+          {
+            "id": "wash",
+            "label": "Who does the washing-up",
+            "kind": "person",
+            "answers": [
+              "Sarah"
+            ],
+            "keywords": [
+              [
+                "sarah",
+                "she",
+                "daughter",
+                "i"
+              ]
+            ]
+          },
+          {
+            "id": "often",
+            "label": "How often they do the laundry",
+            "kind": "datetime",
+            "answers": [
+              "twice a week, on Wednesday and Sunday"
+            ],
+            "keywords": [
+              [
+                "twice",
+                "two times",
+                "2 times",
+                "wednesday"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Interviewer",
+            "text": "Who does the housework in your family?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "My mother and I usually do it together."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "When do you clean the house?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "We clean the house every Saturday morning."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "Who cooks dinner on weekdays?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "My mother cooks dinner most days. I help her sometimes."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "Who does the washing-up?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "I usually do the washing-up after dinner."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "How often do you do the laundry?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "We do the laundry twice a week, on Wednesday and Sunday."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Who does the housework in your family?"
+          },
+          {
+            "id": "q2",
+            "text": "When do you clean the house?"
+          },
+          {
+            "id": "q3",
+            "text": "Who cooks dinner on weekdays?"
+          },
+          {
+            "id": "q4",
+            "text": "Who does the washing-up?"
+          },
+          {
+            "id": "q5",
+            "text": "How often do you do the laundry?"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "title": "Student’s daily schedule",
+        "audio": "transcript4_student_daily_schedule.mp3",
+        "form": [
+          {
+            "id": "up",
+            "label": "Gets up",
+            "kind": "datetime",
+            "answers": [
+              "6:00 am",
+              "6:00",
+              "6",
+              "6 am",
+              "6 o’clock",
+              "six o’clock",
+              "six",
+              "six am"
+            ]
+          },
+          {
+            "id": "go",
+            "label": "Goes to school (leaves home)",
+            "kind": "datetime",
+            "answers": [
+              "6:40 am",
+              "6:40",
+              "six forty",
+              "six forty am",
+              "6h40",
+              "twenty to seven",
+              "20 to 7"
+            ]
+          },
+          {
+            "id": "finish",
+            "label": "Finishes school",
+            "kind": "datetime",
+            "answers": [
+              "4:30 pm",
+              "4:30",
+              "four thirty",
+              "four thirty pm",
+              "4h30",
+              "half past four",
+              "half past 4"
+            ]
+          },
+          {
+            "id": "homework",
+            "label": "Does homework",
+            "kind": "datetime",
+            "answers": [
+              "after dinner, from 7:30 to 8:30"
+            ],
+            "keywords": [
+              [
+                "after dinner",
+                "7 30"
+              ]
+            ]
+          },
+          {
+            "id": "help",
+            "label": "Helps at home",
+            "kind": "idea",
+            "answers": [
+              "She washes the dishes or cleans her room."
+            ],
+            "keywords": [
+              [
+                "dish*",
+                "clean*"
+              ]
+            ]
+          },
+          {
+            "id": "bed",
+            "label": "Goes to bed",
+            "kind": "datetime",
+            "answers": [
+              "10:00 pm",
+              "10:00",
+              "10",
+              "10 pm",
+              "10 o’clock",
+              "ten o’clock",
+              "ten",
+              "ten pm"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Teacher",
+            "text": "Can you tell me about your daily schedule?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "I get up at 6:00. Then I have breakfast and get ready for school."
+          },
+          {
+            "speaker": "Teacher",
+            "text": "What time do you go to school?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "I leave home at 6:40 and I arrive at school at 7:00."
+          },
+          {
+            "speaker": "Teacher",
+            "text": "What time do you finish school?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "I finish school at 4:30 in the afternoon."
+          },
+          {
+            "speaker": "Teacher",
+            "text": "When do you do your homework?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "I usually do my homework after dinner, from 7:30 to 8:30."
+          },
+          {
+            "speaker": "Teacher",
+            "text": "Do you help with housework?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "Yes, I sometimes help my mother wash the dishes or clean my room."
+          },
+          {
+            "speaker": "Teacher",
+            "text": "What time do you go to bed?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "I go to bed at 10:00."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Can you tell me about your daily schedule?"
+          },
+          {
+            "id": "q2",
+            "text": "What time do you go to school?"
+          },
+          {
+            "id": "q3",
+            "text": "What time do you finish school?"
+          },
+          {
+            "id": "q4",
+            "text": "When do you do your homework?"
+          },
+          {
+            "id": "q5",
+            "text": "Do you help with housework?"
+          },
+          {
+            "id": "q6",
+            "text": "What time do you go to bed?"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "title": "Weekend housework",
+        "audio": "transcript5_weekend_housework.mp3",
+        "form": [
+          {
+            "id": "sat",
+            "label": "Saturday morning",
+            "kind": "idea",
+            "answers": [
+              "He helps his family with the housework."
+            ],
+            "keywords": [
+              [
+                "housework",
+                "clean*",
+                "help*"
+              ]
+            ]
+          },
+          {
+            "id": "who",
+            "label": "Who cleans",
+            "kind": "person",
+            "answers": [
+              "David and his mother; his father sometimes helps"
+            ],
+            "keywords": [
+              [
+                "mother",
+                "mum",
+                "mom"
+              ]
+            ]
+          },
+          {
+            "id": "what",
+            "label": "What they clean",
+            "kind": "thing",
+            "answers": [
+              "the floors, the kitchen and the living room"
+            ],
+            "keywords": [
+              [
+                "floor*"
+              ],
+              [
+                "kitchen"
+              ],
+              [
+                "living room"
+              ]
+            ],
+            "need": 2
+          },
+          {
+            "id": "sun",
+            "label": "Sunday activity",
+            "kind": "idea",
+            "answers": [
+              "They rest and sometimes go to the market."
+            ],
+            "keywords": [
+              [
+                "rest*",
+                "market"
+              ]
+            ]
+          },
+          {
+            "id": "feel",
+            "label": "How they feel",
+            "kind": "idea",
+            "answers": [
+              "He doesn’t really like it, but it’s OK when they do it together."
+            ],
+            "keywords": [
+              [
+                "not",
+                "ok",
+                "together"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Friend",
+            "text": "What do you usually do on Saturday morning?"
+          },
+          {
+            "speaker": "David",
+            "text": "On Saturday morning I help my family with the housework."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Who does most of the cleaning?"
+          },
+          {
+            "speaker": "David",
+            "text": "My mother and I clean together. My father sometimes helps too."
+          },
+          {
+            "speaker": "Friend",
+            "text": "What do you clean?"
+          },
+          {
+            "speaker": "David",
+            "text": "We clean the floors, the kitchen and the living room."
+          },
+          {
+            "speaker": "Friend",
+            "text": "What about Sunday?"
+          },
+          {
+            "speaker": "David",
+            "text": "On Sunday we usually rest. Sometimes we go to the market in the morning."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Do you like doing housework?"
+          },
+          {
+            "speaker": "David",
+            "text": "Not really, but it’s OK when we do it together."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What do you usually do on Saturday morning?"
+          },
+          {
+            "id": "q2",
+            "text": "Who does most of the cleaning?"
+          },
+          {
+            "id": "q3",
+            "text": "What do you clean?"
+          },
+          {
+            "id": "q4",
+            "text": "What about Sunday?"
+          },
+          {
+            "id": "q5",
+            "text": "Do you like doing housework?"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "title": "Evening routine",
+        "audio": "transcript6_evening_routine.mp3",
+        "form": [
+          {
+            "id": "finish",
+            "label": "Finishes work",
+            "kind": "datetime",
+            "answers": [
+              "5:30 pm",
+              "5:30",
+              "five thirty",
+              "five thirty pm",
+              "5h30",
+              "half past five",
+              "half past 5"
+            ]
+          },
+          {
+            "id": "home",
+            "label": "Arrives home",
+            "kind": "datetime",
+            "answers": [
+              "6:15 pm",
+              "6:15",
+              "six fifteen",
+              "six fifteen pm",
+              "6h15",
+              "quarter past six",
+              "a quarter past six",
+              "quarter past 6"
+            ]
+          },
+          {
+            "id": "cook",
+            "label": "Cooks / has dinner",
+            "kind": "idea",
+            "answers": [
+              "Sometimes she cooks. Other days her husband cooks or they eat out."
+            ],
+            "keywords": [
+              [
+                "husband",
+                "sometimes",
+                "eat out"
+              ]
+            ]
+          },
+          {
+            "id": "after",
+            "label": "After dinner",
+            "kind": "idea",
+            "answers": [
+              "She washes the dishes, then watches TV or reads."
+            ],
+            "keywords": [
+              [
+                "dish*",
+                "tv",
+                "television",
+                "read*"
+              ]
+            ]
+          },
+          {
+            "id": "bed",
+            "label": "Goes to bed",
+            "kind": "datetime",
+            "answers": [
+              "10:45 pm",
+              "10:45",
+              "ten forty-five",
+              "ten forty-five pm",
+              "10h45",
+              "quarter to eleven",
+              "a quarter to eleven",
+              "quarter to 11"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Colleague",
+            "text": "What time do you usually finish work?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "I finish work at 5:30."
+          },
+          {
+            "speaker": "Colleague",
+            "text": "What time do you get home?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "I usually arrive home at about 6:15."
+          },
+          {
+            "speaker": "Colleague",
+            "text": "Do you cook dinner yourself?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "Sometimes I cook. Other days my husband cooks or we eat out."
+          },
+          {
+            "speaker": "Colleague",
+            "text": "What do you do after dinner?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "After dinner I usually wash the dishes and then watch TV or read for a while."
+          },
+          {
+            "speaker": "Colleague",
+            "text": "What time do you go to bed?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "I go to bed around 10:45. I like to relax a bit before sleeping."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What time do you usually finish work?"
+          },
+          {
+            "id": "q2",
+            "text": "What time do you get home?"
+          },
+          {
+            "id": "q3",
+            "text": "Do you cook dinner yourself?"
+          },
+          {
+            "id": "q4",
+            "text": "What do you do after dinner?"
+          },
+          {
+            "id": "q5",
+            "text": "What time do you go to bed?"
+          }
+        ]
+      }
+    ]
+  }
+}

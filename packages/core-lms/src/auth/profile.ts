@@ -164,6 +164,13 @@ const EXPORT_SELECT = {
         },
         orderBy: { generatedAt: "asc" },
       },
+      // A2 Listening Practice: hai phiếu, bài làm (kèm khoá bản ghi shadowing) và gợi ý đã nhận.
+      listeningProgress: {
+        select: {
+          contentItemId: true, lessonId: true, pre: true, preSubmittedAt: true, preTip: true, work: true, post: true, postSubmittedAt: true,
+          advice: { select: { strategies: true, body: true, createdAt: true }, orderBy: { createdAt: "asc" } },
+        },
+      },
       // Bài luyện nhúng — câu trả lời, góp ý AI và tên tệp ghi âm (khoá ở kho private) của chính người dùng.
       examPracticeSessions: {
         select: {

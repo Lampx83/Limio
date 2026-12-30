@@ -219,6 +219,8 @@ model User {
   // A6 — Certification
   certificates              Certificate[]
   examPracticeSessions      ExamPracticeSession[]
+  listeningProgress         ListeningProgress[]
+  listeningAdvice           ListeningAdvice[]
   examAiGradeBatches             ExamAiGradeBatch[]
   examSessionsCreated       ExamSession[]          @relation("ExamSessionCreator")
   writingFeedbacksReceived  WritingFeedback[]      @relation("WritingFeedbackOwner")
@@ -860,6 +862,9 @@ enum ContentType {
   // Khối "Đề thi": gắn một đề thi thử đã có của CHÍNH khoá vào bài học. Payload { examId (null sau khi nhân bản khoá), title? }.
   // Học viên thấy thẻ Thi thử / Luyện đề như ở trang khoá; xem docs/tieu-chi/bai-hoc-gan-de-thi.md.
   exam_ref
+  // Bài nghe ba giai đoạn (A2 Listening Practice): Pre, các hội thoại, Post trong MỘT khối. Payload có đáp án và lời thoại nên
+  // KHÔNG BAO GIỜ gửi thẳng cho học viên; trình duyệt chỉ nhận bản do `getListeningView` dựng.
+  listening_lesson
 }
 
 /// Ôn lại câu làm sai theo lịch cách quãng (xem docs/tieu-chi/on-lai-cau-sai.md). MỘT hàng cho MỘT học viên × MỘT câu
@@ -988,6 +993,7 @@ model ContentItem {
   versions        ContentItemVersion[]
   /// LANG — khối "Bài luyện" sở hữu một bản đề ẩn chứa đoạn văn và câu hỏi của nó (Exam.ownerContentItemId).
   ownedExam       Exam?                @relation("ContentItemOwnedExam")
+  listeningProgress ListeningProgress[]
 
   @@index([lessonId])
 }
@@ -7296,4 +7302,64 @@ model BmRelation {
   series BmSeries @relation(fields: [seriesId], references: [id], onDelete: Cascade)
 
   @@unique([seriesId, kind, fromType, fromCode, toType, toCode])
+}
+
+/// A2 Listening Practice — bài làm của một người ở một khối `listening_lesson`: hai phiếu và phần nghe.
+/// Thiết kế: docs/superpowers/specs/2026-12-29-a2-listening-practice-design.md.
+model ListeningProgress {
+  id              String    @id @default(uuid())
+  userId          String
+  contentItemId   String
+  courseId        String
+  lessonId        String
+  /// PreChecklist, PostChecklist (shared-types/listening.ts); null khi chưa nộp.
+  pre             Json?
+  preSubmittedAt  DateTime?
+  /// ListeningAdviceBody: lời nhắc cách nghe cho chính bài này, sinh một lần ngay sau khi nộp Pre.
+  preTip          Json?
+  /// { [dialogueId]: { form, dictation, shadowing } }: chữ đang gõ, kết quả lần kiểm tra ĐẦU TIÊN và lần cuối.
+  work            Json      @default("{}")
+  post            Json?
+  postSubmittedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contentItem ContentItem       @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  advice      ListeningAdvice[]
+
+  @@unique([userId, contentItemId])
+  @@index([userId, courseId, postSubmittedAt])
+}
+
+/// Gợi ý chiến lược nghe sinh từ hai phiếu và kết quả form. Quy tắc chọn chiến lược, AI (hoặc câu soạn sẵn) viết lời.
+model ListeningAdvice {
+  id                 String              @id @default(uuid())
+  progressId         String
+  userId             String
+  /// Mã chiến lược theo thứ tự hiện (string[]); rỗng khi khuyên giữ cách đang dùng hoặc ở lớp đối chứng.
+  strategies         Json
+  /// Quyết định đầy đủ của bộ quy tắc: điểm, dấu hiệu, so dự đoán với thực tế.
+  decision           Json
+  /// { observation, items[{code,name,text}] } đúng như sinh viên đọc.
+  body               Json
+  rulesVersion       String
+  inputHash          String
+  model              String?
+  tokensIn           Int                 @default(0)
+  tokensOut          Int                 @default(0)
+  // ── Toạ độ SSMMD (B9) — bắt buộc.
+  level              FeedbackLevel
+  levels             Json
+  elaboration        FeedbackElaboration
+  sourceKind         FeedbackSourceKind
+  generationContext  Json
+  feedbackDeliveryId String?
+  createdAt          DateTime            @default(now())
+
+  progress ListeningProgress @relation(fields: [progressId], references: [id], onDelete: Cascade)
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([progressId, createdAt])
+  @@index([userId, createdAt])
 }

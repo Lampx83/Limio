@@ -48,7 +48,8 @@ export interface CourseAttendanceOverview {
   rows: AttendanceOverviewRow[];
 }
 
-async function viewableSections(actorUserId: string, courseId: string, db: PrismaClient) {
+/** Các lớp người này được xem số liệu học viên. Dùng chung cho tổng hợp điểm danh và kết quả luyện nghe. */
+export async function viewableSections(actorUserId: string, courseId: string, db: PrismaClient) {
   const scope = await getTeachingScope(actorUserId, courseId, db);
   const course = await db.course.findUnique({ where: { id: courseId }, select: { title: true } });
   if (!course) throw new CourseAuthzError("not_found");

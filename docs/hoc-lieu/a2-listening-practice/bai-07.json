@@ -1,0 +1,893 @@
+{
+  "course": {
+    "slug": "a2-listening-practice",
+    "title": "A2 Listening Practice",
+    "description": "Khoá luyện nghe tiếng Anh đưa người học từ A1 lên A2 qua 48 bài. Mỗi bài có ba giai đoạn: chuẩn bị trước khi nghe, nghe và làm bài, rồi nhìn lại cách nghe của mình. Sau mỗi bài, người học nhận gợi ý chiến lược nghe hợp với mình cho bài sau."
+  },
+  "module": {
+    "title": "Giai đoạn 1 (Bài 1–12)",
+    "orderIndex": 0
+  },
+  "lesson": {
+    "title": "Lesson 7: Personal Belongings, Colours and Positions",
+    "orderIndex": 6,
+    "minutes": 50
+  },
+  "content": {
+    "topic": "Personal belongings, colours and positions",
+    "pre": {
+      "image": "bai-07-anh.png",
+      "imageAlt": "A bag, a phone, a set of keys, a pair of glasses and a pen",
+      "keywords": [
+        {
+          "word": "bag",
+          "meaning": "túi"
+        },
+        {
+          "word": "phone",
+          "meaning": "điện thoại"
+        },
+        {
+          "word": "keys",
+          "meaning": "chìa khoá"
+        },
+        {
+          "word": "wallet",
+          "meaning": "ví"
+        },
+        {
+          "word": "watch",
+          "meaning": "đồng hồ đeo tay"
+        },
+        {
+          "word": "glasses",
+          "meaning": "kính mắt"
+        },
+        {
+          "word": "pen",
+          "meaning": "bút"
+        },
+        {
+          "word": "notebook",
+          "meaning": "vở, sổ tay"
+        },
+        {
+          "word": "red",
+          "meaning": "đỏ"
+        },
+        {
+          "word": "blue",
+          "meaning": "xanh dương"
+        },
+        {
+          "word": "black",
+          "meaning": "đen"
+        },
+        {
+          "word": "white",
+          "meaning": "trắng"
+        },
+        {
+          "word": "green",
+          "meaning": "xanh lá"
+        },
+        {
+          "word": "on",
+          "meaning": "ở trên"
+        },
+        {
+          "word": "in",
+          "meaning": "ở trong"
+        },
+        {
+          "word": "under",
+          "meaning": "ở dưới"
+        },
+        {
+          "word": "next to",
+          "meaning": "bên cạnh"
+        },
+        {
+          "word": "behind",
+          "meaning": "phía sau"
+        }
+      ],
+      "about": "This lesson is about personal belongings, colours and positions.",
+      "questions": [
+        "What colour is your bag?",
+        "Where do you usually put your keys?"
+      ]
+    },
+    "dialogues": [
+      {
+        "id": "d1",
+        "title": "At the lost and found",
+        "audio": "transcript1_lost_and_found.mp3",
+        "form": [
+          {
+            "id": "item",
+            "label": "Lost item",
+            "kind": "thing",
+            "answers": [
+              "a bag"
+            ],
+            "keywords": [
+              [
+                "bag"
+              ]
+            ]
+          },
+          {
+            "id": "detail",
+            "label": "Colour and details",
+            "kind": "thing",
+            "answers": [
+              "a small black bag with a red strap"
+            ],
+            "keywords": [
+              [
+                "small"
+              ],
+              [
+                "black"
+              ],
+              [
+                "red"
+              ],
+              [
+                "strap"
+              ]
+            ],
+            "need": 2
+          },
+          {
+            "id": "where",
+            "label": "Where it was left",
+            "kind": "thing",
+            "answers": [
+              "on the chair near the window, in the café"
+            ],
+            "keywords": [
+              [
+                "chair",
+                "window",
+                "cafe"
+              ]
+            ]
+          },
+          {
+            "id": "inside",
+            "label": "Other things inside",
+            "kind": "thing",
+            "answers": [
+              "a phone, some keys, a black wallet and a blue pen"
+            ],
+            "keywords": [
+              [
+                "phone"
+              ],
+              [
+                "key*"
+              ],
+              [
+                "wallet"
+              ],
+              [
+                "pen"
+              ]
+            ],
+            "need": 2
+          },
+          {
+            "id": "says",
+            "label": "What the staff says",
+            "kind": "idea",
+            "answers": [
+              "The caller can come and collect it anytime today."
+            ],
+            "keywords": [
+              [
+                "collect*",
+                "come",
+                "anytime",
+                "today"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Good afternoon. Lost and Found office. How can I help you?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Hi. I think I left my bag in the café about an hour ago."
+          },
+          {
+            "speaker": "Staff",
+            "text": "I’m sorry to hear that. Can you describe the bag, please?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Yes. It’s a small black bag with a red strap. It has my phone, some keys and a black wallet inside."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Where exactly did you leave it?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "I was sitting near the window. I put the bag on the chair next to me."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Let me check… Yes, we have a small black bag with a red strap. There’s a phone and a wallet inside. Is there anything else?"
+          },
+          {
+            "speaker": "Caller",
+            "text": "Yes, there should be a blue pen too."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Perfect. You can come and collect it anytime today."
+          },
+          {
+            "speaker": "Caller",
+            "text": "Great, thank you very much. I’ll be there in twenty minutes."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you?"
+          },
+          {
+            "id": "q2",
+            "text": "Can you describe the bag, please?"
+          },
+          {
+            "id": "q3",
+            "text": "Where exactly did you leave it?"
+          },
+          {
+            "id": "q4",
+            "text": "Is there anything else?"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Describing my desk",
+        "audio": "transcript2_describing_my_desk.mp3",
+        "form": [
+          {
+            "id": "things",
+            "label": "Things on the desk",
+            "kind": "thing",
+            "answers": [
+              "a laptop, a blue notebook and a black pen"
+            ],
+            "keywords": [
+              [
+                "laptop"
+              ],
+              [
+                "notebook"
+              ],
+              [
+                "pen"
+              ],
+              [
+                "plant"
+              ]
+            ],
+            "need": 2
+          },
+          {
+            "id": "note",
+            "label": "Position of the notebook",
+            "kind": "thing",
+            "answers": [
+              "next to the laptop, on the right"
+            ],
+            "keywords": [
+              [
+                "next to",
+                "beside",
+                "right"
+              ]
+            ]
+          },
+          {
+            "id": "pen",
+            "label": "Colour of the pen",
+            "kind": "thing",
+            "answers": [
+              "black"
+            ]
+          },
+          {
+            "id": "bag",
+            "label": "Where the bag is",
+            "kind": "thing",
+            "answers": [
+              "under the desk, next to the chair"
+            ],
+            "keywords": [
+              [
+                "under",
+                "next to"
+              ],
+              [
+                "desk",
+                "chair"
+              ]
+            ]
+          },
+          {
+            "id": "behind",
+            "label": "What is behind the laptop",
+            "kind": "thing",
+            "answers": [
+              "a small green plant"
+            ],
+            "keywords": [
+              [
+                "plant*"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Friend",
+            "text": "Your room looks tidy. What’s on your desk at the moment?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "There’s a laptop, a blue notebook and a black pen on the desk."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Where is the notebook exactly?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "It’s next to the laptop, on the right. The black pen is on top of the notebook."
+          },
+          {
+            "speaker": "Friend",
+            "text": "And what’s behind the laptop?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "There’s a small green plant behind the laptop. I like having it there."
+          },
+          {
+            "speaker": "Friend",
+            "text": "What about your bag? Where do you usually put it?"
+          },
+          {
+            "speaker": "Alex",
+            "text": "My black bag is usually under the desk, next to the chair."
+          },
+          {
+            "speaker": "Friend",
+            "text": "It sounds like a good place to work."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What’s on your desk at the moment?"
+          },
+          {
+            "id": "q2",
+            "text": "Where is the notebook exactly?"
+          },
+          {
+            "id": "q3",
+            "text": "And what’s behind the laptop?"
+          },
+          {
+            "id": "q4",
+            "text": "Where do you usually put it?"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "title": "Looking for keys",
+        "audio": "transcript3_looking_for_keys.mp3",
+        "form": [
+          {
+            "id": "first",
+            "label": "First place checked",
+            "kind": "thing",
+            "answers": [
+              "on the kitchen table"
+            ],
+            "keywords": [
+              [
+                "table"
+              ]
+            ]
+          },
+          {
+            "id": "second",
+            "label": "Second place checked",
+            "kind": "thing",
+            "answers": [
+              "in his jacket pocket"
+            ],
+            "keywords": [
+              [
+                "jacket",
+                "pocket"
+              ]
+            ]
+          },
+          {
+            "id": "keys",
+            "label": "Where the keys are",
+            "kind": "thing",
+            "answers": [
+              "under the sofa"
+            ],
+            "keywords": [
+              [
+                "under"
+              ],
+              [
+                "sofa",
+                "couch"
+              ]
+            ]
+          },
+          {
+            "id": "other",
+            "label": "Other item found",
+            "kind": "thing",
+            "answers": [
+              "his glasses"
+            ],
+            "keywords": [
+              [
+                "glasses"
+              ]
+            ]
+          },
+          {
+            "id": "feel",
+            "label": "How Tom feels",
+            "kind": "idea",
+            "answers": [
+              "He feels sorry."
+            ],
+            "keywords": [
+              [
+                "sorry"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Mum",
+            "text": "Tom, are you ready? Where are your keys?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "I think they’re on the kitchen table. I left them there this morning."
+          },
+          {
+            "speaker": "Mum",
+            "text": "I just checked. They’re not there. Did you look in your jacket pocket?"
+          },
+          {
+            "speaker": "Tom",
+            "text": "Yes, I did. My wallet is in the pocket, but the keys aren’t there."
+          },
+          {
+            "speaker": "Mum",
+            "text": "Maybe they’re under the sofa or behind the chair in the living room."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Let me look… Oh! Here they are, under the sofa. And my glasses are next to them too!"
+          },
+          {
+            "speaker": "Mum",
+            "text": "Good. Don’t lose them again. We’re already late."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Sorry, Mum. I always put them in the same place, but today I forgot."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Where are your keys?"
+          },
+          {
+            "id": "q2",
+            "text": "Did you look in your jacket pocket?"
+          },
+          {
+            "id": "q3",
+            "text": "Maybe they’re under the sofa or behind the chair?"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "title": "Shopping for a phone case",
+        "audio": "transcript4_shopping_for_phone_case.mp3",
+        "form": [
+          {
+            "id": "colour",
+            "label": "Preferred colour",
+            "kind": "thing",
+            "answers": [
+              "blue"
+            ]
+          },
+          {
+            "id": "price",
+            "label": "Price of the blue case",
+            "kind": "number",
+            "answers": [
+              "12",
+              "twelve"
+            ],
+            "after": "pounds"
+          },
+          {
+            "id": "others",
+            "label": "Other colours",
+            "kind": "thing",
+            "answers": [
+              "black and red"
+            ],
+            "keywords": [
+              [
+                "black"
+              ],
+              [
+                "red"
+              ]
+            ]
+          },
+          {
+            "id": "choice",
+            "label": "Final choice",
+            "kind": "thing",
+            "answers": [
+              "the blue one"
+            ],
+            "keywords": [
+              [
+                "blue"
+              ]
+            ]
+          },
+          {
+            "id": "why",
+            "label": "Reason for choice",
+            "kind": "idea",
+            "answers": [
+              "It matches the customer’s blue bag."
+            ],
+            "keywords": [
+              [
+                "match*",
+                "bag"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Assistant",
+            "text": "Good morning. Can I help you find something?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, please. I’m looking for a phone case. Do you have one in blue?"
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Yes, we do. This blue one is twelve pounds. It’s quite strong and it has a clear front."
+          },
+          {
+            "speaker": "Customer",
+            "text": "That looks good. Do you have it in other colours?"
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Yes, we also have black and red. The black one is the same price."
+          },
+          {
+            "speaker": "Customer",
+            "text": "I’ll take the blue one, please. It matches my blue bag perfectly."
+          },
+          {
+            "speaker": "Assistant",
+            "text": "Great choice. Would you like a screen protector as well?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "No, thank you. Just the case for now."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Can I help you find something?"
+          },
+          {
+            "id": "q2",
+            "text": "Do you have one in blue?"
+          },
+          {
+            "id": "q3",
+            "text": "Do you have it in other colours?"
+          },
+          {
+            "id": "q4",
+            "text": "Would you like a screen protector as well?"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "title": "At the airport",
+        "audio": "transcript5_at_the_airport.mp3",
+        "form": [
+          {
+            "id": "box",
+            "label": "Colour of the small box",
+            "kind": "thing",
+            "answers": [
+              "red"
+            ]
+          },
+          {
+            "id": "front",
+            "label": "Item in the front pocket",
+            "kind": "thing",
+            "answers": [
+              "a laptop"
+            ],
+            "keywords": [
+              [
+                "laptop"
+              ]
+            ]
+          },
+          {
+            "id": "under",
+            "label": "Things under the laptop",
+            "kind": "thing",
+            "answers": [
+              "a black wallet and house keys"
+            ],
+            "keywords": [
+              [
+                "wallet"
+              ],
+              [
+                "key*"
+              ]
+            ]
+          },
+          {
+            "id": "extra",
+            "label": "Extra item",
+            "kind": "thing",
+            "answers": [
+              "a charger"
+            ],
+            "keywords": [
+              [
+                "charger"
+              ]
+            ]
+          },
+          {
+            "id": "says",
+            "label": "Officer’s instruction",
+            "kind": "idea",
+            "answers": [
+              "Close the bag and go through."
+            ],
+            "keywords": [
+              [
+                "close*",
+                "go through"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Officer",
+            "text": "Good morning. Please open your bag for me."
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Of course. My laptop is in the front pocket."
+          },
+          {
+            "speaker": "Officer",
+            "text": "Thank you. What’s this under the laptop?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "It’s my black wallet and my house keys."
+          },
+          {
+            "speaker": "Officer",
+            "text": "And this small red box next to the keys?"
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Oh, that’s just a charger. Nothing else."
+          },
+          {
+            "speaker": "Officer",
+            "text": "All right. Everything is fine. You can close your bag now and go through."
+          },
+          {
+            "speaker": "Passenger",
+            "text": "Thank you. Have a nice day."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Please open your bag for me."
+          },
+          {
+            "id": "q2",
+            "text": "What’s this under the laptop?"
+          },
+          {
+            "id": "q3",
+            "text": "And this small red box next to the keys?"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "title": "Helping a friend find something",
+        "audio": "transcript6_helping_a_friend.mp3",
+        "form": [
+          {
+            "id": "item",
+            "label": "Item looking for",
+            "kind": "thing",
+            "answers": [
+              "a notebook"
+            ],
+            "keywords": [
+              [
+                "notebook"
+              ]
+            ]
+          },
+          {
+            "id": "colour",
+            "label": "Colour of the item",
+            "kind": "thing",
+            "answers": [
+              "red"
+            ]
+          },
+          {
+            "id": "inbag",
+            "label": "Things already in the bag",
+            "kind": "thing",
+            "answers": [
+              "a black pen, a phone and some keys"
+            ],
+            "keywords": [
+              [
+                "pen"
+              ],
+              [
+                "phone"
+              ],
+              [
+                "key*"
+              ]
+            ],
+            "need": 2
+          },
+          {
+            "id": "where",
+            "label": "Where the item is found",
+            "kind": "thing",
+            "answers": [
+              "on the table, next to the computer"
+            ],
+            "keywords": [
+              [
+                "computer",
+                "table"
+              ]
+            ]
+          },
+          {
+            "id": "feel",
+            "label": "How Emma feels",
+            "kind": "idea",
+            "answers": [
+              "She was really worried. Now she is thankful."
+            ],
+            "keywords": [
+              [
+                "worr*",
+                "thank*"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Emma",
+            "text": "James, can you help me for a minute? I can’t find my red notebook anywhere."
+          },
+          {
+            "speaker": "James",
+            "text": "Sure. Did you check your bag?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "Yes, I did. There’s a black pen, my phone and some keys in the bag, but no notebook."
+          },
+          {
+            "speaker": "James",
+            "text": "Maybe it’s on the table next to the computer?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "Let me look… Yes! Here it is, next to the computer. I didn’t see it before."
+          },
+          {
+            "speaker": "James",
+            "text": "Great. Do you need anything else?"
+          },
+          {
+            "speaker": "Emma",
+            "text": "No, that’s all. Thank you so much. I was really worried."
+          },
+          {
+            "speaker": "James",
+            "text": "No problem. It happens to me all the time."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Can you help me for a minute?"
+          },
+          {
+            "id": "q2",
+            "text": "Did you check your bag?"
+          },
+          {
+            "id": "q3",
+            "text": "Maybe it’s on the table next to the computer?"
+          },
+          {
+            "id": "q4",
+            "text": "Do you need anything else?"
+          }
+        ]
+      }
+    ]
+  }
+}

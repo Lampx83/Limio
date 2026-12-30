@@ -464,6 +464,11 @@ học viên" hoặc "Chưa vào lớp nào". Hạn chỉ lưu khi bấm "Lưu" c
 - **Chuyên cần ở lớp ngoài trung tâm**: lớp đã có dữ liệu điểm danh thì trang lớp hiện bảng **"Chuyên cần"** và danh sách **"Buổi đã điểm danh"**
   (mỗi buổi có "Điểm danh", "Xem phiên QR"); không hiện đặt lịch, giáo trình, mục tiêu, "Bắt đầu buổi" hay "Kết thúc buổi". Buổi tự tạo cũng
   không có hai khối này, kể cả ở khoá trung tâm.
+- **Kết quả luyện nghe** (mới, A2 Listening Practice; chỉ khoá có bài nghe ba giai đoạn Pre, While, Post): trong khoá, tab "Lớp học", nút
+  **"Kết quả luyện nghe"**. Mỗi sinh viên một dòng với **"Bài đã xong"**, **"Đúng lần đầu"**, **"Hay sai ở"**, **"Làm gần nhất"** và mỗi bài một
+  cột (số ô form đúng ở lần kiểm tra đầu tiên; "Đã xong" hoặc "Đang làm n/n"). Được xem nhiều lớp thì có hàng nút chọn lớp. Bấm tên sinh viên
+  mở trang riêng: biểu đồ **"Tiến bộ qua từng bài"** (phần trăm ô form đúng ở lần kiểm tra đầu tiên), đúng sai theo loại thông tin và **"Từng bài"** (hai phiếu, lời nhắc, gợi ý, từng câu trả lời kèm đáp án). Bản ghi âm shadowing
+  không nghe được ở đây, chỉ biết đã ghi âm hay chưa. Quyền xem theo lớp như "Tổng hợp điểm danh".
 - **Tổng hợp điểm danh cả khoá** (mới, CENTER C2): trong khoá, tab "Lớp học", nút **"Tổng hợp điểm danh"**; hoặc ở bảng "Chuyên cần" của
   trang lớp, liên kết **"Xem theo từng buổi"**. Trang **"Tổng hợp điểm danh"** có bốn số **"Sinh viên"**, **"Buổi"**, **"Chuyên cần"**,
   **"Cần chú ý"**, ô **"Tìm theo tên, email..."** và, khi được xem nhiều lớp, ô chọn lớp có thêm **"Tất cả lớp"**. Chọn một lớp: mỗi sinh viên

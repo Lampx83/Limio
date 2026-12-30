@@ -142,6 +142,17 @@ export const GUIDES: readonly GuideEntry[] = [
     ],
   },
   {
+    id: "ket-qua-luyen-nghe",
+    title: "Kết quả luyện nghe của từng học viên",
+    keywords: ["kết quả luyện nghe", "luyện nghe", "bài nghe", "listening", "phiếu pre", "phiếu post", "checklist nghe", "chiến lược nghe", "shadowing", "dictation"],
+    destinationIds: ["my_courses"],
+    body: `Dành cho khoá có bài nghe ba giai đoạn (Pre, While, Post); khoá khác không có nút này. Trong khoá, mở tab "Lớp học" và bấm "Kết quả luyện nghe". Bảng cho mỗi học viên một dòng: "Bài đã xong", "Đúng lần đầu", "Hay sai ở", "Làm gần nhất", rồi mỗi bài một cột ghi số ô form đúng ở lần kiểm tra đầu tiên. Hội thoại mà học viên đã xem lời thoại trước khi kiểm tra form thì không tính vào số liệu. Người dạy nhiều lớp chọn lớp ở hàng nút phía trên. Bấm tên học viên để xem biểu đồ "Tiến bộ qua từng bài", đúng sai theo loại thông tin và phần "Từng bài": phiếu Pre, phiếu Post, lời nhắc và gợi ý chiến lược đã nhận, từng câu trả lời kèm đáp án. Bản ghi âm shadowing là riêng của học viên: thầy/cô chỉ biết đã ghi âm hay chưa, không nghe được. Trang chỉ để xem, không sửa điểm. Người quản khoá thấy mọi lớp, giảng viên chỉ dạy thấy lớp mình được xếp.`,
+    useCases: [
+      `Trước buổi học, thầy/cô xem cột Hay sai ở để biết cả lớp đang yếu phần số hay phần đánh vần rồi luyện lại đúng phần đó.`,
+      `Một học viên than nghe mãi không tiến bộ, thầy/cô mở trang của bạn ấy, so phiếu Post với kết quả lần đầu để góp ý cách nghe.`,
+    ],
+  },
+  {
     id: "diem-danh-qr",
     title: "Điểm danh QR: mở phiên chiếu mã kèm quiz ngắn",
     keywords: ["điểm danh qr", "mã qr", "quét mã", "quét qr", "điểm danh bằng quiz", "mở điểm danh", "đại học", "chưa chia lớp", "chưa xếp lớp"],

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ListeningLessonPayload } from "./listening/schema";
 import { LESSON_FONT_KEYS, LESSON_PALETTE_KEYS } from "@feedbackme/shared-types";
 
 /**
@@ -340,6 +341,7 @@ export const ExamRefPayload = z
   .strict();
 
 const PAYLOAD_BY_TYPE = {
+  listening_lesson: ListeningLessonPayload,
   video: VideoPayload,
   markdown: MarkdownPayload,
   richtext: RichTextPayload,

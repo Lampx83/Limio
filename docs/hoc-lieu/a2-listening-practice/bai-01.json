@@ -1,0 +1,918 @@
+{
+  "course": {
+    "slug": "a2-listening-practice",
+    "title": "A2 Listening Practice",
+    "description": "Khoá luyện nghe tiếng Anh đưa người học từ A1 lên A2 qua 48 bài. Mỗi bài có ba giai đoạn: chuẩn bị trước khi nghe, nghe và làm bài, rồi nhìn lại cách nghe của mình. Sau mỗi bài, người học nhận gợi ý chiến lược nghe hợp với mình cho bài sau."
+  },
+  "module": {
+    "title": "Giai đoạn 1 (Bài 1–12)",
+    "orderIndex": 0
+  },
+  "lesson": {
+    "title": "Lesson 1: Personal Information",
+    "orderIndex": 0,
+    "minutes": 50
+  },
+  "content": {
+    "topic": "Personal information",
+    "pre": {
+      "image": "bai-01-anh.png",
+      "imageAlt": "A form with spaces for name, age, nationality, job, phone number, email and address",
+      "keywords": [
+        {
+          "word": "name",
+          "meaning": "tên"
+        },
+        {
+          "word": "age",
+          "meaning": "tuổi"
+        },
+        {
+          "word": "nationality",
+          "meaning": "quốc tịch"
+        },
+        {
+          "word": "job",
+          "meaning": "nghề nghiệp"
+        },
+        {
+          "word": "phone number",
+          "meaning": "số điện thoại"
+        },
+        {
+          "word": "email",
+          "meaning": "địa chỉ email"
+        },
+        {
+          "word": "live",
+          "meaning": "sống, ở"
+        }
+      ],
+      "about": "This lesson is about giving personal information.",
+      "questions": [
+        "How do you say your full name in English?",
+        "How do you spell your family name?",
+        "How do you give your phone number and email?"
+      ]
+    },
+    "dialogues": [
+      {
+        "id": "d1",
+        "title": "Hotel check-in",
+        "audio": "transcript1_hotel_checkin.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Ricci"
+            ],
+            "before": "Alessandro"
+          },
+          {
+            "id": "nationality",
+            "label": "Nationality",
+            "kind": "person",
+            "answers": [
+              "Italian"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "0915 678 234"
+            ]
+          },
+          {
+            "id": "email",
+            "label": "Email",
+            "kind": "spelling",
+            "answers": [
+              "ricci88@gmail.com"
+            ],
+            "before": "alessandro."
+          },
+          {
+            "id": "room",
+            "label": "Room number",
+            "kind": "number",
+            "answers": [
+              "312"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Receptionist",
+            "text": "Good evening. Welcome to the Grand Hotel. How can I help you?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "Hello. I have a reservation. My name is Alessandro Ricci."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Alessandro Ricci… Let me check. Yes, I see your booking. Can you spell your family name, please?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "Yes. R-I-C-C-I."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "R-I-C-C-I. Thank you. And what’s your nationality?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "I’m Italian."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Perfect. May I have your phone number?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "It’s 0915 678 234."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "And your email address?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "alessandro.ricci88@gmail.com."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Great. You’re in room 312. Here’s your key."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you?"
+          },
+          {
+            "id": "q2",
+            "text": "Can you spell your family name, please?"
+          },
+          {
+            "id": "q3",
+            "text": "What’s your nationality?"
+          },
+          {
+            "id": "q4",
+            "text": "May I have your phone number?"
+          },
+          {
+            "id": "q5",
+            "text": "And your email address?"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "Clinic registration",
+        "audio": "transcript2_clinic_registration.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Gonzalez"
+            ],
+            "before": "Sofia"
+          },
+          {
+            "id": "age",
+            "label": "Age",
+            "kind": "number",
+            "answers": [
+              "27",
+              "twenty-seven",
+              "twenty seven",
+              "27 years old"
+            ]
+          },
+          {
+            "id": "job",
+            "label": "Job",
+            "kind": "person",
+            "answers": [
+              "nurse"
+            ]
+          },
+          {
+            "id": "address",
+            "label": "Address",
+            "kind": "spelling",
+            "answers": [
+              "Oxford"
+            ],
+            "before": "45",
+            "after": "Road, Manchester"
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "0903 456 789"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Receptionist",
+            "text": "Good morning. How can I help you today?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "Hi. I’d like to register as a new patient."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Of course. What’s your full name, please?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "Sofia Gonzalez."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Can you spell your surname?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "G-O-N-Z-A-L-E-Z."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Thank you. How old are you, Sofia?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "I’m 27."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "What’s your job?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "I’m a nurse."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "And where do you live?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "I live at 45 Oxford Road, Manchester."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Can you spell the street name, please?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "O-X-F-O-R-D Road."
+          },
+          {
+            "speaker": "Receptionist",
+            "text": "Thank you. What’s your phone number?"
+          },
+          {
+            "speaker": "Patient",
+            "text": "0903 456 789."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you today?"
+          },
+          {
+            "id": "q2",
+            "text": "What’s your full name, please?"
+          },
+          {
+            "id": "q3",
+            "text": "Can you spell your surname?"
+          },
+          {
+            "id": "q4",
+            "text": "How old are you, Sofia?"
+          },
+          {
+            "id": "q5",
+            "text": "What’s your job?"
+          },
+          {
+            "id": "q6",
+            "text": "And where do you live?"
+          },
+          {
+            "id": "q7",
+            "text": "Can you spell the street name, please?"
+          },
+          {
+            "id": "q8",
+            "text": "What’s your phone number?"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "title": "English class registration",
+        "audio": "transcript3_english_class_registration.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "O’Brien"
+            ],
+            "before": "Christopher"
+          },
+          {
+            "id": "age",
+            "label": "Age",
+            "kind": "number",
+            "answers": [
+              "21",
+              "twenty-one",
+              "twenty one",
+              "21 years old"
+            ]
+          },
+          {
+            "id": "nationality",
+            "label": "Nationality",
+            "kind": "person",
+            "answers": [
+              "Irish"
+            ]
+          },
+          {
+            "id": "email",
+            "label": "Email",
+            "kind": "spelling",
+            "answers": [
+              "chris"
+            ],
+            "after": ".obrien21@email.com"
+          },
+          {
+            "id": "group",
+            "label": "Group",
+            "kind": "thing",
+            "answers": [
+              "A2"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Hello. Are you here to register for the English class?"
+          },
+          {
+            "speaker": "Student",
+            "text": "Yes, I am."
+          },
+          {
+            "speaker": "Staff",
+            "text": "What’s your name?"
+          },
+          {
+            "speaker": "Student",
+            "text": "Christopher O’Brien."
+          },
+          {
+            "speaker": "Staff",
+            "text": "How do you spell O’Brien?"
+          },
+          {
+            "speaker": "Student",
+            "text": "O-apostrophe-B-R-I-E-N."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Thank you. How old are you?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m 21."
+          },
+          {
+            "speaker": "Staff",
+            "text": "What’s your nationality?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m Irish."
+          },
+          {
+            "speaker": "Staff",
+            "text": "And your email?"
+          },
+          {
+            "speaker": "Student",
+            "text": "chris.obrien21@email.com."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Can you spell your email, please?"
+          },
+          {
+            "speaker": "Student",
+            "text": "C-H-R-I-S, dot OBRIEN 21 at email dot com."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Perfect. You’re in group A2."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Are you here to register for the English class?"
+          },
+          {
+            "id": "q2",
+            "text": "What’s your name?"
+          },
+          {
+            "id": "q3",
+            "text": "How do you spell O’Brien?"
+          },
+          {
+            "id": "q4",
+            "text": "How old are you?"
+          },
+          {
+            "id": "q5",
+            "text": "What’s your nationality?"
+          },
+          {
+            "id": "q6",
+            "text": "And your email?"
+          },
+          {
+            "id": "q7",
+            "text": "Can you spell your email, please?"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "title": "Meeting a new classmate",
+        "audio": "transcript4_meeting_classmate.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Nakamura"
+            ],
+            "before": "Yuki"
+          },
+          {
+            "id": "nationality",
+            "label": "Nationality",
+            "kind": "person",
+            "answers": [
+              "Japanese"
+            ]
+          },
+          {
+            "id": "age",
+            "label": "Age",
+            "kind": "number",
+            "answers": [
+              "19",
+              "nineteen",
+              "19 years old"
+            ]
+          },
+          {
+            "id": "occupation",
+            "label": "Occupation / Studies",
+            "kind": "person",
+            "answers": [
+              "student (studies business)",
+              "student",
+              "business student",
+              "student, business",
+              "student, studies business",
+              "student and studies business",
+              "student. I study business",
+              "studies business",
+              "study business",
+              "business"
+            ]
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "0987 321 654"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Anna",
+            "text": "Hi! Are you new here?"
+          },
+          {
+            "speaker": "Student",
+            "text": "Yes. Hi, I’m Yuki Nakamura."
+          },
+          {
+            "speaker": "Anna",
+            "text": "Nice to meet you. How do you spell Nakamura?"
+          },
+          {
+            "speaker": "Student",
+            "text": "N-A-K-A-M-U-R-A."
+          },
+          {
+            "speaker": "Anna",
+            "text": "Where are you from?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m from Japan. I’m Japanese."
+          },
+          {
+            "speaker": "Anna",
+            "text": "How old are you?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m 19."
+          },
+          {
+            "speaker": "Anna",
+            "text": "What do you do?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m a student. I study business."
+          },
+          {
+            "speaker": "Anna",
+            "text": "Cool. What’s your phone number? Maybe we can study together."
+          },
+          {
+            "speaker": "Student",
+            "text": "Sure. It’s 0987 321 654."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Are you new here?"
+          },
+          {
+            "id": "q2",
+            "text": "How do you spell Nakamura?"
+          },
+          {
+            "id": "q3",
+            "text": "Where are you from?"
+          },
+          {
+            "id": "q4",
+            "text": "How old are you?"
+          },
+          {
+            "id": "q5",
+            "text": "What do you do?"
+          },
+          {
+            "id": "q6",
+            "text": "What’s your phone number?"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "title": "Phone registration for an online course",
+        "audio": "transcript5_phone_registration.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Al-Mansour"
+            ],
+            "before": "Ahmed"
+          },
+          {
+            "id": "age",
+            "label": "Age",
+            "kind": "number",
+            "answers": [
+              "24",
+              "twenty-four",
+              "twenty four",
+              "24 years old"
+            ]
+          },
+          {
+            "id": "nationality",
+            "label": "Nationality",
+            "kind": "person",
+            "answers": [
+              "Egyptian (from Egypt)",
+              "Egyptian",
+              "Egypt",
+              "from Egypt"
+            ]
+          },
+          {
+            "id": "email",
+            "label": "Email",
+            "kind": "spelling",
+            "answers": [
+              "ahmed"
+            ],
+            "after": ".almansour24@gmail.com"
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "0938 765 432"
+            ]
+          },
+          {
+            "id": "level",
+            "label": "Course level",
+            "kind": "thing",
+            "answers": [
+              "A2"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Hello, English Online Center. How can I help you?"
+          },
+          {
+            "speaker": "Student",
+            "text": "Hi. I’d like to register for the A2 course."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Sure. What’s your full name?"
+          },
+          {
+            "speaker": "Student",
+            "text": "Ahmed Al-Mansour."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Can you spell Al-Mansour, please?"
+          },
+          {
+            "speaker": "Student",
+            "text": "A-L, hyphen, M-A-N-S-O-U-R."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Thank you. How old are you?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m 24."
+          },
+          {
+            "speaker": "Staff",
+            "text": "What’s your nationality?"
+          },
+          {
+            "speaker": "Student",
+            "text": "I’m from Egypt."
+          },
+          {
+            "speaker": "Staff",
+            "text": "And your email address?"
+          },
+          {
+            "speaker": "Student",
+            "text": "ahmed.almansour24@gmail.com."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Can you spell your email, please?"
+          },
+          {
+            "speaker": "Student",
+            "text": "A-H-M-E-D, dot almansour24 at email dot com."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Great. What’s your phone number?"
+          },
+          {
+            "speaker": "Student",
+            "text": "0938 765 432."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "How can I help you?"
+          },
+          {
+            "id": "q2",
+            "text": "What’s your full name?"
+          },
+          {
+            "id": "q3",
+            "text": "Can you spell Al-Mansour, please?"
+          },
+          {
+            "id": "q4",
+            "text": "How old are you?"
+          },
+          {
+            "id": "q5",
+            "text": "What’s your nationality?"
+          },
+          {
+            "id": "q6",
+            "text": "And your email address?"
+          },
+          {
+            "id": "q7",
+            "text": "Can you spell your email, please?"
+          },
+          {
+            "id": "q8",
+            "text": "What’s your phone number?"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "title": "Gym membership",
+        "audio": "transcript6_gym_membership.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Full name",
+            "kind": "spelling",
+            "answers": [
+              "Petrova"
+            ],
+            "before": "Elena"
+          },
+          {
+            "id": "age",
+            "label": "Age",
+            "kind": "number",
+            "answers": [
+              "30",
+              "thirty",
+              "30 years old"
+            ]
+          },
+          {
+            "id": "job",
+            "label": "Job",
+            "kind": "person",
+            "answers": [
+              "engineer"
+            ]
+          },
+          {
+            "id": "address",
+            "label": "Address",
+            "kind": "number",
+            "answers": [
+              "42",
+              "forty-two",
+              "forty two"
+            ],
+            "after": "Maple Avenue, Toronto"
+          },
+          {
+            "id": "phone",
+            "label": "Phone number",
+            "kind": "number",
+            "answers": [
+              "0912 788 999"
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Staff",
+            "text": "Welcome to FitLife Gym. Would you like to join?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Yes, please."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Can I have your name?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "Elena Petrova."
+          },
+          {
+            "speaker": "Staff",
+            "text": "How do you spell Petrova?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "P-E-T-R-O-V-A."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Thank you. How old are you?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "I’m 30."
+          },
+          {
+            "speaker": "Staff",
+            "text": "What’s your job?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "I’m an engineer."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Where do you live?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "I live at 42 Maple Avenue, Toronto."
+          },
+          {
+            "speaker": "Staff",
+            "text": "And what’s your phone number?"
+          },
+          {
+            "speaker": "Customer",
+            "text": "0912 788 999."
+          },
+          {
+            "speaker": "Staff",
+            "text": "Perfect. Here’s your membership card."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Would you like to join?"
+          },
+          {
+            "id": "q2",
+            "text": "Can I have your name?"
+          },
+          {
+            "id": "q3",
+            "text": "How do you spell Petrova?"
+          },
+          {
+            "id": "q4",
+            "text": "How old are you?"
+          },
+          {
+            "id": "q5",
+            "text": "What’s your job?"
+          },
+          {
+            "id": "q6",
+            "text": "Where do you live?"
+          },
+          {
+            "id": "q7",
+            "text": "And what’s your phone number?"
+          }
+        ]
+      }
+    ]
+  }
+}

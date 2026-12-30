@@ -120,6 +120,8 @@ export default async function InstructorCourseEditPage(
   // non-editing-teacher/teaching-assistant reach the page at all (they need
   // "Học viên" for grading context). Content-edit UI is separately gated by
   // canEdit below.
+  // Nút "Kết quả luyện nghe" chỉ hiện ở khoá có bài nghe ba giai đoạn.
+  const hasListening = (await prisma.contentItem.findFirst({ where: { type: "listening_lesson", lesson: { module: { courseId: params.id } } }, select: { id: true } })) !== null;
   const [canAccess, canEdit, isOwner, canViewAnalytics, canResearch] = await Promise.all([
     canGradeCourse(userId, course.id),
     canEditCourse(userId, course.id),
@@ -597,6 +599,11 @@ export default async function InstructorCourseEditPage(
               <Link href={`/instructor/courses/${course.id}/diem-danh`} className="btn-secondary btn-sm">
                 Tổng hợp điểm danh
               </Link>
+              {hasListening && (
+                <Link href={`/instructor/courses/${course.id}/luyen-nghe`} className="btn-secondary btn-sm">
+                  Kết quả luyện nghe
+                </Link>
+              )}
               {canEdit && (
                 <Link
                   href={`/instructor/courses/${course.id}/teams`}

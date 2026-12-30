@@ -12,7 +12,7 @@ import { assertExamRefTarget } from "./examRef";
 import { LearningEventType } from "@feedbackme/shared-types";
 import { emitEvent } from "../learning/events";
 
-const TypeEnum = z.enum(["video", "markdown", "richtext", "embed", "file", "external_link", "pdf", "scorm", "lti", "h5p", "html_block", "audio", "vocab_list", "dialogue", "exam_practice", "exam_ref", "teacher_note"]);
+const TypeEnum = z.enum(["video", "markdown", "richtext", "embed", "file", "external_link", "pdf", "scorm", "lti", "h5p", "html_block", "audio", "vocab_list", "dialogue", "exam_practice", "exam_ref", "teacher_note", "listening_lesson"]);
 
 export const CreateContentInput = z.object({
   type: TypeEnum,

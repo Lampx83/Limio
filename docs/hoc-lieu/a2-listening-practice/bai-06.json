@@ -1,0 +1,928 @@
+{
+  "course": {
+    "slug": "a2-listening-practice",
+    "title": "A2 Listening Practice",
+    "description": "Khoá luyện nghe tiếng Anh đưa người học từ A1 lên A2 qua 48 bài. Mỗi bài có ba giai đoạn: chuẩn bị trước khi nghe, nghe và làm bài, rồi nhìn lại cách nghe của mình. Sau mỗi bài, người học nhận gợi ý chiến lược nghe hợp với mình cho bài sau."
+  },
+  "module": {
+    "title": "Giai đoạn 1 (Bài 1–12)",
+    "orderIndex": 0
+  },
+  "lesson": {
+    "title": "Lesson 6: Family and Friends",
+    "orderIndex": 5,
+    "minutes": 50
+  },
+  "content": {
+    "topic": "Family and friends",
+    "pre": {
+      "image": "bai-06-anh.png",
+      "imageAlt": "Two friends talking at a table with two cups of coffee",
+      "keywords": [
+        {
+          "word": "family",
+          "meaning": "gia đình"
+        },
+        {
+          "word": "parents",
+          "meaning": "bố mẹ"
+        },
+        {
+          "word": "brother",
+          "meaning": "anh trai, em trai"
+        },
+        {
+          "word": "sister",
+          "meaning": "chị gái, em gái"
+        },
+        {
+          "word": "friend",
+          "meaning": "bạn"
+        },
+        {
+          "word": "best friend",
+          "meaning": "bạn thân nhất"
+        },
+        {
+          "word": "cousin",
+          "meaning": "anh chị em họ"
+        },
+        {
+          "word": "uncle",
+          "meaning": "chú, bác, cậu"
+        },
+        {
+          "word": "aunt",
+          "meaning": "cô, dì, bác gái"
+        },
+        {
+          "word": "get on well",
+          "meaning": "hoà hợp, chơi thân"
+        },
+        {
+          "word": "spend time",
+          "meaning": "dành thời gian"
+        },
+        {
+          "word": "live with",
+          "meaning": "sống cùng"
+        },
+        {
+          "word": "often",
+          "meaning": "thường"
+        },
+        {
+          "word": "sometimes",
+          "meaning": "thỉnh thoảng"
+        },
+        {
+          "word": "close",
+          "meaning": "thân thiết"
+        }
+      ],
+      "about": "This lesson has more conversations about family and friends.",
+      "questions": [
+        "Who do you spend the most time with?",
+        "Do you have friends from different places?"
+      ]
+    },
+    "dialogues": [
+      {
+        "id": "d1",
+        "title": "Visiting relatives",
+        "audio": "Lesson6_Transcript1_Visiting_Relatives_Foreign.mp3",
+        "form": [
+          {
+            "id": "who",
+            "label": "Who they visit",
+            "kind": "person",
+            "answers": [
+              "his grandparents"
+            ],
+            "keywords": [
+              [
+                "grandparent*",
+                "grandma*",
+                "grandfather*"
+              ]
+            ]
+          },
+          {
+            "id": "often",
+            "label": "How often",
+            "kind": "datetime",
+            "answers": [
+              "every month"
+            ],
+            "keywords": [
+              [
+                "month*"
+              ]
+            ]
+          },
+          {
+            "id": "travel",
+            "label": "How they travel",
+            "kind": "thing",
+            "answers": [
+              "by car"
+            ],
+            "keywords": [
+              [
+                "car",
+                "driv*"
+              ]
+            ]
+          },
+          {
+            "id": "do",
+            "label": "What they do there",
+            "kind": "idea",
+            "answers": [
+              "They have lunch together and talk. Sometimes they help in the garden."
+            ],
+            "keywords": [
+              [
+                "lunch",
+                "talk*",
+                "garden*"
+              ]
+            ]
+          },
+          {
+            "id": "stay",
+            "label": "How long they stay",
+            "kind": "datetime",
+            "answers": [
+              "the whole day"
+            ],
+            "keywords": [
+              [
+                "whole day",
+                "all day",
+                "one day",
+                "1 day",
+                "a day"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Emma",
+            "text": "Do you visit your relatives often?"
+          },
+          {
+            "speaker": "David",
+            "text": "Yes, we visit my grandparents every month."
+          },
+          {
+            "speaker": "Emma",
+            "text": "How do you usually go there?"
+          },
+          {
+            "speaker": "David",
+            "text": "We go by car. It takes about two hours."
+          },
+          {
+            "speaker": "Emma",
+            "text": "What do you do when you visit them?"
+          },
+          {
+            "speaker": "David",
+            "text": "We have lunch together and talk. Sometimes we help them in the garden."
+          },
+          {
+            "speaker": "Emma",
+            "text": "How long do you usually stay?"
+          },
+          {
+            "speaker": "David",
+            "text": "We usually stay for the whole day and come back in the evening."
+          },
+          {
+            "speaker": "Emma",
+            "text": "Do you enjoy visiting them?"
+          },
+          {
+            "speaker": "David",
+            "text": "Yes, very much. My grandparents are very kind."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Do you visit your relatives often?"
+          },
+          {
+            "id": "q2",
+            "text": "How do you usually go there?"
+          },
+          {
+            "id": "q3",
+            "text": "What do you do when you visit them?"
+          },
+          {
+            "id": "q4",
+            "text": "How long do you usually stay?"
+          },
+          {
+            "id": "q5",
+            "text": "Do you enjoy visiting them?"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "title": "A friend from work",
+        "audio": "Lesson6_Transcript2_Friend_from_Work_Foreign.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Friend’s name",
+            "kind": "spelling",
+            "answers": [
+              "Emma"
+            ]
+          },
+          {
+            "id": "how",
+            "label": "How they know each other",
+            "kind": "idea",
+            "answers": [
+              "They work together."
+            ],
+            "keywords": [
+              [
+                "work*",
+                "colleague*"
+              ]
+            ]
+          },
+          {
+            "id": "known",
+            "label": "How long they’ve known each other",
+            "kind": "datetime",
+            "answers": [
+              "three years"
+            ],
+            "keywords": [
+              [
+                "3",
+                "three"
+              ],
+              [
+                "year*"
+              ]
+            ]
+          },
+          {
+            "id": "do",
+            "label": "What they do after work",
+            "kind": "idea",
+            "answers": [
+              "They sometimes have dinner or go for a walk."
+            ],
+            "keywords": [
+              [
+                "dinner",
+                "walk*"
+              ]
+            ]
+          },
+          {
+            "id": "often",
+            "label": "How often they meet",
+            "kind": "datetime",
+            "answers": [
+              "once or twice a week"
+            ],
+            "keywords": [
+              [
+                "once",
+                "twice",
+                "1",
+                "2",
+                "one",
+                "two"
+              ],
+              [
+                "week*"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Interviewer",
+            "text": "Do you have any good friends at work?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "Yes, my best friend at work is Emma."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "How long have you known her?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "We’ve worked together for three years."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "What do you usually do together?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "After work we sometimes have dinner or go for a walk."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "How often do you meet outside work?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "We meet about once or twice a week."
+          },
+          {
+            "speaker": "Interviewer",
+            "text": "Do you get on well with her?"
+          },
+          {
+            "speaker": "Sarah",
+            "text": "Yes, we get on very well. We talk about everything."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Do you have any good friends at work?"
+          },
+          {
+            "id": "q2",
+            "text": "How long have you known her?"
+          },
+          {
+            "id": "q3",
+            "text": "What do you usually do together?"
+          },
+          {
+            "id": "q4",
+            "text": "How often do you meet outside work?"
+          },
+          {
+            "id": "q5",
+            "text": "Do you get on well with her?"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "title": "Cousins",
+        "audio": "Lesson6_Transcript3_Cousins_Foreign.mp3",
+        "form": [
+          {
+            "id": "number",
+            "label": "Number of cousins",
+            "kind": "number",
+            "answers": [
+              "6",
+              "six",
+              "six cousins",
+              "6 cousins"
+            ]
+          },
+          {
+            "id": "name",
+            "label": "Closest cousin",
+            "kind": "spelling",
+            "answers": [
+              "Lisa"
+            ]
+          },
+          {
+            "id": "live",
+            "label": "Where the cousin lives",
+            "kind": "thing",
+            "answers": [
+              "Sydney"
+            ]
+          },
+          {
+            "id": "do",
+            "label": "What they do together",
+            "kind": "idea",
+            "answers": [
+              "They go shopping, talk a lot and share photos."
+            ],
+            "keywords": [
+              [
+                "shop*",
+                "talk*",
+                "photo*"
+              ]
+            ]
+          },
+          {
+            "id": "often",
+            "label": "How often they see each other",
+            "kind": "datetime",
+            "answers": [
+              "two or three times a year"
+            ],
+            "keywords": [
+              [
+                "2",
+                "two",
+                "twice",
+                "3",
+                "three"
+              ],
+              [
+                "year"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Tom",
+            "text": "Do you have many cousins?"
+          },
+          {
+            "speaker": "Anna",
+            "text": "Yes, I have six cousins."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Who is your closest cousin?"
+          },
+          {
+            "speaker": "Anna",
+            "text": "My closest cousin is Lisa. We’re the same age."
+          },
+          {
+            "speaker": "Tom",
+            "text": "Where does she live?"
+          },
+          {
+            "speaker": "Anna",
+            "text": "She lives in Sydney."
+          },
+          {
+            "speaker": "Tom",
+            "text": "What do you do when you meet?"
+          },
+          {
+            "speaker": "Anna",
+            "text": "We go shopping and talk a lot. We also share photos on the phone."
+          },
+          {
+            "speaker": "Tom",
+            "text": "How often do you see her?"
+          },
+          {
+            "speaker": "Anna",
+            "text": "We see each other two or three times a year."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Do you have many cousins?"
+          },
+          {
+            "id": "q2",
+            "text": "Who is your closest cousin?"
+          },
+          {
+            "id": "q3",
+            "text": "Where does she live?"
+          },
+          {
+            "id": "q4",
+            "text": "What do you do when you meet?"
+          },
+          {
+            "id": "q5",
+            "text": "How often do you see her?"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "title": "Old school friends",
+        "audio": "Lesson6_Transcript4_Old_School_Friends_Foreign.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Friend’s name",
+            "kind": "spelling",
+            "answers": [
+              "Thao"
+            ]
+          },
+          {
+            "id": "known",
+            "label": "How long they’ve known each other",
+            "kind": "datetime",
+            "answers": [
+              "since secondary school"
+            ],
+            "keywords": [
+              [
+                "secondary",
+                "high school"
+              ]
+            ]
+          },
+          {
+            "id": "met",
+            "label": "Where they met",
+            "kind": "thing",
+            "answers": [
+              "in class"
+            ],
+            "keywords": [
+              [
+                "class*",
+                "school"
+              ]
+            ]
+          },
+          {
+            "id": "do",
+            "label": "What they do now",
+            "kind": "idea",
+            "answers": [
+              "They meet for coffee when her friend comes to London."
+            ],
+            "keywords": [
+              [
+                "coffee",
+                "message*"
+              ]
+            ]
+          },
+          {
+            "id": "often",
+            "label": "How often they contact",
+            "kind": "datetime",
+            "answers": [
+              "They message every week."
+            ],
+            "keywords": [
+              [
+                "week*"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Mark",
+            "text": "Are you still in contact with your old school friends?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "Yes, I’m still in contact with two of them."
+          },
+          {
+            "speaker": "Mark",
+            "text": "What’s the name of your closest old friend?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "Her name is Thao. We’ve known each other since secondary school."
+          },
+          {
+            "speaker": "Mark",
+            "text": "Where did you meet?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "We met in class. We sat next to each other."
+          },
+          {
+            "speaker": "Mark",
+            "text": "What do you do together now?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "We meet for coffee when she comes to London. We also message every week."
+          },
+          {
+            "speaker": "Mark",
+            "text": "Do you miss those school days?"
+          },
+          {
+            "speaker": "Maria",
+            "text": "Yes, sometimes. We had a lot of fun together."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Are you still in contact with your old school friends?"
+          },
+          {
+            "id": "q2",
+            "text": "What’s the name of your closest old friend?"
+          },
+          {
+            "id": "q3",
+            "text": "Where did you meet?"
+          },
+          {
+            "id": "q4",
+            "text": "What do you do together now?"
+          },
+          {
+            "id": "q5",
+            "text": "Do you miss those school days?"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "title": "Family weekend",
+        "audio": "Lesson6_Transcript5_Family_Weekend_Foreign.mp3",
+        "form": [
+          {
+            "id": "sat",
+            "label": "What they do on Saturday",
+            "kind": "idea",
+            "answers": [
+              "They clean the house in the morning."
+            ],
+            "keywords": [
+              [
+                "clean*",
+                "park",
+                "grandparent*"
+              ]
+            ]
+          },
+          {
+            "id": "sun",
+            "label": "What they do on Sunday",
+            "kind": "idea",
+            "answers": [
+              "They have a big lunch together."
+            ],
+            "keywords": [
+              [
+                "lunch",
+                "eat*"
+              ]
+            ]
+          },
+          {
+            "id": "cook",
+            "label": "Who cooks",
+            "kind": "person",
+            "answers": [
+              "his mother"
+            ],
+            "keywords": [
+              [
+                "mother",
+                "mum",
+                "mom"
+              ]
+            ]
+          },
+          {
+            "id": "go",
+            "label": "Where they go",
+            "kind": "thing",
+            "answers": [
+              "to the park or to his grandparents’ house"
+            ],
+            "keywords": [
+              [
+                "park",
+                "grandparent*"
+              ]
+            ]
+          },
+          {
+            "id": "feel",
+            "label": "How they feel",
+            "kind": "idea",
+            "answers": [
+              "He enjoys it. It’s relaxing."
+            ],
+            "keywords": [
+              [
+                "relax*",
+                "enjoy*",
+                "happy"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Friend",
+            "text": "What does your family usually do at the weekend?"
+          },
+          {
+            "speaker": "David",
+            "text": "On Saturday morning we clean the house together."
+          },
+          {
+            "speaker": "Friend",
+            "text": "And in the afternoon?"
+          },
+          {
+            "speaker": "David",
+            "text": "We often go to the park or visit my grandparents."
+          },
+          {
+            "speaker": "Friend",
+            "text": "What about Sunday?"
+          },
+          {
+            "speaker": "David",
+            "text": "On Sunday my mother cooks a big lunch and we all eat together."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Do you enjoy weekends with your family?"
+          },
+          {
+            "speaker": "David",
+            "text": "Yes, I do. It’s relaxing and we talk a lot."
+          },
+          {
+            "speaker": "Friend",
+            "text": "Do you sometimes go out with friends at the weekend?"
+          },
+          {
+            "speaker": "David",
+            "text": "Yes, sometimes on Saturday evening."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "What does your family usually do at the weekend?"
+          },
+          {
+            "id": "q2",
+            "text": "And in the afternoon?"
+          },
+          {
+            "id": "q3",
+            "text": "What about Sunday?"
+          },
+          {
+            "id": "q4",
+            "text": "Do you enjoy weekends with your family?"
+          },
+          {
+            "id": "q5",
+            "text": "Do you sometimes go out with friends at the weekend?"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "title": "Introducing a friend",
+        "audio": "Lesson6_Transcript6_Introducing_a_Friend_Foreign.mp3",
+        "form": [
+          {
+            "id": "name",
+            "label": "Friend’s name",
+            "kind": "spelling",
+            "answers": [
+              "Alex"
+            ]
+          },
+          {
+            "id": "how",
+            "label": "How they know each other",
+            "kind": "idea",
+            "answers": [
+              "They met at a language class."
+            ],
+            "keywords": [
+              [
+                "language",
+                "english"
+              ]
+            ]
+          },
+          {
+            "id": "job",
+            "label": "Friend’s job",
+            "kind": "person",
+            "answers": [
+              "a graphic designer"
+            ],
+            "keywords": [
+              [
+                "design*"
+              ]
+            ]
+          },
+          {
+            "id": "like",
+            "label": "Personality",
+            "kind": "idea",
+            "answers": [
+              "very helpful and funny"
+            ],
+            "keywords": [
+              [
+                "helpful",
+                "funny",
+                "good ideas"
+              ]
+            ]
+          },
+          {
+            "id": "why",
+            "label": "Why they are good friends",
+            "kind": "idea",
+            "answers": [
+              "They understand each other well and enjoy the same things."
+            ],
+            "keywords": [
+              [
+                "understand*",
+                "same things"
+              ]
+            ]
+          }
+        ],
+        "transcript": [
+          {
+            "speaker": "Host",
+            "text": "Who is this?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "This is my friend Alex. We’ve been friends for five years."
+          },
+          {
+            "speaker": "Host",
+            "text": "How did you meet?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "We met at a language class. We were studying English together."
+          },
+          {
+            "speaker": "Host",
+            "text": "What does he do?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "He’s a graphic designer. He works for an advertising company."
+          },
+          {
+            "speaker": "Host",
+            "text": "What’s he like?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "He’s very helpful and funny. He always has good ideas."
+          },
+          {
+            "speaker": "Host",
+            "text": "Why do you think you are good friends?"
+          },
+          {
+            "speaker": "Guest",
+            "text": "Because we understand each other well and we enjoy the same things."
+          }
+        ],
+        "dictation": [
+          {
+            "id": "q1",
+            "text": "Who is this?"
+          },
+          {
+            "id": "q2",
+            "text": "How did you meet?"
+          },
+          {
+            "id": "q3",
+            "text": "What does he do?"
+          },
+          {
+            "id": "q4",
+            "text": "What’s he like?"
+          },
+          {
+            "id": "q5",
+            "text": "Why do you think you are good friends?"
+          }
+        ]
+      }
+    ]
+  }
+}

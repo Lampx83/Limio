@@ -1,4 +1,5 @@
 import { Prisma, prisma } from "@feedbackme/db";
+import { listeningAudioKeys } from "../courses/listening/service";
 import { logAudit } from "./audit";
 import type { DbClient } from "./tokens";
 
@@ -144,6 +145,12 @@ export async function deleteUser(
         data: { audioKey: null, audioMeta: Prisma.DbNull, aiFeedback: Prisma.DbNull, aiFeedbackHash: null, aiFeedbackAt: null },
       });
     }
+    // A2 Listening Practice — hai phiếu tự đánh giá, bài làm và gợi ý chiến lược là hồ sơ học riêng tư: xoá hẳn, kèm bản ghi shadowing (khoá
+    // `practice-answers/<bài làm>/<tên>`) và bản sao lời gợi ý ở FeedbackDelivery.
+    const listening = await tx.listeningProgress.findMany({ where: { userId: targetUserId }, select: { work: true, advice: { select: { feedbackDeliveryId: true } } } });
+    for (const p of listening) removedFiles.push(...listeningAudioKeys(p.work));
+    await tx.feedbackDelivery.deleteMany({ where: { id: { in: listening.flatMap((p) => p.advice.flatMap((x) => (x.feedbackDeliveryId ? [x.feedbackDeliveryId] : []))) } } });
+    await tx.listeningProgress.deleteMany({ where: { userId: targetUserId } });
     // CENTER C4/C6 — mục tiêu học tập, nhận xét sau buổi (kể cả nháp) và tình trạng gửi email: nội dung chữ riêng tư về
     // học viên, không có giá trị thống kê sau khi ẩn danh nên xoá hẳn. Ghi chú của giáo viên trong điểm danh (C2) cũng
     // vậy; trạng thái có mặt/vắng được giữ lại ở dạng ẩn danh cho thống kê chuyên cần.

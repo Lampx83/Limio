@@ -113,6 +113,9 @@ interface HtmlBlockPayload {
   heightPx?: number;
 }
 
+/** Khối cần dữ liệu riêng của người xem: trang bài dựng sẵn và truyền qua `blocks`; không có thì không hiện gì. */
+const BLOCK_TYPES = new Set(["exam_practice", "exam_ref", "listening_lesson"]);
+
 export default function LessonContent({
   items,
   courseId,
@@ -168,14 +171,14 @@ export default function LessonContent({
     // Khung bài học Language (kiểu sách): các khối liền nhau hơn (câu yêu cầu và phiếu của nó là một cụm), không cách nhau cả một khoảng trắng.
     <div className={numberTranscripts ? "space-y-4" : "space-y-6"}>
       {items.map((item, idx) =>
-        (item.type === "exam_practice" || item.type === "exam_ref") && !blocks?.[item.id] ? null : (
+        BLOCK_TYPES.has(item.type) && !blocks?.[item.id] ? null : (
         <Fragment key={item.id}>
         {plan?.headAt.get(idx) && <HskSectionHead no={plan.headAt.get(idx)!.no} section={plan.headAt.get(idx)!.section} lang={hskLang} />}
         {/* data-item-id: mốc neo ổn định giữa cửa sổ điều khiển và màn chiếu.
             Không đánh theo thứ tự được — cửa sổ điều khiển có thêm các khối ghi
             chú giảng viên xen giữa, nên khối thứ 3 ở hai bên là hai thứ khác nhau. */}
         <div data-item-id={item.id} className={plan?.segs.has(idx) ? "hsk-aitem" : undefined}>
-          {item.type === "exam_practice" || item.type === "exam_ref" ? (
+          {BLOCK_TYPES.has(item.type) ? (
             blocks?.[item.id]
           ) : plan?.segs.has(idx) ? (
             // Bài HSK tác giả soạn: mỗi khối chữ tách theo tiêu đề mục (lib/hskAuthored.ts) để mục có số 01, 02… chung một dãy với phần còn lại của bài.

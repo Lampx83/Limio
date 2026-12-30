@@ -17,3 +17,4 @@ export * from "./goals";
 export * from "./space";
 export * from "./plans";
 export * from "./oralExtension";
+export * from "./listening";

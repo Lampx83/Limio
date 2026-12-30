@@ -19,6 +19,7 @@ import {
   LanguageTemplateError,
   LearningError,
   LessonDeckError,
+  ListeningError,
   MisconceptionError,
   NoteError,
   OrderRefundError,
@@ -92,6 +93,10 @@ export function mapKnownError(err: unknown): NextResponse | null {
         : err.code === "meeting_cancelled" || err.code === "attendance_not_open" || err.code === "attendance_closed"
           ? 409
           : 400;
+    return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
+  }
+  if (err instanceof ListeningError) {
+    const status = err.code === "not_found" ? 404 : err.code === "forbidden" ? 403 : err.code === "validation_failed" ? 400 : 409;
     return NextResponse.json(err.details ? { error: err.code, details: err.details } : { error: err.code }, { status });
   }
   if (err instanceof LessonDeckError) {

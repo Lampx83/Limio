@@ -134,7 +134,8 @@ export default async function LessonPrintPage(
     userId && await getActiveRole(session?.user?.roles ?? []) !== "learner" ? await canEditCourse(userId, course.id) : false;
   const withNotes = canEdit && searchParams?.gv === "1";
   const printItems = lesson.contentItems.filter(
-    (c) => c.type !== "teacher_note" || withNotes,
+    // Bài nghe có đáp án và lời thoại trong payload: không bao giờ vào bản in.
+    (c) => c.type !== "listening_lesson" && (c.type !== "teacher_note" || withNotes),
   );
 
   const printedAt = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "vi-VN", {

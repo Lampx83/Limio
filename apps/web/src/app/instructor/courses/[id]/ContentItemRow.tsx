@@ -79,6 +79,8 @@ function summarize(type: string, payload: unknown): string {
       return String(p.title ?? "Bài luyện");
     case "exam_ref":
       return String(p.title ?? "Đề thi");
+    case "listening_lesson":
+      return `Bài nghe ba giai đoạn: ${String(p.topic ?? "")} (${Array.isArray(p.dialogues) ? p.dialogues.length : 0} hội thoại)`;
     case "scorm":
       return `${String(p.title ?? "SCORM")} — packageId=${String(p.packageId ?? "")}`;
     case "lti":
@@ -108,6 +110,7 @@ export const ICON: Record<string, typeof Video> = {
   dialogue: MessagesSquare,
   exam_practice: ClipboardCheck,
   exam_ref: ClipboardList,
+  listening_lesson: Headphones,
 };
 
 // Mỗi loại content 1 màu riêng để quét mắt nhanh giữa danh sách nhiều loại
@@ -131,6 +134,7 @@ export const TYPE_COLOR: Record<string, string> = {
   dialogue: "bg-green-100 text-green-700",
   exam_practice: "bg-stone-200 text-stone-800",
   exam_ref: "bg-lime-100 text-lime-800",
+  listening_lesson: "bg-sky-100 text-sky-800",
 };
 export const DEFAULT_TYPE_COLOR = "bg-slate-100 text-slate-700";
 
@@ -354,16 +358,19 @@ export default function ContentItemRow({
             <ExternalLink className="h-3 w-3" aria-hidden />
           </Link>
         )}
-        <button
-          type="button"
-          onClick={() => setEditing(true)}
-          disabled={busy}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-faint transition-colors hover:bg-brand-soft hover:text-brand-600 disabled:opacity-50"
-          title="Sửa content"
-          aria-label="Sửa"
-        >
-          <Pencil className="h-4 w-4" />
-        </button>
+        {/* Bài nghe ba giai đoạn nhập bằng tệp, chưa có trình soạn. */}
+        {item.type !== "listening_lesson" && (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            disabled={busy}
+            className="flex h-8 w-8 items-center justify-center rounded-md text-faint transition-colors hover:bg-brand-soft hover:text-brand-600 disabled:opacity-50"
+            title="Sửa content"
+            aria-label="Sửa"
+          >
+            <Pencil className="h-4 w-4" />
+          </button>
+        )}
         <button
           type="button"
           onClick={remove}
