@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitLessonSections, practiceTabLabel, arrangeTabs, mergeTabsByLabel, passageDisplayTitle, dropRepeatedBannerTitle, markLabelBold, dropExerciseBanner, type SectionItem } from "./lessonSections";
+import { interleavePractices, splitLessonSections, practiceTabLabel, arrangeTabs, mergeTabsByLabel, passageDisplayTitle, dropRepeatedBannerTitle, markLabelBold, dropExerciseBanner, type SectionItem } from "./lessonSections";
 
 /** docs/tieu-chi/limio-language-y-kien-hoc-vien-giao-dien.md — AC5, AC6. HTML mẫu giống hệt bộ nhập khoá Speakout tạo ra. */
 const NUM = (n: string) => `<span style="color:rgb(229,0,92);font-size:1.6em;font-weight:700;line-height:1;margin-right:.3rem">${n}</span>`;
@@ -428,5 +428,43 @@ describe("splitLessonSections — banner phần của sách (FUNCTION, LEARN TO)
     const r = splitLessonSections([top, practice("p1", "A"), mid, practice("p2", "B")], ids("p1", "p2"));
     expect(r.theory.map((i) => i.id)).toEqual([top.id, mid.id]);
     expect(r.tabs.every((t) => !t.intro)).toBe(true);
+  });
+});
+
+/** docs/tieu-chi/limio-language-bai-luyen-xen-ke.md */
+describe("interleavePractices — bài luyện nằm ngay tại mốc trong bài", () => {
+  const mark = (k: number, tail = "") => `<p style="margin:.7rem 0">👉 <strong>Exercise ${k}</strong>${tail}</p>`;
+  const h = (t: string) => `<h2><span>${t}</span></h2>`;
+  const p1 = practice("p1", "Nhớ lại");
+  const p2 = practice("p2", "Nghe hiểu");
+
+  it("cắt khối chữ tại mốc, bỏ dòng mốc và đặt đúng bài luyện vào đó", () => {
+    const a = rich(h("Nhớ lại") + mark(1) + h("Từ mới") + "<p>Nghe.</p>");
+    const audio: SectionItem = { id: "au1", type: "audio", payload: {} };
+    const b = rich(h("Nghe") + mark(2) + h("Mẫu câu"));
+    const r = interleavePractices([a, audio, b, p1, p2], ids("p1", "p2"))!;
+    expect(r.items.map((x) => x.id)).toEqual([a.id, "p1", `${a.id}~1`, "au1", b.id, "p2", `${b.id}~1`]);
+    expect(r.items.filter((x) => x.type === "richtext").map(html).join("")).toBe(h("Nhớ lại") + h("Từ mới") + "<p>Nghe.</p>" + h("Nghe") + h("Mẫu câu"));
+    expect(r.numberOf.get("p2")).toBe(2);
+  });
+
+  it("mốc có lời dẫn thì giữ lời dẫn, bài luyện nằm ngay sau", () => {
+    const a = rich(mark(1, " để luyện trước khi thi nói.") + "<p>Hết.</p>");
+    const r = interleavePractices([a, p1], ids("p1"))!;
+    expect(r.items.map((x) => x.id)).toEqual([a.id, "p1", `${a.id}~1`]);
+    expect(html(r.items[0]!)).toContain("để luyện trước khi thi nói");
+  });
+
+  it("bài luyện không có mốc xếp cuối; mốc trỏ bài không hiện hoặc lặp lại thì giữ nguyên chữ", () => {
+    const a = rich(mark(1) + mark(1) + mark(3) + mark(9));
+    const p3 = practice("p3", "Ẩn");
+    const r = interleavePractices([a, p1, p2, p3], ids("p1", "p2"))!;
+    expect(r.items.map((x) => x.id)).toEqual(["p1", a.id, "p2"]);
+    expect(html(r.items[1]!)).toBe(mark(1) + mark(3) + mark(9));
+  });
+
+  it("bài không có mốc (Speakout, HSK) hoặc người xem không thấy bài luyện: trả null, giữ bố cục cũ", () => {
+    expect(interleavePractices([rich("<p>Do Exercise 1 on page 8.</p>"), p1], ids("p1"))).toBeNull();
+    expect(interleavePractices([rich(mark(1)), p1], ids())).toBeNull();
   });
 });

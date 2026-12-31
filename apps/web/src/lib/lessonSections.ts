@@ -420,3 +420,51 @@ export function splitLessonSections<T extends SectionItem>(
   });
   return { theory, tabs: arrangeTabs([...tabs, ...stmtTabs]) };
 }
+
+// Mốc đặt bài luyện trong thân bài: đoạn "👉 Exercise 3" (số là thứ tự khối Bài luyện trong bài). Có chữ đi sau thì đoạn được giữ lại làm lời dẫn.
+const PRACTICE_MARK = /^<p\b[^>]*>\s*👉\s*<strong>\s*Exercise\s+(\d+)\s*<\/strong>([\s\S]*)<\/p>\s*$/i;
+
+/**
+ * Xếp xen kẽ lý thuyết và bài luyện (docs/tieu-chi/limio-language-bai-luyen-xen-ke.md): khối chữ có mốc "👉 Exercise n" được cắt tại mốc và Bài luyện thứ n
+ * nằm đúng chỗ đó. Bài luyện không có mốc xếp cuối, theo thứ tự cũ. Trả null khi bài không có mốc nào khớp: trang giữ bố cục tab ở cuối bài.
+ */
+export function interleavePractices<T extends SectionItem>(items: readonly T[], practiceIds: ReadonlySet<string>): { items: T[]; numberOf: Map<string, number> } | null {
+  const practices = items.filter((it) => it.type === "exam_practice");
+  const numberOf = new Map(practices.map((p, i) => [p.id, i + 1]));
+  const placed = new Set<string>();
+  const out: T[] = [];
+  for (const it of items) {
+    if (it.type === "exam_practice") continue;
+    const html = it.type === "richtext" ? htmlOf(it) : null;
+    const nodes = html && html.includes("👉") ? topLevelNodes(html) : null;
+    if (!nodes) {
+      out.push(it);
+      continue;
+    }
+    let buf: string[] = [];
+    let part = 0;
+    const flush = () => {
+      if (buf.join("").trim()) {
+        // Mảnh đầu giữ nguyên id của khối để các neo sẵn có (màn chiếu, ghi chú) không đổi.
+        out.push({ ...it, id: part === 0 ? it.id : `${it.id}~${part}`, payload: { ...(it.payload as object), html: buf.join("") } });
+        part++;
+      }
+      buf = [];
+    };
+    for (const node of nodes) {
+      const m = PRACTICE_MARK.exec(node);
+      const p = m ? practices[Number(m[1]) - 1] : undefined;
+      if (!m || !p || !practiceIds.has(p.id) || placed.has(p.id)) {
+        buf.push(node);
+        continue;
+      }
+      if (m[2]!.replace(/<[^>]+>/g, "").trim()) buf.push(node);
+      flush();
+      out.push(p);
+      placed.add(p.id);
+    }
+    flush();
+  }
+  if (placed.size === 0) return null;
+  return { items: [...out, ...practices.filter((p) => practiceIds.has(p.id) && !placed.has(p.id))], numberOf };
+}

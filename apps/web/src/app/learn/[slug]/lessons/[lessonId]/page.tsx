@@ -62,6 +62,7 @@ import { courseHasPinyin } from "@/lib/readerPrefs";
 import PassageView from "@/components/exam/PassageView";
 import PracticeBlockNotice from "@/components/language/PracticeBlockNotice";
 import LessonContent from "@/components/LessonContent";
+import InlinePractice, { InlinePracticeProgress } from "@/components/lesson/InlinePractice";
 import HanFontLoader from "@/components/HanFontLoader";
 import HskHero from "@/components/lesson/HskHero";
 import HskSectionHead from "@/components/lesson/HskSectionHead";
@@ -76,7 +77,7 @@ import LessonRichText from "@/components/lesson/LessonRichText";
 import LessonHashJump from "@/components/lesson/LessonHashJump";
 import FabScrollHide from "@/components/lesson/FabScrollHide";
 import TheoryCard from "@/components/lesson/TheoryCard";
-import { arrangeTabs, dropExerciseBanner, dropRepeatedBannerTitle, exerciseLabels, markLabelBold, mergeTabsByLabel, splitLessonSections } from "@/lib/lessonSections";
+import { arrangeTabs, dropExerciseBanner, dropRepeatedBannerTitle, exerciseLabels, interleavePractices, markLabelBold, mergeTabsByLabel, splitLessonSections } from "@/lib/lessonSections";
 import { splitEmbedByExercise, splitEmbedByPassage } from "@/lib/practiceExerciseSplit";
 import { mergePracticeMeta, practiceTabMeta, titleFromInstruction } from "@/lib/practiceTabMeta";
 import { dedupeHoisted, hoistReadingPassages, type HoistedPassage } from "@/lib/practiceHoist";
@@ -979,12 +980,20 @@ export default async function LessonPage(
   // Bài ngoại ngữ trong khung: lý thuyết ở trên, mỗi khối Bài luyện một tab (docs/tieu-chi/limio-language-y-kien-hoc-vien-giao-dien.md AC5–AC6).
   // Chỉ khi người xem thật sự thấy khối bài luyện, và không ở màn "Từ vựng".
   const practiceIds = new Set(Object.keys(practiceBlocks));
+  // Thân bài có mốc "👉 Exercise n": bài luyện nằm ngay tại mốc, xen với từ mới, hội thoại (docs/tieu-chi/limio-language-bai-luyen-xen-ke.md).
+  const inline = languageSkin && lessonFrame && !hskDecor && lessonView === "lesson" ? interleavePractices(shownItems, practiceIds) : null;
+  if (inline) {
+    for (const [id, n] of inline.numberOf) {
+      const info = practiceEmbeds.get(id);
+      if (practiceBlocks[id]) practiceBlocks[id] = <InlinePractice n={n} title={info?.title}>{practiceBlocks[id]}</InlinePractice>;
+    }
+  }
   // Bài HSK: các mục đứng SAU khối Bài luyện cuối (tự đánh giá, tổng kết) hiện sau thanh Luyện tập chứ không chen vào lý thuyết.
   const lastPracticeAt = hskDecor ? shownItems.map((it) => practiceIds.has(it.id)).lastIndexOf(true) : -1;
   const hskTailItems = lastPracticeAt >= 0 ? shownItems.slice(lastPracticeAt + 1) : [];
   const sectionSource = lastPracticeAt >= 0 ? shownItems.slice(0, lastPracticeAt + 1) : shownItems;
   const sections =
-    languageSkin && lessonFrame && practiceIds.size > 0 && lessonView === "lesson" ? splitLessonSections(
+    !inline && languageSkin && lessonFrame && practiceIds.size > 0 && lessonView === "lesson" ? splitLessonSections(
           sectionSource,
           practiceIds,
           new Map([...practiceEmbeds].map(([id, v]) => [id, v.embed.passages.map((x) => x.title)])),
@@ -1507,7 +1516,7 @@ export default async function LessonPage(
         ) : (
           <>
           <LessonContent
-          items={sections ? sections.theory : shownItems}
+          items={inline ? inline.items : sections ? sections.theory : shownItems}
           readAloud={practiceForLearner && (lesson.module.course.language ?? "").startsWith("en")}
           english={(lesson.module.course.language ?? "").startsWith("en")}
           courseId={lesson.module.course.id}
@@ -1529,6 +1538,7 @@ export default async function LessonPage(
           )}
           </>
         )}
+        {inline && <InlinePracticeProgress metas={[...practiceEmbeds.values()].map((v) => practiceTabMeta(v.embed, false, v.title))} />}
         {practiceTabItems.length > 0 && (
           <>
             {hskDecor && <HskSectionHead no={planHskSections(sections ? sections.theory : shownItems).count + 1} section={HSK_SECTIONS.practice} tone="pink" lang={hskLang} />}
