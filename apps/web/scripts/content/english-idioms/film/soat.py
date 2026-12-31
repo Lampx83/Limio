@@ -531,16 +531,19 @@ def extra_in_clip(key, path, d=None):
     drawn = look_counts(_jpeg(frame)) if os.path.exists(frame) else {}
     d = d or duration(path)
     count = lambda f: look_counts(_jpeg(path, round(d * f, 2)))
-    seen = {f: count(f) for f in EXTRA_AT}
+    seen, opening = {f: count(f) for f in EXTRA_AT}, {}
     for field, name in (("people", "người"), ("animals", "con vật")):
         top = max([limit[field][1]] + [n for n in [drawn.get(field)] if isinstance(n, int)]) + (animals_in_action(source) if field == "animals" else 0)
         too_many = lambda: {f: look[field] for f, look in seen.items() if isinstance(look.get(field), int) and look[field] > top}
         if len(too_many()) == 1:
             at = next(iter(too_many()))
             seen.update({f: count(f) for f in (round(at - EXTRA_NEAR, 2), round(at + EXTRA_NEAR, 2))})
+        if len(too_many()) >= 2:                            # khung đầu của clip chính là ảnh nguồn: ai có sẵn ở đó thì không phải mọc thêm
+            opening = opening or look_counts(_jpeg(path, 0))
+            if isinstance(opening.get(field), int): top = max(top, opening[field])
         over = list(too_many().values())
         if len(over) >= 2: return f"{GROWN}: {max(over)} {name}, đúng ra {top}"
-    script, crowd = limit["people"][1], drawn.get("people")
+    script, crowd = limit["people"][1], max([n for n in (drawn.get("people"), opening.get("people")) if isinstance(n, int)], default=None)
     if isinstance(crowd, int) and crowd > script and (n := strangers(path, d, script)): return f"{GROWN}: {n} người đứng phía trước, đúng ra {script}"
     return None
 

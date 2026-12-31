@@ -253,11 +253,11 @@ class GrowsPeopleInClip(unittest.TestCase):
     """27/12/2026: 19 trong 149 clip mọc thêm người hay con vật lúc quay, máy soát không đếm nên cho đạt."""
     KEY = "bai502a-c1"
 
-    def problems(self, clip, frame={"people": 2, "animals": 0}, limit=soat._e(2)):
+    def problems(self, clip, frame={"people": 2, "animals": 0}, limit=soat._e(2), opening=None):
         kept = soat._jpeg, soat.look_counts, soat.duration, soat.expected, soat.os.path.exists, soat.EXPECT
         clip = iter(clip)
         soat._jpeg = lambda path, at=None, crop=False: at
-        soat.look_counts = lambda at, tries=3: dict(frame) if at is None else dict(zip(("people", "animals"), next(clip)))
+        soat.look_counts = lambda at, tries=3: dict(frame) if at is None else dict(opening or frame) if at == 0 else dict(zip(("people", "animals"), next(clip)))
         soat.duration, soat.expected, soat.os.path.exists = lambda path: 8.0, lambda key: limit, lambda path: True
         soat.EXPECT = {soat.source_of(self.KEY): limit}
         try:
@@ -284,6 +284,16 @@ class GrowsPeopleInClip(unittest.TestCase):
     def test_people_already_in_the_approved_picture_are_not_blamed_on_the_clip(self):
         # bai636a-P, bai638b-P: người duyệt đã nhận khung nhiều hơn kịch bản một người, quay lại clip không bớt được
         self.assertFalse(self.problems([(3, 0)] * 4, {"people": 3, "animals": 0}))
+
+    def test_a_background_person_the_picture_count_missed_is_not_blamed_on_the_clip(self):
+        # bai653a-c4 (31/12/2026): người bán bánh ở nền có sẵn trong ảnh, đếm trên ảnh ra 2, trên clip ra 3; quay lại bao nhiêu lần cũng trượt
+        self.assertFalse(self.problems([(3, 0)] * 4, opening={"people": 3, "animals": 0}))
+
+    def test_someone_who_grows_in_after_a_crowded_first_frame_still_fails(self):
+        self.assertTrue(self.problems([(3, 0), (4, 0), (4, 0), (4, 0)], opening={"people": 3, "animals": 0}))
+
+    def test_an_unreadable_first_frame_does_not_excuse_the_clip(self):
+        self.assertTrue(self.problems([(3, 0)] * 4, opening={"people": None, "animals": None}))
 
     def test_an_unreadable_answer_is_not_a_fault(self):
         self.assertFalse(self.problems([(None, None)] * 4))
