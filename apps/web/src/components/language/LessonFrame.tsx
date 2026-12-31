@@ -1,3 +1,5 @@
+import { WeekIcon } from "@/components/course/WorkshopSkin";
+import { courseSkin } from "@/lib/courseSkin";
 import Link from "next/link";
 import FeedbackInlineButton from "@/components/FeedbackInlineButton";
 import { Check, Lock } from "lucide-react";
@@ -126,7 +128,14 @@ function RailBody({ slug, frame, hasExams, levelLabel, preview, coverUrl, lang, 
     <div>
       <RailCourseHeader slug={slug} coverUrl={coverUrl} preview={preview} lang={lang} />
       <div className="mt-4 text-xs font-bold uppercase tracking-wider text-brand-700">{levelLabel}</div>
-      <div className="text-h4 mt-0.5">{frame.unitTitle}</div>
+      {courseSkin(slug) ? (
+        <div className="mt-1 flex items-start gap-2">
+          <WeekIcon title={frame.unitTitle} />
+          <div className="text-h4 min-w-0">{frame.unitTitle}</div>
+        </div>
+      ) : (
+        <div className="text-h4 mt-0.5">{frame.unitTitle}</div>
+      )}
       <div
         className="mt-2 h-1.5 overflow-hidden rounded-full bg-[rgb(var(--surface-muted))]"
         role="progressbar"

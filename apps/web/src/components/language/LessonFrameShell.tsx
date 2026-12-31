@@ -2,6 +2,7 @@
 
 import Collapse from "@/components/ui/Collapse";
 import { accentVar } from "@/lib/courseAccent";
+import { courseSkin } from "@/lib/courseSkin";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Sparkles, X } from "lucide-react";
 import AiTutorPanel from "@/components/AiTutorPanel";
@@ -193,6 +194,8 @@ export default function LessonFrameShell({
       data-rd-translation={reader.prefs.translation}
       // Dấu hiệu cho CSS: trong khung, nút nổi "Về trang chủ học viên" (góc dưới trái) bị rail che/đè chữ nên ẩn từ `lg` (globals.css).
       data-lesson-frame=""
+      // Khoá có giao diện riêng (lib/courseSkin.ts); CSS nạp qua WeekIcon ở LessonFrame.
+      data-course-skin={(slug && courseSkin(slug)) || undefined}
       // Khoá có màu bộ sách: biến --brand của khung (thanh bài, nút, đường kẻ) đổi theo; CSS `[data-lesson-accent]` (globals.css) đổi các lớp brand cố định.
       data-lesson-accent={accentVar(accent) ? "" : undefined}
       style={accentVar(accent) ? ({ ["--brand" as string]: accentVar(accent) } as React.CSSProperties) : undefined}

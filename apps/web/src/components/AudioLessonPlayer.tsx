@@ -159,6 +159,7 @@ export default function AudioLessonPlayer({
       />
 
       <div
+        data-audio-bar=""
         className={`flex items-center gap-2.5 rounded-full bg-[rgb(var(--surface))] py-1.5 pl-1.5 pr-3 ${
           compact ? "min-w-[16rem] flex-1" : "w-full"
         } border border-token`}

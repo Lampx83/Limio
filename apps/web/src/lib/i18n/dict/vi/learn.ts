@@ -140,6 +140,8 @@ export const viLearn = {
   "learn.home.yourPathHint": "Gợi ý dựa trên kết quả làm bài của bạn. Bạn vẫn có thể học bất kỳ bài nào.",
   "learn.home.content": "Nội dung khoá học",
   "learn.home.lessonsCompleted": "bài đã hoàn thành",
+  "learn.home.gaugeWeek": "Tuần {n}",
+  "learn.home.gaugeLessons": "{done}/{total} bài đã xong",
   "learn.tools.title": "Công cụ học",
   "learn.tools.flashcards": "Thẻ lật từ vựng",
   "learn.find.label": "Tra từ",

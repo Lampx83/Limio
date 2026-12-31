@@ -51,6 +51,8 @@ import MockExamCard from "@/components/exam/MockExamCard";
 import PlacementCard from "@/components/exam/PlacementCard";
 import PaymentProcessingNotice from "@/components/PaymentProcessingNotice";
 import LearningPathList from "@/components/LearningPathList";
+import { WeekGauge, WeekIcon } from "@/components/course/WorkshopSkin";
+import { courseSkin, weekGauge } from "@/lib/courseSkin";
 import { CourseBookLine, CourseFlipbookLink, CourseHeroCover } from "@/components/course/CourseHeroBook";
 import CourseTeamPanel, { type CourseTeamState } from "@/components/course/CourseTeamPanel";
 import CourseTools from "@/components/course/CourseTools";
@@ -83,26 +85,34 @@ export default async function LearnCoursePage(
   });
   if (!course) notFound();
 
+  // Khoá có giao diện riêng (docs/tieu-chi/giao-dien-khoa-xuong-o-to.md): đồng hồ tiến độ thay ảnh bìa trong dải đầu trang.
+  const skin = courseSkin(params.slug);
+  const gaugeFor = (completed: ReadonlySet<string>, lessonId: string | null, className: string) => {
+    const g = skin ? weekGauge(course.modules, completed, lessonId) : null;
+    return g && <WeekGauge data={g} weekLabel={t("learn.home.gaugeWeek", { n: g.week })} lessonsLabel={t("learn.home.gaugeLessons", { done: g.done, total: g.total })} className={className} />;
+  };
+
   // Giảng viên xem thử trang khoá như học viên thấy (?preview=1): chỉ người dạy
   // khoá, không cần ghi danh, và không đụng dữ liệu học tập của ai (XP, chuỗi
   // ngày, bảng xếp hạng đều gắn với một học viên cụ thể nên bỏ hẳn).
   if (searchParams?.preview === "1" && (await canEditCourse(session.user.id, course.id))) {
     const previewVideos = await loadCourseLessonVideos(course.id);
     return (
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 lg:px-6">
+      <main data-course-skin={skin ?? undefined} data-lesson-accent={skin ? "" : undefined} className="mx-auto w-full max-w-6xl px-4 py-6 lg:px-6">
         <Link
           href={`/instructor/courses/${course.id}?tab=content`}
           className="link inline-flex items-center gap-1 text-sm"
         >
           {t("learn.home.backToEditor")}
         </Link>
-        <header className="relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-6 text-white shadow-card-hover sm:p-8">
+        <header className="ws-hero relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-6 text-white shadow-card-hover sm:p-8">
           <div className="absolute inset-0 bg-hero-grid opacity-20" style={{ backgroundSize: "20px 20px" }} aria-hidden />
           <div className="relative">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium backdrop-blur">
               {courseMetaLine(course.level, course.language, lang)}
             </span>
             <h1 className="mt-3 h-display text-3xl font-bold sm:text-4xl">{course.title}</h1>
+            {gaugeFor(new Set(), null, "mx-auto mt-5 max-w-[17rem] sm:mx-0")}
           </div>
         </header>
         <section className="mt-8">
@@ -257,12 +267,12 @@ export default async function LearnCoursePage(
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 lg:px-6 pb-28 lg:pb-10">
+    <main data-course-skin={skin ?? undefined} data-lesson-accent={skin ? "" : undefined} className="mx-auto max-w-6xl px-4 py-6 lg:px-6 pb-28 lg:pb-10">
       {/* Breadcrumb */}
       <SmartBackLink fallbackHref="/me/dashboard" />
 
       {/* Hero header */}
-      <header className="relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-4 text-white shadow-card-hover sm:p-8">
+      <header className="ws-hero relative mt-4 overflow-hidden rounded-2xl bg-brand-gradient p-4 text-white shadow-card-hover sm:p-8">
         <div className="absolute inset-0 bg-hero-grid opacity-20" style={{ backgroundSize: "20px 20px" }} aria-hidden />
         {/* Ảnh bìa (nếu có) ở cột phải, từ lg (1024 px) trở lên: dưới đó hai ô tiến độ/XP cần cả bề ngang, thêm cột ảnh làm chúng bị ép hẹp. Phần bên trái giữ nguyên như trước. */}
         <div className="relative lg:flex lg:items-center lg:gap-8">
@@ -368,7 +378,7 @@ export default async function LearnCoursePage(
             )}
           </div>
         </div>
-        <CourseHeroCover url={course.coverUrl} />
+        {gaugeFor(completedSet, continuePick?.id ?? null, "mx-auto mt-5 max-w-[15rem] shrink-0 lg:mx-0 lg:mt-0 lg:w-72 lg:max-w-none") ?? <CourseHeroCover url={course.coverUrl} />}
         </div>
       </header>
 
@@ -377,7 +387,7 @@ export default async function LearnCoursePage(
 
       {/* Content grid */}
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           {placement && <PlacementCard slug={params.slug} placement={placement} completed={completedSet} lang={lang} />}
 
           {/* B4 — lộ trình cá nhân hoá */}
@@ -732,6 +742,7 @@ function ModuleList({
                             aria-hidden
                             className="mt-1 h-4 w-4 shrink-0 text-faint transition-transform group-open:rotate-90"
                           />
+                          {courseSkin(slug) && <WeekIcon title={m.title} className="mr-1.5 -mt-0.5 h-7 w-7" />}
                           <span className="min-w-0">
                             {prefix && <span className="mr-2 text-faint">{prefix}</span>}
                             {m.title}
@@ -865,7 +876,7 @@ function ProgressTile({
 }) {
   void tone;
   return (
-    <div className="rounded-xl bg-white/15 p-3 backdrop-blur">
+    <div className="ws-bar rounded-xl bg-white/15 p-3 backdrop-blur">
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide opacity-80">
           {label}

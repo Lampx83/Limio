@@ -143,6 +143,8 @@ export const enLearn: PartialDict<typeof viLearn> = {
   "learn.home.yourPathHint": "Suggestions based on your results. You can still study any lesson you like.",
   "learn.home.content": "Course content",
   "learn.home.lessonsCompleted": "lessons completed",
+  "learn.home.gaugeWeek": "Week {n}",
+  "learn.home.gaugeLessons": "{done}/{total} lessons done",
   "learn.tools.title": "Study tools",
   "learn.tools.flashcards": "Vocabulary flashcards",
   "learn.find.label": "Look up a word",

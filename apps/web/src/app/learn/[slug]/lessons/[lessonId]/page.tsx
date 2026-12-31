@@ -1303,7 +1303,7 @@ export default async function LessonPage(
         hơn là thả nổi ở mép trên trang. Thanh tiến độ khoá khép panel lại.
       */}
       {!titleInTheory && (
-      <header className={hskDecor ? "mt-2" : `rounded-2xl border border-token bg-[rgb(var(--surface))] shadow-card ${lessonFrame ? "mt-2 p-3 sm:p-4" : "mt-3 p-4 sm:p-5"}`}>
+      <header className={hskDecor ? "mt-2" : `ws-lesson-title rounded-2xl border border-token bg-[rgb(var(--surface))] shadow-card ${lessonFrame ? "mt-2 p-3 sm:p-4" : "mt-3 p-4 sm:p-5"}`}>
         {hskDecor && lessonFrame ? (
           <HskHero
             unit={lessonFrame.unitTitle}

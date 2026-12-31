@@ -1,0 +1,149 @@
+/* Giao diện "xưởng ô tô" (docs/tieu-chi/giao-dien-khoa-xuong-o-to.md): than chì, cam bảo hộ, xanh sơn xe. Mọi rule nằm dưới [data-course-skin="workshop"]. */
+[data-course-skin="workshop"] {
+  --brand: 194 80 10;
+  --brand-soft: 253 238 226;
+  --ws-coal: #23292f;
+  --ws-orange: #ff7a1a;
+}
+.dark [data-course-skin="workshop"] {
+  --brand: 246 140 66;
+  --brand-soft: 58 36 20;
+}
+/* Khung bài đặt --brand bằng style nên nền tối phải ghi đè, không thì cam đậm chìm vào nền. */
+.dark [data-course-skin="workshop"][data-lesson-frame] {
+  --brand: 246 140 66 !important;
+}
+
+/* Dải đầu trang khoá và các nút nền chuyển màu */
+[data-course-skin="workshop"] .bg-brand-gradient {
+  background: var(--ws-coal);
+}
+[data-course-skin="workshop"] .bg-hero-grid {
+  display: none;
+}
+[data-course-skin="workshop"] .ws-hero a.bg-white {
+  background: var(--ws-orange);
+  color: #1b1f23;
+}
+.dark [data-course-skin="workshop"] .ws-hero a.bg-white,
+.dark [data-course-skin="workshop"] .btn-primary,
+.dark [data-course-skin="workshop"] .bg-brand-600 {
+  color: #1b1f23;
+}
+[data-course-skin="workshop"] .ws-hero .bg-accent-500\/95 {
+  background: rgb(255 255 255 / 0.15);
+}
+[data-course-skin="workshop"] .ws-hero .bg-accent-300,
+[data-course-skin="workshop"] .ws-hero .ws-bar .bg-white {
+  background: var(--ws-orange);
+}
+
+/* Lớp xanh chanh cố định còn lại của trang khoá và khung bài */
+[data-course-skin="workshop"] :is(.from-brand-500, .bg-gradient-to-r.from-brand-500) {
+  background-image: none;
+  background-color: rgb(var(--brand));
+}
+[data-course-skin="workshop"] :is(.bg-brand-100, .bg-brand-soft) {
+  background-color: rgb(var(--brand-soft));
+}
+[data-course-skin="workshop"] :is(.hover\:bg-brand-100, .hover\:bg-brand-200, .hover\:bg-brand-soft):hover {
+  background-color: rgb(var(--brand) / 0.18);
+}
+[data-course-skin="workshop"] .hover\:bg-brand-700:hover {
+  background-color: rgb(var(--brand));
+  filter: brightness(0.92);
+}
+[data-course-skin="workshop"] :is(.text-brand-600, .group:hover .group-hover\:text-brand-600) {
+  color: rgb(var(--brand));
+}
+[data-course-skin="workshop"] :is(.border-brand-200, .border-brand-300) {
+  border-color: rgb(var(--brand) / 0.35);
+}
+[data-course-skin="workshop"] .ring-brand-300 {
+  --tw-ring-color: rgb(var(--brand) / 0.45);
+}
+[data-course-skin="workshop"] .ws-icon {
+  color: rgb(var(--brand));
+}
+
+/* Ô tên bài */
+[data-course-skin="workshop"] .ws-lesson-title {
+  background: #e6eef7;
+  border-color: #c9d9ea;
+}
+.dark [data-course-skin="workshop"] .ws-lesson-title {
+  background: #22303f;
+  border-color: #34485c;
+}
+
+/* Thanh nghe */
+[data-course-skin="workshop"] [data-audio-bar] {
+  background: var(--ws-coal);
+  border-color: var(--ws-coal);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.65rem;
+  --text-muted: 213 219 224;
+}
+.dark [data-course-skin="workshop"] [data-audio-bar] {
+  border-color: #46515b;
+}
+[data-course-skin="workshop"] [data-audio-bar] .bg-brand-600 {
+  background: var(--ws-orange);
+  color: #1b1f23;
+}
+[data-course-skin="workshop"] [data-audio-bar] button:hover {
+  background-color: rgb(255 255 255 / 0.16);
+}
+[data-course-skin="workshop"] [data-audio-bar] .bg-brand-600:hover {
+  background-color: #ff9142;
+  filter: none;
+}
+[data-course-skin="workshop"] [data-audio-bar] :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+[data-course-skin="workshop"] [data-audio-bar] input[type="range"] {
+  background: linear-gradient(to right, var(--ws-orange) var(--pct), #6b7681 var(--pct));
+}
+[data-course-skin="workshop"] [data-audio-bar] input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--ws-orange);
+}
+[data-course-skin="workshop"] [data-audio-bar] input[type="range"]::-moz-range-thumb {
+  background-color: var(--ws-orange);
+}
+
+/* Đồng hồ (luôn nằm trên nền than chì) */
+.ws-gauge path {
+  fill: none;
+}
+.ws-gauge .ws-track { stroke: #5c6670; stroke-width: 5; }
+.ws-gauge .ws-red { stroke: #e5372b; stroke-width: 12; }
+.ws-gauge .ws-done { stroke: #ff7a1a; stroke-width: 12; }
+.ws-gauge .ws-tick { stroke: #e9edf0; stroke-width: 1.8; }
+.ws-gauge .ws-major { stroke-width: 4; }
+.ws-gauge .ws-tick-red { stroke: #ff6a5e; }
+.ws-gauge .ws-num { fill: #e9edf0; font-size: 32px; font-weight: 600; }
+.ws-gauge .ws-last { fill: #ff6a5e; }
+.ws-gauge .ws-now { fill: #ff7a1a; font-weight: 800; }
+.ws-gauge .ws-week { fill: #fff; font-size: 27px; font-weight: 700; }
+.ws-gauge .ws-sub { fill: #c3cbd2; font-size: 20px; }
+.ws-gauge .ws-needle {
+  transform-origin: 200px 200px;
+  transform: rotate(var(--deg));
+  animation: ws-needle 1s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.ws-gauge .ws-needle path { fill: #ff7a1a; }
+@keyframes ws-needle {
+  from { transform: rotate(150deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-gauge .ws-needle { animation: none; }
+}
+
+/* Nền tối: khối nền sáng trong nội dung bài không kèm màu chữ nên chữ sáng chìm vào nền; khoá chữ tối cho các khối đó. */
+.dark [data-course-skin="workshop"] :is([style*="background:#fff"], [style*="background:#e2ebf5"], details.bg-white) {
+  color: #1b1f23;
+}
+.dark [data-course-skin="workshop"] .rp-badge {
+  color: #1b1f23;
+}
