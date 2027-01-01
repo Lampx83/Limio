@@ -89,5 +89,30 @@ class ChuZs(unittest.TestCase):
         self.assertFalse(window(words, "We should catch some Zs.").ok)
 
 
+class GachNoiVaKhoangTrang(unittest.TestCase):
+    """bai658d-c3 01/01/2027: máy nghe tách «bright-eyed» thành «bright» và «-eyed», bộ so coi là thiếu chữ nên bốn bản tốt đều bị loại."""
+    LINE = "I am bright-eyed and bushy-tailed!"
+
+    def test_a_hyphenated_word_heard_in_two_pieces_matches(self):
+        w = window(words(("I", 2.0, 2.2), ("am", 2.2, 2.4), ("bright", 2.4, 2.8), ("-eyed", 2.8, 3.1), ("and", 3.1, 3.3), ("bushy", 3.3, 3.7), ("-tailed!", 3.7, 4.2)), self.LINE)
+        self.assertEqual((w.ok, w.start, w.end, w.mute), (True, 2.0, 4.2, []))
+
+    def test_a_word_split_by_the_listener_matches(self):
+        w = window(words(("A", 1.0, 1.1), ("friend", 1.1, 1.5), ("in", 1.5, 1.7), ("deed", 1.7, 2.1)), "A friend indeed.")
+        self.assertEqual((w.ok, w.end), (True, 2.1))
+
+    def test_two_script_words_heard_as_one_match(self):
+        w = window(words(("Do", 1.0, 1.2), ("not", 1.2, 1.4), ("throwaway", 1.4, 2.2)), "Do not throw away!")
+        self.assertEqual((w.ok, w.end), (True, 2.2))
+
+    def test_a_different_word_is_still_caught(self):
+        w = window(words(("I", 2.0, 2.2), ("am", 2.2, 2.4), ("bright", 2.4, 2.8), ("and", 3.1, 3.3), ("bushy", 3.3, 3.7)), self.LINE)
+        self.assertFalse(w.ok)
+
+    def test_stray_words_after_the_line_are_still_muted(self):
+        w = window(words(("bushy", 3.3, 3.7), ("-tailed!", 3.7, 4.2), ("Clear!", 5.0, 5.4)), "bushy-tailed!")
+        self.assertEqual((w.ok, w.end, w.mute), (True, 4.2, [(4.88, 5.65)]))
+
+
 if __name__ == "__main__":
     unittest.main()
