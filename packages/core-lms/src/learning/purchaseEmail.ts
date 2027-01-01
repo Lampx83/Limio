@@ -95,7 +95,7 @@ export async function sendOrderConfirmationEmail(orderId: string, baseUrl: strin
       ? `${order.bundle.title} (${order.bundle.items.length} khoá)`
       : (order.course?.title ?? "Khoá học");
     // Đơn combo mở nhiều khoá: đưa về trang học của mình; đơn một khoá: vào thẳng khoá.
-    const actionUrl = order.course ? url(baseUrl, `/learn/${order.course.slug}`) : url(baseUrl, "/me");
+    const actionUrl = order.course ? url(baseUrl, `/learn/${order.course.slug}`) : url(baseUrl, "/me/enrollments");
     await sendTemplatedEmail({
       key: "order.confirmation",
       to: order.user.email,
@@ -133,7 +133,7 @@ export async function sendCodeActivatedEmail(
         learnerName: user.displayName,
         itemTitle: input.itemTitle,
         accessText: accessText([input.accessExpiresAt]),
-        actionUrl: input.courseSlug ? url(baseUrl, `/learn/${input.courseSlug}`) : url(baseUrl, "/me"),
+        actionUrl: input.courseSlug ? url(baseUrl, `/learn/${input.courseSlug}`) : url(baseUrl, "/me/enrollments"),
         actionLabel: input.courseSlug ? "Vào học" : "Vào học tại Khoá học của tôi",
       },
     });

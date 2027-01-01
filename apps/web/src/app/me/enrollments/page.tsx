@@ -26,10 +26,12 @@ const STATUS_LABEL: Record<string, string> = {
   cancelled: "Đã hủy",
 };
 
-export default async function MyEnrollmentsPage() {
+export default async function MyEnrollmentsPage({ searchParams }: { searchParams: Promise<{ paid?: string }> }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/signin?callbackUrl=/me/enrollments");
   const userId = session.user.id;
+  // Quay về từ cổng thanh toán (trọn bộ): quyền học do IPN cấp, có thể tới sau vài giây.
+  const justPaid = (await searchParams).paid === "1";
 
   const enrollments = await listEnrollmentsForUser(userId);
   const withProgress = await Promise.all(
@@ -59,13 +61,21 @@ export default async function MyEnrollmentsPage() {
           <p className="mt-2 text-muted">
             {withProgress.length > 0
               ? `Bạn đang học ${withProgress.length} khóa`
-              : "Bạn chưa ghi danh khoá học nào."}
+              : justPaid
+                ? "Đang mở các khoá bạn vừa mua."
+                : "Bạn chưa ghi danh khoá học nào."}
           </p>
         </div>
         <Link href="/catalog" className="btn-secondary btn-sm">
           + Tìm thêm khoá học
         </Link>
       </div>
+
+      {justPaid && (
+        <p className="banner-success mt-4">
+          Limio đã nhận thanh toán. Các khoá vừa mua sẽ hiện ở đây sau vài giây; nếu chưa thấy, bạn tải lại trang.
+        </p>
+      )}
 
       {/* Quick stats */}
       {withProgress.length > 0 && (
@@ -80,7 +90,7 @@ export default async function MyEnrollmentsPage() {
         </div>
       )}
 
-      {withProgress.length === 0 ? (
+      {withProgress.length === 0 ? justPaid ? null : (
         <div className="mt-12 rounded-2xl border border-dashed border-token p-12 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-2xl">
                       </div>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { absoluteUrl } from "@/lib/seo";
+import { BUNDLE_PAID_PATH } from "@/lib/paymentReturn";
 import { prisma } from "@feedbackme/db";
 
 export const runtime = "nodejs";
@@ -37,7 +38,7 @@ export async function GET(req: Request) {
 
   if (order.planPriceId) return to(status === "success" ? "/me/goi?paid=1" : "/me/goi?cancelled=1");
   if (order.bundle) {
-    return status === "success" ? to("/me?paid=1") : to(`/combo/${encodeURIComponent(order.bundle.slug)}?cancelled=1`);
+    return status === "success" ? to(BUNDLE_PAID_PATH) : to(`/combo/${encodeURIComponent(order.bundle.slug)}?cancelled=1`);
   }
   if (!order.course) return to("/");
   const slug = encodeURIComponent(order.course.slug);

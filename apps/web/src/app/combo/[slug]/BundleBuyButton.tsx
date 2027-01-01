@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { apiUrl } from "@/lib/apiUrl";
+import { BUNDLE_PAID_PATH } from "@/lib/paymentReturn";
 import BankTransferPanel, { type BankTransferInfo } from "@/components/BankTransferPanel";
 import { submitCheckoutForm } from "@/lib/submitCheckoutForm";
 
@@ -73,7 +74,7 @@ export default function BundleBuyButton({
     }
   }
 
-  if (bank) return <BankTransferPanel info={bank} fallbackRedirect="/me?paid=1" onClose={() => setBank(null)} />;
+  if (bank) return <BankTransferPanel info={bank} fallbackRedirect={BUNDLE_PAID_PATH} onClose={() => setBank(null)} />;
 
   return (
     <div className="space-y-2">

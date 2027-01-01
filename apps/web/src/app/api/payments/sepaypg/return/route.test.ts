@@ -23,6 +23,22 @@ describe("GET /api/payments/sepaypg/return — đơn gói", () => {
   });
 });
 
+describe("GET /api/payments/sepaypg/return — đơn trọn bộ", () => {
+  beforeEach(() => findFirst.mockReset().mockResolvedValue({ planPriceId: null, course: null, bundle: { slug: "hsk-4 trọn bộ" } }));
+
+  it("thành công → trang Khoá học của tôi, là trang có thật", async () => {
+    const { GET } = await import("./route");
+    const res = await GET(get("success"));
+    expect(res.headers.get("location")).toBe("https://limio.vn/me/enrollments?paid=1");
+  });
+
+  it.each([["error"], ["cancel"]])("%s → quay lại trang trọn bộ, không báo đã trả tiền", async (s) => {
+    const { GET } = await import("./route");
+    const res = await GET(get(s));
+    expect(res.headers.get("location")).toBe(`https://limio.vn/combo/${encodeURIComponent("hsk-4 trọn bộ")}?cancelled=1`);
+  });
+});
+
 describe("GET /api/payments/sepaypg/return — đơn token AI", () => {
   const tokenGet = (id: string, status: string) =>
     new Request(`http://x/api/payments/sepaypg/return?tokenOrder=${id}&status=${status}`);
