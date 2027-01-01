@@ -807,7 +807,8 @@ def portraits(key):
     found = doi_canh.find(code) if i is not None else None
     if not found: return None
     shots = found[2]["shots"]
-    cast = [w for w in shots[0]["who"] + (shots[3]["who"][2:3] if i == 3 else []) if books.base(w) not in books.PETS]
+    who = shots[i]["who"] or (shots[1]["who"] if shots[i].get("ref") == "F" else []) or shots[0]["who"]          # cảnh có thể đổi người (bai660c, 01/01/2027); sửa từ khung F thì là người của khung F
+    cast = [w for w in who if books.base(w) not in books.PETS]
     return [(BY_KEY["nv_" + books.base(w)]["name"], path_of("nv_" + w)) for w in cast if os.path.exists(path_of("nv_" + w))]
 
 
