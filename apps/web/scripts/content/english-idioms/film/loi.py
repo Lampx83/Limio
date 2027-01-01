@@ -22,12 +22,22 @@ def norm(word):
     return SAME.get(w, w)
 
 
+def glue(words, whole):
+    """Nối hai, ba chữ liền nhau thành một khi bên kia viết liền (`whole`): máy nghe tách «bright-eyed» thành «bright» và «-eyed», «indeed» thành «in deed»."""
+    out, i = [], 0
+    while i < len(words):
+        size = next((n for n in (3, 2) if i + n <= len(words) and norm("".join(w[0] for w in words[i:i + n])) in whole and not any(norm(w[0]) in whole for w in words[i:i + n])), 1)
+        out.append(words[i] if size == 1 else ("".join(w[0] for w in words[i:i + size]), words[i][1], words[i + size - 1][2])); i += size
+    return out
+
+
 def window(words, line):
     """words: [(chữ, đầu, cuối)] máy nghe được; line: câu trong kịch bản. Chỉ làm câm khi nghe đúng được chữ cuối câu."""
     text = " ".join(w[0] for w in words)
     if not words: return Window(0.0, 0.0, [], False, text)
-    script = [x for x in (norm(t) for t in line.split()) if x]
-    heard = [norm(w[0]) for w in words]
+    written = glue([(t, 0, 0) for t in line.split() if norm(t)], {norm(w[0]) for w in words})
+    words = glue(words, {norm(t) for t in line.split()})
+    script, heard = [norm(w[0]) for w in written], [norm(w[0]) for w in words]
     hits = [(b.a + k, b.b + k) for b in difflib.SequenceMatcher(a=script, b=heard, autojunk=False).get_matching_blocks() for k in range(b.size)]
     tail = next((h for s, h in hits if s == len(script) - 1), None)
     if tail is None: return Window(words[0][1], words[-1][2], [], False, text)
