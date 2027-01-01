@@ -904,6 +904,18 @@ class WrongPersonStopsAFrame(unittest.TestCase):
         self.assertEqual(self.check(found=(), swapped=(fault,))[0], ([fault], None))
         self.assertEqual(self.check(found=())[0], ([], None))
 
+    def test_a_scene_with_its_own_people_is_compared_with_them(self):                               # bai660c-T, P, 01/01/2027: cảnh 3, 4 đổi sang Oscar mà vẫn bị đòi đủ Ivy và Penny của cảnh 1
+        film = {"shots": [{"who": ["ivy_b12", "penny_b12"]}, {"who": ["ivy_b12", "penny_b12"]}, {"who": ["ivy_b12", "oscar_b12"]}, {"who": ["penny_b12", "oscar_b12", "pepper_b12"]}]}
+        with mock.patch.object(worker.os.path, "exists", lambda p: True), mock.patch("doi_canh.find", lambda code: ("p", {}, film)):
+            files = lambda key: [p.rpartition("/")[2] for _, p in worker.portraits(key)]
+            self.assertEqual(files("bai660c-T"), ["ivy_b12.png", "oscar_b12.png"])
+            self.assertEqual(files("bai660c-P"), ["penny_b12.png", "oscar_b12.png"])
+
+    def test_a_scene_edited_from_the_previous_picture_keeps_the_people_of_that_picture(self):
+        film = {"shots": [{"who": ["ivy_b12", "penny_b12"]}, {"who": ["marcus_b12", "oscar_b12"]}, {"who": [], "ref": "F"}, {"who": ["ivy_b12"]}]}
+        with mock.patch.object(worker.os.path, "exists", lambda p: True), mock.patch("doi_canh.find", lambda code: ("p", {}, film)):
+            self.assertEqual([p.rpartition("/")[2] for _, p in worker.portraits("bai660c-T")], ["marcus_b12.png", "oscar_b12.png"])
+
     def test_animals_have_no_portrait_to_compare(self):
         _, asked = self.check(cast=("tilly_b8", "pepper_b8"))
         self.assertEqual([n for n, _ in asked[0]], ["Tilly"])
